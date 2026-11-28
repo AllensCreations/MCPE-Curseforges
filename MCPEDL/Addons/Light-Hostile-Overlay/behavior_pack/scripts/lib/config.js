@@ -1,4 +1,5 @@
-export const COMMAND = ".light";
+export const COMMAND_NAME = "aln:light";
+export const COMMAND_DESCRIPTION = "Show light levels around you as red and green numbers";
 export const SCAN_HALF_XZ = 8;
 export const SCAN_BELOW = 4;
 export const SCAN_ABOVE = 3;
