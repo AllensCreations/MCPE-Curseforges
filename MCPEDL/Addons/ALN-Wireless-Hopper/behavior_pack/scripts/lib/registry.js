@@ -1,5 +1,5 @@
 import { world } from "@minecraft/server";
-import { DIM_CODES, MAX_HOPPERS, MAX_RECEIVERS, PROP_LINKS } from "./constants.js";
+import { DIM_CODES, MAX_HOPPERS, MAX_RECEIVERS, PROP_COLORS, PROP_LINKS, RING_COLOR_NAMES } from "./constants.js";
 let cache;
 function load() {
     if (cache)
@@ -69,6 +69,66 @@ export function hasHoppers() {
 export function registeredKeys() {
     return Object.keys(load());
 }
+let colorCache;
+function loadColors() {
+    if (colorCache)
+        return colorCache;
+    let parsed = {};
+    try {
+        const raw = world.getDynamicProperty(PROP_COLORS);
+        if (typeof raw === "string")
+            parsed = JSON.parse(raw);
+    }
+    catch {
+        parsed = {};
+    }
+    const colors = {};
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+        for (const [key, value] of Object.entries(parsed)) {
+            if (typeof value === "number" && Number.isInteger(value) && value >= 0 && value < RING_COLOR_NAMES.length) {
+                colors[key] = value;
+            }
+        }
+    }
+    colorCache = colors;
+    return colors;
+}
+function saveColors() {
+    try {
+        world.setDynamicProperty(PROP_COLORS, JSON.stringify(loadColors()));
+    }
+    catch {
+        return;
+    }
+}
+function pickColor() {
+    const used = new Array(RING_COLOR_NAMES.length).fill(0);
+    const colors = loadColors();
+    for (const key of Object.keys(load())) {
+        const color = colors[key];
+        if (color !== undefined)
+            used[color] += 1;
+    }
+    let best = 0;
+    for (let i = 1; i < used.length; i += 1) {
+        if (used[i] < used[best])
+            best = i;
+    }
+    return best;
+}
+export function colorOf(key) {
+    const colors = loadColors();
+    const existing = colors[key];
+    if (existing !== undefined)
+        return existing;
+    const color = pickColor();
+    colors[key] = color;
+    saveColors();
+    return color;
+}
+export function colorName(key) {
+    return RING_COLOR_NAMES[colorOf(key)];
+}
 export function registerHopper(key) {
     const links = load();
     if (key in links)
@@ -79,6 +139,7 @@ export function registerHopper(key) {
         return "limit";
     links[key] = [];
     save();
+    colorOf(key);
     return "added";
 }
 export function isSender(key) {
@@ -134,4 +195,9 @@ export function removeHopper(senderKey) {
         return;
     delete links[senderKey];
     save();
+    const colors = loadColors();
+    if (senderKey in colors) {
+        delete colors[senderKey];
+        saveColors();
+    }
 }

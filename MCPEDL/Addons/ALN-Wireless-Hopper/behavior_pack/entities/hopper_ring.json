@@ -6,7 +6,15 @@
       "is_experimental": false,
       "is_summonable": true,
       "is_spawnable": false,
-      "spawn_category": "misc"
+      "spawn_category": "misc",
+      "properties": {
+        "aln:color": {
+          "type": "int",
+          "range": [0, 11],
+          "default": 0,
+          "client_sync": true
+        }
+      }
     },
     "components": {
       "minecraft:collision_box": {

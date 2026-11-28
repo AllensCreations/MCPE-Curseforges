@@ -4,6 +4,17 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v337] - 2026-11-28 - Band Colors
+
+**Spec**: spec_v337.txt | **Target**: MCPEDL/Addons/ALN-Wireless-Hopper | **Files edited**: 12
+
+### Added
+- **Band Colors**: Each newly registered Hopper gets a different band color from a set of 12, so you can tell your Hoppers apart at a glance.
+- **Color on the Remote**: The Linked Wireless Remote's tooltip and the registration message name the band color of its Hopper.
+
+### Improved & Balanced
+- **Older Bands**: Hoppers registered before this update get a color automatically the next time they are checked.
+
 ## [v336] - 2026-11-28 - Normal Hopper Speed
 
 **Spec**: spec_v336.txt | **Target**: MCPEDL/Addons/ALN-Wireless-Hopper | **Files edited**: 5

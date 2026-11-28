@@ -17,6 +17,22 @@ export const HOPPER_COOLDOWN = 8;
 
 export const RING_ENTITY = "aln:hopper_ring";
 export const RING_SYNC_INTERVAL = 20;
+export const COLOR_PROP = "aln:color";
+export const PROP_COLORS = "aln:wh_colors";
+export const RING_COLOR_NAMES: readonly string[] = [
+  "Blue",
+  "Red",
+  "Green",
+  "Yellow",
+  "Orange",
+  "Purple",
+  "Cyan",
+  "Pink",
+  "White",
+  "Lime",
+  "Magenta",
+  "Brown",
+];
 
 export const DIM_CODES: Readonly<Record<string, string>> = {
   "minecraft:overworld": "o",

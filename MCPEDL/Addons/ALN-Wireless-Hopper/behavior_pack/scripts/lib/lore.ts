@@ -1,4 +1,4 @@
-import { makeKey, parseKey } from "./registry.js";
+import { colorName, makeKey, parseKey } from "./registry.js";
 
 const PATTERN = /^§7Hopper: (-?\d+) (-?\d+) (-?\d+) \(([a-z_:]+)\)$/;
 
@@ -8,6 +8,7 @@ export function encodeSender(senderKey: string): string[] {
   const dimension = info.dimensionId.replace("minecraft:", "");
   return [
     `§7Hopper: ${info.x} ${info.y} ${info.z} (${dimension})`,
+    `§7Band: ${colorName(senderKey)}`,
     "§7Right-click a container to link it.",
   ];
 }

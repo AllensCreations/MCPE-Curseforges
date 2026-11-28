@@ -2,14 +2,32 @@
   "format_version": "1.10.0",
   "render_controllers": {
     "controller.render.aln_hopper_ring": {
-      "geometry": "geometry.default",
+      "arrays": {
+        "textures": {
+          "Array.colors": [
+            "Texture.default",
+            "Texture.red",
+            "Texture.green",
+            "Texture.yellow",
+            "Texture.orange",
+            "Texture.purple",
+            "Texture.cyan",
+            "Texture.pink",
+            "Texture.white",
+            "Texture.lime",
+            "Texture.magenta",
+            "Texture.brown"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
       "materials": [
         {
-          "*": "material.default"
+          "*": "Material.default"
         }
       ],
       "textures": [
-        "texture.default"
+        "Array.colors[query.property('aln:color')]"
       ]
     }
   }

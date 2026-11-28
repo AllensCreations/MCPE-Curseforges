@@ -2,7 +2,16 @@ import { world, system, Block, Dimension, ItemStack, Player, Vector3 } from "@mi
 import { HOPPER_TYPE, LINKED_ID, RECEIVER_TYPES, REMOTE_ID } from "./constants.js";
 import { notify } from "./feedback.js";
 import { decodeSender, encodeSender } from "./lore.js";
-import { getReceivers, isSender, makeKey, parseKey, registerHopper, removeHopper, toggleReceiver } from "./registry.js";
+import {
+  colorName,
+  getReceivers,
+  isSender,
+  makeKey,
+  parseKey,
+  registerHopper,
+  removeHopper,
+  toggleReceiver,
+} from "./registry.js";
 import { placeRing, removeRing } from "./ring_entity.js";
 
 interface Context {
@@ -50,7 +59,7 @@ function register(ctx: Context): void {
   linked.setLore(encodeSender(key));
   setHeld(ctx.player, linked);
   const count = getReceivers(key).length;
-  notify(ctx.player, `Hopper registered (${count} linked). Right-click containers to link them.`, "ok");
+  notify(ctx.player, `Hopper registered with a ${colorName(key)} band (${count} linked). Right-click containers to link them.`, "ok");
 }
 
 function unregister(ctx: Context): void {

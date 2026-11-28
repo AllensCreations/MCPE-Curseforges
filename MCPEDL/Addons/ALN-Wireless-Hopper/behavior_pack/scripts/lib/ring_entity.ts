@@ -1,6 +1,6 @@
 import { world, system, Dimension, Entity, Vector3 } from "@minecraft/server";
-import { HOPPER_TYPE, RING_ENTITY, RING_SYNC_INTERVAL } from "./constants.js";
-import { isSender, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
+import { COLOR_PROP, HOPPER_TYPE, RING_ENTITY, RING_SYNC_INTERVAL } from "./constants.js";
+import { colorOf, isSender, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
 
 const DIMENSION_IDS = ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"];
 
@@ -42,10 +42,18 @@ function discard(ring: Entity): void {
   }
 }
 
-function spawn(dimension: Dimension, info: KeyInfo): void {
+function applyColor(ring: Entity, color: number): void {
+  try {
+    if (ring.getProperty(COLOR_PROP) !== color) ring.setProperty(COLOR_PROP, color);
+  } catch {
+    return;
+  }
+}
+
+function spawn(dimension: Dimension, info: KeyInfo, color: number): void {
   const at: Vector3 = { x: info.x + 0.5, y: info.y, z: info.z + 0.5 };
   try {
-    dimension.spawnEntity(RING_ENTITY, at);
+    applyColor(dimension.spawnEntity(RING_ENTITY, at), color);
   } catch {
     return;
   }
@@ -67,9 +75,11 @@ function reconcile(dimension: Dimension, onlyKey?: string): void {
     if (!info || info.dimensionId !== dimension.id) continue;
     if (!isLoadedHopper(dimension, info)) continue;
     const list = rings.get(key);
+    const color = colorOf(key);
     if (!list || list.length === 0) {
-      spawn(dimension, info);
+      spawn(dimension, info, color);
     } else {
+      applyColor(list[0], color);
       for (let i = 1; i < list.length; i += 1) discard(list[i]);
     }
     rings.delete(key);

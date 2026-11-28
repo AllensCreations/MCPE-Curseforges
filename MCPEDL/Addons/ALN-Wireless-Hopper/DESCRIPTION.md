@@ -11,7 +11,7 @@
 
 ## Overview
 
-You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A blue band around the Hopper marks it as registered. Anything it takes in is then split evenly across your linked containers, wherever they are.
+You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A colored band around the Hopper marks it as registered, and each Hopper gets its own color. Anything it takes in is then split evenly across your linked containers, wherever they are.
 
 ## Key Features
 
@@ -21,8 +21,8 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **Good To Know**: Right-click the registered Hopper again with its Linked Remote to unregister it. Its links are cleared and you get a blank Remote back.
 
 ### Registered Hopper Band
-- **What Happens**: A blue band appears around the body of a Hopper the moment you register it, even before any container is linked.
-- **How It Works**: The band is a small marker that stays on the Hopper. It is removed when you unregister the Hopper or break it.
+- **What Happens**: A colored band appears around the body of a Hopper the moment you register it, even before any container is linked. Each newly registered Hopper gets a different color from a set of 12.
+- **How It Works**: The Linked Wireless Remote's tooltip names the band color of its Hopper. The band is a small marker that stays on the Hopper. It is removed when you unregister the Hopper or break it.
 - **Good To Know**: Bands are checked once per second, so a Hopper removed by an explosion or a command loses its band shortly after.
 
 ### Linked Wireless Remote
@@ -48,7 +48,7 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 ## How to Use
 
 1. Craft a Wireless Remote and place a Hopper.
-2. Right-click the Hopper with the Remote. The Remote changes texture, a blue band appears around the Hopper and the action bar confirms it.
+2. Right-click the Hopper with the Remote. The Remote changes texture, a colored band appears around the Hopper and the action bar names its color.
 3. Right-click each Chest, Barrel or Hopper you want to link with the Linked Remote.
 4. Put items into the registered Hopper. They are delivered to every linked container.
 
