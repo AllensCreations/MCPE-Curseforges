@@ -4,6 +4,21 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v335] - 2026-11-28 - Hopper Band
+
+**Spec**: spec_v335.txt | **Target**: MCPEDL/Addons/ALN-Wireless-Hopper | **Files edited**: 15
+
+### Added
+- **Registered Hopper Band**: A blue band now wraps around the body of a registered Hopper. It appears the moment you register the Hopper, even before you link any container.
+
+### Improved & Balanced
+- **Band Instead of Flames**: The floating blue flame ring is replaced by the band.
+- **Unregister Cleans Up**: Right-clicking a registered Hopper with its Linked Remote now unregisters it, clears its links and removes its band.
+- **Safer Remotes**: A Linked Remote for a Hopper that is no longer registered is cleared instead of registering the Hopper again.
+
+### Fixed
+- **Hoppers Without Containers**: A registered Hopper is now remembered even when no container is linked to it yet.
+
 ## [v334] - 2026-11-28 - Ring, Redstone Lock and Names
 
 **Spec**: spec_v334.txt | **Target**: MCPEDL/Addons/ALN-Wireless-Hopper | **Files edited**: 9

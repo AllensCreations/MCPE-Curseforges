@@ -11,14 +11,19 @@
 
 ## Overview
 
-You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A blue ring of flames marks a registered Hopper. Anything it takes in is then split evenly across your linked containers, wherever they are.
+You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A blue band around the Hopper marks it as registered. Anything it takes in is then split evenly across your linked containers, wherever they are.
 
 ## Key Features
 
 ### Wireless Remote
 - **What Happens**: A handheld tool that registers a Hopper. Right-click any Hopper and the Remote becomes a Linked Wireless Remote for that Hopper.
 - **How It Works**: The Linked Remote's tooltip shows the Hopper's coordinates and dimension, so you can see which Hopper it controls.
-- **Good To Know**: Right-click the registered Hopper again with its Linked Remote to turn it back into a blank Remote and register a different Hopper. The Hopper keeps its links.
+- **Good To Know**: Right-click the registered Hopper again with its Linked Remote to unregister it. Its links are cleared and you get a blank Remote back.
+
+### Registered Hopper Band
+- **What Happens**: A blue band appears around the body of a Hopper the moment you register it, even before any container is linked.
+- **How It Works**: The band is a small marker that stays on the Hopper. It is removed when you unregister the Hopper or break it.
+- **Good To Know**: Bands are checked once per second, so a Hopper removed by an explosion or a command loses its band shortly after.
 
 ### Linked Wireless Remote
 - **What Happens**: Links containers to the registered Hopper with a right-click and no menu.
@@ -26,7 +31,7 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **Good To Know**: Each registered Hopper holds up to 24 links. Linking does not open the container.
 
 ### Wireless Delivery
-- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers on every game tick. A blue ring of flames above the Hopper shows that it is registered.
+- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers on every game tick.
 - **How It Works**: Feed the Hopper the normal way: from a Hopper above it, from a dropper, or by dropping items on it.
 - **Good To Know**: Like a normal Hopper, it stops sending while powered by redstone. It still pushes items into whatever it faces, so point it at a wall or empty space if you want every item delivered wirelessly.
 
@@ -43,14 +48,14 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 ## How to Use
 
 1. Craft a Wireless Remote and place a Hopper.
-2. Right-click the Hopper with the Remote. The Remote changes texture and the action bar confirms it.
+2. Right-click the Hopper with the Remote. The Remote changes texture, a blue band appears around the Hopper and the action bar confirms it.
 3. Right-click each Chest, Barrel or Hopper you want to link with the Linked Remote.
 4. Put items into the registered Hopper. They are delivered to every linked container.
 
 ## Common Questions
 
 - **Can a Hopper be a receiver?**: Yes. Right-click it with a Linked Remote. A Hopper that sends cannot also receive.
-- **How do I register a different Hopper?**: Right-click the registered Hopper with its Linked Remote to get a blank Remote back.
+- **How do I register a different Hopper?**: Right-click the registered Hopper with its Linked Remote. It is unregistered, its links and band are removed, and you get a blank Remote back.
 
 ## Compatibility
 

@@ -2,7 +2,8 @@ import { world, system, ItemStack } from "@minecraft/server";
 import { HOPPER_TYPE, LINKED_ID, RECEIVER_TYPES, REMOTE_ID } from "./constants.js";
 import { notify } from "./feedback.js";
 import { decodeSender, encodeSender } from "./lore.js";
-import { getReceivers, makeKey, parseKey, removeHopper, toggleReceiver } from "./registry.js";
+import { getReceivers, isSender, makeKey, parseKey, registerHopper, removeHopper, toggleReceiver } from "./registry.js";
+import { placeRing, removeRing } from "./ring_entity.js";
 function safeBlock(dimension, loc) {
     try {
         return dimension.getBlock(loc);
@@ -27,6 +28,16 @@ function register(ctx) {
         return;
     }
     const key = makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z);
+    const status = registerHopper(key);
+    if (status === "chain") {
+        notify(ctx.player, "That Hopper is a receiver, so it cannot send.", "error");
+        return;
+    }
+    if (status === "limit") {
+        notify(ctx.player, "The world has the maximum number of registered Hoppers.", "error");
+        return;
+    }
+    placeRing(key);
     const linked = new ItemStack(LINKED_ID, 1);
     linked.setLore(encodeSender(key));
     setHeld(ctx.player, linked);
@@ -34,14 +45,22 @@ function register(ctx) {
     notify(ctx.player, `Hopper registered (${count} linked). Right-click containers to link them.`, "ok");
 }
 function unregister(ctx) {
+    const key = makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z);
+    removeHopper(key);
+    removeRing(key);
     setHeld(ctx.player, blankRemote());
-    notify(ctx.player, "Remote cleared. Right-click a Hopper to register it.", "warn");
+    notify(ctx.player, "Hopper unregistered and its links cleared. Right-click a Hopper to register it.", "warn");
 }
 function bind(ctx, senderKey) {
     const info = parseKey(senderKey);
     if (!info) {
         setHeld(ctx.player, blankRemote());
         notify(ctx.player, "This Remote has no valid Hopper. It was cleared.", "error");
+        return;
+    }
+    if (!isSender(senderKey)) {
+        setHeld(ctx.player, blankRemote());
+        notify(ctx.player, "That Hopper is no longer registered. Remote cleared.", "error");
         return;
     }
     let senderBlock;

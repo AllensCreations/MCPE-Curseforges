@@ -34,8 +34,7 @@ function load(): LinkMap {
   if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
     for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
       if (Array.isArray(value)) {
-        const list = value.filter((entry): entry is string => typeof entry === "string");
-        if (list.length > 0) links[key] = list;
+        links[key] = value.filter((entry): entry is string => typeof entry === "string");
       }
     }
   }
@@ -77,12 +76,22 @@ export function getReceivers(senderKey: string): string[] {
   return (load()[senderKey] ?? []).slice();
 }
 
-export function hasLinks(): boolean {
+export function hasHoppers(): boolean {
   return Object.keys(load()).length > 0;
 }
 
-export function linkedHopperKeys(): string[] {
+export function registeredKeys(): string[] {
   return Object.keys(load());
+}
+
+export function registerHopper(key: string): "added" | "exists" | "chain" | "limit" {
+  const links = load();
+  if (key in links) return "exists";
+  if (isReceiver(key)) return "chain";
+  if (Object.keys(links).length >= MAX_HOPPERS) return "limit";
+  links[key] = [];
+  save();
+  return "added";
 }
 
 export function isSender(key: string): boolean {
@@ -99,8 +108,7 @@ export function toggleReceiver(senderKey: string, receiverKey: string): ToggleRe
   const index = list.indexOf(receiverKey);
   if (index >= 0) {
     list.splice(index, 1);
-    if (list.length === 0) delete links[senderKey];
-    else links[senderKey] = list;
+    links[senderKey] = list;
     save();
     return "removed";
   }
@@ -122,7 +130,6 @@ export function dropReceiver(senderKey: string, receiverKey: string): void {
   const index = list.indexOf(receiverKey);
   if (index < 0) return;
   list.splice(index, 1);
-  if (list.length === 0) delete links[senderKey];
   save();
 }
 

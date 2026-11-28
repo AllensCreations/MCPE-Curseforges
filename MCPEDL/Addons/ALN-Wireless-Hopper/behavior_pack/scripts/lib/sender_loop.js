@@ -1,10 +1,9 @@
 import { world, system } from "@minecraft/server";
-import { HOPPER_TYPE, RING_INTERVAL, SEND_INTERVAL } from "./constants.js";
+import { HOPPER_TYPE, SEND_INTERVAL } from "./constants.js";
 import { distribute } from "./distribute.js";
 import { isLocked } from "./hopper_state.js";
-import { hasLinks, linkedHopperKeys, parseKey, removeHopper } from "./registry.js";
-import { spawnRing } from "./ring.js";
-function drain(senderKey, showRing) {
+import { hasHoppers, parseKey, registeredKeys, removeHopper } from "./registry.js";
+function drain(senderKey) {
     const info = parseKey(senderKey);
     if (!info) {
         removeHopper(senderKey);
@@ -23,8 +22,6 @@ function drain(senderKey, showRing) {
         removeHopper(senderKey);
         return;
     }
-    if (showRing)
-        spawnRing(block);
     if (isLocked(block))
         return;
     const container = block.getComponent("inventory")?.container;
@@ -49,15 +46,12 @@ function drain(senderKey, showRing) {
     }
 }
 export function initSenderLoop() {
-    let ticks = 0;
     system.runInterval(() => {
-        ticks += 1;
-        if (!hasLinks())
+        if (!hasHoppers())
             return;
-        const showRing = ticks % RING_INTERVAL === 0;
-        for (const senderKey of linkedHopperKeys()) {
+        for (const senderKey of registeredKeys()) {
             try {
-                drain(senderKey, showRing);
+                drain(senderKey);
             }
             catch {
                 continue;

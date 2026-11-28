@@ -1,0 +1,104 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.aln_hopper_ring",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "band",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.25,
+                11,
+                -8.25
+              ],
+              "size": [
+                16.5,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -8.25,
+                11,
+                7.75
+              ],
+              "size": [
+                16.5,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -8.25,
+                11,
+                -7.75
+              ],
+              "size": [
+                0.5,
+                2,
+                15.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                7.75,
+                11,
+                -7.75
+              ],
+              "size": [
+                0.5,
+                2,
+                15.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

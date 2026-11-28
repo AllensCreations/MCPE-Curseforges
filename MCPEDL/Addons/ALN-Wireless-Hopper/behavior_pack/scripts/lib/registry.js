@@ -24,9 +24,7 @@ function load() {
     if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
         for (const [key, value] of Object.entries(parsed)) {
             if (Array.isArray(value)) {
-                const list = value.filter((entry) => typeof entry === "string");
-                if (list.length > 0)
-                    links[key] = list;
+                links[key] = value.filter((entry) => typeof entry === "string");
             }
         }
     }
@@ -65,11 +63,23 @@ export function parseKey(key) {
 export function getReceivers(senderKey) {
     return (load()[senderKey] ?? []).slice();
 }
-export function hasLinks() {
+export function hasHoppers() {
     return Object.keys(load()).length > 0;
 }
-export function linkedHopperKeys() {
+export function registeredKeys() {
     return Object.keys(load());
+}
+export function registerHopper(key) {
+    const links = load();
+    if (key in links)
+        return "exists";
+    if (isReceiver(key))
+        return "chain";
+    if (Object.keys(links).length >= MAX_HOPPERS)
+        return "limit";
+    links[key] = [];
+    save();
+    return "added";
 }
 export function isSender(key) {
     return key in load();
@@ -83,10 +93,7 @@ export function toggleReceiver(senderKey, receiverKey) {
     const index = list.indexOf(receiverKey);
     if (index >= 0) {
         list.splice(index, 1);
-        if (list.length === 0)
-            delete links[senderKey];
-        else
-            links[senderKey] = list;
+        links[senderKey] = list;
         save();
         return "removed";
     }
@@ -114,8 +121,6 @@ export function dropReceiver(senderKey, receiverKey) {
     if (index < 0)
         return;
     list.splice(index, 1);
-    if (list.length === 0)
-        delete links[senderKey];
     save();
 }
 export function dropReceiverEverywhere(receiverKey) {

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:hopper_ring",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/entity/hopper_ring"
+      },
+      "geometry": {
+        "default": "geometry.aln_hopper_ring"
+      },
+      "render_controllers": [
+        "controller.render.aln_hopper_ring"
+      ]
+    }
+  }
+}
