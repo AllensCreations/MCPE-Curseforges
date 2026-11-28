@@ -1,12 +1,11 @@
 # Script library
 
-- `scripts/main.js`: entry point. Registers the two block components on startup and starts the door events one tick later.
-- `lib/palette.js`: the list of paintable blocks (id, display name, key), the stored property names, and name helpers. Imported by every other file.
-- `lib/inventory_utils.js`: inventory helpers (scan slots, check and consume items, give or drop an item). Depends on `@minecraft/server`.
-- `lib/painter_anvil_ui.js`: registers the Door Painter right-click component and shows the Anvil-style forms (door, bottom block, top block, result) with title keys ALNPAINTER and ALNPICKER that the resource pack's `ui/server_form.json` turns into the custom screens. Exports `registerPainterBlock`. Depends on `@minecraft/server-ui`, `palette.js`, `inventory_utils.js`, `painted_door_handler.js`.
-- `lib/painted_door_handler.js`: builds the painted door item (the door kind, bottom block and top block are kept in its lore because block items are stackable), registers the open and close component, and handles placing and breaking of both door halves. Exports `createPaintedDoorItem`, `registerPaintedDoor`, `initPaintedDoorEvents`. Depends on `@minecraft/server`, `palette.js`.
-- `lib/logger.js`: `createLogger(name)` with info, step, warn, error and guard. Writes to the content log and, while `DEBUG_CHAT` is true, to chat. Keeps the last 200 lines. Depends on `@minecraft/server`.
-- `lib/diagnostics.js`: start-up checks that the needed events, item methods, forms and both custom blocks exist, then reports the result to each player on first spawn. Depends on `@minecraft/server`, `@minecraft/server-ui`, `logger.js`, `palette.js`.
-- Custom ids used: block `aln:door_painter`, block `aln:painted_door`, components `aln:door_painter_use` and `aln:painted_door_use`.
+- `main.ts`: entry point. Registers the three block components on startup and starts the door and trapdoor events one tick later.
+- `lib/palette.ts`: generated data. The paintable vanilla blocks (item id, display name, icon, door and trapdoor texture index), the painted block ids, and helpers for door and trapdoor item checks. Imported by the other files.
+- `lib/inventory_utils.ts`: inventory helpers (snapshot of all slots, check and consume items, give or drop an item). Depends on `@minecraft/server`.
+- `lib/painter_anvil_ui.ts`: registers the Door Painter right-click component and shows the Anvil-style screen: slot row, then the player's inventory grid. Exports `registerPainterBlock`. The form title key `ALNPAINTER` and the button text markers `ALNSLOT` and `ALNR0` to `ALNR3` are read by the resource pack's `ui/server_form.json`. Depends on `@minecraft/server-ui`, `palette.ts`, `inventory_utils.ts`, `painted_block_handler.ts`.
+- `lib/painted_block_handler.ts`: builds the painted door and trapdoor items (the choices are kept in the item lore because block items are stackable), registers the open and close components, and handles placing and breaking. Exports `createPaintedDoorItem`, `createPaintedTrapdoorItem`, `registerPaintedBlocks`, `initPaintedBlockEvents`. Depends on `@minecraft/server`, `palette.ts`.
+- Custom ids used: blocks `aln:door_painter`, `aln:painted_door`, `aln:painted_door_1`, `aln:painted_trapdoor`, `aln:painted_trapdoor_1`; components `aln:door_painter_use`, `aln:painted_door_use`, `aln:painted_trapdoor_use`.
+- Each painted block holds 256 textures in two 16-value states (`aln:a`, `aln:b`), so one block id covers texture indexes 0 to 255 and the next covers 256 and up.
 - Script events used: block startup registration, interact-with-block (before), block placed (after), block broken (after), player leave (after).
-- Known limits: only the listed blocks can be painted; explosions break a painted door without a drop; item and event members were not verified against the docs.
+- Known limits: only full vanilla cube blocks are listed; explosions break a painted block without a drop.

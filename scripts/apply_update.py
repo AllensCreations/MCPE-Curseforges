@@ -193,7 +193,10 @@ def js_syntax(path):
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t) / "check.mjs"
         shutil.copyfile(path, tmp)
-        r = subprocess.run([node, "--check", str(tmp)], capture_output=True, text=True)
+        try:
+            r = subprocess.run([node, "--check", str(tmp)], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=15)
+        except subprocess.TimeoutExpired:
+            return False, ""
     if r.returncode == 0:
         return True, ""
     if "SyntaxError" not in r.stderr:
@@ -323,7 +326,7 @@ def run(spec, root, date, dry=False):
     if not dry and not repo_level and (proj / "behavior_pack/manifest.json").is_file():
         tools = root / "scripts" / "manifest_tools.py"
         for args in (["--set", ver], ["--check"]):
-            r = subprocess.run([sys.executable, str(tools), "--project", str(proj), *args], capture_output=True, text=True)
+            r = subprocess.run([sys.executable, str(tools), "--project", str(proj), *args], capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=30)
             if r.returncode != 0:
                 raise Fail("manifest_tools " + args[0] + " failed: " + (r.stdout + r.stderr).strip()[-300:], 4)
         for m in proj.rglob("manifest.json"):

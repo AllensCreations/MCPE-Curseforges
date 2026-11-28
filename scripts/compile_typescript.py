@@ -30,7 +30,7 @@ def find_tsc(repo_root: Path = ROOT) -> list[str] | None:
 
     npx = shutil.which("npx")
     if npx:
-        return [npx, "tsc"]
+        return [npx, "--yes", "tsc"]
 
     return None
 
@@ -105,11 +105,13 @@ def compile_ts_files(paths, root: Path = ROOT, remove_comments: bool = True, che
         cmd.append(str(f))
 
     try:
-        res = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True)
+        res = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=45)
         if res.returncode == 0:
             return True, f"Successfully compiled {len(ts_files)} TypeScript file(s)."
         err = (res.stderr + "\n" + res.stdout).strip()
         return False, err
+    except subprocess.TimeoutExpired:
+        return False, "TypeScript compilation timed out after 45 seconds (compiler may be blocked or waiting for input)."
     finally:
         for link in created_symlinks:
             try:

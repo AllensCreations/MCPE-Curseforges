@@ -4,6 +4,21 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v333] - 2026-11-28 - Everything Paintable
+
+**Spec**: spec_v333.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 16
+
+### Added
+- **Inventory in the Anvil screen**: The Door Painter screen now shows your own inventory under the slot row. Tap a slot, then tap an item to fill it.
+- **Painted Trapdoor**: Trapdoors can be painted with one block and show that block's top view.
+- **Every full block**: Any full vanilla block can now be painted onto a door or trapdoor.
+
+### Improved & Balanced
+- **Door textures**: Painted doors use the side view of the chosen block.
+
+### Fixed
+- **Chat messages**: Removed the debug messages that appeared in chat.
+
 ## 2026-11-28 - New Addon Light Hostile Overlay
 
 ### Added

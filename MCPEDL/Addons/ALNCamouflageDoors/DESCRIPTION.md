@@ -11,7 +11,7 @@
 
 ## Overview
 
-Craft a Door Painter and place it. Right-click it, choose a door, then choose a block for the bottom half and one for the top half. Take the Painted Door, place it in a wall, and it shows those exact block faces instead of a door texture. A half left empty keeps the normal door look.
+Craft a Door Painter and place it. Right-click it, choose a door or trapdoor from your inventory, then choose a block for each half. A trapdoor takes one block. Take the Painted Door, place it in a wall, and it shows those exact block faces instead of a door texture. A half left empty keeps the normal door look.
 
 ## Key Features
 
@@ -20,12 +20,16 @@ Craft a Door Painter and place it. Right-click it, choose a door, then choose a 
 - **How It Works**: Craft it from 5 Iron Ingots and 1 Crafting Table.
 
 ### Anvil-Style Paint Menu
-- **What Happens**: A custom Anvil-style screen shows Door + Bottom Block + Top Block = Result, with an item icon in each slot. Tap the name under a slot to pick an item from your inventory, then tap Result to take the painted door.
-- **Good To Know**: Painting uses 1 door and 1 of each chosen block. Empty block slots cost nothing.
+- **What Happens**: A custom Anvil-style screen shows Door + Bottom Block + Top Block = Result in a row, with your own inventory under it. Tap a slot to select it, tap an item in your inventory to fill it, then tap Result to take the painted item.
+- **Good To Know**: Painting uses 1 door or trapdoor and 1 of each chosen block. Empty block slots cost nothing. A trapdoor uses one block slot.
 
 ### Painted Door
 - **What Happens**: The result is a Painted Door that remembers its bottom and top blocks and lists them in its description.
-- **Good To Know**: Paintable blocks: Oak Planks, Spruce Planks, Birch Planks, Dark Oak Planks, Stone, Cobblestone, Stone Bricks, Bricks, Sandstone, Dirt, Block of Iron, Block of Quartz, Netherrack, White Wool and Block of Coal. Iron and copper doors keep the metal look on any empty half.
+- **Good To Know**: Any full vanilla block can be painted onto a door, using its side view. Iron and copper doors keep the metal look on any empty half.
+
+### Painted Trapdoor
+- **What Happens**: A trapdoor painted with one block shows that block's top view, so it blends into a floor or ceiling. Right-click it to open and close it.
+- **Good To Know**: Place it on the top or bottom half of a block, the same way as a normal trapdoor.
 
 ### Flush Wall Placement
 - **What Happens**: A placed Painted Door is two blocks tall and sits on the side of the block facing you. Right-click it to open and close it.
@@ -34,7 +38,7 @@ Craft a Door Painter and place it. Right-click it, choose a door, then choose a 
 ## How to Use
 
 1. Craft a Door Painter and place it in the world.
-2. Right-click it, pick a door, then pick a bottom block and a top block, and press Take Result.
+2. Right-click it, tap a door or trapdoor in your inventory, then tap blocks for each half, and press Result.
 3. Place the Painted Door in your wall and right-click it to open it.
 
 ## Common Questions

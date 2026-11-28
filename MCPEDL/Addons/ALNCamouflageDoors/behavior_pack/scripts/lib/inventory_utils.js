@@ -1,73 +1,53 @@
 import { EntityComponentTypes } from "@minecraft/server";
-import { createLogger } from "./logger.js";
-
-const log = createLogger("inventory");
-
 export function getContainer(player) {
-  const inventory = player.getComponent(EntityComponentTypes.Inventory);
-  if (!inventory || !inventory.container) {
-    log.error("player has no inventory container");
-    return undefined;
-  }
-  return inventory.container;
+    const inventory = player.getComponent(EntityComponentTypes.Inventory);
+    return inventory ? inventory.container : undefined;
 }
-
-export function scanInventory(player, predicate) {
-  const container = getContainer(player);
-  const found = [];
-  if (!container) {
-    return found;
-  }
-  for (let slot = 0; slot < container.size; slot++) {
-    const item = container.getItem(slot);
-    if (item && predicate(item)) {
-      found.push({ slot, typeId: item.typeId, amount: item.amount });
+export function snapshot(player) {
+    const container = getContainer(player);
+    const result = [];
+    if (!container) {
+        return result;
     }
-  }
-  log.step("scan found " + found.length + " matching stacks in " + container.size + " slots");
-  return found;
+    for (let slot = 0; slot < container.size; slot++) {
+        const item = container.getItem(slot);
+        result.push(item ? { slot, typeId: item.typeId, amount: item.amount } : undefined);
+    }
+    return result;
 }
-
-export function readSlot(player, slot) {
-  const container = getContainer(player);
-  return container ? container.getItem(slot) : undefined;
-}
-
 export function consume(player, needs) {
-  const container = getContainer(player);
-  if (!container) {
-    return false;
-  }
-  for (const [slot, need] of needs) {
-    const item = container.getItem(slot);
-    if (!item || item.typeId !== need.typeId || item.amount < need.count) {
-      log.warn("consume check failed for slot " + slot + " expecting " + need.count + " of " + need.typeId + " got " + (item ? item.amount + " of " + item.typeId : "nothing"));
-      return false;
+    const container = getContainer(player);
+    if (!container) {
+        return false;
     }
-  }
-  for (const [slot, need] of needs) {
-    const item = container.getItem(slot);
-    if (item.amount <= need.count) {
-      container.setItem(slot, undefined);
-    } else {
-      item.amount -= need.count;
-      container.setItem(slot, item);
+    for (const [slot, need] of needs) {
+        const item = container.getItem(slot);
+        if (!item || item.typeId !== need.typeId || item.amount < need.count) {
+            return false;
+        }
     }
-  }
-  log.step("consumed items from " + needs.size + " slots");
-  return true;
+    for (const [slot, need] of needs) {
+        const item = container.getItem(slot);
+        if (!item) {
+            continue;
+        }
+        if (item.amount <= need.count) {
+            container.setItem(slot, undefined);
+        }
+        else {
+            item.amount -= need.count;
+            container.setItem(slot, item);
+        }
+    }
+    return true;
 }
-
 export function giveOrDrop(player, item) {
-  const container = getContainer(player);
-  let leftover = item;
-  if (container) {
-    leftover = container.addItem(item);
-  }
-  if (leftover) {
-    log.warn("inventory full, dropping the result");
-    player.dimension.spawnItem(leftover, player.location);
-  } else {
-    log.step("result item added to inventory");
-  }
+    const container = getContainer(player);
+    let leftover = item;
+    if (container) {
+        leftover = container.addItem(item);
+    }
+    if (leftover) {
+        player.dimension.spawnItem(leftover, player.location);
+    }
 }
