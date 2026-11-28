@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v336] - 2026-11-28 - Normal Hopper Speed
+
+**Spec**: spec_v336.txt | **Target**: MCPEDL/Addons/ALN-Wireless-Hopper | **Files edited**: 5
+
+### Improved & Balanced
+- **Normal Hopper Speed**: A registered Hopper now moves one item at a time at the same pace as a normal Hopper, instead of emptying itself every game tick.
+
 ## [v335] - 2026-11-28 - Hopper Band
 
 **Spec**: spec_v335.txt | **Target**: MCPEDL/Addons/ALN-Wireless-Hopper | **Files edited**: 15

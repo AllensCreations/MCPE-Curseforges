@@ -5,7 +5,7 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 ## Files
 
 - `main.ts`: starts the four modules below.
-- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`, `aln:hopper_ring`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 1-tick send interval, the 20-tick ring check interval, dimension short codes. No dependencies.
+- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`, `aln:hopper_ring`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 1-tick check interval, the 8-tick hopper cooldown, the 20-tick ring check interval, dimension short codes. No dependencies.
 - `lib/registry.ts`: stores the registered hoppers and their receivers as one JSON string in a world dynamic property with an in-memory cache. A hopper stays registered with an empty receiver list. Exports `makeKey`, `blockKey`, `parseKey`, `getReceivers`, `hasHoppers`, `registeredKeys`, `registerHopper`, `isSender`, `isReceiver`, `toggleReceiver`, `dropReceiver`, `dropReceiverEverywhere`, `removeHopper`. Blocks chains: a sender cannot be a receiver and a receiver cannot send. Depends on `constants.ts`.
 - `lib/lore.ts`: writes and reads the registered Hopper position in the Linked Wireless Remote's lore. Depends on `registry.ts`.
 - `lib/feedback.ts`: action bar messages (green success, yellow warning, red error). No dependencies.
@@ -13,7 +13,7 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 - `lib/remote.ts`: right-click handling. Remote on a Hopper registers it, spawns its band and becomes the Linked Remote. Linked Remote on a Chest, Barrel or other Hopper links or unlinks it. Linked Remote on its own Hopper unregisters it, clears its links and its band, and returns a blank Remote. A Linked Remote whose Hopper is no longer registered is cleared. Depends on `registry.ts`, `ring_entity.ts`, `lore.ts`, `feedback.ts`, `constants.ts`.
 - `lib/hopper_state.ts`: reports whether a Hopper is locked by redstone. Depends on `@minecraft/server` only.
 - `lib/ring_entity.ts`: keeps one `aln:hopper_ring` entity (a blue band model) at every registered Hopper in a loaded chunk. Spawns a missing band, removes duplicates and removes bands whose Hopper is no longer registered. Checks all three dimensions every 20 ticks and a single Hopper on demand. Depends on `registry.ts`, `constants.ts`.
-- `lib/sender_loop.ts`: every tick, empties each registered Hopper in a loaded chunk into its receivers through `distribute.ts`, skipping Hoppers locked by redstone. Removes a registration when the block is no longer a Hopper. Does nothing when no Hopper is registered. Depends on `distribute.ts`, `hopper_state.ts`, `registry.ts`, `constants.ts`.
+- `lib/sender_loop.ts`: every tick, checks each registered Hopper in a loaded chunk and moves one item into its receivers through `distribute.ts` once every 8 ticks, like a normal Hopper, skipping Hoppers locked by redstone. Removes a registration when the block is no longer a Hopper. Does nothing when no Hopper is registered. Depends on `distribute.ts`, `hopper_state.ts`, `registry.ts`, `constants.ts`.
 - `lib/cleanup.ts`: breaking a Hopper, Chest or Barrel removes its links, and breaking a Hopper removes its band. Depends on `registry.ts`, `ring_entity.ts`, `constants.ts`.
 
 ## Ids and events
@@ -25,6 +25,7 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 ## Known limits
 
 - There is no event for items entering a container, so registered Hoppers are checked every tick.
+- The 8-tick cooldown is the vanilla Hopper speed from memory and is not confirmed in the documentation.
 - The redstone lock reads the Hopper's disabled block state, which is not confirmed in the documentation.
 - The band entity calls (`spawnEntity`, `remove`) and its physics fields are not confirmed in the documentation.
 - A Hopper still pushes items into whatever it faces, which can race with the wireless delivery.

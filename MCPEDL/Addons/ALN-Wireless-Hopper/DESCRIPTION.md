@@ -31,7 +31,7 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **Good To Know**: Each registered Hopper holds up to 24 links. Linking does not open the container.
 
 ### Wireless Delivery
-- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers on every game tick.
+- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers one item at a time, at the same pace as a normal Hopper.
 - **How It Works**: Feed the Hopper the normal way: from a Hopper above it, from a dropper, or by dropping items on it.
 - **Good To Know**: Like a normal Hopper, it stops sending while powered by redstone. It still pushes items into whatever it faces, so point it at a wall or empty space if you want every item delivered wirelessly.
 

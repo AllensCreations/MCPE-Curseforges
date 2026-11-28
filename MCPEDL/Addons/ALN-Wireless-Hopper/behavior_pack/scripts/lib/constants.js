@@ -11,6 +11,7 @@ export const PROP_LINKS = "aln:wh_links";
 export const MAX_RECEIVERS = 24;
 export const MAX_HOPPERS = 64;
 export const SEND_INTERVAL = 1;
+export const HOPPER_COOLDOWN = 8;
 export const RING_ENTITY = "aln:hopper_ring";
 export const RING_SYNC_INTERVAL = 20;
 export const DIM_CODES = {

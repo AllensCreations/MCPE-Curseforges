@@ -2,6 +2,11 @@
 
 ---
 
+## [2.0.3] - 2026-11-28 - Normal Hopper Speed
+
+### Improved & Balanced
+- **Normal Hopper Speed**: A registered Hopper now moves one item at a time at the same pace as a normal Hopper, instead of emptying itself every game tick.
+
 ## [2.0.2] - 2026-11-28 - Hopper Band
 
 ### Added
