@@ -1,20 +1,25 @@
 # Changelog — ALN Wireless Hopper
 
-## [2.0.2] - 2026-11-28 - Hopper Band
-
-### Added
-- **Registered Hopper Band**: A blue band now wraps around the body of a registered Hopper. It appears the moment you register the Hopper, even before you link any container.
+## [2.0.3] - 2026-11-28 - Normal Hopper Speed
 
 ### Improved & Balanced
+- **Normal Hopper Speed**: A registered Hopper now moves one item at a time at the same pace as a normal Hopper, instead of emptying itself every game tick.
+
+<details>
+<summary><b>2.0.x</b> (3 releases)</summary>
+
+### [2.0.2] - 2026-11-28 - Hopper Band
+
+#### Added
+- **Registered Hopper Band**: A blue band now wraps around the body of a registered Hopper. It appears the moment you register the Hopper, even before you link any container.
+
+#### Improved & Balanced
 - **Band Instead of Flames**: The floating blue flame ring is replaced by the band.
 - **Unregister Cleans Up**: Right-clicking a registered Hopper with its Linked Remote now unregisters it, clears its links and removes its band.
 - **Safer Remotes**: A Linked Remote for a Hopper that is no longer registered is cleared instead of registering the Hopper again.
 
-### Fixed
+#### Fixed
 - **Hoppers Without Containers**: A registered Hopper is now remembered even when no container is linked to it yet.
-
-<details>
-<summary><b>2.0.x</b> (2 releases)</summary>
 
 ### [2.0.1] - 2026-11-28 - Ring, Redstone Lock and Names
 
