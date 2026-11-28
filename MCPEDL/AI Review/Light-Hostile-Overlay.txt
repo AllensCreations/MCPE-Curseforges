@@ -231,7 +231,7 @@ Output ONLY these three sections in order:
 ## Policy Doc: INSTRUCTIONS.md
 
 ````markdown
-# Instructions: Core Repository Policy (v47)
+# Instructions: Core Repository Policy (v49)
 
 
 
@@ -396,6 +396,7 @@ General:
 
 Payload import:
 - `PACK_GENERATOR_INSTRUCTIONS.md` is the generator file. Agent asks type (addon|map|script|minigame), conducts ~90% research on latest stable Bedrock APIs, presents the Plan for user confirmation, and returns single-line base64 ZIP made by running code, NEVER by hand. `project.json` = `{"type": "...", "name": "..."}`.
+- Auto-run staged `.sh` pack scripts / base64: when a `.sh` file with a base64 payload block (or raw base64) is given or staged in `MCPEDL/incoming/`, agents must automatically execute the payload import locally via `scripts/import_project_payload.py` directly on the `main` branch, run manifest/listing kit/changelog view tools, update `CHANGELOG.md`, delete the incoming script from `MCPEDL/incoming/`, commit, and push straight to `main` without requiring manual execution of the GitHub Actions workflow.
 - `create-project-from-base64.yml`: folder name + base64 (or `.b64` under `MCPEDL/incoming/`) -> `scripts/import_project_payload.py` -> imports `scripts/build_payload.py` (same checks agent-side and repo-side).
 - Destinations: addon `MCPEDL/Addons/<Name>/` (`.mcaddon`, importer writes `LOCK`); map `MCPEDL/Maps/<Name>/` (`.mcworld`, importer writes `oneblock.json`, installs `scripts/lib/Oneblock_Progression.js`, builds 3 worlds); script `MCPEDL/Script/<Name>/` (`.mcpack`, no Controller); minigame `MCPEDL/Minigame/<Name>/` (`.mcaddon`, Controller).
 - Importer creates `assets/snapshots/`, `assets/recipes/` and `assets/items/` (each with `.gitkeep`) in every imported project when missing, never touching existing files. Payloads NEVER ship `assets/`.
@@ -528,6 +529,8 @@ Docs, API, vanilla data and repo files are read with the Context7 MCP tool `quer
 - [ ] Manifest versions use `[X, Y, Z]` / `"X.Y.Z"` format; per-pack titles/changelogs/packages use `vX` format (1.3).
 
 ## Version History
+- **v49:** All delivered update and new-pack scripts strictly deliver ONE single, self-contained .sh file. Each script includes automated self-healing dependency checks (git, python3, nodejs, typescript) with auto-installation via pkg/apt/npm, non-blocking subprocesses, and handles the full pipeline (dependency verification, git sync, edits, validation, TypeScript compilation, changelogs, commit, push, and self-cleanup).
+- **v48:** Automated handling of staged `.sh` pack scripts / base64: agents directly run `scripts/import_project_payload.py` on `main`, run alignment & kit tools, update `CHANGELOG.md`, delete the incoming script, and commit & push directly without requiring manual trigger of the GitHub workflow.
 - **v47:** Added support for Bedrock structure (.mcstructure) and plain NBT (.nbt) files under behavior_pack/structures/ with little-endian NBT validation.
 
 - **v46:** Removed `/allenscreations/mcpe-curseforges` from the Context7 library list (redundant — the kit zip always has fresher repo files and already takes priority). Context7 now covers only the three external Bedrock doc libraries. Updated the per-turn batching note: all three calls fit in one parallel turn.
@@ -842,10 +845,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/config.ts (10 lines, 300 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/config.ts (11 lines, 400 bytes)
 
 ```
-export const COMMAND = ".light";
+export const COMMAND_NAME = "aln:light";
+export const COMMAND_DESCRIPTION = "Show light levels around you as red and green numbers";
 export const SCAN_HALF_XZ = 8;
 export const SCAN_BELOW = 4;
 export const SCAN_ABOVE = 3;
@@ -856,35 +860,56 @@ export const COOLDOWN_TICKS = 40;
 export const PARTICLE_PREFIX = "aln:lho_";
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/light_command.ts (28 lines, 914 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/light_command.ts (49 lines, 1419 bytes)
 
 ```
-import { system, world } from "@minecraft/server";
-import { COMMAND, COOLDOWN_TICKS } from "./config.js";
+import * as mc from "@minecraft/server";
+import { Player, system } from "@minecraft/server";
+import type { CustomCommandRegistry } from "@minecraft/server";
+import { COMMAND_DESCRIPTION, COMMAND_NAME, COOLDOWN_TICKS } from "./config.js";
 import { scanLight } from "./light_scanner.js";
 
 const cooling = new Set<string>();
 
-export function registerLightCommand(): void {
-  (world.beforeEvents as any).chatSend.subscribe((event: any) => {
-    if (event.message.trim().toLowerCase() !== COMMAND) return;
-    event.cancel = true;
-    const player = event.sender;
-    system.run(() => {
-      if (cooling.has(player.id)) {
-        player.sendMessage("Light overlay is still active. Wait a moment.");
-        return;
+function permissionLevel(): any {
+  const api = mc as any;
+  const levels = api.CommandPermissionLevel ?? api.CustomCommandPermissionLevel;
+  return levels.Any ?? levels.Admin;
+}
+
+function runScan(player: Player): void {
+  if (cooling.has(player.id)) {
+    player.sendMessage("Light overlay is still active. Wait a moment.");
+    return;
+  }
+  cooling.add(player.id);
+  system.runTimeout(() => {
+    cooling.delete(player.id);
+  }, COOLDOWN_TICKS);
+  const result = scanLight(player);
+  player.sendMessage(
+    "Light overlay: " + result.unsafe + " unsafe (red, light 7 or lower), " + result.safe + " safe (green)."
+  );
+}
+
+export function registerLightCommand(registry: CustomCommandRegistry): void {
+  registry.registerCommand(
+    {
+      name: COMMAND_NAME,
+      description: COMMAND_DESCRIPTION,
+      permissionLevel: permissionLevel(),
+      cheatsRequired: false,
+    } as any,
+    (origin) => {
+      const entity = origin.sourceEntity;
+      if (entity instanceof Player) {
+        system.run(() => {
+          runScan(entity);
+        });
       }
-      cooling.add(player.id);
-      system.runTimeout(() => {
-        cooling.delete(player.id);
-      }, COOLDOWN_TICKS);
-      const result = scanLight(player);
-      player.sendMessage(
-        "Light overlay: " + result.unsafe + " unsafe (red, light 7 or lower), " + result.safe + " safe (green)."
-      );
-    });
-  });
+      return undefined;
+    }
+  );
 }
 ```
 
@@ -960,14 +985,14 @@ export function scanLight(player: Player): ScanResult {
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/README.md (11 lines, 965 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/README.md (11 lines, 992 bytes)
 
 ```
 # Scripts Overview
 
-- `scripts/main.ts`: entry. Registers the `.light` command inside `world.afterEvents.worldLoad`. Depends on `lib/light_command`.
+- `scripts/main.ts`: entry. Registers the `/aln:light` command in `system.beforeEvents.startup`. Depends on `lib/light_command`.
 - `scripts/lib/config.ts`: constants (command, scan size, red/green threshold, marker cap, cooldown, particle id prefix `aln:lho_`). No dependencies.
-- `scripts/lib/light_command.ts`: exports `registerLightCommand`. Cancels the `.light` chat message, runs the scan next tick, applies a 40 tick cooldown, sends a summary message. Depends on `config`, `light_scanner`.
+- `scripts/lib/light_command.ts`: exports `registerLightCommand`. Registers the `/aln:light` custom command (no cheats needed), runs the scan next tick, applies a 40 tick cooldown, sends a summary message. Depends on `config`, `light_scanner`.
 - `scripts/lib/light_scanner.ts`: exports `scanLight`. Scans a 16 x 16 x 7 volume around the player, finds floor blocks with air above, reads the light level of the air block and spawns particle `aln:lho_<0-15>` above it. Depends on `config`.
 
 Ids used: particles `aln:lho_0` to `aln:lho_15` (resource pack).
@@ -975,18 +1000,18 @@ Ids used: particles `aln:lho_0` to `aln:lho_15` (resource pack).
 Known limits: markers are capped at 400 nearest floor blocks per scan; numbers disappear on their own after 5 seconds; not tested in game.
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/main.ts (7 lines, 183 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/main.ts (7 lines, 214 bytes)
 
 ```
-import { world } from "@minecraft/server";
+import { system } from "@minecraft/server";
 import { registerLightCommand } from "./lib/light_command.js";
 
-world.afterEvents.worldLoad.subscribe(() => {
-  registerLightCommand();
+system.beforeEvents.startup.subscribe((init) => {
+  registerLightCommand(init.customCommandRegistry);
 });
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md (9 lines, 322 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md (9 lines, 339 bytes)
 
 ```
 # Changelog — Light Hostile Overlay
@@ -996,10 +1021,10 @@ world.afterEvents.worldLoad.subscribe(() => {
 ## [1.0.0] - 2026-11-28 - First Release
 
 ### Added
-- **Light Number Overlay**: Type .light in chat to see the light level, 0 to 15, as a number above nearby floor blocks. Red numbers mark light 7 or lower and green numbers mark light 8 or higher, and they fade after 5 seconds.
+- **Light Number Overlay**: Run /aln:light to see the light level, 0 to 15, as a number above nearby floor blocks. Red numbers mark light 7 or lower and green numbers mark light 8 or higher, and they fade after 5 seconds. No cheats are needed.
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/DESCRIPTION.md (61 lines, 3444 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/DESCRIPTION.md (65 lines, 3516 bytes)
 
 ```
 # Light Hostile Overlay — Light Level Numbers for Mob Spawning
@@ -1009,26 +1034,30 @@ world.afterEvents.worldLoad.subscribe(() => {
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Type .light to see the light level, 0 to 15, as a red or green number above nearby floor blocks for 5 seconds.**
+**Run /aln:light to see the light level, 0 to 15, as a red or green number above nearby floor blocks for 5 seconds.**
 
-> Adds the chat command .light and 16 number particles, one for each light level from 0 to 15. It helps you find dark spots where hostile mobs can spawn and light them up.
+> Adds the command /aln:light and 16 number particles, one for each light level from 0 to 15. It helps you find dark spots where hostile mobs can spawn and light them up.
 
 ## Overview
 
-Type .light in chat and the message is not shown to other players. The add-on floats a number above every nearby floor block that has open air above it. Red numbers mark light level 7 or lower, where hostile mobs can spawn, and green numbers mark 8 or higher. The numbers vanish by themselves after 5 seconds.
+Run /aln:light and no chat message is sent. The add-on floats a number above every nearby floor block that has open air above it. Red numbers mark light level 7 or lower, where hostile mobs can spawn, and green numbers mark 8 or higher. The numbers vanish by themselves after 5 seconds.
 
 ## Key Features
 
 ### Light Number Overlay
 - **What Happens**: Each floor block shows its exact light level from 0 to 15 as a number. Red means 7 or lower, green means 8 or higher.
-- **How It Works**: Stand where you want to check, type .light, and look at the floor.
+- **How It Works**: Stand where you want to check, run /aln:light, and look at the floor.
 - **Good To Know**: The scan covers 16 blocks across, 16 blocks deep and 7 blocks tall around you, and shows the 400 nearest floor blocks. You can run it again after a short wait of 2 seconds.
 
 ## How to Use
 
 1. Enable the behavior pack and the resource pack in your world.
-2. Walk to the area you want to check and type .light in chat.
+2. Walk to the area you want to check and run /aln:light.
 3. Look at the floor: red numbers are unsafe spots, green numbers are safe, and a short message tells you how many of each were found.
+
+## Commands
+
+- `/aln:light`: shows the light level of the floor around you for 5 seconds.
 
 ## Compatibility
 
@@ -1060,7 +1089,7 @@ Type .light in chat and the message is not shown to other players. The add-on fl
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, Light Hostile Overlay Bedrock mod, light level checker, mob spawn light, .light command, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, Light Hostile Overlay Bedrock mod, light level checker, mob spawn light, /aln:light command, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 ```
 
 ## FILE: MCPEDL/Addons/Light-Hostile-Overlay/project.json (5 lines, 57 bytes)
@@ -1072,10 +1101,14 @@ Minecraft Bedrock add-on, Light Hostile Overlay Bedrock mod, light level checker
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/README.md (19 lines, 833 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/README.md (23 lines, 1074 bytes)
 
 ```
 # Light Hostile Overlay
+
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **Light Hostile Overlay** for Minecraft Bedrock Edition.
 

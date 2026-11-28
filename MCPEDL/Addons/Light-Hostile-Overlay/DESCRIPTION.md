@@ -61,3 +61,4 @@ Run /aln:light and no chat message is sent. The add-on floats a number above eve
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, Light Hostile Overlay Bedrock mod, light level checker, mob spawn light, /aln:light command, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
