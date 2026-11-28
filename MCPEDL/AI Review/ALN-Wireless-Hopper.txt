@@ -6,8 +6,8 @@
 - **Destination:** `MCPEDL/Addons/ALN-Wireless-Hopper`
 - **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 30
-- **Skipped binary:** 10
+- **Text files:** 31
+- **Skipped binary:** 21
 - **Paths not found:** 0
 
 ### Files in this export
@@ -43,7 +43,11 @@
 - `MCPEDL/Addons/ALN-Wireless-Hopper/texture_sources/hopper_ring_texture.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/texture_sources/wireless_hopper_textures.json`
 
-### Skipped (binary): 10 file(s)
+### Not inlined: 1 larger file(s), ask the user for the exact paths you need
+
+- `MCPEDL/Addons/ALN-Wireless-Hopper/texture_sources/hopper_ring_colors.json` (137985 bytes)
+
+### Skipped (binary): 21 file(s)
 
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/banner.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/items/wireless_remote.png`
@@ -53,6 +57,17 @@
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/recipes/wireless_remote_recipe.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/recipes/wireless_remote_recipe_label.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_brown.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_cyan.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_green.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_lime.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_magenta.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_orange.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_pink.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_purple.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_red.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_white.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_yellow.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/wireless_remote.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/wireless_remote_linked.png`
 
@@ -796,7 +811,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/hopper_ring.json (33 lines, 705 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/hopper_ring.json (41 lines, 876 bytes)
 
 ```
 {
@@ -807,7 +822,15 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "is_experimental": false,
       "is_summonable": true,
       "is_spawnable": false,
-      "spawn_category": "misc"
+      "spawn_category": "misc",
+      "properties": {
+        "aln:color": {
+          "type": "int",
+          "range": [0, 11],
+          "default": 0,
+          "client_sync": true
+        }
+      }
     },
     "components": {
       "minecraft:collision_box": {
@@ -886,13 +909,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN Wireless Hopper (v2.0.3)",
+    "name": "ALN Wireless Hopper (v2.0.4)",
     "description": "Link a Wireless Hopper to chests, barrels and hoppers with the Wireless Remote. by ALNStudios",
     "uuid": "3e825946-6f8f-4608-8499-8be44efb8375",
     "version": [
       2,
       0,
-      3
+      4
     ],
     "min_engine_version": [
       1,
@@ -908,7 +931,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        3
+        4
       ],
       "entry": "scripts/main.js"
     }
@@ -919,7 +942,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        3
+        4
       ]
     },
     {
@@ -932,7 +955,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.3"
+    "version": "2.0.4"
   }
 }
 ```
@@ -1003,7 +1026,7 @@ export function initCleanup(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts (26 lines, 718 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts (42 lines, 988 bytes)
 
 ```
 export const HOPPER_TYPE = "minecraft:hopper";
@@ -1025,6 +1048,22 @@ export const HOPPER_COOLDOWN = 8;
 
 export const RING_ENTITY = "aln:hopper_ring";
 export const RING_SYNC_INTERVAL = 20;
+export const COLOR_PROP = "aln:color";
+export const PROP_COLORS = "aln:wh_colors";
+export const RING_COLOR_NAMES: readonly string[] = [
+  "Blue",
+  "Red",
+  "Green",
+  "Yellow",
+  "Orange",
+  "Purple",
+  "Cyan",
+  "Pink",
+  "White",
+  "Lime",
+  "Magenta",
+  "Brown",
+];
 
 export const DIM_CODES: Readonly<Record<string, string>> = {
   "minecraft:overworld": "o",
@@ -1167,10 +1206,10 @@ export function isLocked(block: Block): boolean {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/lore.ts (23 lines, 830 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/lore.ts (24 lines, 881 bytes)
 
 ```
-import { makeKey, parseKey } from "./registry.js";
+import { colorName, makeKey, parseKey } from "./registry.js";
 
 const PATTERN = /^§7Hopper: (-?\d+) (-?\d+) (-?\d+) \(([a-z_:]+)\)$/;
 
@@ -1180,6 +1219,7 @@ export function encodeSender(senderKey: string): string[] {
   const dimension = info.dimensionId.replace("minecraft:", "");
   return [
     `§7Hopper: ${info.x} ${info.y} ${info.z} (${dimension})`,
+    `§7Band: ${colorName(senderKey)}`,
     "§7Right-click a container to link it.",
   ];
 }
@@ -1194,7 +1234,7 @@ export function decodeSender(lore: string[]): string | undefined {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md (35 lines, 4421 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md (36 lines, 4847 bytes)
 
 ```
 # ALN Wireless Hopper: script notes
@@ -1204,14 +1244,14 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 ## Files
 
 - `main.ts`: starts the four modules below.
-- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`, `aln:hopper_ring`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 1-tick check interval, the 8-tick hopper cooldown, the 20-tick ring check interval, dimension short codes. No dependencies.
-- `lib/registry.ts`: stores the registered hoppers and their receivers as one JSON string in a world dynamic property with an in-memory cache. A hopper stays registered with an empty receiver list. Exports `makeKey`, `blockKey`, `parseKey`, `getReceivers`, `hasHoppers`, `registeredKeys`, `registerHopper`, `isSender`, `isReceiver`, `toggleReceiver`, `dropReceiver`, `dropReceiverEverywhere`, `removeHopper`. Blocks chains: a sender cannot be a receiver and a receiver cannot send. Depends on `constants.ts`.
-- `lib/lore.ts`: writes and reads the registered Hopper position in the Linked Wireless Remote's lore. Depends on `registry.ts`.
+- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`, `aln:hopper_ring`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 1-tick check interval, the 8-tick hopper cooldown, the 20-tick ring check interval, the 12 band color names, dimension short codes. No dependencies.
+- `lib/registry.ts`: stores the registered hoppers and their receivers as one JSON string in a world dynamic property, and gives each new hopper the least-used band color in a second one with an in-memory cache. A hopper stays registered with an empty receiver list. Exports `makeKey`, `blockKey`, `parseKey`, `getReceivers`, `hasHoppers`, `registeredKeys`, `registerHopper`, `colorOf`, `colorName`, `isSender`, `isReceiver`, `toggleReceiver`, `dropReceiver`, `dropReceiverEverywhere`, `removeHopper`. Blocks chains: a sender cannot be a receiver and a receiver cannot send. Depends on `constants.ts`.
+- `lib/lore.ts`: writes and reads the registered Hopper position and band color name in the Linked Wireless Remote's lore. Depends on `registry.ts`.
 - `lib/feedback.ts`: action bar messages (green success, yellow warning, red error). No dependencies.
 - `lib/distribute.ts`: resolves receiver containers and splits an item stack evenly in rotating order, redistributing what full receivers reject. Skips receivers in unloaded chunks and removes receivers whose block is no longer a Chest, Barrel or Hopper. Depends on `registry.ts`, `constants.ts`.
 - `lib/remote.ts`: right-click handling. Remote on a Hopper registers it, spawns its band and becomes the Linked Remote. Linked Remote on a Chest, Barrel or other Hopper links or unlinks it. Linked Remote on its own Hopper unregisters it, clears its links and its band, and returns a blank Remote. A Linked Remote whose Hopper is no longer registered is cleared. Depends on `registry.ts`, `ring_entity.ts`, `lore.ts`, `feedback.ts`, `constants.ts`.
 - `lib/hopper_state.ts`: reports whether a Hopper is locked by redstone. Depends on `@minecraft/server` only.
-- `lib/ring_entity.ts`: keeps one `aln:hopper_ring` entity (a blue band model) at every registered Hopper in a loaded chunk. Spawns a missing band, removes duplicates and removes bands whose Hopper is no longer registered. Checks all three dimensions every 20 ticks and a single Hopper on demand. Depends on `registry.ts`, `constants.ts`.
+- `lib/ring_entity.ts`: keeps one `aln:hopper_ring` entity (a colored band model) at every registered Hopper in a loaded chunk. Spawns a missing band, removes duplicates and removes bands whose Hopper is no longer registered. Sets the band's `aln:color` property to the Hopper's color. Checks all three dimensions every 20 ticks and a single Hopper on demand. Depends on `registry.ts`, `constants.ts`.
 - `lib/sender_loop.ts`: every tick, checks each registered Hopper in a loaded chunk and moves one item into its receivers through `distribute.ts` once every 8 ticks, like a normal Hopper, skipping Hoppers locked by redstone. Removes a registration when the block is no longer a Hopper. Does nothing when no Hopper is registered. Depends on `distribute.ts`, `hopper_state.ts`, `registry.ts`, `constants.ts`.
 - `lib/cleanup.ts`: breaking a Hopper, Chest or Barrel removes its links, and breaking a Hopper removes its band. Depends on `registry.ts`, `ring_entity.ts`, `constants.ts`.
 
@@ -1219,13 +1259,14 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 
 - Items `aln:wireless_remote` and `aln:wireless_remote_linked`. Entity `aln:hopper_ring` (Behavior Pack `entities/hopper_ring.json`, Resource Pack `entity/hopper_ring.entity.json`, model `models/entity/hopper_ring.geo.json`).
 - Events: `world.beforeEvents.playerInteractWithBlock`, `world.afterEvents.playerBreakBlock`, `system.runInterval`.
-- Dynamic property: world `aln:wh_links`.
+- Dynamic properties: world `aln:wh_links` and `aln:wh_colors`. Entity property `aln:color` (0 to 11).
 
 ## Known limits
 
 - There is no event for items entering a container, so registered Hoppers are checked every tick.
 - The 8-tick cooldown is the vanilla Hopper speed from memory and is not confirmed in the documentation.
 - The redstone lock reads the Hopper's disabled block state, which is not confirmed in the documentation.
+- Reading the property in the Resource Pack render controller (`query.property`) and writing it with `setProperty` are not confirmed together in the documentation.
 - The band entity calls (`spawnEntity`, `remove`) and its physics fields are not confirmed in the documentation.
 - A Hopper still pushes items into whatever it faces, which can race with the wireless delivery.
 - Receivers and bands in unloaded chunks are skipped.
@@ -1233,11 +1274,11 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 - Both halves of a double chest are separate links.
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/registry.ts (148 lines, 4030 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/registry.ts (213 lines, 5772 bytes)
 
 ```
 import { world, Block } from "@minecraft/server";
-import { DIM_CODES, MAX_HOPPERS, MAX_RECEIVERS, PROP_LINKS } from "./constants.js";
+import { DIM_CODES, MAX_HOPPERS, MAX_RECEIVERS, PROP_COLORS, PROP_LINKS, RING_COLOR_NAMES } from "./constants.js";
 
 export interface KeyInfo {
   dimensionId: string;
@@ -1322,6 +1363,65 @@ export function registeredKeys(): string[] {
   return Object.keys(load());
 }
 
+let colorCache: Record<string, number> | undefined;
+
+function loadColors(): Record<string, number> {
+  if (colorCache) return colorCache;
+  let parsed: unknown = {};
+  try {
+    const raw = world.getDynamicProperty(PROP_COLORS);
+    if (typeof raw === "string") parsed = JSON.parse(raw);
+  } catch {
+    parsed = {};
+  }
+  const colors: Record<string, number> = {};
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (typeof value === "number" && Number.isInteger(value) && value >= 0 && value < RING_COLOR_NAMES.length) {
+        colors[key] = value;
+      }
+    }
+  }
+  colorCache = colors;
+  return colors;
+}
+
+function saveColors(): void {
+  try {
+    world.setDynamicProperty(PROP_COLORS, JSON.stringify(loadColors()));
+  } catch {
+    return;
+  }
+}
+
+function pickColor(): number {
+  const used = new Array<number>(RING_COLOR_NAMES.length).fill(0);
+  const colors = loadColors();
+  for (const key of Object.keys(load())) {
+    const color = colors[key];
+    if (color !== undefined) used[color] += 1;
+  }
+  let best = 0;
+  for (let i = 1; i < used.length; i += 1) {
+    if (used[i] < used[best]) best = i;
+  }
+  return best;
+}
+
+export function colorOf(key: string): number {
+  const colors = loadColors();
+  const existing = colors[key];
+  if (existing !== undefined) return existing;
+  const color = pickColor();
+  colors[key] = color;
+  saveColors();
+  return color;
+}
+
+export function colorName(key: string): string {
+  return RING_COLOR_NAMES[colorOf(key)];
+}
+
 export function registerHopper(key: string): "added" | "exists" | "chain" | "limit" {
   const links = load();
   if (key in links) return "exists";
@@ -1329,6 +1429,7 @@ export function registerHopper(key: string): "added" | "exists" | "chain" | "lim
   if (Object.keys(links).length >= MAX_HOPPERS) return "limit";
   links[key] = [];
   save();
+  colorOf(key);
   return "added";
 }
 
@@ -1382,17 +1483,31 @@ export function removeHopper(senderKey: string): void {
   if (!(senderKey in links)) return;
   delete links[senderKey];
   save();
+  const colors = loadColors();
+  if (senderKey in colors) {
+    delete colors[senderKey];
+    saveColors();
+  }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/remote.ts (153 lines, 5370 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/remote.ts (162 lines, 5428 bytes)
 
 ```
 import { world, system, Block, Dimension, ItemStack, Player, Vector3 } from "@minecraft/server";
 import { HOPPER_TYPE, LINKED_ID, RECEIVER_TYPES, REMOTE_ID } from "./constants.js";
 import { notify } from "./feedback.js";
 import { decodeSender, encodeSender } from "./lore.js";
-import { getReceivers, isSender, makeKey, parseKey, registerHopper, removeHopper, toggleReceiver } from "./registry.js";
+import {
+  colorName,
+  getReceivers,
+  isSender,
+  makeKey,
+  parseKey,
+  registerHopper,
+  removeHopper,
+  toggleReceiver,
+} from "./registry.js";
 import { placeRing, removeRing } from "./ring_entity.js";
 
 interface Context {
@@ -1440,7 +1555,7 @@ function register(ctx: Context): void {
   linked.setLore(encodeSender(key));
   setHeld(ctx.player, linked);
   const count = getReceivers(key).length;
-  notify(ctx.player, `Hopper registered (${count} linked). Right-click containers to link them.`, "ok");
+  notify(ctx.player, `Hopper registered with a ${colorName(key)} band (${count} linked). Right-click containers to link them.`, "ok");
 }
 
 function unregister(ctx: Context): void {
@@ -1542,12 +1657,12 @@ export function initRemote(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring_entity.ts (115 lines, 2892 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring_entity.ts (125 lines, 3201 bytes)
 
 ```
 import { world, system, Dimension, Entity, Vector3 } from "@minecraft/server";
-import { HOPPER_TYPE, RING_ENTITY, RING_SYNC_INTERVAL } from "./constants.js";
-import { isSender, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
+import { COLOR_PROP, HOPPER_TYPE, RING_ENTITY, RING_SYNC_INTERVAL } from "./constants.js";
+import { colorOf, isSender, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
 
 const DIMENSION_IDS = ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"];
 
@@ -1589,10 +1704,18 @@ function discard(ring: Entity): void {
   }
 }
 
-function spawn(dimension: Dimension, info: KeyInfo): void {
+function applyColor(ring: Entity, color: number): void {
+  try {
+    if (ring.getProperty(COLOR_PROP) !== color) ring.setProperty(COLOR_PROP, color);
+  } catch {
+    return;
+  }
+}
+
+function spawn(dimension: Dimension, info: KeyInfo, color: number): void {
   const at: Vector3 = { x: info.x + 0.5, y: info.y, z: info.z + 0.5 };
   try {
-    dimension.spawnEntity(RING_ENTITY, at);
+    applyColor(dimension.spawnEntity(RING_ENTITY, at), color);
   } catch {
     return;
   }
@@ -1614,9 +1737,11 @@ function reconcile(dimension: Dimension, onlyKey?: string): void {
     if (!info || info.dimensionId !== dimension.id) continue;
     if (!isLoadedHopper(dimension, info)) continue;
     const list = rings.get(key);
+    const color = colorOf(key);
     if (!list || list.length === 0) {
-      spawn(dimension, info);
+      spawn(dimension, info, color);
     } else {
+      applyColor(list[0], color);
       for (let i = 1; i < list.length; i += 1) discard(list[i]);
     }
     rings.delete(key);
@@ -1742,12 +1867,21 @@ initCleanup();
 initRingSync();
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md (60 lines, 3406 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md (62 lines, 3234 bytes)
 
 ```
 # Changelog — ALN Wireless Hopper
 
 ---
+
+## [2.0.4] - 2026-11-28 - Band Colors
+
+### Added
+- **Band Colors**: Each newly registered Hopper gets a different band color from a set of 12, so you can tell your Hoppers apart at a glance.
+- **Color on the Remote**: The Linked Wireless Remote's tooltip and the registration message name the band color of its Hopper.
+
+### Improved & Balanced
+- **Older Bands**: Hoppers registered before this update get a color automatically the next time they are checked.
 
 ## [2.0.3] - 2026-11-28 - Normal Hopper Speed
 
@@ -1796,17 +1930,11 @@ initRingSync();
 ### Fixed
 - **Wireless Hopper Not Appearing**: The Wireless Hopper now loads correctly in the world, and its crafting recipe works again.
 
-## [1.0.0] - 2026-11-28 - Initial Release
 
-### Added
-- **Wireless Hopper**: A hopper block with a radio antenna and glowing rings. Items sent into it are delivered to every linked container.
-- **Wireless Remote**: A handheld tool that links a Wireless Hopper to Chests, Barrels and Hoppers with right-clicks, no menu needed.
-- **Even Distribution**: Items are split evenly across all linked containers. Full or unloaded containers are skipped, and anything left over goes back to you.
-- **Dropped Item Pickup**: Items dropped onto a Wireless Hopper are beamed to the linked containers.
-- **Crafting Recipes**: Both the Wireless Hopper and the Wireless Remote are craftable from the start.
+(older entries omitted; ask for the full file if needed)
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md (92 lines, 6051 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md (92 lines, 6243 bytes)
 
 ```
 # ALN Wireless Hopper — Remote-Linked Item Delivery
@@ -1822,7 +1950,7 @@ initRingSync();
 
 ## Overview
 
-You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A blue band around the Hopper marks it as registered. Anything it takes in is then split evenly across your linked containers, wherever they are.
+You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A colored band around the Hopper marks it as registered, and each Hopper gets its own color. Anything it takes in is then split evenly across your linked containers, wherever they are.
 
 ## Key Features
 
@@ -1832,8 +1960,8 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **Good To Know**: Right-click the registered Hopper again with its Linked Remote to unregister it. Its links are cleared and you get a blank Remote back.
 
 ### Registered Hopper Band
-- **What Happens**: A blue band appears around the body of a Hopper the moment you register it, even before any container is linked.
-- **How It Works**: The band is a small marker that stays on the Hopper. It is removed when you unregister the Hopper or break it.
+- **What Happens**: A colored band appears around the body of a Hopper the moment you register it, even before any container is linked. Each newly registered Hopper gets a different color from a set of 12.
+- **How It Works**: The Linked Wireless Remote's tooltip names the band color of its Hopper. The band is a small marker that stays on the Hopper. It is removed when you unregister the Hopper or break it.
 - **Good To Know**: Bands are checked once per second, so a Hopper removed by an explosion or a command loses its band shortly after.
 
 ### Linked Wireless Remote
@@ -1859,7 +1987,7 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 ## How to Use
 
 1. Craft a Wireless Remote and place a Hopper.
-2. Right-click the Hopper with the Remote. The Remote changes texture, a blue band appears around the Hopper and the action bar confirms it.
+2. Right-click the Hopper with the Remote. The Remote changes texture, a colored band appears around the Hopper and the action bar names its color.
 3. Right-click each Chest, Barrel or Hopper you want to link with the Linked Remote.
 4. Put items into the registered Hopper. They are delivered to every linked container.
 
@@ -1924,7 +2052,7 @@ Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Ed
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALN Wireless Hopper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.3.mcaddon)
+- **Direct download:** [Download ALN Wireless Hopper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.4.mcaddon)
 
 ## Installation
 
@@ -1937,7 +2065,7 @@ Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Ed
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md).
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/hopper_ring.entity.json (21 lines, 444 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/hopper_ring.entity.json (32 lines, 1104 bytes)
 
 ```
 {
@@ -1949,7 +2077,18 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/items/entity/hopper_ring"
+        "default": "textures/items/entity/hopper_ring",
+        "red": "textures/items/entity/hopper_ring_red",
+        "green": "textures/items/entity/hopper_ring_green",
+        "yellow": "textures/items/entity/hopper_ring_yellow",
+        "orange": "textures/items/entity/hopper_ring_orange",
+        "purple": "textures/items/entity/hopper_ring_purple",
+        "cyan": "textures/items/entity/hopper_ring_cyan",
+        "pink": "textures/items/entity/hopper_ring_pink",
+        "white": "textures/items/entity/hopper_ring_white",
+        "lime": "textures/items/entity/hopper_ring_lime",
+        "magenta": "textures/items/entity/hopper_ring_magenta",
+        "brown": "textures/items/entity/hopper_ring_brown"
       },
       "geometry": {
         "default": "geometry.aln_hopper_ring"
@@ -1968,13 +2107,13 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN Wireless Hopper (v2.0.3)",
+    "name": "ALN Wireless Hopper (v2.0.4)",
     "description": "Antenna hopper model and 32x32 textures. by ALNStudios",
     "uuid": "efd2b549-540a-4d94-8162-9d92e74c0edb",
     "version": [
       2,
       0,
-      3
+      4
     ],
     "min_engine_version": [
       1,
@@ -1989,7 +2128,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "version": [
         2,
         0,
-        3
+        4
       ]
     }
   ],
@@ -1998,7 +2137,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.3"
+    "version": "2.0.4"
   }
 }
 ```
@@ -2112,21 +2251,39 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/render_controllers/hopper_ring.rc.json (17 lines, 289 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/render_controllers/hopper_ring.rc.json (35 lines, 763 bytes)
 
 ```
 {
   "format_version": "1.10.0",
   "render_controllers": {
     "controller.render.aln_hopper_ring": {
-      "geometry": "geometry.default",
+      "arrays": {
+        "textures": {
+          "Array.colors": [
+            "Texture.default",
+            "Texture.red",
+            "Texture.green",
+            "Texture.yellow",
+            "Texture.orange",
+            "Texture.purple",
+            "Texture.cyan",
+            "Texture.pink",
+            "Texture.white",
+            "Texture.lime",
+            "Texture.magenta",
+            "Texture.brown"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
       "materials": [
         {
-          "*": "material.default"
+          "*": "Material.default"
         }
       ],
       "textures": [
-        "texture.default"
+        "Array.colors[query.property('aln:color')]"
       ]
     }
   }

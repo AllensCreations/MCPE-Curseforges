@@ -1,12 +1,21 @@
 # Changelog — ALN Wireless Hopper
 
-## [2.0.3] - 2026-11-28 - Normal Hopper Speed
+## [2.0.4] - 2026-11-28 - Band Colors
+
+### Added
+- **Band Colors**: Each newly registered Hopper gets a different band color from a set of 12, so you can tell your Hoppers apart at a glance.
+- **Color on the Remote**: The Linked Wireless Remote's tooltip and the registration message name the band color of its Hopper.
 
 ### Improved & Balanced
-- **Normal Hopper Speed**: A registered Hopper now moves one item at a time at the same pace as a normal Hopper, instead of emptying itself every game tick.
+- **Older Bands**: Hoppers registered before this update get a color automatically the next time they are checked.
 
 <details>
-<summary><b>2.0.x</b> (3 releases)</summary>
+<summary><b>2.0.x</b> (4 releases)</summary>
+
+### [2.0.3] - 2026-11-28 - Normal Hopper Speed
+
+#### Improved & Balanced
+- **Normal Hopper Speed**: A registered Hopper now moves one item at a time at the same pace as a normal Hopper, instead of emptying itself every game tick.
 
 ### [2.0.2] - 2026-11-28 - Hopper Band
 

@@ -1,0 +1,8 @@
+{
+  "changelog_version": "2.0.4",
+  "manifest_version": "2.0.4",
+  "packages": {
+    "ALNWirelessHopper V2.0.4.mcaddon": "5021745a33d4e4a19336d53ae2e70485366a03dbdbba7268632b2364f4bab2a8"
+  },
+  "source_sha256": "e2a32acd1a5fdae1302efc35d46b98689664c35419de89501d32cf0dd74f1517"
+}
