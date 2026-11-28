@@ -11,7 +11,7 @@
 
 ## Overview
 
-You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. Anything the registered Hopper takes in is then split evenly across your linked containers, wherever they are.
+You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A blue ring of flames marks a registered Hopper. Anything it takes in is then split evenly across your linked containers, wherever they are.
 
 ## Key Features
 
@@ -26,9 +26,9 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **Good To Know**: Each registered Hopper holds up to 24 links. Linking does not open the container.
 
 ### Wireless Delivery
-- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers about four times per second.
+- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers on every game tick. A blue ring of flames above the Hopper shows that it is registered.
 - **How It Works**: Feed the Hopper the normal way: from a Hopper above it, from a dropper, or by dropping items on it.
-- **Good To Know**: The Hopper still pushes items into whatever it faces. Point it at a wall or empty space if you want every item delivered wirelessly.
+- **Good To Know**: Like a normal Hopper, it stops sending while powered by redstone. It still pushes items into whatever it faces, so point it at a wall or empty space if you want every item delivered wirelessly.
 
 ### Even Distribution
 - **What Happens**: Each stack is divided evenly across all linked containers, one after another in rotation.
@@ -38,7 +38,7 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 ### Crafting
 - **What Happens**: The Wireless Remote is craftable at a crafting table and unlocked from the start.
 - **How It Works**: Copper Ingot, 2 Iron Ingots, Ender Pearl and Redstone. Place them as the recipe book shows.
-- **Good To Know**: The Linked Wireless Remote is not crafted. You make it by registering a Hopper.
+- **Good To Know**: The Linked Wireless Remote is not crafted and is not listed in the creative inventory. You make it by registering a Hopper.
 
 ## How to Use
 
@@ -83,4 +83,3 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN Wireless Hopper Bedrock mod, wireless hopper, remote item transfer, chest linking, Wireless Remote, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
-

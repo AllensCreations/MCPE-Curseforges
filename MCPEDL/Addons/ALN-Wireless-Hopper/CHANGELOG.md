@@ -2,6 +2,19 @@
 
 ---
 
+## [2.0.1] - 2026-11-28 - Ring, Redstone Lock and Names
+
+### Added
+- **Registered Hopper Ring**: A registered Hopper now shows a blue ring of flames above it, so you can tell which Hoppers are wireless.
+- **Redstone Lock**: A registered Hopper stops sending while it is powered by redstone, like a normal Hopper.
+
+### Improved & Balanced
+- **Instant Delivery**: Items now leave a registered Hopper on every game tick instead of four times per second.
+- **One Remote in the Inventory**: Only the Wireless Remote is listed in the creative inventory. The Linked Wireless Remote appears only after you register a Hopper.
+
+### Fixed
+- **Item Names**: The Wireless Remote and the Linked Wireless Remote now show their proper names instead of a raw identifier.
+
 ## [2.0.0] - 2026-11-28 - Wireless Remote Rework
 
 ### Added

@@ -2,10 +2,7 @@
   "format_version": "1.26.60",
   "minecraft:item": {
     "description": {
-      "identifier": "aln:wireless_remote_linked",
-      "menu_category": {
-        "category": "items"
-      }
+      "identifier": "aln:wireless_remote_linked"
     },
     "components": {
       "minecraft:icon": {

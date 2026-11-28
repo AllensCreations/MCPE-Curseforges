@@ -10,7 +10,15 @@ export const RECEIVER_TYPES = new Set([
 export const PROP_LINKS = "aln:wh_links";
 export const MAX_RECEIVERS = 24;
 export const MAX_HOPPERS = 64;
-export const SEND_INTERVAL = 5;
+export const SEND_INTERVAL = 1;
+export const RING_INTERVAL = 4;
+export const RING_POINTS = 10;
+export const RING_RADIUS = 0.5;
+export const RING_HEIGHT = 0.8;
+export const RING_PARTICLE = "minecraft:colored_flame_particle";
+export const RING_RED = 0.2;
+export const RING_GREEN = 0.55;
+export const RING_BLUE = 1;
 export const DIM_CODES = {
     "minecraft:overworld": "o",
     "minecraft:nether": "n",
