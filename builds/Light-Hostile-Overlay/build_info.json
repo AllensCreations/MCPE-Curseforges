@@ -1,8 +1,8 @@
 {
-  "changelog_version": "1.0.0",
-  "manifest_version": "1.0.0",
+  "changelog_version": "2.0.0",
+  "manifest_version": "2.0.0",
   "packages": {
-    "LightHostileOverlay V1.mcaddon": "7d04556a0014ba7ac64c28498381c70090813f9c0b9532d5c281316883ab8aef"
+    "LightHostileOverlay V2.mcaddon": "9a227655f8fa246bd444109b0fbd06ec1f9ebb06f6da4f579c25cbdce1d4efd2"
   },
-  "source_sha256": "8cffd5e5fd3b1b2a3f018e5ce8e71ba32f682268029dd85b6f74a2145c38ac06"
+  "source_sha256": "b93b9c8500be600d1455dd4aab6e0fa6640d66dac02c3c2d7d573263e4c5dbb1"
 }

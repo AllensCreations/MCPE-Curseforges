@@ -9,7 +9,7 @@ Download the current release of **Light Hostile Overlay** for Minecraft Bedrock 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Light Hostile Overlay (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V1.mcaddon)
+- **Direct download:** [Download Light Hostile Overlay (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V2.mcaddon)
 
 ## Installation
 

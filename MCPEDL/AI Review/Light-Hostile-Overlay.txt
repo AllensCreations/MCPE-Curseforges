@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/Light-Hostile-Overlay`
 - **Destination:** `MCPEDL/Addons/Light-Hostile-Overlay`
-- **CURRENT VERSION: v1 / NEXT UPDATE: v2**  (`MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md`)
+- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 28
 - **Skipped binary:** 2
@@ -192,7 +192,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v1 / NEXT UPDATE: v2).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -787,17 +787,17 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/manifest.json (54 lines, 1004 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/manifest.json (54 lines, 999 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "Light Hostile Overlay (v1)",
-    "description": "Type .light in chat to see the light level of nearby floor blocks as red or green numbers. by ALNStudios",
+    "name": "Light Hostile Overlay (v2)",
+    "description": "Run /aln:light to see the light level of nearby floor blocks as red or green numbers. by ALNStudios",
     "uuid": "139713e8-3c72-415e-99ac-e31fa4f67691",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -814,7 +814,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "0f8d0c2a-abbf-4bee-8da6-382d671e2f33",
       "version": [
-        1,
+        2,
         0,
         0
       ],
@@ -825,7 +825,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "d1fe1f43-ffc2-418d-aecc-e20ea5e307aa",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -840,7 +840,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }
 ```
@@ -1011,12 +1011,17 @@ system.beforeEvents.startup.subscribe((init) => {
 });
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md (9 lines, 339 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md (14 lines, 559 bytes)
 
 ```
 # Changelog — Light Hostile Overlay
 
 ---
+
+## [v2] - 2026-11-29 - Command Fix
+
+### Fixed
+- **Command**: The overlay starts with the command /aln:light, because the chat message trigger is pre-release only and stopped the pack from loading. No cheats are needed.
 
 ## [1.0.0] - 2026-11-28 - First Release
 
@@ -1115,7 +1120,7 @@ Download the current release of **Light Hostile Overlay** for Minecraft Bedrock 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Light Hostile Overlay (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V1.mcaddon)
+- **Direct download:** [Download Light Hostile Overlay (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V2.mcaddon)
 
 ## Installation
 
@@ -1134,11 +1139,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "Light Hostile Overlay (v1)",
+    "name": "Light Hostile Overlay (v2)",
     "description": "Number particles for the light level overlay. by ALNStudios",
     "uuid": "d1fe1f43-ffc2-418d-aecc-e20ea5e307aa",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -1153,7 +1158,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "8b344d29-4f4e-461f-ade5-ad902b910605",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -1164,7 +1169,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }
 ```
