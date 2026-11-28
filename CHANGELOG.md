@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-11-28 - New Addon ALNAutoDoorCloser
+
+### Added
+- **ALNAutoDoorCloser**: New addon project created from a pack script.
+
 ## [v337] - 2026-11-28 - Band Colors
 
 **Spec**: spec_v337.txt | **Target**: MCPEDL/Addons/ALN-Wireless-Hopper | **Files edited**: 12
