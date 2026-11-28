@@ -1,20 +1,33 @@
 # Changelog — ALN Wireless Hopper
 
-## [2.0.1] - 2026-11-28 - Ring, Redstone Lock and Names
+## [2.0.2] - 2026-11-28 - Hopper Band
 
 ### Added
+- **Registered Hopper Band**: A blue band now wraps around the body of a registered Hopper. It appears the moment you register the Hopper, even before you link any container.
+
+### Improved & Balanced
+- **Band Instead of Flames**: The floating blue flame ring is replaced by the band.
+- **Unregister Cleans Up**: Right-clicking a registered Hopper with its Linked Remote now unregisters it, clears its links and removes its band.
+- **Safer Remotes**: A Linked Remote for a Hopper that is no longer registered is cleared instead of registering the Hopper again.
+
+### Fixed
+- **Hoppers Without Containers**: A registered Hopper is now remembered even when no container is linked to it yet.
+
+<details>
+<summary><b>2.0.x</b> (2 releases)</summary>
+
+### [2.0.1] - 2026-11-28 - Ring, Redstone Lock and Names
+
+#### Added
 - **Registered Hopper Ring**: A registered Hopper now shows a blue ring of flames above it, so you can tell which Hoppers are wireless.
 - **Redstone Lock**: A registered Hopper stops sending while it is powered by redstone, like a normal Hopper.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Instant Delivery**: Items now leave a registered Hopper on every game tick instead of four times per second.
 - **One Remote in the Inventory**: Only the Wireless Remote is listed in the creative inventory. The Linked Wireless Remote appears only after you register a Hopper.
 
-### Fixed
+#### Fixed
 - **Item Names**: The Wireless Remote and the Linked Wireless Remote now show their proper names instead of a raw identifier.
-
-<details>
-<summary><b>2.0.x</b> (1 release)</summary>
 
 ### [2.0.0] - 2026-11-28 - Wireless Remote Rework
 

@@ -6,12 +6,13 @@
 - **Destination:** `MCPEDL/Addons/ALN-Wireless-Hopper`
 - **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 25
-- **Skipped binary:** 9
+- **Text files:** 30
+- **Skipped binary:** 10
 - **Paths not found:** 0
 
 ### Files in this export
 
+- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/hopper_ring.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/items/wireless_remote.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/items/wireless_remote_linked.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/manifest.json`
@@ -25,20 +26,24 @@
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/registry.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/remote.ts`
-- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring.ts`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring_entity.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/sender_loop.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/main.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/project.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/README.md`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/hopper_ring.entity.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/manifest.json`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/models/entity/hopper_ring.geo.json`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/render_controllers/hopper_ring.rc.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/texts/en_US.lang`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/texts/languages.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/item_texture.json`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/texture_sources/hopper_ring_texture.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/texture_sources/wireless_hopper_textures.json`
 
-### Skipped (binary): 9 file(s)
+### Skipped (binary): 10 file(s)
 
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/banner.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/items/wireless_remote.png`
@@ -47,6 +52,7 @@
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/items/wireless_remote_linked_label.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/recipes/wireless_remote_recipe.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/recipes/wireless_remote_recipe_label.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/wireless_remote.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/wireless_remote_linked.png`
 
@@ -790,6 +796,43 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/hopper_ring.json (33 lines, 705 bytes)
+
+```
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:hopper_ring",
+      "is_experimental": false,
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.01,
+        "height": 0.01
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}
+```
+
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/items/wireless_remote.json (21 lines, 400 bytes)
 
 ```
@@ -843,13 +886,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN Wireless Hopper (v2.0.1)",
+    "name": "ALN Wireless Hopper (v2.0.2)",
     "description": "Link a Wireless Hopper to chests, barrels and hoppers with the Wireless Remote. by ALNStudios",
     "uuid": "3e825946-6f8f-4608-8499-8be44efb8375",
     "version": [
       2,
       0,
-      1
+      2
     ],
     "min_engine_version": [
       1,
@@ -865,7 +908,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        1
+        2
       ],
       "entry": "scripts/main.js"
     }
@@ -876,7 +919,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        1
+        2
       ]
     },
     {
@@ -889,7 +932,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.1"
+    "version": "2.0.2"
   }
 }
 ```
@@ -936,12 +979,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/cleanup.ts (18 lines, 587 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/cleanup.ts (20 lines, 657 bytes)
 
 ```
 import { world } from "@minecraft/server";
 import { RECEIVER_TYPES } from "./constants.js";
 import { dropReceiverEverywhere, makeKey, removeHopper } from "./registry.js";
+import { removeRing } from "./ring_entity.js";
 
 export function initCleanup(): void {
   world.afterEvents.playerBreakBlock.subscribe((event) => {
@@ -951,6 +995,7 @@ export function initCleanup(): void {
       const key = makeKey(event.dimension.id, location.x, location.y, location.z);
       removeHopper(key);
       dropReceiverEverywhere(key);
+      removeRing(key);
     } catch {
       return;
     }
@@ -958,7 +1003,7 @@ export function initCleanup(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts (31 lines, 881 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts (25 lines, 684 bytes)
 
 ```
 export const HOPPER_TYPE = "minecraft:hopper";
@@ -977,14 +1022,8 @@ export const MAX_RECEIVERS = 24;
 export const MAX_HOPPERS = 64;
 export const SEND_INTERVAL = 1;
 
-export const RING_INTERVAL = 4;
-export const RING_POINTS = 10;
-export const RING_RADIUS = 0.5;
-export const RING_HEIGHT = 0.8;
-export const RING_PARTICLE = "minecraft:colored_flame_particle";
-export const RING_RED = 0.2;
-export const RING_GREEN = 0.55;
-export const RING_BLUE = 1;
+export const RING_ENTITY = "aln:hopper_ring";
+export const RING_SYNC_INTERVAL = 20;
 
 export const DIM_CODES: Readonly<Record<string, string>> = {
   "minecraft:overworld": "o",
@@ -1154,44 +1193,45 @@ export function decodeSender(lore: string[]): string | undefined {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md (33 lines, 3484 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md (34 lines, 4228 bytes)
 
 ```
 # ALN Wireless Hopper: script notes
 
-Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `initSenderLoop()` and `initCleanup()` once. Imports used: `@minecraft/server` (manifest dependency 2.11.0) and relative files only. Sources are TypeScript; the `.js` files are generated by the repo compile step.
+Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `initSenderLoop()`, `initCleanup()` and `initRingSync()` once. Imports used: `@minecraft/server` (manifest dependency 2.11.0) and relative files only. Sources are TypeScript; the `.js` files are generated by the repo compile step.
 
 ## Files
 
-- `main.ts`: starts the three modules below.
-- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 1-tick send interval, the ring settings (4-tick interval, 10 points, blue colour), dimension short codes. No dependencies.
-- `lib/registry.ts`: stores sender-to-receiver links as one JSON string in a world dynamic property with an in-memory cache. Exports `makeKey`, `blockKey`, `parseKey`, `getReceivers`, `hasLinks`, `linkedHopperKeys`, `isSender`, `isReceiver`, `toggleReceiver`, `dropReceiver`, `dropReceiverEverywhere`, `removeHopper`. Blocks chains: a sender cannot be a receiver and a receiver cannot send. Depends on `constants.ts`.
+- `main.ts`: starts the four modules below.
+- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`, `aln:hopper_ring`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 1-tick send interval, the 20-tick ring check interval, dimension short codes. No dependencies.
+- `lib/registry.ts`: stores the registered hoppers and their receivers as one JSON string in a world dynamic property with an in-memory cache. A hopper stays registered with an empty receiver list. Exports `makeKey`, `blockKey`, `parseKey`, `getReceivers`, `hasHoppers`, `registeredKeys`, `registerHopper`, `isSender`, `isReceiver`, `toggleReceiver`, `dropReceiver`, `dropReceiverEverywhere`, `removeHopper`. Blocks chains: a sender cannot be a receiver and a receiver cannot send. Depends on `constants.ts`.
 - `lib/lore.ts`: writes and reads the registered Hopper position in the Linked Wireless Remote's lore. Depends on `registry.ts`.
 - `lib/feedback.ts`: action bar messages (green success, yellow warning, red error). No dependencies.
 - `lib/distribute.ts`: resolves receiver containers and splits an item stack evenly in rotating order, redistributing what full receivers reject. Skips receivers in unloaded chunks and removes receivers whose block is no longer a Chest, Barrel or Hopper. Depends on `registry.ts`, `constants.ts`.
-- `lib/remote.ts`: right-click handling. Remote on a Hopper registers it and becomes the Linked Remote. Linked Remote on a Chest, Barrel or other Hopper links or unlinks it. Linked Remote on its own Hopper turns it back into a blank Remote. Depends on `registry.ts`, `lore.ts`, `feedback.ts`, `constants.ts`.
+- `lib/remote.ts`: right-click handling. Remote on a Hopper registers it, spawns its band and becomes the Linked Remote. Linked Remote on a Chest, Barrel or other Hopper links or unlinks it. Linked Remote on its own Hopper unregisters it, clears its links and its band, and returns a blank Remote. A Linked Remote whose Hopper is no longer registered is cleared. Depends on `registry.ts`, `ring_entity.ts`, `lore.ts`, `feedback.ts`, `constants.ts`.
 - `lib/hopper_state.ts`: reports whether a Hopper is locked by redstone. Depends on `@minecraft/server` only.
-- `lib/ring.ts`: draws the blue particle ring above a registered Hopper. Depends on `constants.ts`.
-- `lib/sender_loop.ts`: every tick, empties each registered Hopper in a loaded chunk into its receivers through `distribute.ts`, skipping Hoppers locked by redstone. Draws the ring every 4 ticks. Removes a registration when the block is no longer a Hopper. Does nothing when no Hopper is registered. Depends on `distribute.ts`, `hopper_state.ts`, `ring.ts`, `registry.ts`, `constants.ts`.
-- `lib/cleanup.ts`: breaking a Hopper, Chest or Barrel removes its links. Depends on `registry.ts`, `constants.ts`.
+- `lib/ring_entity.ts`: keeps one `aln:hopper_ring` entity (a blue band model) at every registered Hopper in a loaded chunk. Spawns a missing band, removes duplicates and removes bands whose Hopper is no longer registered. Checks all three dimensions every 20 ticks and a single Hopper on demand. Depends on `registry.ts`, `constants.ts`.
+- `lib/sender_loop.ts`: every tick, empties each registered Hopper in a loaded chunk into its receivers through `distribute.ts`, skipping Hoppers locked by redstone. Removes a registration when the block is no longer a Hopper. Does nothing when no Hopper is registered. Depends on `distribute.ts`, `hopper_state.ts`, `registry.ts`, `constants.ts`.
+- `lib/cleanup.ts`: breaking a Hopper, Chest or Barrel removes its links, and breaking a Hopper removes its band. Depends on `registry.ts`, `ring_entity.ts`, `constants.ts`.
 
 ## Ids and events
 
-- Items `aln:wireless_remote` and `aln:wireless_remote_linked`.
-- Events: `world.beforeEvents.playerInteractWithBlock`, `world.afterEvents.playerBreakBlock`, `system.runInterval`, `Dimension.spawnParticle`.
+- Items `aln:wireless_remote` and `aln:wireless_remote_linked`. Entity `aln:hopper_ring` (Behavior Pack `entities/hopper_ring.json`, Resource Pack `entity/hopper_ring.entity.json`, model `models/entity/hopper_ring.geo.json`).
+- Events: `world.beforeEvents.playerInteractWithBlock`, `world.afterEvents.playerBreakBlock`, `system.runInterval`.
 - Dynamic property: world `aln:wh_links`.
 
 ## Known limits
 
 - There is no event for items entering a container, so registered Hoppers are checked every tick.
 - The redstone lock reads the Hopper's disabled block state, which is not confirmed in the documentation.
+- The band entity calls (`spawnEntity`, `remove`) and its physics fields are not confirmed in the documentation.
 - A Hopper still pushes items into whatever it faces, which can race with the wireless delivery.
-- Receivers in unloaded chunks are skipped.
-- Hoppers destroyed by explosions or commands keep their stored links until the position is checked again.
+- Receivers and bands in unloaded chunks are skipped.
+- Hoppers destroyed by explosions or commands lose their registration and band on the next check.
 - Both halves of a double chest are separate links.
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/registry.ts (141 lines, 3885 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/registry.ts (148 lines, 4030 bytes)
 
 ```
 import { world, Block } from "@minecraft/server";
@@ -1230,8 +1270,7 @@ function load(): LinkMap {
   if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
     for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
       if (Array.isArray(value)) {
-        const list = value.filter((entry): entry is string => typeof entry === "string");
-        if (list.length > 0) links[key] = list;
+        links[key] = value.filter((entry): entry is string => typeof entry === "string");
       }
     }
   }
@@ -1273,12 +1312,22 @@ export function getReceivers(senderKey: string): string[] {
   return (load()[senderKey] ?? []).slice();
 }
 
-export function hasLinks(): boolean {
+export function hasHoppers(): boolean {
   return Object.keys(load()).length > 0;
 }
 
-export function linkedHopperKeys(): string[] {
+export function registeredKeys(): string[] {
   return Object.keys(load());
+}
+
+export function registerHopper(key: string): "added" | "exists" | "chain" | "limit" {
+  const links = load();
+  if (key in links) return "exists";
+  if (isReceiver(key)) return "chain";
+  if (Object.keys(links).length >= MAX_HOPPERS) return "limit";
+  links[key] = [];
+  save();
+  return "added";
 }
 
 export function isSender(key: string): boolean {
@@ -1295,8 +1344,7 @@ export function toggleReceiver(senderKey: string, receiverKey: string): ToggleRe
   const index = list.indexOf(receiverKey);
   if (index >= 0) {
     list.splice(index, 1);
-    if (list.length === 0) delete links[senderKey];
-    else links[senderKey] = list;
+    links[senderKey] = list;
     save();
     return "removed";
   }
@@ -1318,7 +1366,6 @@ export function dropReceiver(senderKey: string, receiverKey: string): void {
   const index = list.indexOf(receiverKey);
   if (index < 0) return;
   list.splice(index, 1);
-  if (list.length === 0) delete links[senderKey];
   save();
 }
 
@@ -1336,14 +1383,15 @@ export function removeHopper(senderKey: string): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/remote.ts (134 lines, 4652 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/remote.ts (153 lines, 5370 bytes)
 
 ```
 import { world, system, Block, Dimension, ItemStack, Player, Vector3 } from "@minecraft/server";
 import { HOPPER_TYPE, LINKED_ID, RECEIVER_TYPES, REMOTE_ID } from "./constants.js";
 import { notify } from "./feedback.js";
 import { decodeSender, encodeSender } from "./lore.js";
-import { getReceivers, makeKey, parseKey, removeHopper, toggleReceiver } from "./registry.js";
+import { getReceivers, isSender, makeKey, parseKey, registerHopper, removeHopper, toggleReceiver } from "./registry.js";
+import { placeRing, removeRing } from "./ring_entity.js";
 
 interface Context {
   player: Player;
@@ -1376,6 +1424,16 @@ function register(ctx: Context): void {
     return;
   }
   const key = makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z);
+  const status = registerHopper(key);
+  if (status === "chain") {
+    notify(ctx.player, "That Hopper is a receiver, so it cannot send.", "error");
+    return;
+  }
+  if (status === "limit") {
+    notify(ctx.player, "The world has the maximum number of registered Hoppers.", "error");
+    return;
+  }
+  placeRing(key);
   const linked = new ItemStack(LINKED_ID, 1);
   linked.setLore(encodeSender(key));
   setHeld(ctx.player, linked);
@@ -1384,8 +1442,11 @@ function register(ctx: Context): void {
 }
 
 function unregister(ctx: Context): void {
+  const key = makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z);
+  removeHopper(key);
+  removeRing(key);
   setHeld(ctx.player, blankRemote());
-  notify(ctx.player, "Remote cleared. Right-click a Hopper to register it.", "warn");
+  notify(ctx.player, "Hopper unregistered and its links cleared. Right-click a Hopper to register it.", "warn");
 }
 
 function bind(ctx: Context, senderKey: string): void {
@@ -1393,6 +1454,11 @@ function bind(ctx: Context, senderKey: string): void {
   if (!info) {
     setHeld(ctx.player, blankRemote());
     notify(ctx.player, "This Remote has no valid Hopper. It was cleared.", "error");
+    return;
+  }
+  if (!isSender(senderKey)) {
+    setHeld(ctx.player, blankRemote());
+    notify(ctx.player, "That Hopper is no longer registered. Remote cleared.", "error");
     return;
   }
   let senderBlock: Block | undefined;
@@ -1474,63 +1540,135 @@ export function initRemote(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring.ts (42 lines, 975 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring_entity.ts (115 lines, 2892 bytes)
 
 ```
-import { Block, MolangVariableMap } from "@minecraft/server";
-import {
-  RING_BLUE,
-  RING_GREEN,
-  RING_HEIGHT,
-  RING_PARTICLE,
-  RING_POINTS,
-  RING_RADIUS,
-  RING_RED,
-} from "./constants.js";
+import { world, system, Dimension, Entity, Vector3 } from "@minecraft/server";
+import { HOPPER_TYPE, RING_ENTITY, RING_SYNC_INTERVAL } from "./constants.js";
+import { isSender, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
 
-let color: MolangVariableMap | undefined;
+const DIMENSION_IDS = ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"];
 
-function getColor(): MolangVariableMap {
-  if (!color) {
-    color = new MolangVariableMap();
-    color.setColorRGB("variable.color", { red: RING_RED, green: RING_GREEN, blue: RING_BLUE });
-  }
-  return color;
+function ringKey(dimensionId: string, ring: Entity): string {
+  const location = ring.location;
+  return makeKey(dimensionId, Math.floor(location.x), Math.round(location.y), Math.floor(location.z));
 }
 
-export function spawnRing(block: Block): void {
-  const origin = block.location;
-  const molang = getColor();
-  for (let i = 0; i < RING_POINTS; i += 1) {
-    const angle = (2 * Math.PI * i) / RING_POINTS;
+function ringsByKey(dimension: Dimension): Map<string, Entity[]> {
+  const map = new Map<string, Entity[]>();
+  let rings: Entity[];
+  try {
+    rings = dimension.getEntities({ type: RING_ENTITY });
+  } catch {
+    return map;
+  }
+  for (const ring of rings) {
     try {
-      block.dimension.spawnParticle(
-        RING_PARTICLE,
-        {
-          x: origin.x + 0.5 + RING_RADIUS * Math.cos(angle),
-          y: origin.y + RING_HEIGHT,
-          z: origin.z + 0.5 + RING_RADIUS * Math.sin(angle),
-        },
-        molang,
-      );
+      const key = ringKey(dimension.id, ring);
+      const list = map.get(key);
+      if (list) list.push(ring);
+      else map.set(key, [ring]);
+    } catch {
+      continue;
+    }
+  }
+  return map;
+}
+
+function discard(ring: Entity): void {
+  try {
+    ring.remove();
+  } catch {
+    try {
+      ring.kill();
     } catch {
       return;
     }
   }
 }
+
+function spawn(dimension: Dimension, info: KeyInfo): void {
+  const at: Vector3 = { x: info.x + 0.5, y: info.y, z: info.z + 0.5 };
+  try {
+    dimension.spawnEntity(RING_ENTITY, at);
+  } catch {
+    return;
+  }
+}
+
+function isLoadedHopper(dimension: Dimension, info: KeyInfo): boolean {
+  try {
+    return dimension.getBlock({ x: info.x, y: info.y, z: info.z })?.typeId === HOPPER_TYPE;
+  } catch {
+    return false;
+  }
+}
+
+function reconcile(dimension: Dimension, onlyKey?: string): void {
+  const rings = ringsByKey(dimension);
+  for (const key of registeredKeys()) {
+    if (onlyKey && key !== onlyKey) continue;
+    const info = parseKey(key);
+    if (!info || info.dimensionId !== dimension.id) continue;
+    if (!isLoadedHopper(dimension, info)) continue;
+    const list = rings.get(key);
+    if (!list || list.length === 0) {
+      spawn(dimension, info);
+    } else {
+      for (let i = 1; i < list.length; i += 1) discard(list[i]);
+    }
+    rings.delete(key);
+  }
+  for (const [key, list] of rings) {
+    if (onlyKey && key !== onlyKey) continue;
+    if (isSender(key)) continue;
+    for (const ring of list) discard(ring);
+  }
+}
+
+function reconcileKey(key: string): void {
+  const info = parseKey(key);
+  if (!info) return;
+  try {
+    reconcile(world.getDimension(info.dimensionId), key);
+  } catch {
+    return;
+  }
+}
+
+export function placeRing(key: string): void {
+  reconcileKey(key);
+}
+
+export function removeRing(key: string): void {
+  reconcileKey(key);
+}
+
+export function syncRings(): void {
+  for (const id of DIMENSION_IDS) {
+    try {
+      reconcile(world.getDimension(id));
+    } catch {
+      continue;
+    }
+  }
+}
+
+export function initRingSync(): void {
+  system.runInterval(syncRings, RING_SYNC_INTERVAL);
+}
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/sender_loop.ts (59 lines, 1710 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/sender_loop.ts (54 lines, 1510 bytes)
 
 ```
 import { world, system, Block } from "@minecraft/server";
-import { HOPPER_TYPE, RING_INTERVAL, SEND_INTERVAL } from "./constants.js";
+import { HOPPER_TYPE, SEND_INTERVAL } from "./constants.js";
 import { distribute } from "./distribute.js";
 import { isLocked } from "./hopper_state.js";
-import { hasLinks, linkedHopperKeys, parseKey, removeHopper } from "./registry.js";
-import { spawnRing } from "./ring.js";
+import { hasHoppers, parseKey, registeredKeys, removeHopper } from "./registry.js";
 
-function drain(senderKey: string, showRing: boolean): void {
+function drain(senderKey: string): void {
   const info = parseKey(senderKey);
   if (!info) {
     removeHopper(senderKey);
@@ -1547,7 +1685,6 @@ function drain(senderKey: string, showRing: boolean): void {
     removeHopper(senderKey);
     return;
   }
-  if (showRing) spawnRing(block);
   if (isLocked(block)) return;
   const container = block.getComponent("inventory")?.container;
   if (!container) return;
@@ -1567,14 +1704,11 @@ function drain(senderKey: string, showRing: boolean): void {
 }
 
 export function initSenderLoop(): void {
-  let ticks = 0;
   system.runInterval(() => {
-    ticks += 1;
-    if (!hasLinks()) return;
-    const showRing = ticks % RING_INTERVAL === 0;
-    for (const senderKey of linkedHopperKeys()) {
+    if (!hasHoppers()) return;
+    for (const senderKey of registeredKeys()) {
       try {
-        drain(senderKey, showRing);
+        drain(senderKey);
       } catch {
         continue;
       }
@@ -1583,24 +1717,39 @@ export function initSenderLoop(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/main.ts (8 lines, 197 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/main.ts (10 lines, 266 bytes)
 
 ```
 import { initCleanup } from "./lib/cleanup.js";
 import { initRemote } from "./lib/remote.js";
+import { initRingSync } from "./lib/ring_entity.js";
 import { initSenderLoop } from "./lib/sender_loop.js";
 
 initRemote();
 initSenderLoop();
 initCleanup();
+initRingSync();
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md (42 lines, 2440 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md (55 lines, 3177 bytes)
 
 ```
 # Changelog — ALN Wireless Hopper
 
 ---
+
+## [2.0.2] - 2026-11-28 - Hopper Band
+
+### Added
+- **Registered Hopper Band**: A blue band now wraps around the body of a registered Hopper. It appears the moment you register the Hopper, even before you link any container.
+
+### Improved & Balanced
+- **Band Instead of Flames**: The floating blue flame ring is replaced by the band.
+- **Unregister Cleans Up**: Right-clicking a registered Hopper with its Linked Remote now unregisters it, clears its links and removes its band.
+- **Safer Remotes**: A Linked Remote for a Hopper that is no longer registered is cleared instead of registering the Hopper again.
+
+### Fixed
+- **Hoppers Without Containers**: A registered Hopper is now remembered even when no container is linked to it yet.
 
 ## [2.0.1] - 2026-11-28 - Ring, Redstone Lock and Names
 
@@ -1641,7 +1790,7 @@ initCleanup();
 - **Crafting Recipes**: Both the Wireless Hopper and the Wireless Remote are craftable from the start.
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md (87 lines, 5578 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md (92 lines, 6014 bytes)
 
 ```
 # ALN Wireless Hopper — Remote-Linked Item Delivery
@@ -1657,14 +1806,19 @@ initCleanup();
 
 ## Overview
 
-You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A blue ring of flames marks a registered Hopper. Anything it takes in is then split evenly across your linked containers, wherever they are.
+You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A blue band around the Hopper marks it as registered. Anything it takes in is then split evenly across your linked containers, wherever they are.
 
 ## Key Features
 
 ### Wireless Remote
 - **What Happens**: A handheld tool that registers a Hopper. Right-click any Hopper and the Remote becomes a Linked Wireless Remote for that Hopper.
 - **How It Works**: The Linked Remote's tooltip shows the Hopper's coordinates and dimension, so you can see which Hopper it controls.
-- **Good To Know**: Right-click the registered Hopper again with its Linked Remote to turn it back into a blank Remote and register a different Hopper. The Hopper keeps its links.
+- **Good To Know**: Right-click the registered Hopper again with its Linked Remote to unregister it. Its links are cleared and you get a blank Remote back.
+
+### Registered Hopper Band
+- **What Happens**: A blue band appears around the body of a Hopper the moment you register it, even before any container is linked.
+- **How It Works**: The band is a small marker that stays on the Hopper. It is removed when you unregister the Hopper or break it.
+- **Good To Know**: Bands are checked once per second, so a Hopper removed by an explosion or a command loses its band shortly after.
 
 ### Linked Wireless Remote
 - **What Happens**: Links containers to the registered Hopper with a right-click and no menu.
@@ -1672,7 +1826,7 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **Good To Know**: Each registered Hopper holds up to 24 links. Linking does not open the container.
 
 ### Wireless Delivery
-- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers on every game tick. A blue ring of flames above the Hopper shows that it is registered.
+- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers on every game tick.
 - **How It Works**: Feed the Hopper the normal way: from a Hopper above it, from a dropper, or by dropping items on it.
 - **Good To Know**: Like a normal Hopper, it stops sending while powered by redstone. It still pushes items into whatever it faces, so point it at a wall or empty space if you want every item delivered wirelessly.
 
@@ -1689,14 +1843,14 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 ## How to Use
 
 1. Craft a Wireless Remote and place a Hopper.
-2. Right-click the Hopper with the Remote. The Remote changes texture and the action bar confirms it.
+2. Right-click the Hopper with the Remote. The Remote changes texture, a blue band appears around the Hopper and the action bar confirms it.
 3. Right-click each Chest, Barrel or Hopper you want to link with the Linked Remote.
 4. Put items into the registered Hopper. They are delivered to every linked container.
 
 ## Common Questions
 
 - **Can a Hopper be a receiver?**: Yes. Right-click it with a Linked Remote. A Hopper that sends cannot also receive.
-- **How do I register a different Hopper?**: Right-click the registered Hopper with its Linked Remote to get a blank Remote back.
+- **How do I register a different Hopper?**: Right-click the registered Hopper with its Linked Remote. It is unregistered, its links and band are removed, and you get a blank Remote back.
 
 ## Compatibility
 
@@ -1754,7 +1908,7 @@ Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Ed
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALN Wireless Hopper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.1.mcaddon)
+- **Direct download:** [Download ALN Wireless Hopper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.2.mcaddon)
 
 ## Installation
 
@@ -1767,19 +1921,44 @@ Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Ed
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md).
 ```
 
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/hopper_ring.entity.json (21 lines, 444 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:hopper_ring",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/entity/hopper_ring"
+      },
+      "geometry": {
+        "default": "geometry.aln_hopper_ring"
+      },
+      "render_controllers": [
+        "controller.render.aln_hopper_ring"
+      ]
+    }
+  }
+}
+```
+
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/manifest.json (37 lines, 618 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN Wireless Hopper (v2.0.1)",
+    "name": "ALN Wireless Hopper (v2.0.2)",
     "description": "Antenna hopper model and 32x32 textures. by ALNStudios",
     "uuid": "efd2b549-540a-4d94-8162-9d92e74c0edb",
     "version": [
       2,
       0,
-      1
+      2
     ],
     "min_engine_version": [
       1,
@@ -1794,7 +1973,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "version": [
         2,
         0,
-        1
+        2
       ]
     }
   ],
@@ -1803,7 +1982,137 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.1"
+    "version": "2.0.2"
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/models/entity/hopper_ring.geo.json (105 lines, 1962 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.aln_hopper_ring",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "band",
+          "parent": "root",
+          "pivot": [
+            0,
+            12,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.25,
+                11,
+                -8.25
+              ],
+              "size": [
+                16.5,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -8.25,
+                11,
+                7.75
+              ],
+              "size": [
+                16.5,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -8.25,
+                11,
+                -7.75
+              ],
+              "size": [
+                0.5,
+                2,
+                15.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                7.75,
+                11,
+                -7.75
+              ],
+              "size": [
+                0.5,
+                2,
+                15.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/render_controllers/hopper_ring.rc.json (17 lines, 289 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.aln_hopper_ring": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "material.default"
+        }
+      ],
+      "textures": [
+        "texture.default"
+      ]
+    }
   }
 }
 ```
@@ -1836,6 +2145,12 @@ item.aln:wireless_remote_linked=Linked Wireless Remote
     }
   }
 }
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/texture_sources/hopper_ring_texture.json (2 lines, 12539 bytes)
+
+```
+[{"name": "hopper_ring", "folder": "items/entity", "size": 64, "palette": {"0": "#00000000", "1": "#2f8cff"}, "pixels": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]}]
 ```
 
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/texture_sources/wireless_hopper_textures.json (2 lines, 4671 bytes)
