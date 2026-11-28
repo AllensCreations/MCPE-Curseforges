@@ -6,7 +6,7 @@
 - **Destination:** `MCPEDL/Addons/ALN-Wireless-Hopper`
 - **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 23
+- **Text files:** 25
 - **Skipped binary:** 9
 - **Paths not found:** 0
 
@@ -20,10 +20,12 @@
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/distribute.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/feedback.ts`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/hopper_state.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/lore.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/registry.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/remote.ts`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/sender_loop.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/main.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md`
@@ -233,7 +235,7 @@ Output ONLY these three sections in order:
 ## Policy Doc: INSTRUCTIONS.md
 
 ````markdown
-# Instructions: Core Repository Policy (v47)
+# Instructions: Core Repository Policy (v48)
 
 
 
@@ -398,6 +400,7 @@ General:
 
 Payload import:
 - `PACK_GENERATOR_INSTRUCTIONS.md` is the generator file. Agent asks type (addon|map|script|minigame), conducts ~90% research on latest stable Bedrock APIs, presents the Plan for user confirmation, and returns single-line base64 ZIP made by running code, NEVER by hand. `project.json` = `{"type": "...", "name": "..."}`.
+- Auto-run staged `.sh` pack scripts / base64: when a `.sh` file with a base64 payload block (or raw base64) is given or staged in `MCPEDL/incoming/`, agents must automatically execute the payload import locally via `scripts/import_project_payload.py` directly on the `main` branch, run manifest/listing kit/changelog view tools, update `CHANGELOG.md`, delete the incoming script from `MCPEDL/incoming/`, commit, and push straight to `main` without requiring manual execution of the GitHub Actions workflow.
 - `create-project-from-base64.yml`: folder name + base64 (or `.b64` under `MCPEDL/incoming/`) -> `scripts/import_project_payload.py` -> imports `scripts/build_payload.py` (same checks agent-side and repo-side).
 - Destinations: addon `MCPEDL/Addons/<Name>/` (`.mcaddon`, importer writes `LOCK`); map `MCPEDL/Maps/<Name>/` (`.mcworld`, importer writes `oneblock.json`, installs `scripts/lib/Oneblock_Progression.js`, builds 3 worlds); script `MCPEDL/Script/<Name>/` (`.mcpack`, no Controller); minigame `MCPEDL/Minigame/<Name>/` (`.mcaddon`, Controller).
 - Importer creates `assets/snapshots/`, `assets/recipes/` and `assets/items/` (each with `.gitkeep`) in every imported project when missing, never touching existing files. Payloads NEVER ship `assets/`.
@@ -530,6 +533,7 @@ Docs, API, vanilla data and repo files are read with the Context7 MCP tool `quer
 - [ ] Manifest versions use `[X, Y, Z]` / `"X.Y.Z"` format; per-pack titles/changelogs/packages use `vX` format (1.3).
 
 ## Version History
+- **v48:** Automated handling of staged `.sh` pack scripts / base64: agents directly run `scripts/import_project_payload.py` on `main`, run alignment & kit tools, update `CHANGELOG.md`, delete the incoming script, and commit & push directly without requiring manual trigger of the GitHub workflow.
 - **v47:** Added support for Bedrock structure (.mcstructure) and plain NBT (.nbt) files under behavior_pack/structures/ with little-endian NBT validation.
 
 - **v46:** Removed `/allenscreations/mcpe-curseforges` from the Context7 library list (redundant — the kit zip always has fresher repo files and already takes priority). Context7 now covers only the three external Bedrock doc libraries. Updated the per-turn batching note: all three calls fit in one parallel turn.
@@ -811,17 +815,14 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/items/wireless_remote_linked.json (21 lines, 414 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/items/wireless_remote_linked.json (18 lines, 352 bytes)
 
 ```
 {
   "format_version": "1.26.60",
   "minecraft:item": {
     "description": {
-      "identifier": "aln:wireless_remote_linked",
-      "menu_category": {
-        "category": "items"
-      }
+      "identifier": "aln:wireless_remote_linked"
     },
     "components": {
       "minecraft:icon": {
@@ -836,19 +837,19 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/manifest.json (53 lines, 947 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/manifest.json (53 lines, 951 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN Wireless Hopper (v2)",
+    "name": "ALN Wireless Hopper (v2.0.1)",
     "description": "Link a Wireless Hopper to chests, barrels and hoppers with the Wireless Remote. by ALNStudios",
     "uuid": "3e825946-6f8f-4608-8499-8be44efb8375",
     "version": [
       2,
       0,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -864,7 +865,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        0
+        1
       ],
       "entry": "scripts/main.js"
     }
@@ -875,7 +876,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        0
+        1
       ]
     },
     {
@@ -888,7 +889,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "2.0.1"
   }
 }
 ```
@@ -957,7 +958,7 @@ export function initCleanup(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts (22 lines, 599 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts (31 lines, 881 bytes)
 
 ```
 export const HOPPER_TYPE = "minecraft:hopper";
@@ -974,7 +975,16 @@ export const RECEIVER_TYPES: ReadonlySet<string> = new Set([
 export const PROP_LINKS = "aln:wh_links";
 export const MAX_RECEIVERS = 24;
 export const MAX_HOPPERS = 64;
-export const SEND_INTERVAL = 5;
+export const SEND_INTERVAL = 1;
+
+export const RING_INTERVAL = 4;
+export const RING_POINTS = 10;
+export const RING_RADIUS = 0.5;
+export const RING_HEIGHT = 0.8;
+export const RING_PARTICLE = "minecraft:colored_flame_particle";
+export const RING_RED = 0.2;
+export const RING_GREEN = 0.55;
+export const RING_BLUE = 1;
 
 export const DIM_CODES: Readonly<Record<string, string>> = {
   "minecraft:overworld": "o",
@@ -1102,6 +1112,21 @@ export function notify(player: Player, text: string, kind: Kind): void {
 }
 ```
 
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/hopper_state.ts (11 lines, 233 bytes)
+
+```
+import { Block } from "@minecraft/server";
+
+export function isLocked(block: Block): boolean {
+  try {
+    const states = block.permutation.getAllStates();
+    return states["toggle_bit"] === true;
+  } catch {
+    return false;
+  }
+}
+```
+
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/lore.ts (23 lines, 830 bytes)
 
 ```
@@ -1129,7 +1154,7 @@ export function decodeSender(lore: string[]): string | undefined {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md (30 lines, 2986 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md (33 lines, 3484 bytes)
 
 ```
 # ALN Wireless Hopper: script notes
@@ -1139,24 +1164,27 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 ## Files
 
 - `main.ts`: starts the three modules below.
-- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 5-tick send interval, dimension short codes. No dependencies.
+- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 1-tick send interval, the ring settings (4-tick interval, 10 points, blue colour), dimension short codes. No dependencies.
 - `lib/registry.ts`: stores sender-to-receiver links as one JSON string in a world dynamic property with an in-memory cache. Exports `makeKey`, `blockKey`, `parseKey`, `getReceivers`, `hasLinks`, `linkedHopperKeys`, `isSender`, `isReceiver`, `toggleReceiver`, `dropReceiver`, `dropReceiverEverywhere`, `removeHopper`. Blocks chains: a sender cannot be a receiver and a receiver cannot send. Depends on `constants.ts`.
 - `lib/lore.ts`: writes and reads the registered Hopper position in the Linked Wireless Remote's lore. Depends on `registry.ts`.
 - `lib/feedback.ts`: action bar messages (green success, yellow warning, red error). No dependencies.
 - `lib/distribute.ts`: resolves receiver containers and splits an item stack evenly in rotating order, redistributing what full receivers reject. Skips receivers in unloaded chunks and removes receivers whose block is no longer a Chest, Barrel or Hopper. Depends on `registry.ts`, `constants.ts`.
 - `lib/remote.ts`: right-click handling. Remote on a Hopper registers it and becomes the Linked Remote. Linked Remote on a Chest, Barrel or other Hopper links or unlinks it. Linked Remote on its own Hopper turns it back into a blank Remote. Depends on `registry.ts`, `lore.ts`, `feedback.ts`, `constants.ts`.
-- `lib/sender_loop.ts`: every 5 ticks, empties each registered Hopper in a loaded chunk into its receivers through `distribute.ts`. Removes a registration when the block is no longer a Hopper. Does nothing when no Hopper is registered. Depends on `distribute.ts`, `registry.ts`, `constants.ts`.
+- `lib/hopper_state.ts`: reports whether a Hopper is locked by redstone. Depends on `@minecraft/server` only.
+- `lib/ring.ts`: draws the blue particle ring above a registered Hopper. Depends on `constants.ts`.
+- `lib/sender_loop.ts`: every tick, empties each registered Hopper in a loaded chunk into its receivers through `distribute.ts`, skipping Hoppers locked by redstone. Draws the ring every 4 ticks. Removes a registration when the block is no longer a Hopper. Does nothing when no Hopper is registered. Depends on `distribute.ts`, `hopper_state.ts`, `ring.ts`, `registry.ts`, `constants.ts`.
 - `lib/cleanup.ts`: breaking a Hopper, Chest or Barrel removes its links. Depends on `registry.ts`, `constants.ts`.
 
 ## Ids and events
 
 - Items `aln:wireless_remote` and `aln:wireless_remote_linked`.
-- Events: `world.beforeEvents.playerInteractWithBlock`, `world.afterEvents.playerBreakBlock`, `system.runInterval`.
+- Events: `world.beforeEvents.playerInteractWithBlock`, `world.afterEvents.playerBreakBlock`, `system.runInterval`, `Dimension.spawnParticle`.
 - Dynamic property: world `aln:wh_links`.
 
 ## Known limits
 
-- There is no event for items entering a container, so registered Hoppers are checked on a timer.
+- There is no event for items entering a container, so registered Hoppers are checked every tick.
+- The redstone lock reads the Hopper's disabled block state, which is not confirmed in the documentation.
 - A Hopper still pushes items into whatever it faces, which can race with the wireless delivery.
 - Receivers in unloaded chunks are skipped.
 - Hoppers destroyed by explosions or commands keep their stored links until the position is checked again.
@@ -1446,15 +1474,63 @@ export function initRemote(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/sender_loop.ts (52 lines, 1433 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring.ts (42 lines, 975 bytes)
+
+```
+import { Block, MolangVariableMap } from "@minecraft/server";
+import {
+  RING_BLUE,
+  RING_GREEN,
+  RING_HEIGHT,
+  RING_PARTICLE,
+  RING_POINTS,
+  RING_RADIUS,
+  RING_RED,
+} from "./constants.js";
+
+let color: MolangVariableMap | undefined;
+
+function getColor(): MolangVariableMap {
+  if (!color) {
+    color = new MolangVariableMap();
+    color.setColorRGB("variable.color", { red: RING_RED, green: RING_GREEN, blue: RING_BLUE });
+  }
+  return color;
+}
+
+export function spawnRing(block: Block): void {
+  const origin = block.location;
+  const molang = getColor();
+  for (let i = 0; i < RING_POINTS; i += 1) {
+    const angle = (2 * Math.PI * i) / RING_POINTS;
+    try {
+      block.dimension.spawnParticle(
+        RING_PARTICLE,
+        {
+          x: origin.x + 0.5 + RING_RADIUS * Math.cos(angle),
+          y: origin.y + RING_HEIGHT,
+          z: origin.z + 0.5 + RING_RADIUS * Math.sin(angle),
+        },
+        molang,
+      );
+    } catch {
+      return;
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/sender_loop.ts (59 lines, 1710 bytes)
 
 ```
 import { world, system, Block } from "@minecraft/server";
-import { HOPPER_TYPE, SEND_INTERVAL } from "./constants.js";
+import { HOPPER_TYPE, RING_INTERVAL, SEND_INTERVAL } from "./constants.js";
 import { distribute } from "./distribute.js";
+import { isLocked } from "./hopper_state.js";
 import { hasLinks, linkedHopperKeys, parseKey, removeHopper } from "./registry.js";
+import { spawnRing } from "./ring.js";
 
-function drain(senderKey: string): void {
+function drain(senderKey: string, showRing: boolean): void {
   const info = parseKey(senderKey);
   if (!info) {
     removeHopper(senderKey);
@@ -1471,6 +1547,8 @@ function drain(senderKey: string): void {
     removeHopper(senderKey);
     return;
   }
+  if (showRing) spawnRing(block);
+  if (isLocked(block)) return;
   const container = block.getComponent("inventory")?.container;
   if (!container) return;
   for (let slot = 0; slot < container.size; slot += 1) {
@@ -1489,11 +1567,14 @@ function drain(senderKey: string): void {
 }
 
 export function initSenderLoop(): void {
+  let ticks = 0;
   system.runInterval(() => {
+    ticks += 1;
     if (!hasLinks()) return;
+    const showRing = ticks % RING_INTERVAL === 0;
     for (const senderKey of linkedHopperKeys()) {
       try {
-        drain(senderKey);
+        drain(senderKey, showRing);
       } catch {
         continue;
       }
@@ -1514,12 +1595,25 @@ initSenderLoop();
 initCleanup();
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md (29 lines, 1685 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md (42 lines, 2440 bytes)
 
 ```
 # Changelog — ALN Wireless Hopper
 
 ---
+
+## [2.0.1] - 2026-11-28 - Ring, Redstone Lock and Names
+
+### Added
+- **Registered Hopper Ring**: A registered Hopper now shows a blue ring of flames above it, so you can tell which Hoppers are wireless.
+- **Redstone Lock**: A registered Hopper stops sending while it is powered by redstone, like a normal Hopper.
+
+### Improved & Balanced
+- **Instant Delivery**: Items now leave a registered Hopper on every game tick instead of four times per second.
+- **One Remote in the Inventory**: Only the Wireless Remote is listed in the creative inventory. The Linked Wireless Remote appears only after you register a Hopper.
+
+### Fixed
+- **Item Names**: The Wireless Remote and the Linked Wireless Remote now show their proper names instead of a raw identifier.
 
 ## [2.0.0] - 2026-11-28 - Wireless Remote Rework
 
@@ -1547,7 +1641,7 @@ initCleanup();
 - **Crafting Recipes**: Both the Wireless Hopper and the Wireless Remote are craftable from the start.
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md (87 lines, 5384 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md (87 lines, 5578 bytes)
 
 ```
 # ALN Wireless Hopper — Remote-Linked Item Delivery
@@ -1563,7 +1657,7 @@ initCleanup();
 
 ## Overview
 
-You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. Anything the registered Hopper takes in is then split evenly across your linked containers, wherever they are.
+You craft a Wireless Remote and right-click a Hopper with it. The Remote turns into a Linked Wireless Remote with its own texture and shows which Hopper it controls. Use the Linked Remote on Chests, Barrels and other Hoppers to link them. A blue ring of flames marks a registered Hopper. Anything it takes in is then split evenly across your linked containers, wherever they are.
 
 ## Key Features
 
@@ -1578,9 +1672,9 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **Good To Know**: Each registered Hopper holds up to 24 links. Linking does not open the container.
 
 ### Wireless Delivery
-- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers about four times per second.
+- **What Happens**: Items that enter a registered Hopper are moved out to the linked containers on every game tick. A blue ring of flames above the Hopper shows that it is registered.
 - **How It Works**: Feed the Hopper the normal way: from a Hopper above it, from a dropper, or by dropping items on it.
-- **Good To Know**: The Hopper still pushes items into whatever it faces. Point it at a wall or empty space if you want every item delivered wirelessly.
+- **Good To Know**: Like a normal Hopper, it stops sending while powered by redstone. It still pushes items into whatever it faces, so point it at a wall or empty space if you want every item delivered wirelessly.
 
 ### Even Distribution
 - **What Happens**: Each stack is divided evenly across all linked containers, one after another in rotation.
@@ -1590,7 +1684,7 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 ### Crafting
 - **What Happens**: The Wireless Remote is craftable at a crafting table and unlocked from the start.
 - **How It Works**: Copper Ingot, 2 Iron Ingots, Ender Pearl and Redstone. Place them as the recipe book shows.
-- **Good To Know**: The Linked Wireless Remote is not crafted. You make it by registering a Hopper.
+- **Good To Know**: The Linked Wireless Remote is not crafted and is not listed in the creative inventory. You make it by registering a Hopper.
 
 ## How to Use
 
@@ -1646,7 +1740,7 @@ Minecraft Bedrock add-on, ALN Wireless Hopper Bedrock mod, wireless hopper, remo
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/README.md (23 lines, 1062 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/README.md (23 lines, 1066 bytes)
 
 ```
 # ALN Wireless Hopper
@@ -1660,7 +1754,7 @@ Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Ed
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALN Wireless Hopper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.mcaddon)
+- **Direct download:** [Download ALN Wireless Hopper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.1.mcaddon)
 
 ## Installation
 
@@ -1673,19 +1767,19 @@ Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Ed
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md).
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/manifest.json (37 lines, 614 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/manifest.json (37 lines, 618 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN Wireless Hopper (v2)",
+    "name": "ALN Wireless Hopper (v2.0.1)",
     "description": "Antenna hopper model and 32x32 textures. by ALNStudios",
     "uuid": "efd2b549-540a-4d94-8162-9d92e74c0edb",
     "version": [
       2,
       0,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -1700,7 +1794,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "version": [
         2,
         0,
-        0
+        1
       ]
     }
   ],
@@ -1709,16 +1803,16 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "2.0.1"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/texts/en_US.lang (3 lines, 106 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/texts/en_US.lang (3 lines, 96 bytes)
 
 ```
-item.aln:wireless_remote.name=Wireless Remote
-item.aln:wireless_remote_linked.name=Linked Wireless Remote
+item.aln:wireless_remote=Wireless Remote
+item.aln:wireless_remote_linked=Linked Wireless Remote
 ```
 
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/texts/languages.json (2 lines, 10 bytes)

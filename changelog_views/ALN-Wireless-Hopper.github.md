@@ -1,15 +1,33 @@
 # Changelog — ALN Wireless Hopper
 
-## [2.0.0] - 2026-11-28 - Wireless Remote Rework
+## [2.0.1] - 2026-11-28 - Ring, Redstone Lock and Names
 
 ### Added
+- **Registered Hopper Ring**: A registered Hopper now shows a blue ring of flames above it, so you can tell which Hoppers are wireless.
+- **Redstone Lock**: A registered Hopper stops sending while it is powered by redstone, like a normal Hopper.
+
+### Improved & Balanced
+- **Instant Delivery**: Items now leave a registered Hopper on every game tick instead of four times per second.
+- **One Remote in the Inventory**: Only the Wireless Remote is listed in the creative inventory. The Linked Wireless Remote appears only after you register a Hopper.
+
+### Fixed
+- **Item Names**: The Wireless Remote and the Linked Wireless Remote now show their proper names instead of a raw identifier.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [2.0.0] - 2026-11-28 - Wireless Remote Rework
+
+#### Added
 - **Linked Wireless Remote**: Right-click any Hopper with the Wireless Remote to register it. The Remote gets a new texture and shows which Hopper it controls.
 - **Hopper Registration**: Right-click the registered Hopper again with its Linked Remote to turn it back into a blank Remote.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Any Hopper Sends**: A normal Hopper is now the sender. Items it takes in are delivered to every linked Chest, Barrel or Hopper about four times per second.
 - **Wireless Hopper Block Removed**: The custom block and its recipe are gone. Wireless Hopper blocks already placed in a world disappear.
 - **Link Rules**: A sending Hopper cannot be a receiver, and a Hopper cannot be its own receiver.
+
+</details>
 
 <details>
 <summary><b>1.0.x</b> (2 releases)</summary>
