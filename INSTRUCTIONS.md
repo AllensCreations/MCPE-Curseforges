@@ -1,4 +1,4 @@
-# Instructions: Core Repository Policy (v48)
+# Instructions: Core Repository Policy (v49)
 
 
 
@@ -296,6 +296,7 @@ Docs, API, vanilla data and repo files are read with the Context7 MCP tool `quer
 - [ ] Manifest versions use `[X, Y, Z]` / `"X.Y.Z"` format; per-pack titles/changelogs/packages use `vX` format (1.3).
 
 ## Version History
+- **v49:** All delivered update and new-pack scripts strictly deliver ONE single, self-contained .sh file. Each script includes automated self-healing dependency checks (git, python3, nodejs, typescript) with auto-installation via pkg/apt/npm, non-blocking subprocesses, and handles the full pipeline (dependency verification, git sync, edits, validation, TypeScript compilation, changelogs, commit, push, and self-cleanup).
 - **v48:** Automated handling of staged `.sh` pack scripts / base64: agents directly run `scripts/import_project_payload.py` on `main`, run alignment & kit tools, update `CHANGELOG.md`, delete the incoming script, and commit & push directly without requiring manual trigger of the GitHub workflow.
 - **v47:** Added support for Bedrock structure (.mcstructure) and plain NBT (.nbt) files under behavior_pack/structures/ with little-endian NBT validation.
 
