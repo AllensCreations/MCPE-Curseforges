@@ -1,12 +1,30 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v4] - 2026-11-28 - Anvil Screen
+## [v5] - 2026-11-28 - Everything Paintable
 
 ### Added
-- **Anvil-style screen**: The Door Painter now opens a custom screen with Door, Bottom Block, Top Block and Result slots, each showing an item icon.
+- **Inventory in the Anvil screen**: The Door Painter screen now shows your own inventory under the slot row. Tap a slot, then tap an item to fill it.
+- **Painted Trapdoor**: Trapdoors can be painted with one block and show that block's top view.
+- **Every full block**: Any full vanilla block can now be painted onto a door or trapdoor.
 
 ### Improved & Balanced
+- **Door textures**: Painted doors use the side view of the chosen block.
+
+### Fixed
+- **Chat messages**: Removed the debug messages that appeared in chat.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [v4] - 2026-11-28 - Anvil Screen
+
+#### Added
+- **Anvil-style screen**: The Door Painter now opens a custom screen with Door, Bottom Block, Top Block and Result slots, each showing an item icon.
+
+#### Improved & Balanced
 - **Item picker**: Choosing an item shows a scrolling list with icons, and Empty slot clears a slot.
+
+</details>
 
 <details>
 <summary><b>3.0.x</b> (1 release)</summary>
