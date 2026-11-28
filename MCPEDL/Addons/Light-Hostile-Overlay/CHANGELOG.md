@@ -2,6 +2,11 @@
 
 ---
 
+## [v2] - 2026-11-29 - Command Fix
+
+### Fixed
+- **Command**: The overlay starts with the command /aln:light, because the chat message trigger is pre-release only and stopped the pack from loading. No cheats are needed.
+
 ## [1.0.0] - 2026-11-28 - First Release
 
 ### Added

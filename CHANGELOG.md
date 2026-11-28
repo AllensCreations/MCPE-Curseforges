@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v338] - 2026-11-29 - Command Fix
+
+**Spec**: spec_v338.txt | **Target**: MCPEDL/Addons/Light-Hostile-Overlay | **Files edited**: 2
+
+### Fixed
+- **Command**: The overlay starts with the command /aln:light, because the chat message trigger is pre-release only and stopped the pack from loading. No cheats are needed.
+
 ## 2026-11-28 - New Addon ALNAutoDoorCloser
 
 ### Added
