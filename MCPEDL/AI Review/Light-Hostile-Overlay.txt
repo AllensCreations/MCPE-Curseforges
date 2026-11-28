@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/Light-Hostile-Overlay`
 - **Destination:** `MCPEDL/Addons/Light-Hostile-Overlay`
-- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md`)
+- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 28
 - **Skipped binary:** 2
@@ -192,7 +192,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -793,11 +793,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "Light Hostile Overlay (v2)",
+    "name": "Light Hostile Overlay (v3)",
     "description": "Run /aln:light to see the light level of nearby floor blocks as red or green numbers. by ALNStudios",
     "uuid": "139713e8-3c72-415e-99ac-e31fa4f67691",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -814,7 +814,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "0f8d0c2a-abbf-4bee-8da6-382d671e2f33",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -825,7 +825,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "d1fe1f43-ffc2-418d-aecc-e20ea5e307aa",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -840,71 +840,104 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/config.ts (11 lines, 400 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/config.ts (12 lines, 432 bytes)
 
 ```
 export const COMMAND_NAME = "aln:light";
-export const COMMAND_DESCRIPTION = "Show light levels around you as red and green numbers";
+export const COMMAND_DESCRIPTION = "Turn the light level overlay on or off";
+export const STATE_ENUM = "aln:light_state";
+export const REFRESH_TICKS = 10;
 export const SCAN_HALF_XZ = 8;
 export const SCAN_BELOW = 4;
 export const SCAN_ABOVE = 3;
 export const UNSAFE_MAX_LIGHT = 7;
-export const MAX_MARKERS = 400;
-export const MARKER_HEIGHT = 1.2;
-export const COOLDOWN_TICKS = 40;
+export const MAX_MARKERS = 300;
+export const MARKER_HEIGHT = 1.0625;
 export const PARTICLE_PREFIX = "aln:lho_";
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/light_command.ts (49 lines, 1419 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/light_command.ts (81 lines, 2329 bytes)
 
 ```
 import * as mc from "@minecraft/server";
-import { Player, system } from "@minecraft/server";
+import { Player, system, world } from "@minecraft/server";
 import type { CustomCommandRegistry } from "@minecraft/server";
-import { COMMAND_DESCRIPTION, COMMAND_NAME, COOLDOWN_TICKS } from "./config.js";
+import { COMMAND_DESCRIPTION, COMMAND_NAME, REFRESH_TICKS, STATE_ENUM } from "./config.js";
 import { scanLight } from "./light_scanner.js";
 
-const cooling = new Set<string>();
+const enabled = new Set<string>();
+let handle: number | undefined;
 
 function permissionLevel(): any {
   const api = mc as any;
-  const levels = api.CommandPermissionLevel ?? api.CustomCommandPermissionLevel;
+  const levels = api.CustomCommandPermissionLevel ?? api.CommandPermissionLevel;
   return levels.Any ?? levels.Admin;
 }
 
-function runScan(player: Player): void {
-  if (cooling.has(player.id)) {
-    player.sendMessage("Light overlay is still active. Wait a moment.");
-    return;
+function stop(): void {
+  if (handle !== undefined) {
+    system.clearRun(handle);
+    handle = undefined;
   }
-  cooling.add(player.id);
-  system.runTimeout(() => {
-    cooling.delete(player.id);
-  }, COOLDOWN_TICKS);
-  const result = scanLight(player);
-  player.sendMessage(
-    "Light overlay: " + result.unsafe + " unsafe (red, light 7 or lower), " + result.safe + " safe (green)."
-  );
+}
+
+function tick(): void {
+  const active = new Set<string>();
+  for (const player of world.getAllPlayers()) {
+    if (!enabled.has(player.id)) continue;
+    active.add(player.id);
+    try {
+      scanLight(player);
+    } catch (e) {
+      enabled.delete(player.id);
+    }
+  }
+  for (const id of Array.from(enabled)) {
+    if (!active.has(id)) enabled.delete(id);
+  }
+  if (enabled.size === 0) stop();
+}
+
+function start(): void {
+  if (handle === undefined) {
+    handle = system.runInterval(tick, REFRESH_TICKS);
+  }
+}
+
+function setState(player: Player, on: boolean): void {
+  if (on) {
+    enabled.add(player.id);
+    start();
+    player.sendMessage("Light overlay ON. Red is unsafe (light 7 or lower), green is safe.");
+  } else {
+    enabled.delete(player.id);
+    if (enabled.size === 0) stop();
+    player.sendMessage("Light overlay OFF.");
+  }
 }
 
 export function registerLightCommand(registry: CustomCommandRegistry): void {
+  registry.registerEnum(STATE_ENUM, ["on", "off"]);
   registry.registerCommand(
     {
       name: COMMAND_NAME,
       description: COMMAND_DESCRIPTION,
       permissionLevel: permissionLevel(),
       cheatsRequired: false,
+      mandatoryParameters: [{ type: (mc as any).CustomCommandParamType.Enum, name: STATE_ENUM }],
     } as any,
-    (origin) => {
+    (origin: any, ...args: any[]) => {
       const entity = origin.sourceEntity;
-      if (entity instanceof Player) {
+      const raw = Array.isArray(args[0]) ? args[0][0] : args[0];
+      const state = String(raw).toLowerCase();
+      if (entity instanceof Player && (state === "on" || state === "off")) {
         system.run(() => {
-          runScan(entity);
+          setState(entity, state === "on");
         });
       }
       return undefined;
@@ -985,19 +1018,19 @@ export function scanLight(player: Player): ScanResult {
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/README.md (11 lines, 992 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/lib/README.md (11 lines, 1154 bytes)
 
 ```
 # Scripts Overview
 
 - `scripts/main.ts`: entry. Registers the `/aln:light` command in `system.beforeEvents.startup`. Depends on `lib/light_command`.
-- `scripts/lib/config.ts`: constants (command, scan size, red/green threshold, marker cap, cooldown, particle id prefix `aln:lho_`). No dependencies.
-- `scripts/lib/light_command.ts`: exports `registerLightCommand`. Registers the `/aln:light` custom command (no cheats needed), runs the scan next tick, applies a 40 tick cooldown, sends a summary message. Depends on `config`, `light_scanner`.
-- `scripts/lib/light_scanner.ts`: exports `scanLight`. Scans a 16 x 16 x 7 volume around the player, finds floor blocks with air above, reads the light level of the air block and spawns particle `aln:lho_<0-15>` above it. Depends on `config`.
+- `scripts/lib/config.ts`: constants (command, enum name, refresh ticks, scan size, red/green threshold, marker cap, marker height, particle id prefix `aln:lho_`). No dependencies.
+- `scripts/lib/light_command.ts`: exports `registerLightCommand`. Registers the `/aln:light on|off` custom command (no cheats needed) and keeps a per-player on/off set. While anyone is on, an interval rescans every 10 ticks around each enabled player. Depends on `config`, `light_scanner`.
+- `scripts/lib/light_scanner.ts`: exports `scanLight`. Scans a 16 x 16 x 7 volume around the player, finds floor blocks with air above, reads the light level of the air block and spawns particle `aln:lho_<0-15>` flat, one pixel above the block. Depends on `config`.
 
 Ids used: particles `aln:lho_0` to `aln:lho_15` (resource pack).
 
-Known limits: markers are capped at 400 nearest floor blocks per scan; numbers disappear on their own after 5 seconds; not tested in game.
+Known limits: markers are capped at 300 nearest floor blocks; each number lives 0.75 seconds and is respawned every 0.5 seconds while on; the switch resets when the world restarts; not tested in game.
 ```
 
 ## FILE: MCPEDL/Addons/Light-Hostile-Overlay/behavior_pack/scripts/main.ts (7 lines, 214 bytes)
@@ -1011,12 +1044,19 @@ system.beforeEvents.startup.subscribe((init) => {
 });
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md (14 lines, 559 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/CHANGELOG.md (21 lines, 917 bytes)
 
 ```
 # Changelog — Light Hostile Overlay
 
 ---
+
+## [v3] - 2026-11-29 - Toggle Overlay
+
+### Added
+- **Toggle**: Run /aln:light on to keep the light numbers following you and /aln:light off to hide them. Each player has their own switch.
+### Improved & Balanced
+- **Flat Numbers**: The numbers now lie flat one pixel above each floor block instead of floating, and the overlay shows the 300 nearest blocks.
 
 ## [v2] - 2026-11-29 - Command Fix
 
@@ -1029,7 +1069,7 @@ system.beforeEvents.startup.subscribe((init) => {
 - **Light Number Overlay**: Run /aln:light to see the light level, 0 to 15, as a number above nearby floor blocks. Red numbers mark light 7 or lower and green numbers mark light 8 or higher, and they fade after 5 seconds. No cheats are needed.
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/DESCRIPTION.md (65 lines, 3516 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/DESCRIPTION.md (66 lines, 3585 bytes)
 
 ```
 # Light Hostile Overlay — Light Level Numbers for Mob Spawning
@@ -1039,30 +1079,31 @@ system.beforeEvents.startup.subscribe((init) => {
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Run /aln:light to see the light level, 0 to 15, as a red or green number above nearby floor blocks for 5 seconds.**
+**Run /aln:light on to show light levels 0 to 15 as red or green numbers flat on nearby floor blocks.**
 
 > Adds the command /aln:light and 16 number particles, one for each light level from 0 to 15. It helps you find dark spots where hostile mobs can spawn and light them up.
 
 ## Overview
 
-Run /aln:light and no chat message is sent. The add-on floats a number above every nearby floor block that has open air above it. Red numbers mark light level 7 or lower, where hostile mobs can spawn, and green numbers mark 8 or higher. The numbers vanish by themselves after 5 seconds.
+Run /aln:light on and the add-on lays a number flat on every nearby floor block that has open air above it, and the numbers follow you as you move. Red numbers mark light level 7 or lower, where hostile mobs can spawn, and green numbers mark 8 or higher. Run /aln:light off and the numbers go away.
 
 ## Key Features
 
 ### Light Number Overlay
-- **What Happens**: Each floor block shows its exact light level from 0 to 15 as a number. Red means 7 or lower, green means 8 or higher.
-- **How It Works**: Stand where you want to check, run /aln:light, and look at the floor.
-- **Good To Know**: The scan covers 16 blocks across, 16 blocks deep and 7 blocks tall around you, and shows the 400 nearest floor blocks. You can run it again after a short wait of 2 seconds.
+- **What Happens**: Each floor block shows its exact light level from 0 to 15 as a number lying flat just above the block. Red means 7 or lower, green means 8 or higher.
+- **How It Works**: Run /aln:light on and walk around. The numbers follow you and update as you move or place torches. Run /aln:light off to turn them off.
+- **Good To Know**: It shows the 300 nearest floor blocks within 8 blocks around you. Each player has their own switch.
 
 ## How to Use
 
 1. Enable the behavior pack and the resource pack in your world.
-2. Walk to the area you want to check and run /aln:light.
-3. Look at the floor: red numbers are unsafe spots, green numbers are safe, and a short message tells you how many of each were found.
+2. Run /aln:light on and walk to the area you want to check.
+3. Look at the floor: red numbers are unsafe spots and green numbers are safe. Run /aln:light off when you are done.
 
 ## Commands
 
-- `/aln:light`: shows the light level of the floor around you for 5 seconds.
+- `/aln:light on`: shows light level numbers on the floor around you and keeps them following you.
+- `/aln:light off`: hides the numbers.
 
 ## Compatibility
 
@@ -1120,7 +1161,7 @@ Download the current release of **Light Hostile Overlay** for Minecraft Bedrock 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Light Hostile Overlay (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V2.mcaddon)
+- **Direct download:** [Download Light Hostile Overlay (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V3.mcaddon)
 
 ## Installation
 
@@ -1139,11 +1180,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "Light Hostile Overlay (v2)",
+    "name": "Light Hostile Overlay (v3)",
     "description": "Number particles for the light level overlay. by ALNStudios",
     "uuid": "d1fe1f43-ffc2-418d-aecc-e20ea5e307aa",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -1158,7 +1199,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "8b344d29-4f4e-461f-ade5-ad902b910605",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -1169,12 +1210,12 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_0.json (52 lines, 1097 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_0.json (52 lines, 1108 bytes)
 
 ```
 {
@@ -1196,14 +1237,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1230,7 +1271,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_1.json (52 lines, 1098 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_1.json (52 lines, 1109 bytes)
 
 ```
 {
@@ -1252,14 +1293,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1286,7 +1327,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_10.json (52 lines, 1100 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_10.json (52 lines, 1111 bytes)
 
 ```
 {
@@ -1308,14 +1349,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1342,7 +1383,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_11.json (52 lines, 1100 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_11.json (52 lines, 1111 bytes)
 
 ```
 {
@@ -1364,14 +1405,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1398,7 +1439,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_12.json (52 lines, 1099 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_12.json (52 lines, 1110 bytes)
 
 ```
 {
@@ -1420,14 +1461,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1454,7 +1495,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_13.json (52 lines, 1100 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_13.json (52 lines, 1111 bytes)
 
 ```
 {
@@ -1476,14 +1517,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1510,7 +1551,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_14.json (52 lines, 1100 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_14.json (52 lines, 1111 bytes)
 
 ```
 {
@@ -1532,14 +1573,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1566,7 +1607,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_15.json (52 lines, 1100 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_15.json (52 lines, 1111 bytes)
 
 ```
 {
@@ -1588,14 +1629,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1622,7 +1663,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_2.json (52 lines, 1098 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_2.json (52 lines, 1109 bytes)
 
 ```
 {
@@ -1644,14 +1685,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1678,7 +1719,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_3.json (52 lines, 1098 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_3.json (52 lines, 1109 bytes)
 
 ```
 {
@@ -1700,14 +1741,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1734,7 +1775,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_4.json (52 lines, 1098 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_4.json (52 lines, 1109 bytes)
 
 ```
 {
@@ -1756,14 +1797,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1790,7 +1831,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_5.json (52 lines, 1099 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_5.json (52 lines, 1110 bytes)
 
 ```
 {
@@ -1812,14 +1853,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1846,7 +1887,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_6.json (52 lines, 1099 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_6.json (52 lines, 1110 bytes)
 
 ```
 {
@@ -1868,14 +1909,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1902,7 +1943,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_7.json (52 lines, 1099 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_7.json (52 lines, 1110 bytes)
 
 ```
 {
@@ -1924,14 +1965,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -1958,7 +1999,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_8.json (52 lines, 1098 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_8.json (52 lines, 1109 bytes)
 
 ```
 {
@@ -1980,14 +2021,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,
@@ -2014,7 +2055,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_9.json (52 lines, 1099 bytes)
+## FILE: MCPEDL/Addons/Light-Hostile-Overlay/resource_pack/particles/lho_9.json (52 lines, 1110 bytes)
 
 ```
 {
@@ -2036,14 +2077,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
         "expiration_expression": 0
       },
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 5
+        "max_lifetime": 0.75
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.45,
-          0.45
+          0.8,
+          0.8
         ],
-        "facing_camera_mode": "lookat_xyz",
+        "facing_camera_mode": "emitter_transform_xz",
         "uv": {
           "texture_width": 64,
           "texture_height": 64,

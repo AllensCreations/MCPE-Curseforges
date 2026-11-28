@@ -8,8 +8,8 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 
 | Kit | Download |
 | :-- | :-- |
-| **New Pack Kit (zip: map and scripts)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/New-Pack-v338.zip) |
-| **Repo Maintenance Kit (zip: map and scripts)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Maintenance-v338.zip) |
+| **New Pack Kit (zip: map and scripts)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/New-Pack-v339.zip) |
+| **Repo Maintenance Kit (zip: map and scripts)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Maintenance-v339.zip) |
 | **Vanilla Bedrock Reference (JSON.gz)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/reference/bedrock-samples/bedrock-samples.min.json.gz) |
 | **Bedrock Reference Bundle (v1.26.60)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/reference/bedrock-samples/bedrock-reference-pack-1.26.60.zip) |
 | **Minecraft Script API TypeScript Definitions (.d.ts Zip)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/reference/typescript-definitions/minecraft-bedrock-types.zip) |
@@ -48,7 +48,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **Grimoire Relics V2** | v3 | 🟢 Published ([v3](https://www.curseforge.com/projects/1747867)) | [Source](Addons/Grimoire-Relics-V2) | [Package](../Package/Grimoire-Relics-V2.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Grimoire-Relics-V2-v3.zip) |
 | **Harvest Intelligence** | v2 | ⚪ Not Published | [Source](Addons/Harvest-Intelligence) | [Package](../Package/Harvest-Intelligence.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Harvest-Intelligence-v2.zip) |
 | **Immortal Pets** | v2 | 🟢 Published ([v2](https://www.curseforge.com/projects/1745909)) | [Source](Addons/Immortal-Pets) | [Package](../Package/Immortal-Pets.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Immortal-Pets-v2.zip) |
-| **Light Hostile Overlay** | v2 | ⚪ Not Published | [Source](Addons/Light-Hostile-Overlay) | [Package](../Package/Light-Hostile-Overlay.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Light-Hostile-Overlay-v2.zip) |
+| **Light Hostile Overlay** | v3 | ⚪ Not Published | [Source](Addons/Light-Hostile-Overlay) | [Package](../Package/Light-Hostile-Overlay.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Light-Hostile-Overlay-v3.zip) |
 | **Magnetic Satchel** | v2 | ⚪ Not Published | [Source](Addons/Magnetic-Satchel) | [Package](../Package/Magnetic-Satchel.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Magnetic-Satchel-v2.zip) |
 | **Melody Figurine** | v2 | ⚪ Not Published | [Source](Addons/Melody-Figurine) | [Package](../Package/Melody-Figurine.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Melody-Figurine-v2.zip) |
 | **Mining Helmet** | v2 | 🟢 Published ([v2](https://www.curseforge.com/projects/1744147)) | [Source](Addons/Mining-Helmet) | [Package](../Package/Mining-Helmet.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Mining-Helmet-v2.zip) |

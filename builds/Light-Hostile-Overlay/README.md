@@ -8,7 +8,7 @@ This folder contains compiled release packages for **Light Hostile Overlay** by 
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`LightHostileOverlay V2.mcaddon`** | `.mcaddon` | ~16 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V2.mcaddon) |
+| **`LightHostileOverlay V3.mcaddon`** | `.mcaddon` | ~17 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V3.mcaddon) |
 
 ---
 

@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "LightHostileOverlay V3.mcaddon": "3ca70bfa5c66d5cf25b19fcdeb1df58f0a1057f67c5a7900b7ff5c3bedf4d0e0"
+  },
+  "source_sha256": "8bd670708b179cd9454437fc7cd6b47580608af0b2e9309155a98441c0bbb8f2"
+}
