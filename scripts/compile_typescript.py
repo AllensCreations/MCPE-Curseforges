@@ -28,6 +28,16 @@ def find_tsc(repo_root: Path = ROOT) -> list[str] | None:
     if global_tsc:
         return [global_tsc]
 
+    npm = shutil.which("npm")
+    if npm:
+        try:
+            subprocess.run([npm, "install", "-g", "typescript"], capture_output=True, timeout=60, stdin=subprocess.DEVNULL)
+            tsc_after = shutil.which("tsc")
+            if tsc_after:
+                return [tsc_after]
+        except Exception:
+            pass
+
     npx = shutil.which("npx")
     if npx:
         return [npx, "--yes", "tsc"]

@@ -78,6 +78,37 @@ ui_err() {
 
 ui_banner
 
+ensure_dependencies() {
+  local missing=0
+  for cmd in git python3 node; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+      missing=1
+      break
+    fi
+  done
+
+  if [ "$missing" -eq 1 ]; then
+    ui_step "Installing required dependencies..."
+    if command -v pkg >/dev/null 2>&1; then
+      pkg update -y -q 2>/dev/null || true
+      pkg install -y git python nodejs
+    elif command -v apt-get >/dev/null 2>&1; then
+      apt-get update -qq 2>/dev/null || true
+      apt-get install -y git python3 nodejs npm
+    fi
+    ui_ok "Dependencies installed"
+  fi
+
+  if command -v npm >/dev/null 2>&1 && ! command -v tsc >/dev/null 2>&1; then
+    ui_step "Setting up TypeScript compiler (tsc)..."
+    npm install -g typescript --silent 2>/dev/null || true
+    if command -v tsc >/dev/null 2>&1; then
+      ui_ok "TypeScript compiler ready"
+    fi
+  fi
+}
+ensure_dependencies
+
 SPEC="$(mktemp)"
 EDITS="$(mktemp)"
 DELETES="$(mktemp)"

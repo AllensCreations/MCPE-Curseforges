@@ -55,6 +55,34 @@ REPO="@@REPO@@"
 ACTION="${1:-create}"
 case "$ACTION" in create|stage) ;; *) echo "Usage: bash $SCRIPT_NAME [create|stage]"; exit 1 ;; esac
 
+ensure_dependencies() {
+  local missing=0
+  for cmd in git python3 node; do
+    if ! command -v "$cmd" >/dev/null 2>&1; then
+      missing=1
+      break
+    fi
+  done
+
+  if [ "$missing" -eq 1 ]; then
+    echo "Installing required dependencies..."
+    if command -v pkg >/dev/null 2>&1; then
+      pkg update -y -q 2>/dev/null || true
+      pkg install -y git python nodejs
+    elif command -v apt-get >/dev/null 2>&1; then
+      apt-get update -qq 2>/dev/null || true
+      apt-get install -y git python3 nodejs npm
+    fi
+    echo "Dependencies installed"
+  fi
+
+  if command -v npm >/dev/null 2>&1 && ! command -v tsc >/dev/null 2>&1; then
+    echo "Setting up TypeScript compiler (tsc)..."
+    npm install -g typescript --silent 2>/dev/null || true
+  fi
+}
+ensure_dependencies
+
 cd "$HOME"
 [ -d "$HOME/MCPE-Curseforges" ] || git clone "$REPO" "$HOME/MCPE-Curseforges"
 cd "$HOME/MCPE-Curseforges"
