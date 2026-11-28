@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Light Hostile Overlay (v2)",
+    "name": "Light Hostile Overlay (v3)",
     "description": "Run /aln:light to see the light level of nearby floor blocks as red or green numbers. by ALNStudios",
     "uuid": "139713e8-3c72-415e-99ac-e31fa4f67691",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -22,7 +22,7 @@
       "language": "javascript",
       "uuid": "0f8d0c2a-abbf-4bee-8da6-382d671e2f33",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -33,7 +33,7 @@
     {
       "uuid": "d1fe1f43-ffc2-418d-aecc-e20ea5e307aa",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -48,6 +48,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
