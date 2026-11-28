@@ -1,5 +1,5 @@
-import { world } from "@minecraft/server";
+import { system } from "@minecraft/server";
 import { registerLightCommand } from "./lib/light_command.js";
-world.afterEvents.worldLoad.subscribe(() => {
-    registerLightCommand();
+system.beforeEvents.startup.subscribe((init) => {
+    registerLightCommand(init.customCommandRegistry);
 });

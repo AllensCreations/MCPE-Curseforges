@@ -4,6 +4,27 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v339] - 2026-11-29 - Toggle Overlay
+
+**Spec**: spec_v339.txt | **Target**: MCPEDL/Addons/Light-Hostile-Overlay | **Files edited**: 21
+
+### Added
+- **Toggle**: Run /aln:light on to keep the light numbers following you and /aln:light off to hide them. Each player has their own switch.
+### Improved & Balanced
+- **Flat Numbers**: The numbers now lie flat one pixel above each floor block instead of floating, and the overlay shows the 300 nearest blocks.
+
+## [v338] - 2026-11-29 - Command Fix
+
+**Spec**: spec_v338.txt | **Target**: MCPEDL/Addons/Light-Hostile-Overlay | **Files edited**: 2
+
+### Fixed
+- **Command**: The overlay starts with the command /aln:light, because the chat message trigger is pre-release only and stopped the pack from loading. No cheats are needed.
+
+## 2026-11-28 - New Addon ALNAutoDoorCloser
+
+### Added
+- **ALNAutoDoorCloser**: New addon project created from a pack script.
+
 ## [v337] - 2026-11-28 - Band Colors
 
 **Spec**: spec_v337.txt | **Target**: MCPEDL/Addons/ALN-Wireless-Hopper | **Files edited**: 12

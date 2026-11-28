@@ -1,9 +1,11 @@
-export const COMMAND = ".light";
+export const COMMAND_NAME = "aln:light";
+export const COMMAND_DESCRIPTION = "Turn the light level overlay on or off";
+export const STATE_ENUM = "aln:light_state";
+export const REFRESH_TICKS = 10;
 export const SCAN_HALF_XZ = 8;
 export const SCAN_BELOW = 4;
 export const SCAN_ABOVE = 3;
 export const UNSAFE_MAX_LIGHT = 7;
-export const MAX_MARKERS = 400;
-export const MARKER_HEIGHT = 1.2;
-export const COOLDOWN_TICKS = 40;
+export const MAX_MARKERS = 300;
+export const MARKER_HEIGHT = 1.0625;
 export const PARTICLE_PREFIX = "aln:lho_";
