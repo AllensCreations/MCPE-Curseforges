@@ -138,6 +138,14 @@ fi
 cd "$HOME/MCPE-Curseforges"
 git checkout -q -- Package changelog_views 2>/dev/null || true
 
+if [ "$DEST" != "." ]; then
+  ui_step "Optimizing sparse checkout for $DEST..."
+  git sparse-checkout set scripts "$DEST" 2>/dev/null || true
+  ui_ok "Targeted checkout active (fast sync enabled)"
+else
+  git sparse-checkout set /* !/builds/ !/reference/ !/MCPEDL/AI\ Review/ 2>/dev/null || true
+fi
+
 ui_step "Pulling latest upstream changes..."
 git pull --rebase --autostash
 ui_ok "Repository up to date"

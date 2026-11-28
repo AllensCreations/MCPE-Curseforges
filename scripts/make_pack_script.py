@@ -87,6 +87,7 @@ cd "$HOME"
 [ -d "$HOME/MCPE-Curseforges" ] || git clone "$REPO" "$HOME/MCPE-Curseforges"
 cd "$HOME/MCPE-Curseforges"
 git checkout -q -- Package changelog_views 2>/dev/null || true
+git sparse-checkout set scripts "MCPEDL/@@DESTDIR@@/$NAME" Mcpeworlds 2>/dev/null || true
 git pull --rebase --autostash
 
 for f in scripts/import_project_payload.py scripts/build_payload.py scripts/manifest_tools.py; do
