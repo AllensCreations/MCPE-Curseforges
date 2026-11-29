@@ -6,12 +6,14 @@
 - **Destination:** `MCPEDL/Addons/ALN-Wireless-Hopper`
 - **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 31
+- **Text files:** 38
 - **Skipped binary:** 21
 - **Paths not found:** 0
 
 ### Files in this export
 
+- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/barrel_ring.json`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/chest_ring.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/hopper_ring.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/items/wireless_remote.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/items/wireless_remote_linked.json`
@@ -21,6 +23,7 @@
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/distribute.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/feedback.ts`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/filters.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/hopper_state.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/lore.ts`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md`
@@ -33,8 +36,12 @@
 - `MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/project.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/README.md`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/barrel_ring.entity.json`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/chest_ring.entity.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/hopper_ring.entity.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/manifest.json`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/models/entity/barrel_ring.geo.json`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/models/entity/chest_ring.geo.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/models/entity/hopper_ring.geo.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/render_controllers/hopper_ring.rc.json`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/texts/en_US.lang`
@@ -256,7 +263,7 @@ Output ONLY these three sections in order:
 ## Policy Doc: INSTRUCTIONS.md
 
 ````markdown
-# Instructions: Core Repository Policy (v48)
+# Instructions: Core Repository Policy (v49)
 
 
 
@@ -554,6 +561,7 @@ Docs, API, vanilla data and repo files are read with the Context7 MCP tool `quer
 - [ ] Manifest versions use `[X, Y, Z]` / `"X.Y.Z"` format; per-pack titles/changelogs/packages use `vX` format (1.3).
 
 ## Version History
+- **v49:** All delivered update and new-pack scripts strictly deliver ONE single, self-contained .sh file. Each script includes automated self-healing dependency checks (git, python3, nodejs, typescript) with auto-installation via pkg/apt/npm, non-blocking subprocesses, and handles the full pipeline (dependency verification, git sync, edits, validation, TypeScript compilation, changelogs, commit, push, and self-cleanup).
 - **v48:** Automated handling of staged `.sh` pack scripts / base64: agents directly run `scripts/import_project_payload.py` on `main`, run alignment & kit tools, update `CHANGELOG.md`, delete the incoming script, and commit & push directly without requiring manual trigger of the GitHub workflow.
 - **v47:** Added support for Bedrock structure (.mcstructure) and plain NBT (.nbt) files under behavior_pack/structures/ with little-endian NBT validation.
 
@@ -811,6 +819,102 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/barrel_ring.json (44 lines, 912 bytes)
+
+```
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:barrel_ring",
+      "is_experimental": false,
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc",
+      "properties": {
+        "aln:color": {
+          "type": "int",
+          "range": [
+            0,
+            11
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.01,
+        "height": 0.01
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/chest_ring.json (44 lines, 911 bytes)
+
+```
+{
+  "format_version": "1.26.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:chest_ring",
+      "is_experimental": false,
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc",
+      "properties": {
+        "aln:color": {
+          "type": "int",
+          "range": [
+            0,
+            11
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.01,
+        "height": 0.01
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}
+```
+
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/entities/hopper_ring.json (41 lines, 876 bytes)
 
 ```
@@ -909,13 +1013,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN Wireless Hopper (v2.0.4)",
+    "name": "ALN Wireless Hopper (v2.0.5)",
     "description": "Link a Wireless Hopper to chests, barrels and hoppers with the Wireless Remote. by ALNStudios",
     "uuid": "3e825946-6f8f-4608-8499-8be44efb8375",
     "version": [
       2,
       0,
-      4
+      5
     ],
     "min_engine_version": [
       1,
@@ -931,7 +1035,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        4
+        5
       ],
       "entry": "scripts/main.js"
     }
@@ -942,7 +1046,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        4
+        5
       ]
     },
     {
@@ -955,7 +1059,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.4"
+    "version": "2.0.5"
   }
 }
 ```
@@ -1002,13 +1106,14 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/cleanup.ts (20 lines, 657 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/cleanup.ts (22 lines, 726 bytes)
 
 ```
 import { world } from "@minecraft/server";
 import { RECEIVER_TYPES } from "./constants.js";
 import { dropReceiverEverywhere, makeKey, removeHopper } from "./registry.js";
-import { removeRing } from "./ring_entity.js";
+import { clearFilter } from "./filters.js";
+import { refreshRings } from "./ring_entity.js";
 
 export function initCleanup(): void {
   world.afterEvents.playerBreakBlock.subscribe((event) => {
@@ -1018,7 +1123,8 @@ export function initCleanup(): void {
       const key = makeKey(event.dimension.id, location.x, location.y, location.z);
       removeHopper(key);
       dropReceiverEverywhere(key);
-      removeRing(key);
+      clearFilter(key);
+      refreshRings();
     } catch {
       return;
     }
@@ -1026,7 +1132,7 @@ export function initCleanup(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts (42 lines, 988 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/constants.ts (46 lines, 1174 bytes)
 
 ```
 export const HOPPER_TYPE = "minecraft:hopper";
@@ -1048,6 +1154,10 @@ export const HOPPER_COOLDOWN = 8;
 
 export const RING_ENTITY = "aln:hopper_ring";
 export const RING_SYNC_INTERVAL = 20;
+export const CHEST_RING_ENTITY = "aln:chest_ring";
+export const BARREL_RING_ENTITY = "aln:barrel_ring";
+export const PROP_FILTERS = "aln:wh_filters";
+export const MAX_FILTER_ITEMS = 16;
 export const COLOR_PROP = "aln:color";
 export const PROP_COLORS = "aln:wh_colors";
 export const RING_COLOR_NAMES: readonly string[] = [
@@ -1072,11 +1182,12 @@ export const DIM_CODES: Readonly<Record<string, string>> = {
 };
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/distribute.ts (97 lines, 2978 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/distribute.ts (100 lines, 3154 bytes)
 
 ```
 import { world, Container, ItemStack } from "@minecraft/server";
 import { RECEIVER_TYPES } from "./constants.js";
+import { accepts } from "./filters.js";
 import { dropReceiver, getReceivers, parseKey } from "./registry.js";
 
 export interface Target {
@@ -1123,9 +1234,11 @@ export function resolveTargets(senderKey: string): { targets: Target[]; offline:
 }
 
 export function distribute(senderKey: string, stack: ItemStack): DistributeResult {
-  const { targets, offline } = resolveTargets(senderKey);
+  const resolved = resolveTargets(senderKey);
+  const offline = resolved.offline;
+  const targets = resolved.targets.filter((target) => accepts(target.key, stack.typeId));
   const total = stack.amount;
-  if (targets.length === 0) return { accepted: 0, remaining: total, receivers: 0, offline };
+  if (targets.length === 0) return { accepted: 0, remaining: total, receivers: resolved.targets.length, offline };
 
   let remaining = total;
   let active = targets.slice();
@@ -1191,6 +1304,84 @@ export function notify(player: Player, text: string, kind: Kind): void {
 }
 ```
 
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/filters.ts (74 lines, 2067 bytes)
+
+```
+import { world } from "@minecraft/server";
+import { MAX_FILTER_ITEMS, PROP_FILTERS } from "./constants.js";
+
+type FilterMap = Record<string, string[]>;
+
+let cache: FilterMap | undefined;
+
+function load(): FilterMap {
+  if (cache) return cache;
+  let parsed: unknown = {};
+  try {
+    const raw = world.getDynamicProperty(PROP_FILTERS);
+    if (typeof raw === "string") parsed = JSON.parse(raw);
+  } catch {
+    parsed = {};
+  }
+  const filters: FilterMap = {};
+  if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+    for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+      if (!Array.isArray(value)) continue;
+      const list = value.filter((entry): entry is string => typeof entry === "string");
+      if (list.length > 0) filters[key] = list;
+    }
+  }
+  cache = filters;
+  return filters;
+}
+
+function save(): void {
+  try {
+    world.setDynamicProperty(PROP_FILTERS, JSON.stringify(load()));
+  } catch {
+    return;
+  }
+}
+
+export function prettyItem(typeId: string): string {
+  return typeId.replace(/^[a-z0-9_.]+:/, "").replace(/_/g, " ");
+}
+
+export function getFilter(receiverKey: string): string[] {
+  return (load()[receiverKey] ?? []).slice();
+}
+
+export function accepts(receiverKey: string, typeId: string): boolean {
+  const list = load()[receiverKey];
+  return !list || list.length === 0 || list.includes(typeId);
+}
+
+export function toggleFilter(receiverKey: string, typeId: string): "added" | "removed" | "full" {
+  const filters = load();
+  const list = filters[receiverKey] ?? [];
+  const index = list.indexOf(typeId);
+  if (index >= 0) {
+    list.splice(index, 1);
+    if (list.length === 0) delete filters[receiverKey];
+    else filters[receiverKey] = list;
+    save();
+    return "removed";
+  }
+  if (list.length >= MAX_FILTER_ITEMS) return "full";
+  list.push(typeId);
+  filters[receiverKey] = list;
+  save();
+  return "added";
+}
+
+export function clearFilter(receiverKey: string): void {
+  const filters = load();
+  if (!(receiverKey in filters)) return;
+  delete filters[receiverKey];
+  save();
+}
+```
+
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/hopper_state.ts (11 lines, 233 bytes)
 
 ```
@@ -1234,7 +1425,7 @@ export function decodeSender(lore: string[]): string | undefined {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md (36 lines, 4847 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/README.md (39 lines, 5777 bytes)
 
 ```
 # ALN Wireless Hopper: script notes
@@ -1244,22 +1435,23 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 ## Files
 
 - `main.ts`: starts the four modules below.
-- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`, `aln:hopper_ring`), receiver block types, the world dynamic property name, limits (24 receivers per hopper, 64 registered hoppers), the 1-tick check interval, the 8-tick hopper cooldown, the 20-tick ring check interval, the 12 band color names, dimension short codes. No dependencies.
-- `lib/registry.ts`: stores the registered hoppers and their receivers as one JSON string in a world dynamic property, and gives each new hopper the least-used band color in a second one with an in-memory cache. A hopper stays registered with an empty receiver list. Exports `makeKey`, `blockKey`, `parseKey`, `getReceivers`, `hasHoppers`, `registeredKeys`, `registerHopper`, `colorOf`, `colorName`, `isSender`, `isReceiver`, `toggleReceiver`, `dropReceiver`, `dropReceiverEverywhere`, `removeHopper`. Blocks chains: a sender cannot be a receiver and a receiver cannot send. Depends on `constants.ts`.
+- `lib/constants.ts`: ids (`minecraft:hopper`, `aln:wireless_remote`, `aln:wireless_remote_linked`, band entities `aln:hopper_ring`, `aln:chest_ring`, `aln:barrel_ring`), receiver block types, world dynamic property names, limits (24 receivers per hopper, 64 registered hoppers, 16 filter items per container), the 1-tick check interval, the 8-tick hopper cooldown, the 20-tick band check interval, the 12 band color names, dimension short codes. No dependencies.
+- `lib/registry.ts`: stores the registered hoppers and their receivers as one JSON string in a world dynamic property, and gives each new hopper the least-used band color in a second one. A hopper stays registered with an empty receiver list. Exports `makeKey`, `blockKey`, `parseKey`, `getReceivers`, `hasHoppers`, `registeredKeys`, `registerHopper`, `colorOf`, `colorName`, `isSender`, `isReceiver`, `toggleReceiver`, `dropReceiver`, `dropReceiverEverywhere`, `removeHopper`. Blocks chains: a sender cannot be a receiver and a receiver cannot send. Depends on `constants.ts`.
+- `lib/filters.ts`: per-container item filters stored in a world dynamic property. An empty filter accepts everything. Exports `getFilter`, `accepts`, `toggleFilter`, `clearFilter`, `prettyItem`. Depends on `constants.ts`.
 - `lib/lore.ts`: writes and reads the registered Hopper position and band color name in the Linked Wireless Remote's lore. Depends on `registry.ts`.
 - `lib/feedback.ts`: action bar messages (green success, yellow warning, red error). No dependencies.
-- `lib/distribute.ts`: resolves receiver containers and splits an item stack evenly in rotating order, redistributing what full receivers reject. Skips receivers in unloaded chunks and removes receivers whose block is no longer a Chest, Barrel or Hopper. Depends on `registry.ts`, `constants.ts`.
-- `lib/remote.ts`: right-click handling. Remote on a Hopper registers it, spawns its band and becomes the Linked Remote. Linked Remote on a Chest, Barrel or other Hopper links or unlinks it. Linked Remote on its own Hopper unregisters it, clears its links and its band, and returns a blank Remote. A Linked Remote whose Hopper is no longer registered is cleared. Depends on `registry.ts`, `ring_entity.ts`, `lore.ts`, `feedback.ts`, `constants.ts`.
+- `lib/distribute.ts`: resolves receiver containers, drops the ones whose filter refuses the item, and splits an item stack evenly in rotating order, redistributing what full receivers reject. Skips receivers in unloaded chunks and removes receivers whose block is no longer a Chest, Barrel or Hopper. Depends on `registry.ts`, `filters.ts`, `constants.ts`.
+- `lib/remote.ts`: right-click handling. Remote on a Hopper registers it, refreshes the bands and becomes the Linked Remote. Linked Remote on a Chest, Barrel or other Hopper links or unlinks it. Linked Remote on its own Hopper unregisters it, clears its links and returns a blank Remote. Sneaking with the Linked Remote on its own Hopper prints the link preview. Sneaking on a linked container toggles the item in the next hotbar slot in its filter; a blank Remote in that slot clears the filter. A Linked Remote whose Hopper is no longer registered is cleared. Depends on `registry.ts`, `filters.ts`, `ring_entity.ts`, `lore.ts`, `feedback.ts`, `constants.ts`.
 - `lib/hopper_state.ts`: reports whether a Hopper is locked by redstone. Depends on `@minecraft/server` only.
-- `lib/ring_entity.ts`: keeps one `aln:hopper_ring` entity (a colored band model) at every registered Hopper in a loaded chunk. Spawns a missing band, removes duplicates and removes bands whose Hopper is no longer registered. Sets the band's `aln:color` property to the Hopper's color. Checks all three dimensions every 20 ticks and a single Hopper on demand. Depends on `registry.ts`, `constants.ts`.
+- `lib/ring_entity.ts`: keeps one band entity at every registered Hopper and every linked Chest, Barrel or Hopper in a loaded chunk, in the color of the first Hopper that links it. Spawns missing bands, replaces wrong-type bands, removes duplicates and removes bands that are no longer wanted. Sets each band's `aln:color` property. Checks all three dimensions every 20 ticks and on demand through `refreshRings()`. Depends on `registry.ts`, `constants.ts`.
 - `lib/sender_loop.ts`: every tick, checks each registered Hopper in a loaded chunk and moves one item into its receivers through `distribute.ts` once every 8 ticks, like a normal Hopper, skipping Hoppers locked by redstone. Removes a registration when the block is no longer a Hopper. Does nothing when no Hopper is registered. Depends on `distribute.ts`, `hopper_state.ts`, `registry.ts`, `constants.ts`.
-- `lib/cleanup.ts`: breaking a Hopper, Chest or Barrel removes its links, and breaking a Hopper removes its band. Depends on `registry.ts`, `ring_entity.ts`, `constants.ts`.
+- `lib/cleanup.ts`: breaking a Hopper, Chest or Barrel removes its links and filter and refreshes the bands. Depends on `registry.ts`, `filters.ts`, `ring_entity.ts`, `constants.ts`.
 
 ## Ids and events
 
-- Items `aln:wireless_remote` and `aln:wireless_remote_linked`. Entity `aln:hopper_ring` (Behavior Pack `entities/hopper_ring.json`, Resource Pack `entity/hopper_ring.entity.json`, model `models/entity/hopper_ring.geo.json`).
+- Items `aln:wireless_remote` and `aln:wireless_remote_linked`. Entities `aln:hopper_ring`, `aln:chest_ring`, `aln:barrel_ring` (Behavior Pack `entities/`, Resource Pack `entity/`, models in `models/entity/`).
 - Events: `world.beforeEvents.playerInteractWithBlock`, `world.afterEvents.playerBreakBlock`, `system.runInterval`.
-- Dynamic properties: world `aln:wh_links` and `aln:wh_colors`. Entity property `aln:color` (0 to 11).
+- Dynamic properties: world `aln:wh_links`, `aln:wh_colors` and `aln:wh_filters`. Entity property `aln:color` (0 to 11).
 
 ## Known limits
 
@@ -1268,10 +1460,12 @@ Entry point: `scripts/main.ts` (compiled to `main.js`) calls `initRemote()`, `in
 - The redstone lock reads the Hopper's disabled block state, which is not confirmed in the documentation.
 - Reading the property in the Resource Pack render controller (`query.property`) and writing it with `setProperty` are not confirmed together in the documentation.
 - The band entity calls (`spawnEntity`, `remove`) and its physics fields are not confirmed in the documentation.
+- The Chest and Barrel band sizes follow the vanilla block sizes from memory and are not confirmed.
+- The filter item comes from the hotbar slot after the selected one, which assumes hotbar slots 0 to 8 are the first nine inventory slots.
 - A Hopper still pushes items into whatever it faces, which can race with the wireless delivery.
 - Receivers and bands in unloaded chunks are skipped.
-- Hoppers destroyed by explosions or commands lose their registration and band on the next check.
-- Both halves of a double chest are separate links.
+- Hoppers destroyed by explosions or commands lose their registration and band on the next check, and their receivers keep any filter until relinked.
+- Both halves of a double chest are separate links with separate bands.
 ```
 
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/registry.ts (213 lines, 5772 bytes)
@@ -1491,7 +1685,7 @@ export function removeHopper(senderKey: string): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/remote.ts (162 lines, 5428 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/remote.ts (226 lines, 8014 bytes)
 
 ```
 import { world, system, Block, Dimension, ItemStack, Player, Vector3 } from "@minecraft/server";
@@ -1501,6 +1695,7 @@ import { decodeSender, encodeSender } from "./lore.js";
 import {
   colorName,
   getReceivers,
+  isReceiver,
   isSender,
   makeKey,
   parseKey,
@@ -1508,7 +1703,8 @@ import {
   removeHopper,
   toggleReceiver,
 } from "./registry.js";
-import { placeRing, removeRing } from "./ring_entity.js";
+import { clearFilter, getFilter, prettyItem, toggleFilter } from "./filters.js";
+import { refreshRings } from "./ring_entity.js";
 
 interface Context {
   player: Player;
@@ -1550,7 +1746,7 @@ function register(ctx: Context): void {
     notify(ctx.player, "The world has the maximum number of registered Hoppers.", "error");
     return;
   }
-  placeRing(key);
+  refreshRings();
   const linked = new ItemStack(LINKED_ID, 1);
   linked.setLore(encodeSender(key));
   setHeld(ctx.player, linked);
@@ -1560,8 +1756,12 @@ function register(ctx: Context): void {
 
 function unregister(ctx: Context): void {
   const key = makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z);
+  const old = getReceivers(key);
   removeHopper(key);
-  removeRing(key);
+  for (const receiver of old) {
+    if (!isReceiver(receiver)) clearFilter(receiver);
+  }
+  refreshRings();
   setHeld(ctx.player, blankRemote());
   notify(ctx.player, "Hopper unregistered and its links cleared. Right-click a Hopper to register it.", "warn");
 }
@@ -1599,7 +1799,10 @@ function bind(ctx: Context, senderKey: string): void {
     notify(ctx.player, "That is not a Chest, Barrel or Hopper.", "error");
     return;
   }
-  const result = toggleReceiver(senderKey, makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z));
+  const targetKey = makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z);
+  const result = toggleReceiver(senderKey, targetKey);
+  if (result === "removed" && !isReceiver(targetKey)) clearFilter(targetKey);
+  refreshRings();
   const count = getReceivers(senderKey).length;
   switch (result) {
     case "added":
@@ -1621,6 +1824,59 @@ function bind(ctx: Context, senderKey: string): void {
       notify(ctx.player, "A sending Hopper cannot be a receiver, and a receiver cannot send.", "error");
       break;
   }
+}
+
+function receiverLine(key: string): string {
+  const info = parseKey(key);
+  if (!info) return key;
+  let type = "not loaded";
+  try {
+    const block = world.getDimension(info.dimensionId).getBlock({ x: info.x, y: info.y, z: info.z });
+    if (block) type = prettyItem(block.typeId);
+  } catch {
+    type = "not loaded";
+  }
+  const filter = getFilter(key);
+  const suffix = filter.length > 0 ? ` (only ${filter.map(prettyItem).join(", ")})` : "";
+  return `${type} at ${info.x} ${info.y} ${info.z}${suffix}`;
+}
+
+function preview(ctx: Context, senderKey: string): void {
+  const receivers = getReceivers(senderKey);
+  const title = `${colorName(senderKey)} Hopper: ${receivers.length} linked`;
+  const lines = [`§b${title}`];
+  receivers.slice(0, 12).forEach((key, index) => lines.push(`§7${index + 1}. ${receiverLine(key)}`));
+  if (receivers.length > 12) lines.push(`§7...and ${receivers.length - 12} more`);
+  try {
+    ctx.player.sendMessage(lines.join("\n"));
+  } catch {
+    return;
+  }
+  notify(ctx.player, title, "ok");
+}
+
+function setFilter(ctx: Context, receiverKey: string): void {
+  const container = ctx.player.getComponent("inventory")?.container;
+  if (!container) return;
+  const item = container.getItem((ctx.player.selectedSlotIndex + 1) % 9);
+  const current = getFilter(receiverKey);
+  if (item && item.typeId === REMOTE_ID) {
+    clearFilter(receiverKey);
+    notify(ctx.player, "Filter cleared. This container accepts everything.", "warn");
+    return;
+  }
+  if (!item || item.typeId === LINKED_ID) {
+    const text = current.length > 0 ? current.map(prettyItem).join(", ") : "everything";
+    notify(ctx.player, `Accepts ${text}. Put an item in the next hotbar slot to change it.`, "warn");
+    return;
+  }
+  const result = toggleFilter(receiverKey, item.typeId);
+  if (result === "full") {
+    notify(ctx.player, "This container already has the maximum number of filter items.", "error");
+    return;
+  }
+  const verb = result === "added" ? "now accepts" : "no longer filters";
+  notify(ctx.player, `This container ${verb} ${prettyItem(item.typeId)}.`, "ok");
 }
 
 export function initRemote(): void {
@@ -1651,42 +1907,88 @@ export function initRemote(): void {
     }
 
     const key = makeKey(dimension.id, loc.x, loc.y, loc.z);
-    if (isHopper && key === senderKey) system.run(() => unregister(ctx));
+    const sneaking = player.isSneaking;
+    if (isHopper && key === senderKey) system.run(() => (sneaking ? preview(ctx, senderKey) : unregister(ctx)));
+    else if (sneaking && isReceiver(key)) system.run(() => setFilter(ctx, key));
     else system.run(() => bind(ctx, senderKey));
   });
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring_entity.ts (125 lines, 3201 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/scripts/lib/ring_entity.ts (155 lines, 4159 bytes)
 
 ```
 import { world, system, Dimension, Entity, Vector3 } from "@minecraft/server";
-import { COLOR_PROP, HOPPER_TYPE, RING_ENTITY, RING_SYNC_INTERVAL } from "./constants.js";
-import { colorOf, isSender, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
+import {
+  BARREL_RING_ENTITY,
+  CHEST_RING_ENTITY,
+  COLOR_PROP,
+  RING_ENTITY,
+  RING_SYNC_INTERVAL,
+} from "./constants.js";
+import { colorOf, getReceivers, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
 
 const DIMENSION_IDS = ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"];
+const RING_TYPES = [RING_ENTITY, CHEST_RING_ENTITY, BARREL_RING_ENTITY];
+
+interface Wanted {
+  info: KeyInfo;
+  color: number;
+}
+
+interface Found {
+  ring: Entity;
+  type: string;
+}
+
+function entityFor(blockType: string): string | undefined {
+  if (blockType === "minecraft:hopper") return RING_ENTITY;
+  if (blockType === "minecraft:chest" || blockType === "minecraft:trapped_chest") return CHEST_RING_ENTITY;
+  if (blockType === "minecraft:barrel") return BARREL_RING_ENTITY;
+  return undefined;
+}
+
+function wantedBands(): Map<string, Wanted> {
+  const wanted = new Map<string, Wanted>();
+  const senders = registeredKeys();
+  for (const sender of senders) {
+    const info = parseKey(sender);
+    if (info) wanted.set(sender, { info, color: colorOf(sender) });
+  }
+  for (const sender of senders) {
+    const color = colorOf(sender);
+    for (const receiver of getReceivers(sender)) {
+      if (wanted.has(receiver)) continue;
+      const info = parseKey(receiver);
+      if (info) wanted.set(receiver, { info, color });
+    }
+  }
+  return wanted;
+}
 
 function ringKey(dimensionId: string, ring: Entity): string {
   const location = ring.location;
   return makeKey(dimensionId, Math.floor(location.x), Math.round(location.y), Math.floor(location.z));
 }
 
-function ringsByKey(dimension: Dimension): Map<string, Entity[]> {
-  const map = new Map<string, Entity[]>();
-  let rings: Entity[];
-  try {
-    rings = dimension.getEntities({ type: RING_ENTITY });
-  } catch {
-    return map;
-  }
-  for (const ring of rings) {
+function foundByKey(dimension: Dimension): Map<string, Found[]> {
+  const map = new Map<string, Found[]>();
+  for (const type of RING_TYPES) {
+    let rings: Entity[];
     try {
-      const key = ringKey(dimension.id, ring);
-      const list = map.get(key);
-      if (list) list.push(ring);
-      else map.set(key, [ring]);
+      rings = dimension.getEntities({ type });
     } catch {
       continue;
+    }
+    for (const ring of rings) {
+      try {
+        const key = ringKey(dimension.id, ring);
+        const list = map.get(key);
+        if (list) list.push({ ring, type });
+        else map.set(key, [{ ring, type }]);
+      } catch {
+        continue;
+      }
     }
   }
   return map;
@@ -1712,66 +2014,52 @@ function applyColor(ring: Entity, color: number): void {
   }
 }
 
-function spawn(dimension: Dimension, info: KeyInfo, color: number): void {
+function spawn(dimension: Dimension, info: KeyInfo, type: string, color: number): void {
   const at: Vector3 = { x: info.x + 0.5, y: info.y, z: info.z + 0.5 };
   try {
-    applyColor(dimension.spawnEntity(RING_ENTITY, at), color);
+    applyColor(dimension.spawnEntity(type, at), color);
   } catch {
     return;
   }
 }
 
-function isLoadedHopper(dimension: Dimension, info: KeyInfo): boolean {
+function blockTypeAt(dimension: Dimension, info: KeyInfo): string | undefined {
   try {
-    return dimension.getBlock({ x: info.x, y: info.y, z: info.z })?.typeId === HOPPER_TYPE;
+    return dimension.getBlock({ x: info.x, y: info.y, z: info.z })?.typeId;
   } catch {
-    return false;
+    return undefined;
   }
 }
 
-function reconcile(dimension: Dimension, onlyKey?: string): void {
-  const rings = ringsByKey(dimension);
-  for (const key of registeredKeys()) {
-    if (onlyKey && key !== onlyKey) continue;
-    const info = parseKey(key);
-    if (!info || info.dimensionId !== dimension.id) continue;
-    if (!isLoadedHopper(dimension, info)) continue;
-    const list = rings.get(key);
-    const color = colorOf(key);
-    if (!list || list.length === 0) {
-      spawn(dimension, info, color);
-    } else {
-      applyColor(list[0], color);
-      for (let i = 1; i < list.length; i += 1) discard(list[i]);
+function reconcile(dimension: Dimension): void {
+  const wanted = wantedBands();
+  const found = foundByKey(dimension);
+  for (const [key, want] of wanted) {
+    if (want.info.dimensionId !== dimension.id) continue;
+    const blockType = blockTypeAt(dimension, want.info);
+    if (blockType === undefined) continue;
+    const list = found.get(key) ?? [];
+    found.delete(key);
+    const type = entityFor(blockType);
+    if (!type) {
+      for (const entry of list) discard(entry.ring);
+      continue;
     }
-    rings.delete(key);
+    let keep: Found | undefined;
+    for (const entry of list) {
+      if (!keep && entry.type === type) keep = entry;
+      else discard(entry.ring);
+    }
+    if (keep) applyColor(keep.ring, want.color);
+    else spawn(dimension, want.info, type, want.color);
   }
-  for (const [key, list] of rings) {
-    if (onlyKey && key !== onlyKey) continue;
-    if (isSender(key)) continue;
-    for (const ring of list) discard(ring);
-  }
-}
-
-function reconcileKey(key: string): void {
-  const info = parseKey(key);
-  if (!info) return;
-  try {
-    reconcile(world.getDimension(info.dimensionId), key);
-  } catch {
-    return;
+  for (const [key, list] of found) {
+    if (wanted.has(key)) continue;
+    for (const entry of list) discard(entry.ring);
   }
 }
 
-export function placeRing(key: string): void {
-  reconcileKey(key);
-}
-
-export function removeRing(key: string): void {
-  reconcileKey(key);
-}
-
-export function syncRings(): void {
+export function refreshRings(): void {
   for (const id of DIMENSION_IDS) {
     try {
       reconcile(world.getDimension(id));
@@ -1782,7 +2070,7 @@ export function syncRings(): void {
 }
 
 export function initRingSync(): void {
-  system.runInterval(syncRings, RING_SYNC_INTERVAL);
+  system.runInterval(refreshRings, RING_SYNC_INTERVAL);
 }
 ```
 
@@ -1867,12 +2155,23 @@ initCleanup();
 initRingSync();
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md (62 lines, 3234 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md (62 lines, 3507 bytes)
 
 ```
 # Changelog — ALN Wireless Hopper
 
 ---
+
+## [2.0.5] - 2026-11-29 - Markers, Filters and Preview
+
+### Added
+- **Receiver Bands**: Every container linked to a registered Hopper now wears a band in that Hopper's color, so you can see which containers belong to which Hopper.
+- **Link Preview**: Sneak and right-click a registered Hopper with its Linked Wireless Remote to list its linked containers, their coordinates and their filters.
+- **Receiver Filters**: Limit a linked container to chosen items. Put the item in the hotbar slot to the right of the Linked Remote, then sneak and right-click the container. A blank Wireless Remote in that slot clears the filter.
+
+### Improved & Balanced
+- **Filters Skip Ahead**: An item that no container accepts stays in the Hopper while the other items keep moving.
+- **Clean Unlinking**: Unlinking or breaking a container, or unregistering its Hopper, clears its filter and band.
 
 ## [2.0.4] - 2026-11-28 - Band Colors
 
@@ -1920,21 +2219,10 @@ initRingSync();
 - **Linked Wireless Remote**: Right-click any Hopper with the Wireless Remote to register it. The Remote gets a new texture and shows which Hopper it controls.
 - **Hopper Registration**: Right-click the registered Hopper again with its Linked Remote to turn it back into a blank Remote.
 
-### Improved & Balanced
-- **Any Hopper Sends**: A normal Hopper is now the sender. Items it takes in are delivered to every linked Chest, Barrel or Hopper about four times per second.
-- **Wireless Hopper Block Removed**: The custom block and its recipe are gone. Wireless Hopper blocks already placed in a world disappear.
-- **Link Rules**: A sending Hopper cannot be a receiver, and a Hopper cannot be its own receiver.
-
-## [1.0.1] - 2026-11-28 - Block Loading Fix
-
-### Fixed
-- **Wireless Hopper Not Appearing**: The Wireless Hopper now loads correctly in the world, and its crafting recipe works again.
-
-
 (older entries omitted; ask for the full file if needed)
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md (92 lines, 6243 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md (109 lines, 7838 bytes)
 
 ```
 # ALN Wireless Hopper — Remote-Linked Item Delivery
@@ -1964,6 +2252,21 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **How It Works**: The Linked Wireless Remote's tooltip names the band color of its Hopper. The band is a small marker that stays on the Hopper. It is removed when you unregister the Hopper or break it.
 - **Good To Know**: Bands are checked once per second, so a Hopper removed by an explosion or a command loses its band shortly after.
 
+### Receiver Bands
+- **What Happens**: Every Chest, Barrel or Hopper linked to a registered Hopper gets a band in the same color as that Hopper's band.
+- **How It Works**: The band appears when you link the container and disappears when you unlink it, unregister the Hopper or break the container.
+- **Good To Know**: If a container is linked to more than one Hopper, it shows the color of the first one. Each half of a double chest has its own band.
+
+### Link Preview
+- **What Happens**: Sneak and right-click a registered Hopper with its Linked Wireless Remote to list every container linked to it.
+- **How It Works**: Chat shows each container's type, coordinates and filter, and the action bar shows the Hopper's color and link count.
+- **Good To Know**: Without sneaking, the same click unregisters the Hopper.
+
+### Receiver Filters
+- **What Happens**: A linked container can be limited to chosen items, such as only Iron Ingots.
+- **How It Works**: Put the item in the hotbar slot to the right of the Linked Remote, then sneak and right-click the linked container. Repeat to add more items or remove one. A blank Wireless Remote in that slot clears the filter, and an empty slot shows the current filter.
+- **Good To Know**: A container with no filter accepts everything, and a filter holds up to 16 items. Items that no container accepts stay in the Hopper.
+
 ### Linked Wireless Remote
 - **What Happens**: Links containers to the registered Hopper with a right-click and no menu.
 - **How It Works**: Right-click a Chest, Barrel or Hopper to link it. Right-click a linked one again to unlink it.
@@ -1990,6 +2293,8 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 2. Right-click the Hopper with the Remote. The Remote changes texture, a colored band appears around the Hopper and the action bar names its color.
 3. Right-click each Chest, Barrel or Hopper you want to link with the Linked Remote.
 4. Put items into the registered Hopper. They are delivered to every linked container.
+5. Sneak and right-click the registered Hopper with the Linked Remote to list its containers.
+6. To filter a container, put the item in the hotbar slot to the right of the Linked Remote, then sneak and right-click the container.
 
 ## Common Questions
 
@@ -2052,7 +2357,7 @@ Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Ed
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALN Wireless Hopper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.4.mcaddon)
+- **Direct download:** [Download ALN Wireless Hopper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.5.mcaddon)
 
 ## Installation
 
@@ -2063,6 +2368,78 @@ Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Ed
 ## Pack Information
 
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALN-Wireless-Hopper/DESCRIPTION.md).
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/barrel_ring.entity.json (32 lines, 1104 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:barrel_ring",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/entity/hopper_ring",
+        "red": "textures/items/entity/hopper_ring_red",
+        "green": "textures/items/entity/hopper_ring_green",
+        "yellow": "textures/items/entity/hopper_ring_yellow",
+        "orange": "textures/items/entity/hopper_ring_orange",
+        "purple": "textures/items/entity/hopper_ring_purple",
+        "cyan": "textures/items/entity/hopper_ring_cyan",
+        "pink": "textures/items/entity/hopper_ring_pink",
+        "white": "textures/items/entity/hopper_ring_white",
+        "lime": "textures/items/entity/hopper_ring_lime",
+        "magenta": "textures/items/entity/hopper_ring_magenta",
+        "brown": "textures/items/entity/hopper_ring_brown"
+      },
+      "geometry": {
+        "default": "geometry.aln_barrel_ring"
+      },
+      "render_controllers": [
+        "controller.render.aln_hopper_ring"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/chest_ring.entity.json (32 lines, 1102 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:chest_ring",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/entity/hopper_ring",
+        "red": "textures/items/entity/hopper_ring_red",
+        "green": "textures/items/entity/hopper_ring_green",
+        "yellow": "textures/items/entity/hopper_ring_yellow",
+        "orange": "textures/items/entity/hopper_ring_orange",
+        "purple": "textures/items/entity/hopper_ring_purple",
+        "cyan": "textures/items/entity/hopper_ring_cyan",
+        "pink": "textures/items/entity/hopper_ring_pink",
+        "white": "textures/items/entity/hopper_ring_white",
+        "lime": "textures/items/entity/hopper_ring_lime",
+        "magenta": "textures/items/entity/hopper_ring_magenta",
+        "brown": "textures/items/entity/hopper_ring_brown"
+      },
+      "geometry": {
+        "default": "geometry.aln_chest_ring"
+      },
+      "render_controllers": [
+        "controller.render.aln_hopper_ring"
+      ]
+    }
+  }
+}
 ```
 
 ## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/entity/hopper_ring.entity.json (32 lines, 1104 bytes)
@@ -2107,13 +2484,13 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN Wireless Hopper (v2.0.4)",
+    "name": "ALN Wireless Hopper (v2.0.5)",
     "description": "Antenna hopper model and 32x32 textures. by ALNStudios",
     "uuid": "efd2b549-540a-4d94-8162-9d92e74c0edb",
     "version": [
       2,
       0,
-      4
+      5
     ],
     "min_engine_version": [
       1,
@@ -2128,7 +2505,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "version": [
         2,
         0,
-        4
+        5
       ]
     }
   ],
@@ -2137,8 +2514,226 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.4"
+    "version": "2.0.5"
   }
+}
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/models/entity/barrel_ring.geo.json (105 lines, 1957 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.aln_barrel_ring",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "band",
+          "parent": "root",
+          "pivot": [
+            0,
+            8,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.25,
+                7,
+                -8.25
+              ],
+              "size": [
+                16.5,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -8.25,
+                7,
+                7.75
+              ],
+              "size": [
+                16.5,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -8.25,
+                7,
+                -7.75
+              ],
+              "size": [
+                0.5,
+                2,
+                15.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                7.75,
+                7,
+                -7.75
+              ],
+              "size": [
+                0.5,
+                2,
+                15.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/models/entity/chest_ring.geo.json (105 lines, 1956 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.aln_chest_ring",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 3,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "band",
+          "parent": "root",
+          "pivot": [
+            0,
+            9,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.25,
+                8,
+                -7.25
+              ],
+              "size": [
+                14.5,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -7.25,
+                8,
+                6.75
+              ],
+              "size": [
+                14.5,
+                2,
+                0.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -7.25,
+                8,
+                -6.75
+              ],
+              "size": [
+                0.5,
+                2,
+                13.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                6.75,
+                8,
+                -6.75
+              ],
+              "size": [
+                0.5,
+                2,
+                13.5
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
 ```
 

@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALN Wireless Hopper** by AL
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNWirelessHopper V2.0.4.mcaddon`** | `.mcaddon` | ~30 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.4.mcaddon) |
+| **`ALNWirelessHopper V2.0.5.mcaddon`** | `.mcaddon` | ~37 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.5.mcaddon) |
 
 ---
 

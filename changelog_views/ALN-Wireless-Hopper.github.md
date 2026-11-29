@@ -1,16 +1,27 @@
 # Changelog — ALN Wireless Hopper
 
-## [2.0.4] - 2026-11-28 - Band Colors
+## [2.0.5] - 2026-11-29 - Markers, Filters and Preview
 
 ### Added
+- **Receiver Bands**: Every container linked to a registered Hopper now wears a band in that Hopper's color, so you can see which containers belong to which Hopper.
+- **Link Preview**: Sneak and right-click a registered Hopper with its Linked Wireless Remote to list its linked containers, their coordinates and their filters.
+- **Receiver Filters**: Limit a linked container to chosen items. Put the item in the hotbar slot to the right of the Linked Remote, then sneak and right-click the container. A blank Wireless Remote in that slot clears the filter.
+
+### Improved & Balanced
+- **Filters Skip Ahead**: An item that no container accepts stays in the Hopper while the other items keep moving.
+- **Clean Unlinking**: Unlinking or breaking a container, or unregistering its Hopper, clears its filter and band.
+
+<details>
+<summary><b>2.0.x</b> (5 releases)</summary>
+
+### [2.0.4] - 2026-11-28 - Band Colors
+
+#### Added
 - **Band Colors**: Each newly registered Hopper gets a different band color from a set of 12, so you can tell your Hoppers apart at a glance.
 - **Color on the Remote**: The Linked Wireless Remote's tooltip and the registration message name the band color of its Hopper.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Older Bands**: Hoppers registered before this update get a color automatically the next time they are checked.
-
-<details>
-<summary><b>2.0.x</b> (4 releases)</summary>
 
 ### [2.0.3] - 2026-11-28 - Normal Hopper Speed
 
