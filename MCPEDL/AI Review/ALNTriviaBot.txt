@@ -857,7 +857,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/manifest.json (66 lines, 1168 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/manifest.json (66 lines, 1163 bytes)
 
 ```
 {
@@ -910,11 +910,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     },
     {
       "module_name": "@minecraft/server",
-      "version": "SERVER_VER"
+      "version": "2.11.0"
     },
     {
       "module_name": "@minecraft/server-ui",
-      "version": "UI_VER"
+      "version": "2.3.0"
     }
   ],
   "metadata": {
@@ -1438,10 +1438,14 @@ Minecraft Bedrock add-on, ALN:TriviaBot Bedrock mod, Minecraft trivia, quiz robo
 {"type": "addon", "name": "ALN:TriviaBot"}
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/README.md (19 lines, 781 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/README.md (23 lines, 1022 bytes)
 
 ```
 # ALNTriviaBot
+
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALNTriviaBot** for Minecraft Bedrock Edition.
 
