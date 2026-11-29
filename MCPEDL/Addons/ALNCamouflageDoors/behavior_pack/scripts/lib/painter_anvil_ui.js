@@ -1,15 +1,19 @@
 import { ActionFormData } from "@minecraft/server-ui";
-import { PAINTABLE, DOOR_NAMES, TRAPDOOR_NAMES, isDoorItem, isTrapdoorItem, metalKind, vanillaDoorIndex, vanillaTrapdoorIndex, itemLabel, iconFor, } from "./palette.js";
+import { PAINTABLE, isDoorItem, isTrapdoorItem, metalKind, vanillaDoorIndex, vanillaTrapdoorIndex, itemLabel, iconFor, } from "./itemCatalog.js";
 import { snapshot, consume, giveOrDrop } from "./inventory_utils.js";
 import { createPaintedDoorItem, createPaintedTrapdoorItem } from "./painted_block_handler.js";
-const SCREEN_KEY = "ALNPAINTER";
-const SLOT_KEY = "ALNSLOT";
+const SCREEN_ID = "ALNPAINTER";
+const FLAG_SLOT = "|SLOT";
+const FLAG_SEL = "|SEL";
+const FLAG_UNUSED = "|UNUSED";
+const SLOT_COUNT = 4;
 const ROWS = [
     [9, 10, 11, 12, 13, 14, 15, 16, 17],
     [18, 19, 20, 21, 22, 23, 24, 25, 26],
     [27, 28, 29, 30, 31, 32, 33, 34, 35],
     [0, 1, 2, 3, 4, 5, 6, 7, 8],
 ];
+const FLAT_ORDER = ROWS.reduce((all, row) => all.concat(row), []);
 const sessions = new Map();
 function getSession(player) {
     let session = sessions.get(player.id);
@@ -43,25 +47,25 @@ function refresh(session, slots) {
 function labelOf(selection, fallback) {
     return selection ? itemLabel(selection.typeId) : fallback;
 }
-function mark(session, name) {
-    return session.selected === name ? "§l§a> " : "§l";
-}
-function resultLine(session) {
+function summary(session) {
     if (!session.door) {
-        return "§cAdd a door or trapdoor first";
+        return "Tap a slot, then tap an item below";
     }
     if (isTrapMode(session)) {
-        return "§bPainted trapdoor §f(" + labelOf(session.bottom, "Vanilla") + ")";
+        return labelOf(session.door, "") + " + " + labelOf(session.bottom, "Vanilla");
     }
-    return "§bPainted door §f(" + labelOf(session.bottom, "Vanilla") + " / " + labelOf(session.top, "Vanilla") + ")";
+    return labelOf(session.door, "") + " + " + labelOf(session.bottom, "Vanilla") + " / " + labelOf(session.top, "Vanilla");
 }
-function buildBody(session) {
-    const target = session.selected === "door" ? "a door or trapdoor" : "a block";
-    return [
-        "§fSelected slot is marked >. Tap an item below to put " + target + " in it.",
-        "§bResult: §f" + resultLine(session),
-        "§fPainting uses 1 door or trapdoor and 1 of each chosen block.",
-    ].join("\n");
+function pad(text, width) {
+    let padded = text;
+    while (padded.length < width) {
+        padded += " ";
+    }
+    return padded.slice(0, width);
+}
+function slotText(session, name, caption, unused) {
+    const selected = name !== "result" && session.selected === name;
+    return pad(caption, 8) + FLAG_SLOT + (selected ? FLAG_SEL : "") + (unused ? FLAG_UNUSED : "");
 }
 function iconOf(selection) {
     return selection ? iconFor(selection.typeId) : undefined;
@@ -120,7 +124,6 @@ function addNeed(needs, selection) {
 function paint(player, session) {
     const door = session.door;
     if (!door) {
-        player.sendMessage("§cPut a door or trapdoor in the first slot.");
         return;
     }
     const needs = new Map();
@@ -130,7 +133,6 @@ function paint(player, session) {
         addNeed(needs, session.top);
     }
     if (!consume(player, needs)) {
-        player.sendMessage("§cYour inventory changed. Pick the items again.");
         return;
     }
     const kind = metalKind(door.typeId);
@@ -145,67 +147,69 @@ function paint(player, session) {
         result = createPaintedDoorItem(kind, bottom ? bottom.door : vanillaDoorIndex(kind, "lower"), top ? top.door : vanillaDoorIndex(kind, "upper"));
     }
     giveOrDrop(player, result);
-    player.sendMessage("§aPainted item ready.");
+    player.playSound("random.anvil_use");
     session.door = undefined;
     session.bottom = undefined;
     session.top = undefined;
     session.selected = "door";
 }
-async function showMain(player) {
-    const session = getSession(player);
-    const slots = snapshot(player);
-    refresh(session, slots);
+function buildForm(session, slots) {
     const trap = isTrapMode(session);
     const form = new ActionFormData();
-    form.title("§l§bDoor Painter§r " + SCREEN_KEY);
-    form.body(buildBody(session));
-    form.button(SLOT_KEY + mark(session, "door") + "§eDoor\n§f" + labelOf(session.door, "Empty"), iconOf(session.door));
-    form.button(SLOT_KEY + mark(session, "bottom") + "§a" + (trap ? "Block\n§fTop view: " : "Bottom\n§f") + labelOf(session.bottom, "Vanilla"), iconOf(session.bottom));
-    form.button(SLOT_KEY + mark(session, "top") + (trap ? "§cUnused\n§fTrapdoor" : "§dTop\n§f" + labelOf(session.top, "Vanilla")), trap ? undefined : iconOf(session.top));
-    form.button(SLOT_KEY + "§l" + (session.door ? "§bResult\n§fTake it" : "§cResult\n§fNeeds a door"), iconOf(session.door));
+    form.title(SCREEN_ID);
+    form.body(summary(session));
+    form.button(slotText(session, "door", "Door", false), iconOf(session.door));
+    form.button(slotText(session, "bottom", trap ? "Block" : "Bottom", false), iconOf(session.bottom));
+    form.button(slotText(session, "top", trap ? "Unused" : "Top", trap), trap ? undefined : iconOf(session.top));
+    form.button(slotText(session, "result", "Result", false), session.door ? iconOf(session.door) : undefined);
     for (let row = 0; row < ROWS.length; row++) {
         for (const slot of ROWS[row]) {
             const info = slots[slot];
             const icon = info ? iconFor(info.typeId) : undefined;
-            const count = info && icon !== undefined && info.amount > 1 ? "§f" + info.amount : "";
-            form.button("ALNR" + row + count, icon);
+            const count = info && icon !== undefined && info.amount > 1 ? String(info.amount) : "";
+            form.button(count + "|R" + row, icon);
         }
     }
-    const response = await form.show(player);
-    if (response.canceled || response.selection === undefined) {
-        return;
-    }
-    const choice = response.selection;
-    if (choice === 0) {
-        pressSlot(session, "door");
-    }
-    else if (choice === 1) {
-        pressSlot(session, "bottom");
-    }
-    else if (choice === 2) {
-        pressSlot(session, "top");
-    }
-    else if (choice === 3) {
-        paint(player, session);
-    }
-    else {
-        const flat = ROWS.reduce((all, row) => all.concat(row), []);
-        const slot = flat[choice - 4];
-        const info = slot === undefined ? undefined : snapshot(player)[slot];
-        if (info) {
-            assign(session, info);
+    return form;
+}
+async function runScreen(player) {
+    const session = getSession(player);
+    while (true) {
+        const slots = snapshot(player);
+        refresh(session, slots);
+        const response = await buildForm(session, slots).show(player);
+        if (response.canceled || response.selection === undefined) {
+            return;
+        }
+        const choice = response.selection;
+        if (choice === 0) {
+            pressSlot(session, "door");
+        }
+        else if (choice === 1) {
+            pressSlot(session, "bottom");
+        }
+        else if (choice === 2) {
+            pressSlot(session, "top");
+        }
+        else if (choice === 3) {
+            paint(player, session);
+        }
+        else {
+            const slot = FLAT_ORDER[choice - SLOT_COUNT];
+            const info = slot === undefined ? undefined : snapshot(player)[slot];
+            if (info) {
+                assign(session, info);
+            }
         }
     }
-    await showMain(player);
 }
 export function registerPainterBlock(registry) {
     registry.registerCustomComponent("aln:door_painter_use", {
         onPlayerInteract(event) {
             const player = event.player;
             if (player) {
-                showMain(player).catch(() => undefined);
+                runScreen(player).catch(() => undefined);
             }
         },
     });
 }
-export const PAINTER_NAME_COUNT = DOOR_NAMES.length + TRAPDOOR_NAMES.length;

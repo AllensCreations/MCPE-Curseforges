@@ -20,7 +20,7 @@ Craft a Door Painter and place it. Right-click it, choose a door or trapdoor fro
 - **How It Works**: Craft it from 5 Iron Ingots and 1 Crafting Table.
 
 ### Anvil-Style Paint Menu
-- **What Happens**: A custom Anvil-style screen shows Door + Bottom Block + Top Block = Result in a row, with your own inventory under it. Tap a slot to select it, tap an item in your inventory to fill it, then tap Result to take the painted item.
+- **What Happens**: A custom screen styled like the vanilla Anvil shows Door + Bottom Block + Top Block = Result in a row, with your own inventory under it. Tap a slot to select it, tap an item in your inventory to fill it, then tap Result to take the painted item.
 - **Good To Know**: Painting uses 1 door or trapdoor and 1 of each chosen block. Empty block slots cost nothing. A trapdoor uses one block slot.
 
 ### Painted Door

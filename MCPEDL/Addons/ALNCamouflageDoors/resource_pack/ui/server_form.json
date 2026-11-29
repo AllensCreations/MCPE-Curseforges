@@ -11,7 +11,7 @@
           },
           {
             "binding_type": "view",
-            "source_property_name": "((#title_text - 'ALNPAINTER') = #title_text)",
+            "source_property_name": "(not (#title_text = 'ALNPAINTER'))",
             "target_property_name": "#visible"
           }
         ]
@@ -31,36 +31,26 @@
       }
     ]
   },
-  "aln_title_label": {
-    "type": "label",
-    "text": "#text",
-    "layer": 3,
-    "anchor_from": "top_left",
-    "anchor_to": "top_left",
-    "bindings": [
-      {
-        "binding_name": "#title_text"
-      },
-      {
-        "binding_type": "view",
-        "source_property_name": "(#title_text - 'ALNPAINTER')",
-        "target_property_name": "#text"
-      }
+  "aln_blank": {
+    "type": "panel",
+    "size": [
+      0,
+      0
     ]
   },
   "aln_painter_form@common_dialogs.main_panel_no_buttons": {
-    "$title_panel": "server_form.aln_title_label",
+    "$title_panel": "server_form.aln_blank",
     "$title_size": [
-      "100% - 15px",
-      10
+      0,
+      0
     ],
     "$title_max_size": [
-      "100% - 15px",
-      10
+      0,
+      0
     ],
     "size": [
-      300,
-      250
+      272,
+      226
     ],
     "$text_name": "#title_text",
     "$title_text_binding_type": "none",
@@ -72,7 +62,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(not ((#title_text - 'ALNPAINTER') = #title_text))",
+        "source_property_name": "(#title_text = 'ALNPAINTER')",
         "target_property_name": "#visible"
       }
     ]
@@ -86,82 +76,188 @@
     "layer": 1,
     "controls": [
       {
+        "aln_icon_frame": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_slot",
+          "size": [
+            24,
+            24
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            6
+          ]
+        }
+      },
+      {
+        "aln_icon_door": {
+          "type": "image",
+          "texture": "textures/items/door_wood",
+          "size": [
+            18,
+            18
+          ],
+          "layer": 4,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            11,
+            9
+          ]
+        }
+      },
+      {
+        "aln_title_plate": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_field",
+          "size": [
+            226,
+            14
+          ],
+          "layer": 2,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            38,
+            6
+          ],
+          "nineslice_size": 2
+        }
+      },
+      {
+        "aln_title_text": {
+          "type": "label",
+          "text": "\u00a7lDoor Painter",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 4,
+          "size": [
+            220,
+            10
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            41,
+            8
+          ],
+          "text_alignment": "center"
+        }
+      },
+      {
+        "aln_field_plate": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_field",
+          "size": [
+            226,
+            14
+          ],
+          "layer": 2,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            38,
+            23
+          ],
+          "nineslice_size": 2
+        }
+      },
+      {
+        "aln_field_text": {
+          "type": "label",
+          "text": "#form_text",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 4,
+          "size": [
+            220,
+            10
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            41,
+            25
+          ],
+          "text_alignment": "center",
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            }
+          ]
+        }
+      },
+      {
         "aln_row": {
           "type": "panel",
           "size": [
-            280,
-            70
+            272,
+            56
           ],
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
           "offset": [
             0,
-            2
+            44
           ],
           "controls": [
             {
-              "aln_ops": {
-                "type": "panel",
+              "aln_plus_a": {
+                "type": "image",
+                "texture": "textures/items/ui/aln_ui_plus",
                 "size": [
-                  "100%",
-                  "100%"
+                  16,
+                  16
                 ],
                 "layer": 3,
-                "controls": [
-                  {
-                    "aln_op_0": {
-                      "type": "label",
-                      "text": "+",
-                      "layer": 3,
-                      "color": [
-                        1,
-                        0.85,
-                        0.25
-                      ],
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        60,
-                        14
-                      ]
-                    }
-                  },
-                  {
-                    "aln_op_1": {
-                      "type": "label",
-                      "text": "+",
-                      "layer": 3,
-                      "color": [
-                        1,
-                        0.85,
-                        0.25
-                      ],
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        130,
-                        14
-                      ]
-                    }
-                  },
-                  {
-                    "aln_op_2": {
-                      "type": "label",
-                      "text": "=",
-                      "layer": 3,
-                      "color": [
-                        1,
-                        0.85,
-                        0.25
-                      ],
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        200,
-                        14
-                      ]
-                    }
-                  }
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  54,
+                  4
+                ]
+              }
+            },
+            {
+              "aln_plus_b": {
+                "type": "image",
+                "texture": "textures/items/ui/aln_ui_plus",
+                "size": [
+                  16,
+                  16
+                ],
+                "layer": 3,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  127,
+                  4
+                ]
+              }
+            },
+            {
+              "aln_arrow": {
+                "type": "image",
+                "texture": "textures/items/ui/aln_ui_arrow",
+                "size": [
+                  16,
+                  16
+                ],
+                "layer": 3,
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  200,
+                  4
                 ]
               }
             },
@@ -171,10 +267,14 @@
                 "orientation": "horizontal",
                 "size": [
                   "100%c",
-                  70
+                  56
                 ],
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "offset": [
+                  14,
+                  0
+                ],
                 "factory": {
                   "name": "buttons",
                   "control_ids": {
@@ -197,21 +297,44 @@
         }
       },
       {
-        "aln_body": {
-          "type": "label",
-          "text": "#form_text",
-          "layer": 2,
-          "color": "$main_header_text_color",
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
-          "offset": [
-            0,
-            76
-          ],
+        "aln_inv_plate": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_field",
           "size": [
-            "100% - 16px",
-            "default"
-          ]
+            62,
+            12
+          ],
+          "layer": 2,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            8,
+            98
+          ],
+          "nineslice_size": 2
+        }
+      },
+      {
+        "aln_inv_text": {
+          "type": "label",
+          "text": "Inventory",
+          "color": [
+            1,
+            0.88,
+            0.25
+          ],
+          "layer": 4,
+          "size": [
+            58,
+            9
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            10,
+            100
+          ],
+          "text_alignment": "center"
         }
       },
       {
@@ -220,13 +343,13 @@
           "orientation": "horizontal",
           "size": [
             "100%c",
-            30
+            25
           ],
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
           "offset": [
-            0,
-            118
+            23,
+            112
           ],
           "factory": {
             "name": "buttons",
@@ -252,13 +375,13 @@
           "orientation": "horizontal",
           "size": [
             "100%c",
-            30
+            25
           ],
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
           "offset": [
-            0,
-            148
+            23,
+            137
           ],
           "factory": {
             "name": "buttons",
@@ -284,13 +407,13 @@
           "orientation": "horizontal",
           "size": [
             "100%c",
-            30
+            25
           ],
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
           "offset": [
-            0,
-            178
+            23,
+            162
           ],
           "factory": {
             "name": "buttons",
@@ -316,13 +439,13 @@
           "orientation": "horizontal",
           "size": [
             "100%c",
-            30
+            25
           ],
-          "anchor_from": "top_middle",
-          "anchor_to": "top_middle",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
           "offset": [
-            0,
-            214
+            23,
+            190
           ],
           "factory": {
             "name": "buttons",
@@ -347,8 +470,8 @@
   "aln_slot": {
     "type": "panel",
     "size": [
-      70,
-      70
+      73,
+      56
     ],
     "bindings": [
       {
@@ -358,7 +481,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(not ((#form_button_text - 'ALNSLOT') = #form_button_text))",
+        "source_property_name": "(not ((#form_button_text - '|SLOT') = #form_button_text))",
         "target_property_name": "#visible"
       }
     ],
@@ -367,8 +490,8 @@
         "form_button@common_buttons.light_text_button": {
           "$pressed_button_name": "button.form_button_click",
           "size": [
-            56,
-            70
+            24,
+            24
           ],
           "$button_text": "",
           "$button_text_binding_type": "none",
@@ -383,134 +506,29 @@
         }
       },
       {
-        "aln_frame": {
+        "frame": {
           "type": "image",
-          "texture": "textures/ui/item_cell",
+          "texture": "textures/items/ui/aln_ui_slot",
           "size": [
-            36,
-            36
+            24,
+            24
           ],
           "layer": 3,
           "anchor_from": "top_left",
           "anchor_to": "top_left",
-          "offset": [
-            10,
-            3
-          ]
-        }
-      },
-      {
-        "icon": {
-          "type": "image",
-          "layer": 4,
-          "size": [
-            28,
-            28
-          ],
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "offset": [
-            14,
-            7
-          ],
-          "bindings": [
-            {
-              "binding_name": "#form_button_texture",
-              "binding_name_override": "#texture",
-              "binding_type": "collection",
-              "binding_collection_name": "form_buttons"
-            },
-            {
-              "binding_name": "#form_button_texture_file_system",
-              "binding_name_override": "#texture_file_system",
-              "binding_type": "collection",
-              "binding_collection_name": "form_buttons"
-            },
-            {
-              "binding_type": "view",
-              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
-              "target_property_name": "#visible"
-            }
-          ]
-        }
-      },
-      {
-        "aln_slot_label": {
-          "type": "label",
-          "text": "#text",
-          "layer": 4,
-          "anchor_from": "bottom_left",
-          "anchor_to": "bottom_left",
-          "size": [
-            56,
-            28
-          ],
-          "text_alignment": "center",
-          "bindings": [
-            {
-              "binding_name": "#form_button_text",
-              "binding_type": "collection",
-              "binding_collection_name": "form_buttons"
-            },
-            {
-              "binding_type": "view",
-              "source_property_name": "(#form_button_text - 'ALNSLOT' - 'ALNR0' - 'ALNR1' - 'ALNR2' - 'ALNR3')",
-              "target_property_name": "#text"
-            }
-          ],
           "offset": [
             0,
-            -1
-          ]
-        }
-      }
-    ]
-  },
-  "aln_inv_cell_0": {
-    "type": "panel",
-    "size": [
-      30,
-      30
-    ],
-    "bindings": [
-      {
-        "binding_name": "#form_button_text",
-        "binding_type": "collection",
-        "binding_collection_name": "form_buttons"
-      },
-      {
-        "binding_type": "view",
-        "source_property_name": "(not ((#form_button_text - 'ALNR0') = #form_button_text))",
-        "target_property_name": "#visible"
-      }
-    ],
-    "controls": [
-      {
-        "form_button@common_buttons.light_text_button": {
-          "$pressed_button_name": "button.form_button_click",
-          "size": [
-            28,
-            28
-          ],
-          "$button_text": "",
-          "$button_text_binding_type": "none",
-          "anchor_from": "top_left",
-          "anchor_to": "top_left",
-          "bindings": [
-            {
-              "binding_type": "collection_details",
-              "binding_collection_name": "form_buttons"
-            }
+            0
           ]
         }
       },
       {
         "icon": {
           "type": "image",
-          "layer": 3,
+          "layer": 4,
           "size": [
-            22,
-            22
+            18,
+            18
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -540,15 +558,100 @@
         }
       },
       {
-        "aln_count": {
+        "sel": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_slot_sel",
+          "size": [
+            24,
+            24
+          ],
+          "layer": 6,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#form_button_text - '|SEL') = #form_button_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "off": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_slot_off",
+          "size": [
+            24,
+            24
+          ],
+          "layer": 7,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#form_button_text - '|UNUSED') = #form_button_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "cap_plate": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_field",
+          "size": [
+            40,
+            11
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            -8,
+            27
+          ],
+          "nineslice_size": 2
+        }
+      },
+      {
+        "cap": {
           "type": "label",
           "text": "#text",
-          "layer": 4,
-          "anchor_from": "bottom_right",
-          "anchor_to": "bottom_right",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 7,
           "size": [
-            28,
-            10
+            40,
+            9
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            -8,
+            28
           ],
           "text_alignment": "center",
           "bindings": [
@@ -559,13 +662,137 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(#form_button_text - 'ALNSLOT' - 'ALNR0' - 'ALNR1' - 'ALNR2' - 'ALNR3')",
+              "source_property_name": "(#form_button_text - '|SLOT' - '|SEL' - '|UNUSED' - '|R0' - '|R1' - '|R2' - '|R3')",
               "target_property_name": "#text"
             }
           ],
+          "font_scale_factor": 0.8
+        }
+      }
+    ]
+  },
+  "aln_inv_cell_0": {
+    "type": "panel",
+    "size": [
+      25,
+      25
+    ],
+    "bindings": [
+      {
+        "binding_name": "#form_button_text",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#form_button_text - '|R0') = #form_button_text))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "form_button@common_buttons.light_text_button": {
+          "$pressed_button_name": "button.form_button_click",
+          "size": [
+            24,
+            24
+          ],
+          "$button_text": "",
+          "$button_text_binding_type": "none",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ]
+        }
+      },
+      {
+        "frame": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_slot",
+          "size": [
+            24,
+            24
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
           "offset": [
             0,
             0
+          ]
+        }
+      },
+      {
+        "icon": {
+          "type": "image",
+          "layer": 4,
+          "size": [
+            18,
+            18
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            3,
+            3
+          ],
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_name_override": "#texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_name_override": "#texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "count": {
+          "type": "label",
+          "text": "#text",
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 7,
+          "size": [
+            24,
+            9
+          ],
+          "anchor_from": "bottom_right",
+          "anchor_to": "bottom_right",
+          "offset": [
+            0,
+            0
+          ],
+          "text_alignment": "center",
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text - '|SLOT' - '|SEL' - '|UNUSED' - '|R0' - '|R1' - '|R2' - '|R3')",
+              "target_property_name": "#text"
+            }
           ],
           "font_scale_factor": 0.8
         }
@@ -575,8 +802,8 @@
   "aln_inv_cell_1": {
     "type": "panel",
     "size": [
-      30,
-      30
+      25,
+      25
     ],
     "bindings": [
       {
@@ -586,7 +813,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(not ((#form_button_text - 'ALNR1') = #form_button_text))",
+        "source_property_name": "(not ((#form_button_text - '|R1') = #form_button_text))",
         "target_property_name": "#visible"
       }
     ],
@@ -595,8 +822,8 @@
         "form_button@common_buttons.light_text_button": {
           "$pressed_button_name": "button.form_button_click",
           "size": [
-            28,
-            28
+            24,
+            24
           ],
           "$button_text": "",
           "$button_text_binding_type": "none",
@@ -611,12 +838,29 @@
         }
       },
       {
+        "frame": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_slot",
+          "size": [
+            24,
+            24
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      },
+      {
         "icon": {
           "type": "image",
-          "layer": 3,
+          "layer": 4,
           "size": [
-            22,
-            22
+            18,
+            18
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -646,15 +890,24 @@
         }
       },
       {
-        "aln_count": {
+        "count": {
           "type": "label",
           "text": "#text",
-          "layer": 4,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 7,
+          "size": [
+            24,
+            9
+          ],
           "anchor_from": "bottom_right",
           "anchor_to": "bottom_right",
-          "size": [
-            28,
-            10
+          "offset": [
+            0,
+            0
           ],
           "text_alignment": "center",
           "bindings": [
@@ -665,13 +918,9 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(#form_button_text - 'ALNSLOT' - 'ALNR0' - 'ALNR1' - 'ALNR2' - 'ALNR3')",
+              "source_property_name": "(#form_button_text - '|SLOT' - '|SEL' - '|UNUSED' - '|R0' - '|R1' - '|R2' - '|R3')",
               "target_property_name": "#text"
             }
-          ],
-          "offset": [
-            0,
-            0
           ],
           "font_scale_factor": 0.8
         }
@@ -681,8 +930,8 @@
   "aln_inv_cell_2": {
     "type": "panel",
     "size": [
-      30,
-      30
+      25,
+      25
     ],
     "bindings": [
       {
@@ -692,7 +941,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(not ((#form_button_text - 'ALNR2') = #form_button_text))",
+        "source_property_name": "(not ((#form_button_text - '|R2') = #form_button_text))",
         "target_property_name": "#visible"
       }
     ],
@@ -701,8 +950,8 @@
         "form_button@common_buttons.light_text_button": {
           "$pressed_button_name": "button.form_button_click",
           "size": [
-            28,
-            28
+            24,
+            24
           ],
           "$button_text": "",
           "$button_text_binding_type": "none",
@@ -717,12 +966,29 @@
         }
       },
       {
+        "frame": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_slot",
+          "size": [
+            24,
+            24
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      },
+      {
         "icon": {
           "type": "image",
-          "layer": 3,
+          "layer": 4,
           "size": [
-            22,
-            22
+            18,
+            18
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -752,15 +1018,24 @@
         }
       },
       {
-        "aln_count": {
+        "count": {
           "type": "label",
           "text": "#text",
-          "layer": 4,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 7,
+          "size": [
+            24,
+            9
+          ],
           "anchor_from": "bottom_right",
           "anchor_to": "bottom_right",
-          "size": [
-            28,
-            10
+          "offset": [
+            0,
+            0
           ],
           "text_alignment": "center",
           "bindings": [
@@ -771,13 +1046,9 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(#form_button_text - 'ALNSLOT' - 'ALNR0' - 'ALNR1' - 'ALNR2' - 'ALNR3')",
+              "source_property_name": "(#form_button_text - '|SLOT' - '|SEL' - '|UNUSED' - '|R0' - '|R1' - '|R2' - '|R3')",
               "target_property_name": "#text"
             }
-          ],
-          "offset": [
-            0,
-            0
           ],
           "font_scale_factor": 0.8
         }
@@ -787,8 +1058,8 @@
   "aln_inv_cell_3": {
     "type": "panel",
     "size": [
-      30,
-      30
+      25,
+      25
     ],
     "bindings": [
       {
@@ -798,7 +1069,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(not ((#form_button_text - 'ALNR3') = #form_button_text))",
+        "source_property_name": "(not ((#form_button_text - '|R3') = #form_button_text))",
         "target_property_name": "#visible"
       }
     ],
@@ -807,8 +1078,8 @@
         "form_button@common_buttons.light_text_button": {
           "$pressed_button_name": "button.form_button_click",
           "size": [
-            28,
-            28
+            24,
+            24
           ],
           "$button_text": "",
           "$button_text_binding_type": "none",
@@ -823,12 +1094,29 @@
         }
       },
       {
+        "frame": {
+          "type": "image",
+          "texture": "textures/items/ui/aln_ui_slot",
+          "size": [
+            24,
+            24
+          ],
+          "layer": 3,
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ]
+        }
+      },
+      {
         "icon": {
           "type": "image",
-          "layer": 3,
+          "layer": 4,
           "size": [
-            22,
-            22
+            18,
+            18
           ],
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -858,15 +1146,24 @@
         }
       },
       {
-        "aln_count": {
+        "count": {
           "type": "label",
           "text": "#text",
-          "layer": 4,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "layer": 7,
+          "size": [
+            24,
+            9
+          ],
           "anchor_from": "bottom_right",
           "anchor_to": "bottom_right",
-          "size": [
-            28,
-            10
+          "offset": [
+            0,
+            0
           ],
           "text_alignment": "center",
           "bindings": [
@@ -877,13 +1174,9 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(#form_button_text - 'ALNSLOT' - 'ALNR0' - 'ALNR1' - 'ALNR2' - 'ALNR3')",
+              "source_property_name": "(#form_button_text - '|SLOT' - '|SEL' - '|UNUSED' - '|R0' - '|R1' - '|R2' - '|R3')",
               "target_property_name": "#text"
             }
-          ],
-          "offset": [
-            0,
-            0
           ],
           "font_scale_factor": 0.8
         }

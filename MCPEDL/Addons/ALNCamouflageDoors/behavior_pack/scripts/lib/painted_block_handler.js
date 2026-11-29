@@ -1,5 +1,5 @@
 import { world, system, BlockPermutation, ItemStack, Direction, } from "@minecraft/server";
-import { DOOR_BLOCK_IDS, TRAPDOOR_BLOCK_IDS, DOOR_NAMES, TRAPDOOR_NAMES, DOOR_VANILLA_COUNT, TRAP_VANILLA_COUNT, splitIndex, joinIndex, vanillaDoorIndex, vanillaTrapdoorIndex, } from "./palette.js";
+import { DOOR_BLOCK_IDS, TRAPDOOR_BLOCK_IDS, DOOR_NAMES, TRAPDOOR_NAMES, DOOR_VANILLA_COUNT, TRAP_VANILLA_COUNT, splitIndex, joinIndex, vanillaDoorIndex, vanillaTrapdoorIndex, } from "./itemCatalog.js";
 const pending = new Map();
 const OPPOSITE = { north: "south", south: "north", east: "west", west: "east" };
 function stateOf(permutation, name) {

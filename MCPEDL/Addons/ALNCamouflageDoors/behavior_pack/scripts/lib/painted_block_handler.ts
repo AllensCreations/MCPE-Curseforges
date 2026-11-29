@@ -22,7 +22,7 @@ import {
   joinIndex,
   vanillaDoorIndex,
   vanillaTrapdoorIndex,
-} from "./palette.js";
+} from "./itemCatalog.js";
 
 type Kind = "wood" | "iron";
 type Edge = "north" | "south" | "east" | "west";

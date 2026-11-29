@@ -2,6 +2,18 @@
 
 ---
 
+## [v6] - 2026-11-29 - Workstation Screen
+
+### Added
+- **Anvil-style look**: The Door Painter screen now looks like the vanilla Anvil screen, with a title bar, a summary bar, framed slots with a gold highlight on the selected slot, and plus and arrow signs between the slots.
+
+### Improved & Balanced
+- **Screen stays open**: The screen stays open after each tap until you close it.
+- **Anvil sound**: Taking the painted item plays the anvil sound.
+
+### Fixed
+- **Chat messages**: Removed the last chat messages from the Door Painter.
+
 ## [v5] - 2026-11-28 - Everything Paintable
 
 ### Added
