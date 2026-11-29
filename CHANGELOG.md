@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-11-30 - New Addon ALNDoubleJump
+
+### Added
+- **ALNDoubleJump**: New addon project created from a pack script.
+
 ## [v342] - 2026-11-29 - Currency Block Shop and Demand Selling
 
 **Spec**: spec_v342.txt | **Target**: MCPEDL/Maps/OneBlock-Natural-Market | **Files edited**: 3

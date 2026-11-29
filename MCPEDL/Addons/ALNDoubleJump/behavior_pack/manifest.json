@@ -1,0 +1,65 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:DoubleJump (v1)",
+    "description": "Press jump again in the air to double jump with 3 refilling boosts. by ALNStudios. Not tested in game.",
+    "uuid": "fcf01e66-0e32-4bc7-893f-171d47e636b4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2d791d58-1c90-40b8-aabe-f2fbdfe64e64",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "e96085d1-43cc-4f29-9b20-f546b0ec3250",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.11.0"
+    }
+  ],
+  "subpacks": [
+    {
+      "folder_name": "on",
+      "name": "Double Jump: On",
+      "memory_tier": 0
+    },
+    {
+      "folder_name": "off",
+      "name": "Double Jump: Off",
+      "memory_tier": 0
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon"
+  }
+}
