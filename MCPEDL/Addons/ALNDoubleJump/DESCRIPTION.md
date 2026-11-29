@@ -64,3 +64,4 @@ Jump as normal, then press jump again while you are in the air to get a second p
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:DoubleJump Bedrock mod, double jump, boost count, air jump, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
