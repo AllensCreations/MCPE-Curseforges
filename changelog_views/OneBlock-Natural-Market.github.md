@@ -1,17 +1,33 @@
 # Changelog — OneBlock Natural Market
 
-## [17.0.1] - 2026-11-26 - Cooldown Bedrock and Market Search
+## [17.0.2] - 2026-11-29 - Currency Block Shop and Demand Selling
 
 ### Added
+- **Currency Blocks section**: the 30 Currency Blocks can now be bought as building blocks once they are unlocked. They cannot be sold back, so they work as a Coin sink for the endgame.
+- **Session earnings**: the Ledger shows how many Coins you earned this session and the rate per hour.
+- **Phase info**: the Ledger shows the core phase, the shared breaks left until the next phase, and the Bedrock countdown.
+- **Recent searches**: Search remembers your last five searches and lets you pick one from a list.
+- **Cooldown sound**: a sound plays when the core comes back after a cooldown.
+
+### Improved & Balanced
+- **Sell demand**: selling a lot of one item lowers its sell price, down to 40 percent, and it recovers over time like buy prices.
+- **Rare price climb**: rarer supplies rise faster per purchase than common ones.
+- **Shared cooldown**: the 50-break limit now grows with the number of players online, so a busy server is not paused constantly.
+- **Cleaner sell list**: Spawn Eggs and Currency Blocks no longer appear in the sell and lock lists.
+- **Script notes**: the script notes file in the pack was refreshed to match the current scripts.
+
+<details>
+<summary><b>17.0.x</b> (2 releases)</summary>
+
+### [17.0.1] - 2026-11-26 - Cooldown Bedrock and Market Search
+
+#### Added
 - **Cooldown Bedrock**: after every 50 core breaks the core turns into Bedrock for 30 seconds, with a countdown on screen, so the Coins cannot be farmed without a pause.
 - **Phase countdown**: every time the shared progress reaches a new phase, the core turns into Bedrock for 1 minute with a countdown before the next block appears.
 - **Market Search**: a new Search button in the Ledger finds any unlocked supply by name and lets you buy it from the results. Locked supplies are not listed.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Break time**: Currency Blocks take about 25 percent longer to break, now from 0.5 to 2.2 seconds, still the same with any tool or bare hands.
-
-<details>
-<summary><b>17.0.x</b> (1 release)</summary>
 
 ### [17.0.0] - 2026-11-26 - Natural Market Currency Blocks
 
