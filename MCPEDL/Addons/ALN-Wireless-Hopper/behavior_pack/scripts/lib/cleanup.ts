@@ -1,7 +1,8 @@
 import { world } from "@minecraft/server";
 import { RECEIVER_TYPES } from "./constants.js";
 import { dropReceiverEverywhere, makeKey, removeHopper } from "./registry.js";
-import { removeRing } from "./ring_entity.js";
+import { clearFilter } from "./filters.js";
+import { refreshRings } from "./ring_entity.js";
 
 export function initCleanup(): void {
   world.afterEvents.playerBreakBlock.subscribe((event) => {
@@ -11,7 +12,8 @@ export function initCleanup(): void {
       const key = makeKey(event.dimension.id, location.x, location.y, location.z);
       removeHopper(key);
       dropReceiverEverywhere(key);
-      removeRing(key);
+      clearFilter(key);
+      refreshRings();
     } catch {
       return;
     }

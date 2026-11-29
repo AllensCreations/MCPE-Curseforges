@@ -2,8 +2,9 @@ import { world, system, ItemStack } from "@minecraft/server";
 import { HOPPER_TYPE, LINKED_ID, RECEIVER_TYPES, REMOTE_ID } from "./constants.js";
 import { notify } from "./feedback.js";
 import { decodeSender, encodeSender } from "./lore.js";
-import { colorName, getReceivers, isSender, makeKey, parseKey, registerHopper, removeHopper, toggleReceiver, } from "./registry.js";
-import { placeRing, removeRing } from "./ring_entity.js";
+import { colorName, getReceivers, isReceiver, isSender, makeKey, parseKey, registerHopper, removeHopper, toggleReceiver, } from "./registry.js";
+import { clearFilter, getFilter, prettyItem, toggleFilter } from "./filters.js";
+import { refreshRings } from "./ring_entity.js";
 function safeBlock(dimension, loc) {
     try {
         return dimension.getBlock(loc);
@@ -37,7 +38,7 @@ function register(ctx) {
         notify(ctx.player, "The world has the maximum number of registered Hoppers.", "error");
         return;
     }
-    placeRing(key);
+    refreshRings();
     const linked = new ItemStack(LINKED_ID, 1);
     linked.setLore(encodeSender(key));
     setHeld(ctx.player, linked);
@@ -46,8 +47,13 @@ function register(ctx) {
 }
 function unregister(ctx) {
     const key = makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z);
+    const old = getReceivers(key);
     removeHopper(key);
-    removeRing(key);
+    for (const receiver of old) {
+        if (!isReceiver(receiver))
+            clearFilter(receiver);
+    }
+    refreshRings();
     setHeld(ctx.player, blankRemote());
     notify(ctx.player, "Hopper unregistered and its links cleared. Right-click a Hopper to register it.", "warn");
 }
@@ -85,7 +91,11 @@ function bind(ctx, senderKey) {
         notify(ctx.player, "That is not a Chest, Barrel or Hopper.", "error");
         return;
     }
-    const result = toggleReceiver(senderKey, makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z));
+    const targetKey = makeKey(ctx.dimension.id, ctx.loc.x, ctx.loc.y, ctx.loc.z);
+    const result = toggleReceiver(senderKey, targetKey);
+    if (result === "removed" && !isReceiver(targetKey))
+        clearFilter(targetKey);
+    refreshRings();
     const count = getReceivers(senderKey).length;
     switch (result) {
         case "added":
@@ -107,6 +117,62 @@ function bind(ctx, senderKey) {
             notify(ctx.player, "A sending Hopper cannot be a receiver, and a receiver cannot send.", "error");
             break;
     }
+}
+function receiverLine(key) {
+    const info = parseKey(key);
+    if (!info)
+        return key;
+    let type = "not loaded";
+    try {
+        const block = world.getDimension(info.dimensionId).getBlock({ x: info.x, y: info.y, z: info.z });
+        if (block)
+            type = prettyItem(block.typeId);
+    }
+    catch {
+        type = "not loaded";
+    }
+    const filter = getFilter(key);
+    const suffix = filter.length > 0 ? ` (only ${filter.map(prettyItem).join(", ")})` : "";
+    return `${type} at ${info.x} ${info.y} ${info.z}${suffix}`;
+}
+function preview(ctx, senderKey) {
+    const receivers = getReceivers(senderKey);
+    const title = `${colorName(senderKey)} Hopper: ${receivers.length} linked`;
+    const lines = [`§b${title}`];
+    receivers.slice(0, 12).forEach((key, index) => lines.push(`§7${index + 1}. ${receiverLine(key)}`));
+    if (receivers.length > 12)
+        lines.push(`§7...and ${receivers.length - 12} more`);
+    try {
+        ctx.player.sendMessage(lines.join("\n"));
+    }
+    catch {
+        return;
+    }
+    notify(ctx.player, title, "ok");
+}
+function setFilter(ctx, receiverKey) {
+    const container = ctx.player.getComponent("inventory")?.container;
+    if (!container)
+        return;
+    const item = container.getItem((ctx.player.selectedSlotIndex + 1) % 9);
+    const current = getFilter(receiverKey);
+    if (item && item.typeId === REMOTE_ID) {
+        clearFilter(receiverKey);
+        notify(ctx.player, "Filter cleared. This container accepts everything.", "warn");
+        return;
+    }
+    if (!item || item.typeId === LINKED_ID) {
+        const text = current.length > 0 ? current.map(prettyItem).join(", ") : "everything";
+        notify(ctx.player, `Accepts ${text}. Put an item in the next hotbar slot to change it.`, "warn");
+        return;
+    }
+    const result = toggleFilter(receiverKey, item.typeId);
+    if (result === "full") {
+        notify(ctx.player, "This container already has the maximum number of filter items.", "error");
+        return;
+    }
+    const verb = result === "added" ? "now accepts" : "no longer filters";
+    notify(ctx.player, `This container ${verb} ${prettyItem(item.typeId)}.`, "ok");
 }
 export function initRemote() {
     world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
@@ -138,8 +204,11 @@ export function initRemote() {
             return;
         }
         const key = makeKey(dimension.id, loc.x, loc.y, loc.z);
+        const sneaking = player.isSneaking;
         if (isHopper && key === senderKey)
-            system.run(() => unregister(ctx));
+            system.run(() => (sneaking ? preview(ctx, senderKey) : unregister(ctx)));
+        else if (sneaking && isReceiver(key))
+            system.run(() => setFilter(ctx, key));
         else
             system.run(() => bind(ctx, senderKey));
     });

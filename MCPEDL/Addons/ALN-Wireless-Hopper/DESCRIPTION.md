@@ -25,6 +25,21 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 - **How It Works**: The Linked Wireless Remote's tooltip names the band color of its Hopper. The band is a small marker that stays on the Hopper. It is removed when you unregister the Hopper or break it.
 - **Good To Know**: Bands are checked once per second, so a Hopper removed by an explosion or a command loses its band shortly after.
 
+### Receiver Bands
+- **What Happens**: Every Chest, Barrel or Hopper linked to a registered Hopper gets a band in the same color as that Hopper's band.
+- **How It Works**: The band appears when you link the container and disappears when you unlink it, unregister the Hopper or break the container.
+- **Good To Know**: If a container is linked to more than one Hopper, it shows the color of the first one. Each half of a double chest has its own band.
+
+### Link Preview
+- **What Happens**: Sneak and right-click a registered Hopper with its Linked Wireless Remote to list every container linked to it.
+- **How It Works**: Chat shows each container's type, coordinates and filter, and the action bar shows the Hopper's color and link count.
+- **Good To Know**: Without sneaking, the same click unregisters the Hopper.
+
+### Receiver Filters
+- **What Happens**: A linked container can be limited to chosen items, such as only Iron Ingots.
+- **How It Works**: Put the item in the hotbar slot to the right of the Linked Remote, then sneak and right-click the linked container. Repeat to add more items or remove one. A blank Wireless Remote in that slot clears the filter, and an empty slot shows the current filter.
+- **Good To Know**: A container with no filter accepts everything, and a filter holds up to 16 items. Items that no container accepts stay in the Hopper.
+
 ### Linked Wireless Remote
 - **What Happens**: Links containers to the registered Hopper with a right-click and no menu.
 - **How It Works**: Right-click a Chest, Barrel or Hopper to link it. Right-click a linked one again to unlink it.
@@ -51,6 +66,8 @@ You craft a Wireless Remote and right-click a Hopper with it. The Remote turns i
 2. Right-click the Hopper with the Remote. The Remote changes texture, a colored band appears around the Hopper and the action bar names its color.
 3. Right-click each Chest, Barrel or Hopper you want to link with the Linked Remote.
 4. Put items into the registered Hopper. They are delivered to every linked container.
+5. Sneak and right-click the registered Hopper with the Linked Remote to list its containers.
+6. To filter a container, put the item in the hotbar slot to the right of the Linked Remote, then sneak and right-click the container.
 
 ## Common Questions
 

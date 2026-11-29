@@ -1,5 +1,6 @@
 import { world, Container, ItemStack } from "@minecraft/server";
 import { RECEIVER_TYPES } from "./constants.js";
+import { accepts } from "./filters.js";
 import { dropReceiver, getReceivers, parseKey } from "./registry.js";
 
 export interface Target {
@@ -46,9 +47,11 @@ export function resolveTargets(senderKey: string): { targets: Target[]; offline:
 }
 
 export function distribute(senderKey: string, stack: ItemStack): DistributeResult {
-  const { targets, offline } = resolveTargets(senderKey);
+  const resolved = resolveTargets(senderKey);
+  const offline = resolved.offline;
+  const targets = resolved.targets.filter((target) => accepts(target.key, stack.typeId));
   const total = stack.amount;
-  if (targets.length === 0) return { accepted: 0, remaining: total, receivers: 0, offline };
+  if (targets.length === 0) return { accepted: 0, remaining: total, receivers: resolved.targets.length, offline };
 
   let remaining = total;
   let active = targets.slice();

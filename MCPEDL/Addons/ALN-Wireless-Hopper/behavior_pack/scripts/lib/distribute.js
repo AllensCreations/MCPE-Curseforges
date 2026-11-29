@@ -1,5 +1,6 @@
 import { world } from "@minecraft/server";
 import { RECEIVER_TYPES } from "./constants.js";
+import { accepts } from "./filters.js";
 import { dropReceiver, getReceivers, parseKey } from "./registry.js";
 const cursors = new Map();
 function resolveContainer(key) {
@@ -36,10 +37,12 @@ export function resolveTargets(senderKey) {
     return { targets, offline };
 }
 export function distribute(senderKey, stack) {
-    const { targets, offline } = resolveTargets(senderKey);
+    const resolved = resolveTargets(senderKey);
+    const offline = resolved.offline;
+    const targets = resolved.targets.filter((target) => accepts(target.key, stack.typeId));
     const total = stack.amount;
     if (targets.length === 0)
-        return { accepted: 0, remaining: total, receivers: 0, offline };
+        return { accepted: 0, remaining: total, receivers: resolved.targets.length, offline };
     let remaining = total;
     let active = targets.slice();
     const cursor = cursors.get(senderKey) ?? 0;

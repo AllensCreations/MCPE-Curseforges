@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:chest_ring",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/entity/hopper_ring",
+        "red": "textures/items/entity/hopper_ring_red",
+        "green": "textures/items/entity/hopper_ring_green",
+        "yellow": "textures/items/entity/hopper_ring_yellow",
+        "orange": "textures/items/entity/hopper_ring_orange",
+        "purple": "textures/items/entity/hopper_ring_purple",
+        "cyan": "textures/items/entity/hopper_ring_cyan",
+        "pink": "textures/items/entity/hopper_ring_pink",
+        "white": "textures/items/entity/hopper_ring_white",
+        "lime": "textures/items/entity/hopper_ring_lime",
+        "magenta": "textures/items/entity/hopper_ring_magenta",
+        "brown": "textures/items/entity/hopper_ring_brown"
+      },
+      "geometry": {
+        "default": "geometry.aln_chest_ring"
+      },
+      "render_controllers": [
+        "controller.render.aln_hopper_ring"
+      ]
+    }
+  }
+}

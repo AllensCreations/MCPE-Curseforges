@@ -1,30 +1,74 @@
 import { world, system, Dimension, Entity, Vector3 } from "@minecraft/server";
-import { COLOR_PROP, HOPPER_TYPE, RING_ENTITY, RING_SYNC_INTERVAL } from "./constants.js";
-import { colorOf, isSender, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
+import {
+  BARREL_RING_ENTITY,
+  CHEST_RING_ENTITY,
+  COLOR_PROP,
+  RING_ENTITY,
+  RING_SYNC_INTERVAL,
+} from "./constants.js";
+import { colorOf, getReceivers, KeyInfo, makeKey, parseKey, registeredKeys } from "./registry.js";
 
 const DIMENSION_IDS = ["minecraft:overworld", "minecraft:nether", "minecraft:the_end"];
+const RING_TYPES = [RING_ENTITY, CHEST_RING_ENTITY, BARREL_RING_ENTITY];
+
+interface Wanted {
+  info: KeyInfo;
+  color: number;
+}
+
+interface Found {
+  ring: Entity;
+  type: string;
+}
+
+function entityFor(blockType: string): string | undefined {
+  if (blockType === "minecraft:hopper") return RING_ENTITY;
+  if (blockType === "minecraft:chest" || blockType === "minecraft:trapped_chest") return CHEST_RING_ENTITY;
+  if (blockType === "minecraft:barrel") return BARREL_RING_ENTITY;
+  return undefined;
+}
+
+function wantedBands(): Map<string, Wanted> {
+  const wanted = new Map<string, Wanted>();
+  const senders = registeredKeys();
+  for (const sender of senders) {
+    const info = parseKey(sender);
+    if (info) wanted.set(sender, { info, color: colorOf(sender) });
+  }
+  for (const sender of senders) {
+    const color = colorOf(sender);
+    for (const receiver of getReceivers(sender)) {
+      if (wanted.has(receiver)) continue;
+      const info = parseKey(receiver);
+      if (info) wanted.set(receiver, { info, color });
+    }
+  }
+  return wanted;
+}
 
 function ringKey(dimensionId: string, ring: Entity): string {
   const location = ring.location;
   return makeKey(dimensionId, Math.floor(location.x), Math.round(location.y), Math.floor(location.z));
 }
 
-function ringsByKey(dimension: Dimension): Map<string, Entity[]> {
-  const map = new Map<string, Entity[]>();
-  let rings: Entity[];
-  try {
-    rings = dimension.getEntities({ type: RING_ENTITY });
-  } catch {
-    return map;
-  }
-  for (const ring of rings) {
+function foundByKey(dimension: Dimension): Map<string, Found[]> {
+  const map = new Map<string, Found[]>();
+  for (const type of RING_TYPES) {
+    let rings: Entity[];
     try {
-      const key = ringKey(dimension.id, ring);
-      const list = map.get(key);
-      if (list) list.push(ring);
-      else map.set(key, [ring]);
+      rings = dimension.getEntities({ type });
     } catch {
       continue;
+    }
+    for (const ring of rings) {
+      try {
+        const key = ringKey(dimension.id, ring);
+        const list = map.get(key);
+        if (list) list.push({ ring, type });
+        else map.set(key, [{ ring, type }]);
+      } catch {
+        continue;
+      }
     }
   }
   return map;
@@ -50,66 +94,52 @@ function applyColor(ring: Entity, color: number): void {
   }
 }
 
-function spawn(dimension: Dimension, info: KeyInfo, color: number): void {
+function spawn(dimension: Dimension, info: KeyInfo, type: string, color: number): void {
   const at: Vector3 = { x: info.x + 0.5, y: info.y, z: info.z + 0.5 };
   try {
-    applyColor(dimension.spawnEntity(RING_ENTITY, at), color);
+    applyColor(dimension.spawnEntity(type, at), color);
   } catch {
     return;
   }
 }
 
-function isLoadedHopper(dimension: Dimension, info: KeyInfo): boolean {
+function blockTypeAt(dimension: Dimension, info: KeyInfo): string | undefined {
   try {
-    return dimension.getBlock({ x: info.x, y: info.y, z: info.z })?.typeId === HOPPER_TYPE;
+    return dimension.getBlock({ x: info.x, y: info.y, z: info.z })?.typeId;
   } catch {
-    return false;
+    return undefined;
   }
 }
 
-function reconcile(dimension: Dimension, onlyKey?: string): void {
-  const rings = ringsByKey(dimension);
-  for (const key of registeredKeys()) {
-    if (onlyKey && key !== onlyKey) continue;
-    const info = parseKey(key);
-    if (!info || info.dimensionId !== dimension.id) continue;
-    if (!isLoadedHopper(dimension, info)) continue;
-    const list = rings.get(key);
-    const color = colorOf(key);
-    if (!list || list.length === 0) {
-      spawn(dimension, info, color);
-    } else {
-      applyColor(list[0], color);
-      for (let i = 1; i < list.length; i += 1) discard(list[i]);
+function reconcile(dimension: Dimension): void {
+  const wanted = wantedBands();
+  const found = foundByKey(dimension);
+  for (const [key, want] of wanted) {
+    if (want.info.dimensionId !== dimension.id) continue;
+    const blockType = blockTypeAt(dimension, want.info);
+    if (blockType === undefined) continue;
+    const list = found.get(key) ?? [];
+    found.delete(key);
+    const type = entityFor(blockType);
+    if (!type) {
+      for (const entry of list) discard(entry.ring);
+      continue;
     }
-    rings.delete(key);
+    let keep: Found | undefined;
+    for (const entry of list) {
+      if (!keep && entry.type === type) keep = entry;
+      else discard(entry.ring);
+    }
+    if (keep) applyColor(keep.ring, want.color);
+    else spawn(dimension, want.info, type, want.color);
   }
-  for (const [key, list] of rings) {
-    if (onlyKey && key !== onlyKey) continue;
-    if (isSender(key)) continue;
-    for (const ring of list) discard(ring);
-  }
-}
-
-function reconcileKey(key: string): void {
-  const info = parseKey(key);
-  if (!info) return;
-  try {
-    reconcile(world.getDimension(info.dimensionId), key);
-  } catch {
-    return;
+  for (const [key, list] of found) {
+    if (wanted.has(key)) continue;
+    for (const entry of list) discard(entry.ring);
   }
 }
 
-export function placeRing(key: string): void {
-  reconcileKey(key);
-}
-
-export function removeRing(key: string): void {
-  reconcileKey(key);
-}
-
-export function syncRings(): void {
+export function refreshRings(): void {
   for (const id of DIMENSION_IDS) {
     try {
       reconcile(world.getDimension(id));
@@ -120,5 +150,5 @@ export function syncRings(): void {
 }
 
 export function initRingSync(): void {
-  system.runInterval(syncRings, RING_SYNC_INTERVAL);
+  system.runInterval(refreshRings, RING_SYNC_INTERVAL);
 }
