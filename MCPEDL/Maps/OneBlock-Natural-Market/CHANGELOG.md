@@ -2,6 +2,22 @@
 
 ---
 
+## [17.0.2] - 2026-11-29 - Currency Block Shop and Demand Selling
+
+### Added
+- **Currency Blocks section**: the 30 Currency Blocks can now be bought as building blocks once they are unlocked. They cannot be sold back, so they work as a Coin sink for the endgame.
+- **Session earnings**: the Ledger shows how many Coins you earned this session and the rate per hour.
+- **Phase info**: the Ledger shows the core phase, the shared breaks left until the next phase, and the Bedrock countdown.
+- **Recent searches**: Search remembers your last five searches and lets you pick one from a list.
+- **Cooldown sound**: a sound plays when the core comes back after a cooldown.
+
+### Improved & Balanced
+- **Sell demand**: selling a lot of one item lowers its sell price, down to 40 percent, and it recovers over time like buy prices.
+- **Rare price climb**: rarer supplies rise faster per purchase than common ones.
+- **Shared cooldown**: the 50-break limit now grows with the number of players online, so a busy server is not paused constantly.
+- **Cleaner sell list**: Spawn Eggs and Currency Blocks no longer appear in the sell and lock lists.
+- **Script notes**: the script notes file in the pack was refreshed to match the current scripts.
+
 ## [17.0.1] - 2026-11-26 - Cooldown Bedrock and Market Search
 
 ### Added

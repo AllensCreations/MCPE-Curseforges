@@ -19,6 +19,7 @@ const CATEGORIES = [
   { name: "Mob Drops", icon: MCICON_DIR + "bone" },
   { name: "Nether", icon: MCICON_DIR + "netherrack" },
   { name: "Endgame", icon: MCICON_DIR + "ender_pearl" },
+  { name: "Currency Blocks", icon: "textures/blocks/core_10_note" },
   { name: "Spawn Eggs", icon: MCICON_DIR + "cow_spawn_egg" }
 ];
 const CORE_PREFIX = "allenscreations:core_";
@@ -173,21 +174,29 @@ const SPAWN_EGGS = [
     ["enderman", 320, 19], ["blaze", 350, 20], ["magma_cube", 260, 20]
 ];
 for (const [mob, price, tier] of SPAWN_EGGS) CATALOG.push(makeEntry(mob + "_spawn_egg", price, 1, "Spawn Eggs", tier));
+CORE_ID.forEach((id, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  CATALOG.push({ id, raw: "core_" + num + "_note", price: TIER_VALUES[i] * 30, amount: 1, category: "Currency Blocks", tier: i,
+    name: "Currency Block " + (i + 1), icon: "textures/blocks/core_" + num + "_note" });
+});
 const SELL_FIX = { ancient_debris: 40, obsidian: 10 };
 const priceMult = tier => (tier <= 5 ? 1 : 1 + (tier - 5) * 0.4 + (tier - 5) * (tier - 5) * 0.012);
 for (const item of CATALOG) {
-  item.sell = item.category === "Spawn Eggs" ? 0 : (SELL_FIX[item.raw] ?? Math.max(1, Math.floor(item.price / 2)));
+  item.sell = item.category === "Spawn Eggs" || item.category === "Currency Blocks" ? 0 : (SELL_FIX[item.raw] ?? Math.max(1, Math.floor(item.price / 2)));
   item.price = Math.max(1, Math.round(item.price * priceMult(item.tier)));
-  item.icon = MCICON_DIR + item.raw;
+  item.icon = item.icon || MCICON_DIR + item.raw;
 }
 const MARKET_KEY = "obm_market";
+const SOLD_KEY = "obm_sold";
+const SELL_FLOOR = 0.4;
+const SELL_STEP = 0.075;
 const HEAT_STEP = 0.15;
 const PRICE_CAP = 12;
 const HEAT_CAP = Math.log(PRICE_CAP);
 const TICKS_PER_MINUTE = 1200;
-function loadMarket() {
+function loadMarket(key = MARKET_KEY) {
   try {
-    const raw = world.getDynamicProperty(MARKET_KEY);
+    const raw = world.getDynamicProperty(key);
     const data = typeof raw === "string" ? JSON.parse(raw) : {};
     return data && typeof data === "object" && !Array.isArray(data) ? data : {};
   } catch { return {}; }
@@ -199,26 +208,34 @@ function itemHeat(item, market, now) {
   return entry[0] * Math.pow(0.5, age / ((8 + item.tier * 0.6) * TICKS_PER_MINUTE));
 }
 function unitPrice(item, heat) { return Math.max(1, Math.round(item.price * Math.min(PRICE_CAP, Math.exp(heat)))); }
+function buyStep(item) { return HEAT_STEP + item.tier * 0.005; }
 function quote(item, heat, units = item.amount) {
   let total = 0;
-  for (let i = 0; i < units; i++) total += unitPrice(item, Math.min(HEAT_CAP, heat + HEAT_STEP * i / item.amount));
+  for (let i = 0; i < units; i++) total += unitPrice(item, Math.min(HEAT_CAP, heat + buyStep(item) * i / item.amount));
   return total;
 }
+function sellQuote(item, heat, units) {
+  let total = 0;
+  for (let i = 0; i < units; i++) total += item.sell * Math.max(SELL_FLOOR, Math.exp(-(heat + SELL_STEP * i / item.amount)));
+  return units > 0 ? Math.max(1, Math.floor(total)) : 0;
+}
 function demandPercent(heat) { return Math.round((Math.min(PRICE_CAP, Math.exp(heat)) - 1) * 100); }
-function recordPurchase(item, units) {
+function recordHeat(key, item, units, step) {
   try {
     const now = world.getAbsoluteTime();
-    const market = loadMarket();
+    const market = loadMarket(key);
     const next = {};
     for (const other of CATALOG) {
       const heat = other === item
-        ? Math.min(HEAT_CAP, itemHeat(other, market, now) + HEAT_STEP * units / item.amount)
+        ? Math.min(HEAT_CAP, itemHeat(other, market, now) + step * units / item.amount)
         : itemHeat(other, market, now);
       if (heat >= 0.02) next[other.raw] = [Math.round(heat * 1000) / 1000, now];
     }
-    world.setDynamicProperty(MARKET_KEY, JSON.stringify(next));
-  } catch (e) { logError("recordPurchase", e); }
+    world.setDynamicProperty(key, JSON.stringify(next));
+  } catch (e) { logError("recordHeat", e); }
 }
+function recordPurchase(item, units) { recordHeat(MARKET_KEY, item, units, buyStep(item)); }
+function recordSale(item, units) { recordHeat(SOLD_KEY, item, units, SELL_STEP); }
 const COOLDOWN_KEY = "obm_cooldown";
 const BURST_KEY = "obm_burst";
 const BURST_LIMIT = 50;
@@ -414,7 +431,7 @@ function showAbout(player) {
     "Start in the void on a single regenerating block.\n" +
     "Break the core to earn Coins. Each block type pays its own value and takes its own time to break.\n" +
     "Use the Natural Market Ledger to buy natural supplies. Prices rise when a lot is bought and slowly settle back down.\n" +
-    "After " + BURST_LIMIT + " breaks the core turns to Bedrock for " + BURST_SECONDS + " seconds, and for " + PHASE_SECONDS + " seconds at every new phase.\n\n" +
+    "After " + BURST_LIMIT + " breaks per player online the core turns to Bedrock for " + BURST_SECONDS + " seconds, and for " + PHASE_SECONDS + " seconds at every new phase.\n\n" +
     "The Ledger cannot be dropped. It always returns to you.\n\n" +
     "Version: v17 | ALNStudios | CurseForge / MCPEDL");
   form = addOptional(form, "divider");
@@ -429,11 +446,27 @@ function showAbout(player) {
     else tell(player, "The scoreboard setting could not be saved.");
   }).catch(e => { logError("showAbout", e); });
 }
+function coreStatusText(player) {
+  const total = totalBreaks();
+  const phase = MILESTONES.filter(m => total >= m.unlock).length;
+  const next = MILESTONES.find(m => m.unlock > total);
+  let text = "\nCore phase: " + phase + " / " + MILESTONES.length + (next ? " (next in " + (next.unlock - total) + " shared breaks)" : " (final)");
+  const state = cooldownState();
+  if (state && world.getAbsoluteTime() < state.until) text += "\nThe core is Bedrock for " + Math.ceil((state.until - world.getAbsoluteTime()) / 20) + "s";
+  return text;
+}
+function sessionText(player) {
+  const session = sessionEarned.get(player.name);
+  if (!session) return "";
+  const minutes = (world.getAbsoluteTime() - session.start) / 1200;
+  return "\nEarned this session: " + session.coins + " Coins" + (minutes >= 1 ? " (" + Math.round(session.coins / minutes * 60) + " per hour)" : "");
+}
 function marketMain(player) {
   const form = new ActionFormData()
     .title("NATURAL MARKET")
     .body("§6Coins: §e" + balance(player) + "§r\nPersonal breaks: " + personalBreaks(player) +
-      "\nShared breaks: " + totalBreaks() + "\nUnlocked tier: " + (unlockedTier(player) + 1) + " / " + MILESTONES.length + "\n\nChoose a market section.");
+      "\nShared breaks: " + totalBreaks() + "\nUnlocked tier: " + (unlockedTier(player) + 1) + " / " + MILESTONES.length + sessionText(player) + coreStatusText() +
+      "\n\nChoose a market section.");
   for (const c of CATEGORIES) form.button(c.name, c.icon);
   form
     .button("Search", MCICON_DIR + "spyglass")
@@ -453,13 +486,32 @@ function marketButtonText(item, market, now) {
   const demand = demandPercent(heat);
   return item.name + "\n§e" + item.amount + "x - " + quote(item, heat) + " Coins" + (demand >= 5 ? " §c+" + demand + "%" : "");
 }
+const RECENT_PREFIX = "obm_recent_";
+function recentSearches(player) {
+  try {
+    const raw = world.getDynamicProperty(RECENT_PREFIX + player.name);
+    const data = typeof raw === "string" ? JSON.parse(raw) : [];
+    return Array.isArray(data) ? data.filter(v => typeof v === "string").slice(0, 5) : [];
+  } catch { return []; }
+}
+function rememberSearch(player, text) {
+  try {
+    const list = [text, ...recentSearches(player).filter(v => v !== text)].slice(0, 5);
+    world.setDynamicProperty(RECENT_PREFIX + player.name, JSON.stringify(list));
+  } catch (e) { logError("rememberSearch", e); }
+}
 function searchMarket(player) {
-  const form = new ModalFormData().title("SEARCH MARKET")
+  const recent = recentSearches(player);
+  let form = new ModalFormData().title("SEARCH MARKET")
     .textField("Item name (unlocked supplies only)", "for example: diamond, log, egg");
+  if (recent.length) form = form.dropdown("Or pick a recent search", ["(none)", ...recent]);
   showForm(form, player).then(r => {
     if (r.canceled) return marketMain(player);
-    const text = String(r.formValues?.[0] ?? "").trim().toLowerCase();
+    let text = String(r.formValues?.[0] ?? "").trim().toLowerCase();
+    const pick = Number(r.formValues?.[1]) || 0;
+    if (!text && pick > 0) text = recent[pick - 1] ?? "";
     if (!text) { tell(player, "Type part of an item name to search."); return marketMain(player); }
+    rememberSearch(player, text);
     return showSearchResults(player, text);
   }).catch(e => { logError("searchMarket", e); tell(player, "The search could not open."); });
 }
@@ -538,19 +590,24 @@ function purchase(player, item) {
   else tell(player, "Purchased " + delivered + " x " + item.name + " for " + charged + " Coins.");
   showBalance(player);
 }
-function scanSellable(inv, values) {
+function scanSellable(inv, items) {
   const slots = [];
-  let payout = 0, count = 0;
+  const counts = new Map();
+  let count = 0;
   for (let i = 0; i < inv.size; i++) {
     const stack = inv.getItem(i);
     if (!stack) continue;
-    const unit = values.get(stack.typeId);
-    if (!unit) continue;
+    const item = items.get(stack.typeId);
+    if (!item) continue;
     slots.push(i);
-    payout += unit * stack.amount;
+    counts.set(item, (counts.get(item) ?? 0) + stack.amount);
     count += stack.amount;
   }
-  return { slots, payout, count };
+  const sold = loadMarket(SOLD_KEY);
+  const now = world.getAbsoluteTime();
+  let payout = 0;
+  for (const [item, units] of counts) payout += sellQuote(item, itemHeat(item, sold, now), units);
+  return { slots, payout, count, counts };
 }
 const LOCK_PREFIX = "obm_locks_";
 const DEFAULT_LOCKED = new Set(["trident", "elytra", "totem_of_undying"]);
@@ -606,7 +663,7 @@ function showLockForm(player, owned) {
 function showSellMenu(player) {
   const inv = inventoryOf(player);
   if (!inv) return tell(player, "Your inventory is unavailable.");
-  const itemById = new Map(CATALOG.map(item => [item.id, item]));
+  const itemById = new Map(CATALOG.filter(item => item.sell > 0).map(item => [item.id, item]));
   const totals = new Map();
   for (let i = 0; i < inv.size; i++) {
     const stack = inv.getItem(i);
@@ -617,12 +674,14 @@ function showSellMenu(player) {
   if (!owned.length) return tell(player, "You have no market items to sell.");
   const locks = lockOverrides(player);
   let payout = 0, sellCount = 0, lockedCount = 0;
+  const sold = loadMarket(SOLD_KEY);
+  const soldAt = world.getAbsoluteTime();
   for (const [item, amount] of owned) {
     if (isLocked(locks, item)) lockedCount += amount;
-    else { payout += item.sell * amount; sellCount += amount; }
+    else { payout += sellQuote(item, itemHeat(item, sold, soldAt), amount); sellCount += amount; }
   }
   const form = new ActionFormData().title("SELL ITEMS")
-    .body("Will sell: " + sellCount + " item(s) for " + payout + " Coins\nLocked: " + lockedCount + " item(s)")
+    .body("Will sell: " + sellCount + " item(s) for " + payout + " Coins\nLocked: " + lockedCount + " item(s)\nSell prices fall when you sell a lot of one item and recover over time.")
     .button("§lLock / Unlock Items§r", MCICON_DIR + "iron_door")
     .button("§lSell All§r\nLocked items are kept", MCICON_DIR + "gold_ingot")
     .button("§lExit§r", MCICON_DIR + "oak_door");
@@ -636,7 +695,7 @@ function sellUnlocked(player) {
   const inv = inventoryOf(player);
   if (!inv) return tell(player, "Your inventory is unavailable.");
   const locks = lockOverrides(player);
-  const values = new Map(CATALOG.filter(item => !isLocked(locks, item)).map(item => [item.id, item.sell]));
+  const values = new Map(CATALOG.filter(item => item.sell > 0 && !isLocked(locks, item)).map(item => [item.id, item]));
   const { payout, count } = scanSellable(inv, values);
   if (!count) return tell(player, "You have no unlocked market items to sell.");
   const form = new MessageFormData().title("SELL UNLOCKED ITEMS")
@@ -649,6 +708,7 @@ function sellUnlocked(player) {
     if (again.payout !== payout || again.count !== count) return tell(player, "Your inventory changed. Open the sell option again.");
     if (!setBalance(player, balance(player) + payout)) return tell(player, "Balance update failed; your items were kept.");
     for (const slot of again.slots) inv.setItem(slot, undefined);
+    for (const [item, units] of again.counts) recordSale(item, units);
     tell(player, "Sold " + count + " eligible item(s) for " + payout + " Coins.");
     showBalance(player);
   }).catch(e => { logError("sellEligible", e); tell(player, "The sell confirmation could not open."); });
@@ -752,8 +812,10 @@ function tickCooldown() {
     const block = world.getDimension("overworld").getBlock(CORE);
     if (block && ["minecraft:bedrock", "minecraft:air", "minecraft:grass_block"].includes(block.typeId)) placeCore(block);
     world.sendMessage("§6[Natural Market] §rThe core is back. Keep mining!");
+    for (const p of world.getAllPlayers()) { try { p.playSound("random.levelup"); } catch {} }
   } catch (e) { logError("tickCooldown", e); }
 }
+const sessionEarned = new Map();
 let coreBreakPending = false;
 function onCoreBreak(player, brokenId) {
   const personal = personalBreaks(player) + 1;
@@ -763,13 +825,16 @@ function onCoreBreak(player, brokenId) {
   tutorialStep(player, total);
   const value = blockValue(brokenId);
   writeScore(COINS, player, balance(player) + value);
+  const session = sessionEarned.get(player.name) ?? { start: world.getAbsoluteTime(), coins: 0 };
+  session.coins += value;
+  sessionEarned.set(player.name, session);
   let cooldown = null;
   if (MILESTONES.some(m => m.unlock > 0 && m.unlock === total)) {
     world.sendMessage("§6[Natural Market] §rA new core milestone has been reached. More block types can now appear.");
     cooldown = { seconds: PHASE_SECONDS, label: "New phase" };
   } else {
     const burst = (Number(world.getDynamicProperty(BURST_KEY)) || 0) + 1;
-    if (burst >= BURST_LIMIT) cooldown = { seconds: BURST_SECONDS, label: "Cooldown" };
+    if (burst >= BURST_LIMIT * Math.max(1, world.getAllPlayers().length)) cooldown = { seconds: BURST_SECONDS, label: "Cooldown" };
     else world.setDynamicProperty(BURST_KEY, burst);
   }
   log("INFO", player.name + " mined the core: personal=" + personal + " shared=" + total + " block=" + brokenId + " reward=" + value + ".");
