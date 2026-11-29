@@ -76,3 +76,4 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. When 
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:TriviaBot Bedrock mod, Minecraft trivia, quiz robot mob, game show host, floating mob, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
