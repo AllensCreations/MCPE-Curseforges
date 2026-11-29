@@ -48,11 +48,11 @@
     },
     {
       "module_name": "@minecraft/server",
-      "version": "2.0.0-UNVERIFIED"
+      "version": "SERVER_VER"
     },
     {
       "module_name": "@minecraft/server-ui",
-      "version": "2.0.0-UNVERIFIED"
+      "version": "UI_VER"
     }
   ],
   "metadata": {
