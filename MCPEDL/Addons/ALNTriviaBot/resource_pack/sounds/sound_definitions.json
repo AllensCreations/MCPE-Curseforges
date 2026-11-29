@@ -1,0 +1,23 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "aln.triviabot.bot.alert": {
+      "category": "neutral",
+      "sounds": [
+        { "name": "sounds/aln/triviabot/alert", "volume": 1.0, "pitch": 1.0 }
+      ]
+    },
+    "aln.triviabot.guess.correct": {
+      "category": "neutral",
+      "sounds": [
+        { "name": "sounds/aln/triviabot/correct", "volume": 1.0, "pitch": 1.0 }
+      ]
+    },
+    "aln.triviabot.guess.wrong": {
+      "category": "neutral",
+      "sounds": [
+        { "name": "sounds/aln/triviabot/wrong", "volume": 1.0, "pitch": 1.0 }
+      ]
+    }
+  }
+}

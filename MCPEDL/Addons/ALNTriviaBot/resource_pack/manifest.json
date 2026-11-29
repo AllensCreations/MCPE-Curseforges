@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:TriviaBot (v1)",
+    "description": "Model, texture, animations and sounds for the ALN:TriviaBot game-show robot. by ALNStudios",
+    "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0534b4da-4fb2-4610-820b-f0217f14a0fa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "1.0.0"
+  }
+}

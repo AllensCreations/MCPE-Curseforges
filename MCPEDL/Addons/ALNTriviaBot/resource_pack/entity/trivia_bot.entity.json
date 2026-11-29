@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:trivia_bot",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/trivia_bot"
+      },
+      "geometry": {
+        "default": "geometry.aln.trivia_bot"
+      },
+      "animations": {
+        "idle": "animation.aln.trivia_bot.idle",
+        "walk": "animation.aln.trivia_bot.walk",
+        "talk": "animation.aln.trivia_bot.talk"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          { "walk": "query.modified_distance_moved > 0.01" }
+        ]
+      },
+      "render_controllers": ["controller.render.default"],
+      "spawn_egg": {
+        "base_color": "#5f86a6",
+        "overlay_color": "#c4372f"
+      }
+    }
+  }
+}

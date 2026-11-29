@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-11-29 - New Addon ALNTriviaBot
+
+### Added
+- **ALNTriviaBot**: New addon project created from a pack script.
+
 ## [v341] - 2026-11-29 - Workstation Screen
 
 **Spec**: spec_v341.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 8
