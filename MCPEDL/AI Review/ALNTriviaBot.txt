@@ -7,7 +7,7 @@
 - **CURRENT VERSION: v6 / NEXT UPDATE: v7**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 23
-- **Skipped binary:** 10
+- **Skipped binary:** 11
 - **Paths not found:** 0
 
 ### Files in this export
@@ -39,7 +39,7 @@
 
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/models/entity/trivia_bot.geo.json` (46451 bytes)
 
-### Skipped (binary): 10 file(s)
+### Skipped (binary): 11 file(s)
 
 - `MCPEDL/Addons/ALNTriviaBot/assets/banner.png`
 - `MCPEDL/Addons/ALNTriviaBot/assets/snapshots/Screenshot_20261130_115840_com.mojang.v126661xxxx_edit_5439005076774.jpg`
@@ -49,6 +49,7 @@
 - `MCPEDL/Addons/ALNTriviaBot/assets/snapshots/Screenshot_20261130_121031_com.mojang.v126661xxxx_edit_5469798337706.jpg`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/aln/triviabot/alert.ogg`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/aln/triviabot/correct.ogg`
+- `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/aln/triviabot/entrance.ogg`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/aln/triviabot/wrong.ogg`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/textures/items/trivia_bot.png`
 

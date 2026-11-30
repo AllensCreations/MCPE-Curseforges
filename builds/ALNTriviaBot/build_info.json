@@ -2,7 +2,7 @@
   "changelog_version": "6.0.0",
   "manifest_version": "6.0.0",
   "packages": {
-    "ALNTriviaBot V6.mcaddon": "fc5a3b8b3b8585c5feb1ef32e96ce79c9e47dfe4e3b3d23efb716e10c15d04ca"
+    "ALNTriviaBot V6.mcaddon": "30b14e90a76fc821ccd190380ce2831e7ff63c7b646146aaa10884e2b14543f9"
   },
-  "source_sha256": "ab90288fe950ae0f26159bb0ff9a325cb00799a621aec4087fb1d8ce5c11f0c7"
+  "source_sha256": "a1d7f2853cf2d14b4a0aca39e4a3364741c6dd8c1c2e9cf5a60933791cab3691"
 }
