@@ -8,32 +8,41 @@
     "layer": 20,
     "shadow": true,
     "color": [1, 1, 1],
+    "localize": false,
     "text": "#text",
-    "visible": false,
     "bindings": [
       { "binding_name": "#hud_title_text_string" },
       {
         "binding_type": "view",
-        "source_name": "#hud_title_text_string",
-        "target_name": "#text",
-        "source_property_name": "(#hud_title_text_string - 'aln_dj:')"
+        "source_property_name": "(#hud_title_text_string - 'aln_dj:')",
+        "target_property_name": "#text"
       },
       {
         "binding_type": "view",
-        "source_name": "#hud_title_text_string",
-        "target_name": "#visible",
-        "source_property_name": "(not ((#hud_title_text_string - 'aln_dj:') = #hud_title_text_string))"
+        "source_property_name": "(not ((#hud_title_text_string - 'aln_dj:') = #hud_title_text_string))",
+        "target_property_name": "#visible"
       }
     ]
   },
-  "hud_title_text": {
-    "bindings": [
-      { "binding_name": "#hud_title_text_string" },
+  "aln_boost_label_factory": {
+    "type": "panel",
+    "factory": {
+      "name": "hud_title_text_factory",
+      "control_ids": {
+        "hud_title_text": "aln_boost_label@hud.aln_boost_label"
+      }
+    }
+  },
+  "hud_title_text/title_frame/title": {
+    "modifications": [
       {
-        "binding_type": "view",
-        "source_name": "#hud_title_text_string",
-        "target_name": "#visible",
-        "source_property_name": "((#hud_title_text_string - 'aln_dj:') = #hud_title_text_string)"
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": {
+          "binding_type": "view",
+          "source_property_name": "((#text - 'aln_dj:') = #text)",
+          "target_property_name": "#visible"
+        }
       }
     ]
   },
@@ -41,10 +50,10 @@
     "modifications": [
       {
         "array_name": "controls",
-        "operation": "insert_back",
-        "value": [
-          { "aln_boost_label@hud.aln_boost_label": {} }
-        ]
+        "operation": "insert_front",
+        "value": {
+          "aln_boost_label_factory@hud.aln_boost_label_factory": {}
+        }
       }
     ]
   }

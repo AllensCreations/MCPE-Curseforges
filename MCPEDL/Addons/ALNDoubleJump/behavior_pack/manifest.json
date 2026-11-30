@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:DoubleJump (v2)",
+    "name": "ALN:DoubleJump (v3)",
     "description": "Press jump again in the air to double jump with 3 refilling boosts. by ALNStudios. Not tested in game.",
     "uuid": "fcf01e66-0e32-4bc7-893f-171d47e636b4",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "data",
       "uuid": "2d791d58-1c90-40b8-aabe-f2fbdfe64e64",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -30,7 +30,7 @@
       "language": "javascript",
       "uuid": "e96085d1-43cc-4f29-9b20-f546b0ec3250",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -45,7 +45,7 @@
     {
       "uuid": "cfe12dbf-2cae-40cf-9c50-807702112ac6",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -64,7 +64,7 @@
     }
   ],
   "metadata": {
-    "version": "2.0.0",
+    "version": "3.0.0",
     "authors": [
       "ALNStudios"
     ],

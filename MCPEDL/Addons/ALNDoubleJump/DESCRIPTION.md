@@ -35,7 +35,7 @@ Jump as normal, then press jump again while you are in the air to get a second p
 
 ## Compatibility
 
-- Minecraft Bedrock Edition: 1.26.60 or newer
+- Minecraft Bedrock Edition: 1.26.60
 - Experimental features: None required
 - Achievements: Yes, achievement-friendly.
 - Verification: source created, package built, not tested in game

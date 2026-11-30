@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v344] - 2026-11-30 - HUD Label Fix
+
+**Spec**: spec_v344.txt | **Target**: MCPEDL/Addons/ALNDoubleJump | **Files edited**: 4
+
+### Fixed
+- **Boost Count Label**: Rewrote the label's HUD file with valid bindings so the label shows under the coordinates and days count and the title text no longer appears in the middle of the screen.
+
 ## [v343] - 2026-11-30 - HUD Label
 
 **Spec**: spec_v343.txt | **Target**: MCPEDL/Addons/ALNDoubleJump | **Files edited**: 7

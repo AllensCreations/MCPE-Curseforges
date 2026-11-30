@@ -2,6 +2,11 @@
 
 ---
 
+## [v3] - 2026-11-30 - HUD Label Fix
+
+### Fixed
+- **Boost Count Label**: Rewrote the label's HUD file with valid bindings so the label shows under the coordinates and days count and the title text no longer appears in the middle of the screen.
+
 ## [v2] - 2026-11-30 - HUD Label
 
 ### Improved & Balanced
