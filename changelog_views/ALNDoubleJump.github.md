@@ -1,9 +1,19 @@
 # Changelog — ALN:DoubleJump
 
-## [v2] - 2026-11-30 - HUD Label
+## [v3] - 2026-11-30 - HUD Label Fix
 
-### Improved & Balanced
+### Fixed
+- **Boost Count Label**: Rewrote the label's HUD file with valid bindings so the label shows under the coordinates and days count and the title text no longer appears in the middle of the screen.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [v2] - 2026-11-30 - HUD Label
+
+#### Improved & Balanced
 - **Boost Count Label**: The label now sits in the top-left corner under the coordinates and days count, drawn by a new resource pack instead of the action bar, so other packs' action bar text no longer replaces it.
+
+</details>
 
 <details>
 <summary><b>1.0.x</b> (1 release)</summary>

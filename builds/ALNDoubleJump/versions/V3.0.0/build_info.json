@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "ALNDoubleJump V3.mcaddon": "c0a42880347b0be191d8aeb6c78cc1e7517210437e98d778e47dbd5b4df03968"
+  },
+  "source_sha256": "3e415d0051e86b6a3a1ad060026e06308fc3c64026a3c464b9c707d67a180af2"
+}
