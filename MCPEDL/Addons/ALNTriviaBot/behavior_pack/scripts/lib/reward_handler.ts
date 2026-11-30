@@ -1,4 +1,5 @@
 import { Entity, ItemStack, Player, Vector3 } from "@minecraft/server";
+import { Consequence, WRONG_CONSEQUENCES } from "./consequences.js";
 
 export const SOUND_ALERT = "aln.triviabot.bot.alert";
 export const SOUND_CORRECT = "aln.triviabot.guess.correct";
@@ -19,15 +20,68 @@ export interface RewardEntry {
 
 export const REWARD_CONFIG = {
   table: [
-    { itemId: "minecraft:emerald", displayName: "Emerald", min: 1, max: 3, weight: 50 },
-    { itemId: "minecraft:experience_bottle", displayName: "Bottle o' Enchanting", min: 2, max: 4, weight: 25 },
-    { itemId: "minecraft:golden_apple", displayName: "Golden Apple", min: 1, max: 1, weight: 15 },
+    { itemId: "minecraft:emerald", displayName: "Emerald", min: 1, max: 3, weight: 60 },
+    { itemId: "minecraft:experience_bottle", displayName: "Bottle o' Enchanting", min: 2, max: 4, weight: 40 },
+    { itemId: "minecraft:iron_ingot", displayName: "Iron Ingot", min: 2, max: 5, weight: 45 },
+    { itemId: "minecraft:gold_ingot", displayName: "Gold Ingot", min: 1, max: 4, weight: 35 },
+    { itemId: "minecraft:copper_ingot", displayName: "Copper Ingot", min: 3, max: 8, weight: 40 },
+    { itemId: "minecraft:coal", displayName: "Coal", min: 4, max: 10, weight: 40 },
+    { itemId: "minecraft:lapis_lazuli", displayName: "Lapis Lazuli", min: 4, max: 10, weight: 35 },
+    { itemId: "minecraft:redstone", displayName: "Redstone Dust", min: 5, max: 12, weight: 35 },
+    { itemId: "minecraft:quartz", displayName: "Nether Quartz", min: 3, max: 8, weight: 30 },
+    { itemId: "minecraft:amethyst_shard", displayName: "Amethyst Shard", min: 3, max: 8, weight: 30 },
+    { itemId: "minecraft:glowstone_dust", displayName: "Glowstone Dust", min: 3, max: 8, weight: 28 },
+    { itemId: "minecraft:arrow", displayName: "Arrow", min: 8, max: 16, weight: 35 },
+    { itemId: "minecraft:bread", displayName: "Bread", min: 3, max: 6, weight: 40 },
+    { itemId: "minecraft:cooked_beef", displayName: "Steak", min: 2, max: 5, weight: 40 },
+    { itemId: "minecraft:cooked_porkchop", displayName: "Cooked Porkchop", min: 2, max: 5, weight: 38 },
+    { itemId: "minecraft:cooked_chicken", displayName: "Cooked Chicken", min: 2, max: 5, weight: 36 },
+    { itemId: "minecraft:cooked_salmon", displayName: "Cooked Salmon", min: 2, max: 5, weight: 34 },
+    { itemId: "minecraft:baked_potato", displayName: "Baked Potato", min: 3, max: 6, weight: 34 },
+    { itemId: "minecraft:golden_carrot", displayName: "Golden Carrot", min: 2, max: 4, weight: 26 },
+    { itemId: "minecraft:pumpkin_pie", displayName: "Pumpkin Pie", min: 1, max: 3, weight: 28 },
+    { itemId: "minecraft:cookie", displayName: "Cookie", min: 4, max: 10, weight: 32 },
+    { itemId: "minecraft:honey_bottle", displayName: "Honey Bottle", min: 1, max: 3, weight: 24 },
+    { itemId: "minecraft:apple", displayName: "Apple", min: 2, max: 5, weight: 36 },
+    { itemId: "minecraft:ender_pearl", displayName: "Ender Pearl", min: 1, max: 3, weight: 18 },
+    { itemId: "minecraft:blaze_rod", displayName: "Blaze Rod", min: 1, max: 3, weight: 16 },
+    { itemId: "minecraft:slime_ball", displayName: "Slimeball", min: 2, max: 5, weight: 22 },
+    { itemId: "minecraft:string", displayName: "String", min: 3, max: 8, weight: 28 },
+    { itemId: "minecraft:feather", displayName: "Feather", min: 3, max: 8, weight: 26 },
+    { itemId: "minecraft:leather", displayName: "Leather", min: 2, max: 5, weight: 26 },
+    { itemId: "minecraft:bone", displayName: "Bone", min: 3, max: 8, weight: 26 },
+    { itemId: "minecraft:name_tag", displayName: "Name Tag", min: 1, max: 1, weight: 14 },
+    { itemId: "minecraft:saddle", displayName: "Saddle", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:lead", displayName: "Lead", min: 1, max: 2, weight: 16 },
+    { itemId: "minecraft:book", displayName: "Book", min: 2, max: 5, weight: 22 },
+    { itemId: "minecraft:golden_apple", displayName: "Golden Apple", min: 1, max: 1, weight: 14 },
     { itemId: "minecraft:diamond", displayName: "Diamond", min: 1, max: 1, weight: 10 },
+    { itemId: "minecraft:enchanted_golden_apple", displayName: "Enchanted Golden Apple", min: 1, max: 1, weight: 2 },
+    { itemId: "minecraft:netherite_scrap", displayName: "Netherite Scrap", min: 1, max: 1, weight: 3 },
+    { itemId: "minecraft:totem_of_undying", displayName: "Totem of Undying", min: 1, max: 1, weight: 2 },
+    { itemId: "minecraft:nautilus_shell", displayName: "Nautilus Shell", min: 1, max: 1, weight: 6 },
+    { itemId: "minecraft:echo_shard", displayName: "Echo Shard", min: 1, max: 2, weight: 6 },
+    { itemId: "minecraft:spyglass", displayName: "Spyglass", min: 1, max: 1, weight: 10 },
+    { itemId: "minecraft:compass", displayName: "Compass", min: 1, max: 1, weight: 14 },
+    { itemId: "minecraft:clock", displayName: "Clock", min: 1, max: 1, weight: 14 },
+    { itemId: "minecraft:fishing_rod", displayName: "Fishing Rod", min: 1, max: 1, weight: 14 },
+    { itemId: "minecraft:firework_rocket", displayName: "Firework Rocket", min: 3, max: 8, weight: 22 },
+    { itemId: "minecraft:torch", displayName: "Torch", min: 8, max: 24, weight: 34 },
+    { itemId: "minecraft:obsidian", displayName: "Obsidian", min: 2, max: 5, weight: 16 },
+    { itemId: "minecraft:golden_pickaxe", displayName: "Golden Pickaxe", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:iron_pickaxe", displayName: "Iron Pickaxe", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:shield", displayName: "Shield", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:wind_charge", displayName: "Wind Charge", min: 3, max: 8, weight: 12 },
+    { itemId: "minecraft:glow_berries", displayName: "Glow Berries", min: 3, max: 8, weight: 28 },
+    { itemId: "minecraft:honeycomb", displayName: "Honeycomb", min: 2, max: 5, weight: 24 },
+    { itemId: "minecraft:phantom_membrane", displayName: "Phantom Membrane", min: 1, max: 3, weight: 10 },
+    { itemId: "minecraft:ghast_tear", displayName: "Ghast Tear", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:prismarine_shard", displayName: "Prismarine Shard", min: 2, max: 6, weight: 16 },
+    { itemId: "minecraft:ink_sac", displayName: "Ink Sac", min: 2, max: 6, weight: 22 },
+    { itemId: "minecraft:music_disc_cat", displayName: "Music Disc (Cat)", min: 1, max: 1, weight: 3 },
   ] as RewardEntry[],
   bonusEveryCorrect: 5,
   bonusRolls: 1,
-  wrongSlownessSeconds: 6,
-  wrongSlownessAmplifier: 1,
   happyParticles: 24,
   smokeParticles: 16,
 };
@@ -76,11 +130,7 @@ export function getScore(player: Player): number {
 export function rewardCorrect(player: Player, bot: Entity | undefined): void {
   const total = getScore(player) + 1;
   player.setDynamicProperty(PROP_SCORE, total);
-  try {
-    player.playSound(SOUND_CORRECT, { volume: 1, pitch: 1 });
-  } catch {
-    return;
-  }
+  safeSound(player, SOUND_CORRECT);
   burst(player, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.4);
   if (bot) {
     burst(bot, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.6);
@@ -105,24 +155,43 @@ export function rewardCorrect(player: Player, bot: Entity | undefined): void {
   player.sendMessage(`§a§lCORRECT!§r §7Score: ${total}. You won: ${won.join(", ") || "nothing"}${bonus}`);
 }
 
-export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string, timedOut: boolean = false): void {
+function safeSound(player: Player, soundId: string): void {
   try {
-    player.playSound(SOUND_WRONG, { volume: 1, pitch: 1 });
+    player.playSound(soundId, { volume: 1, pitch: 1 });
   } catch {
     return;
   }
+}
+
+function pickConsequence(): Consequence {
+  return WRONG_CONSEQUENCES[Math.floor(Math.random() * WRONG_CONSEQUENCES.length)];
+}
+
+function applyConsequence(player: Player, consequence: Consequence): void {
+  for (const [effectId, seconds, amplifier] of consequence.effects) {
+    try {
+      player.addEffect(effectId, seconds * 20, { amplifier, showParticles: true });
+    } catch {
+      continue;
+    }
+  }
+  if (consequence.sound) {
+    safeSound(player, consequence.sound);
+  }
+  if (consequence.particle) {
+    burst(player, consequence.particle, 12, 0.6);
+  }
+}
+
+export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string, timedOut: boolean = false): void {
+  safeSound(player, SOUND_WRONG);
   burst(player, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.4);
   if (bot) {
     burst(bot, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.6);
   }
-  try {
-    player.addEffect("slowness", REWARD_CONFIG.wrongSlownessSeconds * 20, {
-      amplifier: REWARD_CONFIG.wrongSlownessAmplifier,
-      showParticles: true,
-    });
-  } catch {
-    return;
-  }
+  const consequence = pickConsequence();
+  applyConsequence(player, consequence);
   const headline = timedOut ? "§c§lTIME'S UP!§r" : "§c§lWRONG!§r";
-  player.sendMessage(`${headline} §7The answer was: §f${correctText}§7. You feel sluggish for ${REWARD_CONFIG.wrongSlownessSeconds} seconds.`);
+  player.sendMessage(`${headline} §7The answer was: §f${correctText}§7.`);
+  player.sendMessage(`§6Consequence: §e${consequence.title}§7 - ${consequence.text}`);
 }

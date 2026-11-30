@@ -9,7 +9,8 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 - `lib/bot_manager.ts`: every 10 ticks it registers bots within 48 blocks of each player and opens a question for the nearest available bot within 5 blocks. Each player has one session with a 30 second deadline (`ANSWER_TIME_MS`) that keeps running when the form is closed, an action bar countdown every second, a reopen on interact, and a 45 second cooldown after a session. `VANISH_AFTER` decides per outcome whether the bot hovers away.
 - `lib/event_spawner.ts`: every 10 seconds it may spawn a bot 10 blocks above a player when the column above is clear, then the bot hovers down next to them. Timing, chance and height are in `EVENT_CONFIG`. The next-event time is stored per player in a dynamic property.
 - `lib/trivia_questions.ts`: the question pool (34 questions, 4 options each, with the correct option index). Option order is shuffled each time a question is shown.
-- `lib/reward_handler.ts`: plays the victory or buzzer sound, spawns happy or smoke particles, drops a weighted random reward on a correct answer (plus one bonus roll on every fifth correct answer) and applies a short Slowness penalty on a wrong answer or a timeout. All rewards and timings are in `REWARD_CONFIG`.
+- `lib/consequences.ts`: the list of 56 wrong-answer consequences. Each one has a title, a chat line, up to three potion effects as `[effect id, seconds, amplifier]`, and an optional sound and particle.
+- `lib/reward_handler.ts`: plays the victory or buzzer sound, spawns happy or smoke particles, drops a weighted random reward on a correct answer (plus one bonus roll on every fifth correct answer) and picks a random consequence on a wrong answer or a timeout. The reward table (59 items with weights) and timings are in `REWARD_CONFIG`.
 
 ## Ids used
 

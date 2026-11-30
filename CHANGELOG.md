@@ -4,6 +4,17 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v347] - 2026-11-30 - More Rewards and Consequences
+
+**Spec**: spec_v347.txt | **Target**: MCPEDL/Addons/ALNTriviaBot | **Files edited**: 5
+
+### Added
+- **59 Rewards**: Correct answers now draw from 59 weighted rewards, including food, ores, tools, Ender Pearls, Totems of Undying and a rare Music Disc.
+- **56 Consequences**: A wrong answer or timeout now gives one of 56 random, harmless consequences, each with its own name, chat line, effects, sound and particles.
+
+### Fixed
+- **Reward Skipped On Sound Error**: A failed sound no longer cancels the reward or the consequence.
+
 ## [v346] - 2026-11-30 - Unkillable Host and Hermitcraft Inspiration
 
 **Spec**: spec_v346.txt | **Target**: MCPEDL/Addons/ALNTriviaBot | **Files edited**: 5

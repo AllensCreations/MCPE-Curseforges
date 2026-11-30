@@ -7,7 +7,7 @@
 
 **A floating game-show robot inspired by the Hermitcraft Trivia Bot. It follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
 
-> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win loot or take a short Slowness penalty before it floats away.
+> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win one of 59 different rewards or face one of 56 funny consequences before it floats away.
 
 ## About
 
@@ -22,7 +22,7 @@ ALN:TriviaBot is inspired by the Hermitcraft Trivia Bot idea: a quiz host that t
 
 ## Overview
 
-ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops loot near you and a wrong answer slows you down for a few seconds. After the quiz the bot spins upward and vanishes.
+ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops one of 59 rewards near you and a wrong answer hits you with one of 56 short, harmless consequences. After the quiz the bot spins upward and vanishes.
 
 ## Key Features
 
@@ -35,12 +35,12 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 - **Good To Know**: Each player has their own 30 second timer. You can close the question at any time, but the clock keeps running and the time left shows above your hotbar. Interact with the bot to open the question again. If time runs out, it counts as a wrong answer.
 
 ### Rewards
-- **What Happens**: A correct answer plays a victory sound, shows green happy particles and drops one reward: Emerald (1 to 3), Bottle o' Enchanting (2 to 4), Golden Apple (1) or Diamond (1).
-- **Good To Know**: Emerald is the most common reward and Diamond is the rarest. Every 5th correct answer drops a second reward. The bot cheers with bouncing, spinning rings and raised arms, then hovers up and vanishes.
+- **What Happens**: A correct answer plays a victory sound, shows green happy particles and drops one of 59 rewards, from Emeralds, Iron, Steak and Torches to Golden Apples, Diamonds, Ender Pearls, Netherite Scrap, Totems of Undying and even a Music Disc.
+- **Good To Know**: Every reward has its own chance: food, ores and basic items are common, while Diamonds, Enchanted Golden Apples, Totems of Undying and Music Discs are very rare. Every 5th correct answer drops a second reward. The bot cheers with bouncing, spinning rings and raised arms, then hovers up and vanishes.
 
 ### Wrong Answers
-- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you Slowness for 6 seconds. Chat then tells you the right answer.
-- **Good To Know**: The bot shakes its head and sinks sadly, then hovers up and vanishes.
+- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you one random consequence out of 56, such as Heavy Boots, Lights Out, Rumbly Tummy, Spotlight, Mini Lift-off, Creeper Scare or Vanishing Act. Chat tells you the right answer and the name of your consequence.
+- **Good To Know**: Consequences only use short potion effects (Slowness, Weakness, Mining Fatigue, Nausea, Blindness, Darkness, Hunger, Glowing, Levitation, Slow Falling, Invisibility, Speed and a tiny bit of Poison) plus sounds and particles. They never take your items and the Poison cannot kill you. The bot shakes its head and sinks sadly, then hovers up and vanishes.
 
 ### Following and Sky Visits
 - **What Happens**: The bot sometimes picks a player within 24 blocks and floats along behind them for 10 to 20 seconds. Each player also gets a surprise visit now and then, when the bot hovers down from 10 blocks up and lands beside them.
@@ -54,7 +54,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 1. Spawn an ALN:TriviaBot with its spawn egg.
 2. Walk within 5 blocks of the bot, or interact with it, or wait for one to hover down to you.
-3. Pick an answer within 30 seconds. A correct answer drops loot near you and a wrong answer or timeout slows you for 6 seconds.
+3. Pick an answer within 30 seconds. A correct answer drops loot near you and a wrong answer or timeout gives you a random funny consequence.
 4. Watch the bot hover up and vanish. Spawn another or wait for the next visit.
 
 ## Common Questions
