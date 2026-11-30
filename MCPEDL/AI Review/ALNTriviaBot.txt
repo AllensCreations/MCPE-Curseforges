@@ -4,10 +4,10 @@
 
 - **Export request:** `MCPEDL/Addons/ALNTriviaBot`
 - **Destination:** `MCPEDL/Addons/ALNTriviaBot`
-- **CURRENT VERSION: v5 / NEXT UPDATE: v6**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
+- **CURRENT VERSION: v6 / NEXT UPDATE: v7**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 22
-- **Skipped binary:** 10
+- **Text files:** 23
+- **Skipped binary:** 5
 - **Paths not found:** 0
 
 ### Files in this export
@@ -32,20 +32,16 @@
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/manifest.json`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/sound_definitions.json`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/texts/en_US.lang`
+- `MCPEDL/Addons/ALNTriviaBot/sound_sources/make_sounds.py`
 - `MCPEDL/Addons/ALNTriviaBot/texture_sources/trivia_bot.json`
 
 ### Not inlined: 1 larger file(s), ask the user for the exact paths you need
 
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/models/entity/trivia_bot.geo.json` (46451 bytes)
 
-### Skipped (binary): 10 file(s)
+### Skipped (binary): 5 file(s)
 
 - `MCPEDL/Addons/ALNTriviaBot/assets/banner.png`
-- `MCPEDL/Addons/ALNTriviaBot/assets/snapshots/Screenshot_20261130_115840_com.mojang.v126661xxxx.jpg`
-- `MCPEDL/Addons/ALNTriviaBot/assets/snapshots/Screenshot_20261130_115914_com.mojang.v126661xxxx.jpg`
-- `MCPEDL/Addons/ALNTriviaBot/assets/snapshots/Screenshot_20261130_121003_com.mojang.v126661xxxx.jpg`
-- `MCPEDL/Addons/ALNTriviaBot/assets/snapshots/Screenshot_20261130_121013_com.mojang.v126661xxxx.jpg`
-- `MCPEDL/Addons/ALNTriviaBot/assets/snapshots/Screenshot_20261130_121031_com.mojang.v126661xxxx.jpg`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/aln/triviabot/alert.ogg`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/aln/triviabot/correct.ogg`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/aln/triviabot/wrong.ogg`
@@ -197,7 +193,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v5 / NEXT UPDATE: v6).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v6 / NEXT UPDATE: v7).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -901,11 +897,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v5)",
+    "name": "ALN:TriviaBot (v6)",
     "description": "A floating game-show robot that quizzes players with Minecraft trivia. Inspired by the Hermitcraft Trivia Bot. by ALNStudios",
     "uuid": "4ec41dea-a521-46f2-a56c-d303ca502d94",
     "version": [
-      5,
+      6,
       0,
       0
     ],
@@ -920,7 +916,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "04de3a01-8554-4dbd-959f-da0a1d5c0b92",
       "version": [
-        5,
+        6,
         0,
         0
       ]
@@ -930,7 +926,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "6c078b4e-77d5-4410-bd61-1f6a856fde7a",
       "version": [
-        5,
+        6,
         0,
         0
       ],
@@ -941,7 +937,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
       "version": [
-        5,
+        6,
         0,
         0
       ]
@@ -960,7 +956,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "5.0.0"
+    "version": "6.0.0"
   }
 }
 ```
@@ -1736,12 +1732,11 @@ export const WRONG_CONSEQUENCES: Consequence[] = [
 ];
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/event_spawner.ts (125 lines, 3491 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/event_spawner.ts (119 lines, 3339 bytes)
 
 ```
 import { Player, Vector3, system, world } from "@minecraft/server";
 import { BOT_TYPE_ID, engage, randomRange, registerBot } from "./bot_state.js";
-import { SOUND_ALERT } from "./reward_handler.js";
 
 export const EVENT_CONFIG = {
   checkIntervalTicks: 200,
@@ -1823,11 +1818,6 @@ function spawnEventBot(player: Player): boolean {
     engage(state, "descend", player, EVENT_CONFIG.descendTimeoutMs);
   } catch {
     return false;
-  }
-  try {
-    player.playSound(SOUND_ALERT, { volume: 1, pitch: 1 });
-  } catch {
-    return true;
   }
   player.sendMessage("§b§lALN:TriviaBot§r §7A game-show host is hovering down from the sky...");
   return true;
@@ -2016,7 +2006,7 @@ export function purgeTemporaryMobs(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md (28 lines, 3783 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md (29 lines, 4179 bytes)
 
 ```
 # ALN:TriviaBot scripts
@@ -2025,7 +2015,8 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 
 ## Files
 
-- `main.ts`: entry point. When the world loads it starts the bot system and the event spawner, forgets a player's in-memory state when they leave, and reopens or starts a question when a player interacts with the bot. Depends on `lib/bot_manager.ts`, `lib/bot_state.ts` and `lib/event_spawner.ts`.
+- `../../sound_sources/make_sounds.py` (project root `sound_sources/`): synthesizes the entrance fanfare `entrance.ogg` (drum roll, brass hit, cymbal, bells) into `resource_pack/sounds/aln/triviabot/`. It needs ffmpeg and only writes that one file.
+- `main.ts`: entry point. When the world loads it starts the bot system and the event spawner, forgets a player's in-memory state when they leave, and reopens or starts a question when a player interacts with the bot, and plays the entrance fanfare to players within 40 blocks whenever a bot is newly spawned (sky visit or spawn egg). Depends on `lib/bot_manager.ts`, `lib/bot_state.ts` and `lib/event_spawner.ts`.
 - `lib/bot_state.ts`: per-bot state machine and movement. Modes are `wander`, `follow`, `descend`, `quiz`, `celebrate` and `leave`. Scripted movement is a small teleport step every 2 ticks with a block-clearance check, the native hover AI is held with Slowness during scripted modes, and `leave` rises, puffs particles and removes the bot. Sets the entity property `aln:pose` (0 idle, 1 talk, 2 reward, 3 wrong, 4 leave) that the client animations read. All timings are in `MOVE_CONFIG`.
 - `lib/bot_manager.ts`: every 10 ticks it registers bots within 48 blocks of each player and opens a question for the nearest available bot within 5 blocks. Each player has one session with a 30 second deadline (`ANSWER_TIME_MS`) that keeps running when the form is closed, an action bar countdown every second, a reopen on interact, and a 45 second cooldown after a session. `VANISH_AFTER` decides per outcome whether the bot hovers away.
 - `lib/event_spawner.ts`: every 10 seconds it may spawn a bot 10 blocks above a player when the column above is clear, then the bot hovers down next to them. Timing, chance and height are in `EVENT_CONFIG`. The next-event time is stored per player in a dynamic property.
@@ -2037,7 +2028,7 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 ## Ids used
 
 - Entity: `aln:trivia_bot` with the integer property `aln:pose`
-- Sound events: `aln.triviabot.bot.alert`, `aln.triviabot.guess.correct`, `aln.triviabot.guess.wrong`
+- Sound events: `aln.triviabot.bot.alert`, `aln.triviabot.bot.entrance`, `aln.triviabot.guess.correct`, `aln.triviabot.guess.wrong`
 - Dynamic properties on players: `aln_trivia:next_ask` (cooldown end, milliseconds), `aln_trivia:next_event` (next sky visit, milliseconds) and `aln_trivia:correct_total` (correct answers)
 - Particles: `minecraft:villager_happy`, `minecraft:basic_smoke_particle`
 
@@ -2048,7 +2039,7 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 - A bot that is spawned by hand also hovers away after its first question. Set the flags in `VANISH_AFTER` to change that.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts (202 lines, 10047 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts (203 lines, 10107 bytes)
 
 ```
 import { Entity, ItemStack, Player, Vector3 } from "@minecraft/server";
@@ -2056,6 +2047,7 @@ import { Consequence, WRONG_CONSEQUENCES } from "./consequences.js";
 import { spawnMobs } from "./mob_events.js";
 
 export const SOUND_ALERT = "aln.triviabot.bot.alert";
+export const SOUND_ENTRANCE = "aln.triviabot.bot.entrance";
 export const SOUND_CORRECT = "aln.triviabot.guess.correct";
 export const SOUND_WRONG = "aln.triviabot.guess.wrong";
 
@@ -2385,7 +2377,7 @@ export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
 ];
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/main.ts (31 lines, 902 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/main.ts (49 lines, 1450 bytes)
 
 ```
 import { Player, world } from "@minecraft/server";
@@ -2393,6 +2385,9 @@ import { forgetPlayer, requestInteract, startBotSystem } from "./lib/bot_manager
 import { BOT_TYPE_ID } from "./lib/bot_state.js";
 import { startEventSpawner } from "./lib/event_spawner.js";
 import { purgeTemporaryMobs } from "./lib/mob_events.js";
+import { SOUND_ENTRANCE } from "./lib/reward_handler.js";
+
+export const ENTRANCE_HEARING_RANGE = 40;
 
 world.afterEvents.worldLoad.subscribe(() => {
   purgeTemporaryMobs();
@@ -2403,6 +2398,21 @@ world.afterEvents.worldLoad.subscribe(() => {
 world.afterEvents.playerSpawn.subscribe((event) => {
   if (event.initialSpawn) {
     purgeTemporaryMobs();
+  }
+});
+
+world.afterEvents.entitySpawn.subscribe((event) => {
+  if (event.entity.typeId !== BOT_TYPE_ID || String(event.cause) === "Loaded") {
+    return;
+  }
+  try {
+    const bot = event.entity;
+    const listeners = bot.dimension.getPlayers({ location: bot.location, maxDistance: ENTRANCE_HEARING_RANGE });
+    for (const listener of listeners) {
+      listener.playSound(SOUND_ENTRANCE, { volume: 1, pitch: 1 });
+    }
+  } catch {
+    return;
   }
 });
 
@@ -2420,12 +2430,20 @@ if (interactEvent) {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (52 lines, 3270 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (60 lines, 3675 bytes)
 
 ```
 # Changelog — ALN:TriviaBot
 
 ---
+
+## [v6] - 2026-11-30 - Entrance Fanfare
+
+### Added
+- **Entrance Fanfare**: A new game-show entrance sound plays for every player within 40 blocks when a bot arrives, with a rising drum roll, a brass hit, a cymbal crash and sparkling bells.
+
+### Improved & Balanced
+- **Single Arrival Sound**: Sky visits no longer play the short alert chime on arrival. The chime still plays when a bot opens a question.
 
 ## [v5] - 2026-11-30 - Mob Surprises
 
@@ -2476,7 +2494,7 @@ if (interactEvent) {
 - **Custom Sounds**: A game-show alert chime, a victory fanfare and a buzzer.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (99 lines, 8030 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (99 lines, 8209 bytes)
 
 ```
 # ALN:TriviaBot — Game-Show Host Quiz Robot
@@ -2529,7 +2547,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 ### Hovering Game-Show Host
 - **What Happens**: The bot has a slate-blue monitor head with green, yellow and red lights, a red suit with a white collar and tie, a microphone and glowing cyan hover rings.
-- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It cannot be killed, takes no damage and cannot be pushed.
+- **Good To Know**: When a bot arrives, a short game-show entrance fanfare plays for every player within 40 blocks: a rising drum roll, a bright brass hit with a cymbal crash and a sparkle of bells. The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It cannot be killed, takes no damage and cannot be pushed.
 
 ## How to Use
 
@@ -2598,7 +2616,7 @@ Download the current release of **ALNTriviaBot** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V5.mcaddon)
+- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V6.mcaddon)
 
 ## Installation
 
@@ -3245,11 +3263,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v5)",
+    "name": "ALN:TriviaBot (v6)",
     "description": "Model, texture, animations and sounds for the ALN:TriviaBot game-show robot. by ALNStudios",
     "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
     "version": [
-      5,
+      6,
       0,
       0
     ],
@@ -3264,7 +3282,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "0534b4da-4fb2-4610-820b-f0217f14a0fa",
       "version": [
-        5,
+        6,
         0,
         0
       ]
@@ -3275,12 +3293,12 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "5.0.0"
+    "version": "6.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/sound_definitions.json (24 lines, 589 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/sound_definitions.json (30 lines, 768 bytes)
 
 ```
 {
@@ -3290,6 +3308,12 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "category": "neutral",
       "sounds": [
         { "name": "sounds/aln/triviabot/alert", "volume": 1.0, "pitch": 1.0 }
+      ]
+    },
+    "aln.triviabot.bot.entrance": {
+      "category": "neutral",
+      "sounds": [
+        { "name": "sounds/aln/triviabot/entrance", "volume": 1.0, "pitch": 1.0 }
       ]
     },
     "aln.triviabot.guess.correct": {
@@ -3313,6 +3337,172 @@ For gameplay features, usage details, compatibility notes, and other project inf
 ```
 entity.aln:trivia_bot.name=ALN:TriviaBot
 item.spawn_egg.entity.aln:trivia_bot.name=ALN:TriviaBot Spawn Egg
+```
+
+## FILE: MCPEDL/Addons/ALNTriviaBot/sound_sources/make_sounds.py (162 lines, 4438 bytes)
+
+```
+#!/usr/bin/env python3
+import math
+import os
+import random
+import shutil
+import struct
+import subprocess
+import sys
+import wave
+
+SR = 44100
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(os.path.dirname(HERE), "resource_pack", "sounds", "aln", "triviabot")
+TOTAL_SECONDS = 3.6
+
+
+def blank():
+    return [0.0] * int(SR * TOTAL_SECONDS)
+
+
+def add(buf, start, samples, gain=1.0):
+    i0 = int(start * SR)
+    for i, v in enumerate(samples):
+        j = i0 + i
+        if j >= len(buf):
+            break
+        buf[j] += v * gain
+
+
+def brass(freq, dur, vol, attack=0.03, release=0.25, vibrato=0.004):
+    n = int((dur + release) * SR)
+    out = []
+    for i in range(n):
+        t = i / SR
+        if t < attack:
+            env = t / attack
+        elif t < dur:
+            env = 1.0 - 0.15 * ((t - attack) / max(dur - attack, 0.001))
+        else:
+            env = max(0.0, 0.85 * (1.0 - (t - dur) / release))
+        f = freq * (1.0 + vibrato * math.sin(2 * math.pi * 5.5 * t) * min(1.0, t / 0.3))
+        bright = min(1.0, 0.35 + t / 0.12)
+        s = 0.0
+        for k in range(1, 9):
+            w = 1.0 / (k ** 0.9)
+            if k > 3:
+                w *= bright
+            s += w * math.sin(2 * math.pi * f * k * t)
+        out.append(s * env * vol)
+    return out
+
+
+def snare(vol):
+    n = int(0.09 * SR)
+    out = []
+    for i in range(n):
+        t = i / SR
+        env = math.exp(-t * 55.0)
+        out.append((random.uniform(-1, 1) * 0.8 + math.sin(2 * math.pi * 190 * t) * 0.3) * env * vol)
+    return out
+
+
+def thump(freq, dur, vol):
+    n = int(dur * SR)
+    out = []
+    for i in range(n):
+        t = i / SR
+        f = freq * (1.0 + 1.6 * math.exp(-t * 28.0))
+        out.append(math.sin(2 * math.pi * f * t) * math.exp(-t * 9.0) * vol)
+    return out
+
+
+def cymbal(dur, vol):
+    n = int(dur * SR)
+    out = []
+    prev = 0.0
+    for i in range(n):
+        t = i / SR
+        raw = random.uniform(-1, 1)
+        high = raw - prev
+        prev = raw
+        out.append(high * math.exp(-t * 3.2) * vol)
+    return out
+
+
+def bell(freq, dur, vol):
+    n = int(dur * SR)
+    out = []
+    for i in range(n):
+        t = i / SR
+        env = math.exp(-t * 6.0) * min(1.0, t / 0.004)
+        s = math.sin(2 * math.pi * freq * t) + 0.35 * math.sin(2 * math.pi * freq * 2.76 * t) + 0.2 * math.sin(2 * math.pi * freq * 5.4 * t)
+        out.append(s * env * vol)
+    return out
+
+
+def build():
+    random.seed(7)
+    buf = blank()
+    add(buf, 0.0, thump(70, 0.5, 0.5))
+    t = 0.0
+    gap = 0.13
+    hit = 0
+    while t < 0.95:
+        add(buf, t, snare(0.28 + 0.5 * (t / 0.95)))
+        t += gap
+        gap = max(0.035, gap * 0.9)
+        hit += 1
+    pickups = [(0.98, 392.00), (1.13, 523.25), (1.28, 659.25)]
+    for start, freq in pickups:
+        add(buf, start, brass(freq, 0.12, 0.34, attack=0.015, release=0.06))
+    start = 1.45
+    for freq in (261.63, 329.63, 392.00, 523.25, 1046.50):
+        add(buf, start, brass(freq, 0.95, 0.2, release=0.45))
+    add(buf, start, brass(130.81, 0.95, 0.3, release=0.45))
+    add(buf, start, thump(55, 0.6, 0.7))
+    add(buf, start, cymbal(1.6, 0.45))
+    sparkle = [1318.51, 1567.98, 2093.00, 2637.02, 3135.96]
+    for i, freq in enumerate(sparkle):
+        add(buf, 2.0 + i * 0.11, bell(freq, 0.9, 0.26))
+    peak = max(abs(v) for v in buf) or 1.0
+    scale = 0.85 / peak
+    fade = int(0.15 * SR)
+    total = len(buf)
+    for i in range(total):
+        buf[i] *= scale
+        if i > total - fade:
+            buf[i] *= (total - i) / fade
+    return buf
+
+
+def write_wav(path, buf):
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        frames = b"".join(struct.pack("<h", int(max(-1.0, min(1.0, v)) * 32767)) for v in buf)
+        w.writeframes(frames)
+
+
+def main():
+    if not shutil.which("ffmpeg"):
+        print("ffmpeg not found. Termux: pkg install ffmpeg")
+        sys.exit(1)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    wav = os.path.join(OUT_DIR, "entrance.wav")
+    ogg = os.path.join(OUT_DIR, "entrance.ogg")
+    write_wav(wav, build())
+    result = subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "libvorbis", "-q:a", "5", ogg],
+        stdin=subprocess.DEVNULL,
+    )
+    os.remove(wav)
+    if result.returncode != 0:
+        print("ffmpeg failed")
+        sys.exit(1)
+    print("wrote", ogg)
+
+
+if __name__ == "__main__":
+    main()
 ```
 
 ## FILE: MCPEDL/Addons/ALNTriviaBot/texture_sources/trivia_bot.json (1 lines, 2352 bytes)
