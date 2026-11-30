@@ -55,7 +55,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 
 ## CurseForge Live Status
 <!-- CURSEFORGE-STATUS:START -->
-### Published Packs on CurseForge (41)
+### Published Packs on CurseForge (42)
 
 | Pack | Category | CurseForge Project | Version | Status |
 | :--- | :--- | :---: | :---: | :---: |
@@ -64,6 +64,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**ALN ChestLog**](MCPEDL/Addons/ALN-ChestLog/README.md) | Add-ons | [1835099](https://www.curseforge.com/projects/1835099) | `v5` | 🟢 Published |
 | [**ALN MoreDiscs**](MCPEDL/Addons/ALN-MoreDiscs/README.md) | Add-ons | [1821812](https://www.curseforge.com/projects/1821812) | `v7` | 🟢 Published |
 | [**ALN-GlobalMarket**](MCPEDL/Addons/ALN-GlobalMarket/README.md) | Add-ons | [1826201](https://www.curseforge.com/projects/1826201) | `v1.0.2` | 🟢 Published |
+| [**ALN:DoubleJump**](MCPEDL/Addons/ALNDoubleJump/README.md) | Add-ons | [1841674](https://www.curseforge.com/projects/1841674) | `v4` | 🟢 Published |
 | [**ALN:OneClickSort**](MCPEDL/Addons/ALNOneClickSort/README.md) | Add-ons | [1818338](https://www.curseforge.com/projects/1818338) | `v12` | 🟢 Published |
 | [**ALN:OpCodex**](MCPEDL/Addons/ALNOpCodex/README.md) | Add-ons | [1834372](https://www.curseforge.com/projects/1834372) | `v8` | 🟢 Published |
 | [**ALN:PirateTokens**](MCPEDL/Addons/ALNPirateTokens/README.md) | Add-ons | [1824277](https://www.curseforge.com/projects/1824277) | `v1.0.4` | 🟢 Published |
