@@ -5,13 +5,13 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**A floating game-show robot that asks 34 Minecraft trivia questions and pays out Emeralds, Diamonds and more.**
+**A floating game-show robot that follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
 
-> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. Walk up to it, answer a multiple-choice question, and win loot or take a short Slowness penalty.
+> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win loot or take a short Slowness penalty before it floats away.
 
 ## Overview
 
-ALN:TriviaBot is a mob that floats around your world holding a microphone. When you come within 5 blocks, it stops, plays an alert sound and opens a multiple-choice question. A right answer drops loot near you and a wrong answer slows you down for a few seconds. The bot cannot be hurt or knocked back, so it is always there to quiz you.
+ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops loot near you and a wrong answer slows you down for a few seconds. After the quiz the bot spins upward and vanishes.
 
 ## Key Features
 
@@ -20,30 +20,38 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. When 
 - **How It Works**: Questions cover mobs, items, blocks and general game facts. The same player never gets the same question twice in a row, and the prompt shows how many answers you have gotten right.
 
 ### Approach Detection
-- **What Happens**: When you stand within 5 blocks, the bot holds still, plays an alert sound and opens the question. You can also interact with the bot to open one.
-- **Good To Know**: After you answer, the bot waits 45 seconds before asking you again. If you close the prompt without answering, it waits 15 seconds. Each player has their own timer.
+- **What Happens**: When you stand within 5 blocks, the bot plays an alert sound and opens the question. You can also interact with the bot to open one.
+- **Good To Know**: Each player has their own 30 second timer. You can close the question at any time, but the clock keeps running and the time left shows above your hotbar. Interact with the bot to open the question again. If time runs out, it counts as a wrong answer.
 
 ### Rewards
 - **What Happens**: A correct answer plays a victory sound, shows green happy particles and drops one reward: Emerald (1 to 3), Bottle o' Enchanting (2 to 4), Golden Apple (1) or Diamond (1).
-- **Good To Know**: Emerald is the most common reward and Diamond is the rarest. Every 5th correct answer drops a second reward.
+- **Good To Know**: Emerald is the most common reward and Diamond is the rarest. Every 5th correct answer drops a second reward. The bot cheers with bouncing, spinning rings and raised arms, then hovers up and vanishes.
 
 ### Wrong Answers
-- **What Happens**: A wrong answer plays a buzzer sound, puffs smoke around you and gives you Slowness for 6 seconds. Chat then tells you the right answer.
+- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you Slowness for 6 seconds. Chat then tells you the right answer.
+- **Good To Know**: The bot shakes its head and sinks sadly, then hovers up and vanishes.
+
+### Following and Sky Visits
+- **What Happens**: The bot sometimes picks a player within 24 blocks and floats along behind them for 10 to 20 seconds. Each player also gets a surprise visit now and then, when the bot hovers down from 10 blocks up and lands beside them.
+- **Good To Know**: A surprise visit needs open sky above you and the first one comes 1 to 2 minutes after you join. Later visits are 3 to 6 minutes apart. The bot flies only through open air and water.
 
 ### Hovering Game-Show Host
 - **What Happens**: The bot has a slate-blue monitor head with green, yellow and red lights, a red suit with a white collar and tie, a microphone and glowing cyan hover rings.
-- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot takes no damage and cannot be pushed.
+- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It takes no damage and cannot be pushed.
 
 ## How to Use
 
 1. Spawn an ALN:TriviaBot with its spawn egg.
-2. Walk within 5 blocks of the bot, or interact with it.
-3. Pick an answer. A correct answer drops loot near you and a wrong answer slows you for 6 seconds.
+2. Walk within 5 blocks of the bot, or interact with it, or wait for one to hover down to you.
+3. Pick an answer within 30 seconds. A correct answer drops loot near you and a wrong answer or timeout slows you for 6 seconds.
+4. Watch the bot hover up and vanish. Spawn another or wait for the next visit.
 
 ## Common Questions
 
 - **Can the bot be killed?**: No. It takes no damage and cannot be knocked back.
-- **Why did the bot not ask me again right away?**: Each player waits 45 seconds after answering and 15 seconds after closing a question.
+- **Why did the bot not ask me again right away?**: Each player waits 45 seconds after a quiz ends.
+- **I closed the question. Can I answer later?**: Yes, interact with the bot before the 30 seconds end.
+- **Why did the bot disappear?**: It leaves after every quiz and a new one visits later.
 
 ## Compatibility
 

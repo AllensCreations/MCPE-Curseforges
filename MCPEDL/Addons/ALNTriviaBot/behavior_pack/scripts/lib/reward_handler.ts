@@ -28,8 +28,8 @@ export const REWARD_CONFIG = {
   bonusRolls: 1,
   wrongSlownessSeconds: 6,
   wrongSlownessAmplifier: 1,
-  happyParticles: 14,
-  smokeParticles: 12,
+  happyParticles: 24,
+  smokeParticles: 16,
 };
 
 function randomInt(min: number, max: number): number {
@@ -57,9 +57,9 @@ function burst(entity: Entity, particleId: string, count: number, height: number
     const base = entity.location;
     for (let i = 0; i < count; i++) {
       const point: Vector3 = {
-        x: base.x + (Math.random() - 0.5) * 1.6,
-        y: base.y + height + Math.random() * 0.8,
-        z: base.z + (Math.random() - 0.5) * 1.6,
+        x: base.x + (Math.random() - 0.5) * 1.8,
+        y: base.y + height + Math.random() * 1.2,
+        z: base.z + (Math.random() - 0.5) * 1.8,
       };
       entity.dimension.spawnParticle(particleId, point);
     }
@@ -81,9 +81,9 @@ export function rewardCorrect(player: Player, bot: Entity | undefined): void {
   } catch {
     return;
   }
-  burst(player, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.5);
+  burst(player, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.4);
   if (bot) {
-    burst(bot, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 1.2);
+    burst(bot, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.6);
   }
   let rolls = 1;
   if (REWARD_CONFIG.bonusEveryCorrect > 0 && total % REWARD_CONFIG.bonusEveryCorrect === 0) {
@@ -105,15 +105,15 @@ export function rewardCorrect(player: Player, bot: Entity | undefined): void {
   player.sendMessage(`§a§lCORRECT!§r §7Score: ${total}. You won: ${won.join(", ") || "nothing"}${bonus}`);
 }
 
-export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string): void {
+export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string, timedOut: boolean = false): void {
   try {
     player.playSound(SOUND_WRONG, { volume: 1, pitch: 1 });
   } catch {
     return;
   }
-  burst(player, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.5);
+  burst(player, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.4);
   if (bot) {
-    burst(bot, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 1.2);
+    burst(bot, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.6);
   }
   try {
     player.addEffect("slowness", REWARD_CONFIG.wrongSlownessSeconds * 20, {
@@ -123,5 +123,6 @@ export function rewardWrong(player: Player, bot: Entity | undefined, correctText
   } catch {
     return;
   }
-  player.sendMessage(`§c§lWRONG!§r §7The answer was: §f${correctText}§7. You feel sluggish for ${REWARD_CONFIG.wrongSlownessSeconds} seconds.`);
+  const headline = timedOut ? "§c§lTIME'S UP!§r" : "§c§lWRONG!§r";
+  player.sendMessage(`${headline} §7The answer was: §f${correctText}§7. You feel sluggish for ${REWARD_CONFIG.wrongSlownessSeconds} seconds.`);
 }

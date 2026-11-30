@@ -1,7 +1,10 @@
 import { Player, world } from "@minecraft/server";
-import { BOT_TYPE_ID, forgetPlayer, requestTrivia, startProximityScanner } from "./lib/bot_manager.js";
+import { forgetPlayer, requestInteract, startBotSystem } from "./lib/bot_manager.js";
+import { BOT_TYPE_ID } from "./lib/bot_state.js";
+import { startEventSpawner } from "./lib/event_spawner.js";
 world.afterEvents.worldLoad.subscribe(() => {
-    startProximityScanner();
+    startBotSystem();
+    startEventSpawner();
 });
 world.afterEvents.playerLeave.subscribe((event) => {
     forgetPlayer(event.playerId);
@@ -10,7 +13,7 @@ const interactEvent = world.afterEvents.playerInteractWithEntity;
 if (interactEvent) {
     interactEvent.subscribe((event) => {
         if (event.target.typeId === BOT_TYPE_ID && event.player instanceof Player) {
-            requestTrivia(event.player, event.target, true);
+            requestInteract(event.player, event.target);
         }
     });
 }

@@ -2,6 +2,18 @@
 
 ---
 
+## [2.0.0] - 2026-11-30 - Follow and Sky Visits
+
+### Added
+- **Following Bot**: The bot sometimes floats along behind a nearby player.
+- **Sky Visits**: Now and then the bot hovers down from the sky beside you with a quiz.
+- **Reward and Wrong Animations**: The bot cheers with bouncing rings and raised arms on a correct answer and shakes its head sadly on a wrong one.
+- **Hover Away**: After every quiz the bot spins upward and vanishes.
+
+### Improved & Balanced
+- **30 Second Timer**: You have 30 seconds to answer and the time left shows above your hotbar. Closing the question does not stop the clock, and a timeout counts as a wrong answer.
+- **Reopen Question**: Interact with the bot to bring the question back.
+
 ## [1.0.0] - 2026-11-29 - First Release
 
 ### Added

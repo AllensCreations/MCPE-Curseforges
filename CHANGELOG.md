@@ -4,6 +4,20 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v345] - 2026-11-30 - Follow and Sky Visits
+
+**Spec**: spec_v345.txt | **Target**: MCPEDL/Addons/ALNTriviaBot | **Files edited**: 11
+
+### Added
+- **Following Bot**: The bot sometimes floats along behind a nearby player.
+- **Sky Visits**: Now and then the bot hovers down from the sky beside you with a quiz.
+- **Reward and Wrong Animations**: The bot cheers with bouncing rings and raised arms on a correct answer and shakes its head sadly on a wrong one.
+- **Hover Away**: After every quiz the bot spins upward and vanishes.
+
+### Improved & Balanced
+- **30 Second Timer**: You have 30 seconds to answer and the time left shows above your hotbar. Closing the question does not stop the clock, and a timeout counts as a wrong answer.
+- **Reopen Question**: Interact with the bot to bring the question back.
+
 ## [v344] - 2026-11-30 - HUD Label Fix
 
 **Spec**: spec_v344.txt | **Target**: MCPEDL/Addons/ALNDoubleJump | **Files edited**: 4

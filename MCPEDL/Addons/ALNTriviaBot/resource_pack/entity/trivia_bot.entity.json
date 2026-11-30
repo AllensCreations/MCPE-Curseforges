@@ -15,15 +15,34 @@
       "animations": {
         "idle": "animation.aln.trivia_bot.idle",
         "walk": "animation.aln.trivia_bot.walk",
-        "talk": "animation.aln.trivia_bot.talk"
+        "talk": "animation.aln.trivia_bot.talk",
+        "reward": "animation.aln.trivia_bot.reward",
+        "wrong": "animation.aln.trivia_bot.wrong",
+        "leave": "animation.aln.trivia_bot.leave"
       },
       "scripts": {
         "animate": [
           "idle",
-          { "walk": "query.modified_distance_moved > 0.01" }
+          {
+            "walk": "query.modified_distance_moved > 0.01"
+          },
+          {
+            "talk": "query.property('aln:pose') == 1"
+          },
+          {
+            "reward": "query.property('aln:pose') == 2"
+          },
+          {
+            "wrong": "query.property('aln:pose') == 3"
+          },
+          {
+            "leave": "query.property('aln:pose') == 4"
+          }
         ]
       },
-      "render_controllers": ["controller.render.default"],
+      "render_controllers": [
+        "controller.render.default"
+      ],
       "spawn_egg": {
         "base_color": "#5f86a6",
         "overlay_color": "#c4372f"
