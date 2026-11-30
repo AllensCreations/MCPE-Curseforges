@@ -14,6 +14,7 @@ const PUSH_STRENGTH = 0.25;
 const HUD_RESEND_TICKS = 30;
 const HUD_STAY_TICKS = 60;
 const HUD_PREFIX = "aln_dj:";
+const SNEAK_REFILL_RATE = 2;
 
 interface BoostState {
   boosts: number;
@@ -100,7 +101,7 @@ function buildHud(state: BoostState): string {
     : Math.floor(state.progress / (REFILL_TICKS / BAR_SEGMENTS));
   let bar = "";
   for (let i = 0; i < BAR_SEGMENTS; i++) {
-    bar += (i < filled ? "§a" : "§8") + "|";
+    bar += (i < filled ? "§a" : "§8") + "■";
   }
   return "§bBoost Count §f" + state.boosts + "/" + MAX_BOOSTS + " §7(" + bar + "§7)";
 }
@@ -123,7 +124,7 @@ function step(player: Player): void {
   const state = getState(player);
 
   if (state.boosts < MAX_BOOSTS) {
-    state.progress++;
+    state.progress += player.isSneaking && player.isOnGround ? SNEAK_REFILL_RATE : 1;
     if (state.progress >= REFILL_TICKS) {
       state.boosts++;
       state.progress = 0;

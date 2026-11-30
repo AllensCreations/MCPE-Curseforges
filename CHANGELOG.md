@@ -4,6 +4,16 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v351] - 2026-11-30 - Box Bar and Sneak Refill
+
+**Spec**: spec_v351.txt | **Target**: MCPEDL/Addons/ALNDoubleJump | **Files edited**: 4
+
+### Added
+- **Sneak Refill**: Sneaking on the ground refills boosts twice as fast, so a boost returns in 2.5 seconds instead of 5.
+
+### Improved & Balanced
+- **Box Bar**: The Boost Count bar now shows five boxes instead of five vertical lines.
+
 ## [v350] - 2026-11-30 - HUD Black Box Fix
 
 **Spec**: spec_v350.txt | **Target**: MCPEDL/Addons/ALNDoubleJump | **Files edited**: 2

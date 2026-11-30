@@ -2,6 +2,14 @@
 
 ---
 
+## [v5] - 2026-11-30 - Box Bar and Sneak Refill
+
+### Added
+- **Sneak Refill**: Sneaking on the ground refills boosts twice as fast, so a boost returns in 2.5 seconds instead of 5.
+
+### Improved & Balanced
+- **Box Bar**: The Boost Count bar now shows five boxes instead of five vertical lines.
+
 ## [v4] - 2026-11-30 - HUD Black Box Fix
 
 ### Fixed

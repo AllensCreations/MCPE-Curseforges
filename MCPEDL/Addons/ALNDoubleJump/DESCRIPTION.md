@@ -21,7 +21,7 @@ Jump as normal, then press jump again while you are in the air to get a second p
 - **Good To Know**: It works in Survival and Adventure only, and not while flying, gliding, swimming, climbing or in water.
 
 ### Boost Count Label
-- **What Happens**: A Boost Count label in the top-left corner, under the coordinates and days count, shows your boosts out of 3 and a five-segment bar that fills one segment per second.
+- **What Happens**: A Boost Count label in the top-left corner, under the coordinates and days count, shows your boosts out of 3 and a five-box bar that fills one box per second. Sneaking on the ground refills twice as fast.
 - **Good To Know**: Turn on both the behavior pack and the resource pack so the label appears.
 
 ### On and Off Switch
