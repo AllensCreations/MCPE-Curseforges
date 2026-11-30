@@ -1,9 +1,22 @@
 # Changelog — ALN:DoubleJump
 
-## [v3] - 2026-11-30 - HUD Label Fix
+## [v4] - 2026-11-30 - HUD Black Box Fix
 
 ### Fixed
+- **Black Box**: Hid the small dark box that stayed in the middle of the screen behind the Boost Count label.
+
+### Improved & Balanced
+- **Boost Count Label**: Moved the label lower so it sits below the coordinates and days count.
+
+<details>
+<summary><b>3.0.x</b> (1 release)</summary>
+
+### [v3] - 2026-11-30 - HUD Label Fix
+
+#### Fixed
 - **Boost Count Label**: Rewrote the label's HUD file with valid bindings so the label shows under the coordinates and days count and the title text no longer appears in the middle of the screen.
+
+</details>
 
 <details>
 <summary><b>2.0.x</b> (1 release)</summary>

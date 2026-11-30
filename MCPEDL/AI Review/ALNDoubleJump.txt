@@ -4,10 +4,10 @@
 
 - **Export request:** `MCPEDL/Addons/ALNDoubleJump`
 - **Destination:** `MCPEDL/Addons/ALNDoubleJump`
-- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/ALNDoubleJump/CHANGELOG.md`)
+- **CURRENT VERSION: v4 / NEXT UPDATE: v5**  (`MCPEDL/Addons/ALNDoubleJump/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 12
-- **Skipped binary:** 1
+- **Skipped binary:** 2
 - **Paths not found:** 0
 
 ### Files in this export
@@ -25,9 +25,10 @@
 - `MCPEDL/Addons/ALNDoubleJump/resource_pack/manifest.json`
 - `MCPEDL/Addons/ALNDoubleJump/resource_pack/ui/hud_screen.json`
 
-### Skipped (binary): 1 file(s)
+### Skipped (binary): 2 file(s)
 
 - `MCPEDL/Addons/ALNDoubleJump/assets/banner.png`
+- `MCPEDL/Addons/ALNDoubleJump/assets/snapshots/lv_0_20261130140303.gif`
 
 ---
 
@@ -175,7 +176,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v4 / NEXT UPDATE: v5).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -782,11 +783,11 @@ scoreboard players set enabled aln_dj_cfg 1
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:DoubleJump (v3)",
+    "name": "ALN:DoubleJump (v4)",
     "description": "Press jump again in the air to double jump with 3 refilling boosts. by ALNStudios. Not tested in game.",
     "uuid": "fcf01e66-0e32-4bc7-893f-171d47e636b4",
     "version": [
-      3,
+      4,
       0,
       0
     ],
@@ -801,7 +802,7 @@ scoreboard players set enabled aln_dj_cfg 1
       "type": "data",
       "uuid": "2d791d58-1c90-40b8-aabe-f2fbdfe64e64",
       "version": [
-        3,
+        4,
         0,
         0
       ]
@@ -811,7 +812,7 @@ scoreboard players set enabled aln_dj_cfg 1
       "language": "javascript",
       "uuid": "e96085d1-43cc-4f29-9b20-f546b0ec3250",
       "version": [
-        3,
+        4,
         0,
         0
       ],
@@ -826,7 +827,7 @@ scoreboard players set enabled aln_dj_cfg 1
     {
       "uuid": "cfe12dbf-2cae-40cf-9c50-807702112ac6",
       "version": [
-        3,
+        4,
         0,
         0
       ]
@@ -845,7 +846,7 @@ scoreboard players set enabled aln_dj_cfg 1
     }
   ],
   "metadata": {
-    "version": "3.0.0",
+    "version": "4.0.0",
     "authors": [
       "ALNStudios"
     ],
@@ -1084,12 +1085,20 @@ scoreboard players set enabled aln_dj_cfg 0
 scoreboard players set enabled aln_dj_cfg 1
 ```
 
-## FILE: MCPEDL/Addons/ALNDoubleJump/CHANGELOG.md (22 lines, 1005 bytes)
+## FILE: MCPEDL/Addons/ALNDoubleJump/CHANGELOG.md (30 lines, 1289 bytes)
 
 ```
 # Changelog — ALN:DoubleJump
 
 ---
+
+## [v4] - 2026-11-30 - HUD Black Box Fix
+
+### Fixed
+- **Black Box**: Hid the small dark box that stayed in the middle of the screen behind the Boost Count label.
+
+### Improved & Balanced
+- **Boost Count Label**: Moved the label lower so it sits below the coordinates and days count.
 
 ## [v3] - 2026-11-30 - HUD Label Fix
 
@@ -1204,7 +1213,7 @@ Download the current release of **ALNDoubleJump** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNDoubleJump (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNDoubleJump/ALNDoubleJump%20V3.mcaddon)
+- **Direct download:** [Download ALNDoubleJump (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNDoubleJump/ALNDoubleJump%20V4.mcaddon)
 
 ## Installation
 
@@ -1223,11 +1232,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:DoubleJump (v3)",
+    "name": "ALN:DoubleJump (v4)",
     "description": "Boost Count label for the double jump. by ALNStudios. Not tested in game.",
     "uuid": "cfe12dbf-2cae-40cf-9c50-807702112ac6",
     "version": [
-      3,
+      4,
       0,
       0
     ],
@@ -1242,14 +1251,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "4bc17f2e-c9e7-4d33-824d-c91594999817",
       "version": [
-        3,
+        4,
         0,
         0
       ]
     }
   ],
   "metadata": {
-    "version": "3.0.0",
+    "version": "4.0.0",
     "authors": [
       "ALNStudios"
     ],
@@ -1258,7 +1267,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNDoubleJump/resource_pack/ui/hud_screen.json (61 lines, 1481 bytes)
+## FILE: MCPEDL/Addons/ALNDoubleJump/resource_pack/ui/hud_screen.json (82 lines, 1873 bytes)
 
 ```
 {
@@ -1267,14 +1276,23 @@ For gameplay features, usage details, compatibility notes, and other project inf
     "type": "label",
     "anchor_from": "top_left",
     "anchor_to": "top_left",
-    "offset": [4, 26],
+    "offset": [
+      4,
+      46
+    ],
     "layer": 20,
     "shadow": true,
-    "color": [1, 1, 1],
+    "color": [
+      1,
+      1,
+      1
+    ],
     "localize": false,
     "text": "#text",
     "bindings": [
-      { "binding_name": "#hud_title_text_string" },
+      {
+        "binding_name": "#hud_title_text_string"
+      },
       {
         "binding_type": "view",
         "source_property_name": "(#hud_title_text_string - 'aln_dj:')",
@@ -1306,6 +1324,18 @@ For gameplay features, usage details, compatibility notes, and other project inf
           "source_property_name": "((#text - 'aln_dj:') = #text)",
           "target_property_name": "#visible"
         }
+      }
+    ]
+  },
+  "hud_title_text/title_frame/title_background": {
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#hud_title_text_string - 'aln_dj:') = #hud_title_text_string)",
+        "target_property_name": "#visible"
       }
     ]
   },

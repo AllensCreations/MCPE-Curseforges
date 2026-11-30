@@ -59,7 +59,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **ALN Wireless Hopper** | Add-on (.mcaddon) | [Download (.mcaddon)](ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.5.mcaddon) | [`ALN-Wireless-Hopper/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALN-Wireless-Hopper/) |
 | **Light Hostile Overlay** | Add-on (.mcaddon) | [Download (.mcaddon)](Light-Hostile-Overlay/LightHostileOverlay%20V3.mcaddon) | [`Light-Hostile-Overlay/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Light-Hostile-Overlay/) |
 | **ALNTriviaBot** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNTriviaBot/ALNTriviaBot%20V6.mcaddon) | [`ALNTriviaBot/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNTriviaBot/) |
-| **ALNDoubleJump** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNDoubleJump/ALNDoubleJump%20V3.mcaddon) | [`ALNDoubleJump/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNDoubleJump/) |
+| **ALNDoubleJump** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNDoubleJump/ALNDoubleJump%20V4.mcaddon) | [`ALNDoubleJump/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNDoubleJump/) |
 
 ### Worlds and Maps
 
