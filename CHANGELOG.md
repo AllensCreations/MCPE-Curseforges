@@ -4,6 +4,16 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v349] - 2026-11-30 - Entrance Fanfare
+
+**Spec**: spec_v349.txt | **Target**: MCPEDL/Addons/ALNTriviaBot | **Files edited**: 8
+
+### Added
+- **Entrance Fanfare**: A new game-show entrance sound plays for every player within 40 blocks when a bot arrives, with a rising drum roll, a brass hit, a cymbal crash and sparkling bells.
+
+### Improved & Balanced
+- **Single Arrival Sound**: Sky visits no longer play the short alert chime on arrival. The chime still plays when a bot opens a question.
+
 ## [v348] - 2026-11-30 - Mob Surprises
 
 **Spec**: spec_v348.txt | **Target**: MCPEDL/Addons/ALNTriviaBot | **Files edited**: 7

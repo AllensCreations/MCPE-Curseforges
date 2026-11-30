@@ -2,6 +2,7 @@ import { ItemStack } from "@minecraft/server";
 import { WRONG_CONSEQUENCES } from "./consequences.js";
 import { spawnMobs } from "./mob_events.js";
 export const SOUND_ALERT = "aln.triviabot.bot.alert";
+export const SOUND_ENTRANCE = "aln.triviabot.bot.entrance";
 export const SOUND_CORRECT = "aln.triviabot.guess.correct";
 export const SOUND_WRONG = "aln.triviabot.guess.wrong";
 export const PARTICLE_HAPPY = "minecraft:villager_happy";

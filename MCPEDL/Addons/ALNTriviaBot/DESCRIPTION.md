@@ -48,7 +48,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 ### Hovering Game-Show Host
 - **What Happens**: The bot has a slate-blue monitor head with green, yellow and red lights, a red suit with a white collar and tie, a microphone and glowing cyan hover rings.
-- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It cannot be killed, takes no damage and cannot be pushed.
+- **Good To Know**: When a bot arrives, a short game-show entrance fanfare plays for every player within 40 blocks: a rising drum roll, a bright brass hit with a cymbal crash and a sparkle of bells. The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It cannot be killed, takes no damage and cannot be pushed.
 
 ## How to Use
 

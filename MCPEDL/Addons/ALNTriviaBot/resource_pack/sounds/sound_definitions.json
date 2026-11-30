@@ -7,6 +7,12 @@
         { "name": "sounds/aln/triviabot/alert", "volume": 1.0, "pitch": 1.0 }
       ]
     },
+    "aln.triviabot.bot.entrance": {
+      "category": "neutral",
+      "sounds": [
+        { "name": "sounds/aln/triviabot/entrance", "volume": 1.0, "pitch": 1.0 }
+      ]
+    },
     "aln.triviabot.guess.correct": {
       "category": "neutral",
       "sounds": [

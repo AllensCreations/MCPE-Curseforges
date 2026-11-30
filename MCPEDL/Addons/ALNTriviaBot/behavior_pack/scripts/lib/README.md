@@ -4,7 +4,8 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 
 ## Files
 
-- `main.ts`: entry point. When the world loads it starts the bot system and the event spawner, forgets a player's in-memory state when they leave, and reopens or starts a question when a player interacts with the bot. Depends on `lib/bot_manager.ts`, `lib/bot_state.ts` and `lib/event_spawner.ts`.
+- `../../sound_sources/make_sounds.py` (project root `sound_sources/`): synthesizes the entrance fanfare `entrance.ogg` (drum roll, brass hit, cymbal, bells) into `resource_pack/sounds/aln/triviabot/`. It needs ffmpeg and only writes that one file.
+- `main.ts`: entry point. When the world loads it starts the bot system and the event spawner, forgets a player's in-memory state when they leave, and reopens or starts a question when a player interacts with the bot, and plays the entrance fanfare to players within 40 blocks whenever a bot is newly spawned (sky visit or spawn egg). Depends on `lib/bot_manager.ts`, `lib/bot_state.ts` and `lib/event_spawner.ts`.
 - `lib/bot_state.ts`: per-bot state machine and movement. Modes are `wander`, `follow`, `descend`, `quiz`, `celebrate` and `leave`. Scripted movement is a small teleport step every 2 ticks with a block-clearance check, the native hover AI is held with Slowness during scripted modes, and `leave` rises, puffs particles and removes the bot. Sets the entity property `aln:pose` (0 idle, 1 talk, 2 reward, 3 wrong, 4 leave) that the client animations read. All timings are in `MOVE_CONFIG`.
 - `lib/bot_manager.ts`: every 10 ticks it registers bots within 48 blocks of each player and opens a question for the nearest available bot within 5 blocks. Each player has one session with a 30 second deadline (`ANSWER_TIME_MS`) that keeps running when the form is closed, an action bar countdown every second, a reopen on interact, and a 45 second cooldown after a session. `VANISH_AFTER` decides per outcome whether the bot hovers away.
 - `lib/event_spawner.ts`: every 10 seconds it may spawn a bot 10 blocks above a player when the column above is clear, then the bot hovers down next to them. Timing, chance and height are in `EVENT_CONFIG`. The next-event time is stored per player in a dynamic property.
@@ -16,7 +17,7 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 ## Ids used
 
 - Entity: `aln:trivia_bot` with the integer property `aln:pose`
-- Sound events: `aln.triviabot.bot.alert`, `aln.triviabot.guess.correct`, `aln.triviabot.guess.wrong`
+- Sound events: `aln.triviabot.bot.alert`, `aln.triviabot.bot.entrance`, `aln.triviabot.guess.correct`, `aln.triviabot.guess.wrong`
 - Dynamic properties on players: `aln_trivia:next_ask` (cooldown end, milliseconds), `aln_trivia:next_event` (next sky visit, milliseconds) and `aln_trivia:correct_total` (correct answers)
 - Particles: `minecraft:villager_happy`, `minecraft:basic_smoke_particle`
 

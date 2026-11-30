@@ -1,6 +1,5 @@
 import { system, world } from "@minecraft/server";
 import { BOT_TYPE_ID, engage, randomRange, registerBot } from "./bot_state.js";
-import { SOUND_ALERT } from "./reward_handler.js";
 export const EVENT_CONFIG = {
     checkIntervalTicks: 200,
     chancePercent: 35,
@@ -78,12 +77,6 @@ function spawnEventBot(player) {
     }
     catch {
         return false;
-    }
-    try {
-        player.playSound(SOUND_ALERT, { volume: 1, pitch: 1 });
-    }
-    catch {
-        return true;
     }
     player.sendMessage("§b§lALN:TriviaBot§r §7A game-show host is hovering down from the sky...");
     return true;

@@ -2,6 +2,14 @@
 
 ---
 
+## [v6] - 2026-11-30 - Entrance Fanfare
+
+### Added
+- **Entrance Fanfare**: A new game-show entrance sound plays for every player within 40 blocks when a bot arrives, with a rising drum roll, a brass hit, a cymbal crash and sparkling bells.
+
+### Improved & Balanced
+- **Single Arrival Sound**: Sky visits no longer play the short alert chime on arrival. The chime still plays when a bot opens a question.
+
 ## [v5] - 2026-11-30 - Mob Surprises
 
 ### Added
