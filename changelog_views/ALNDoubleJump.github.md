@@ -1,12 +1,25 @@
 # Changelog — ALN:DoubleJump
 
-## [v4] - 2026-11-30 - HUD Black Box Fix
+## [v5] - 2026-11-30 - Box Bar and Sneak Refill
 
-### Fixed
-- **Black Box**: Hid the small dark box that stayed in the middle of the screen behind the Boost Count label.
+### Added
+- **Sneak Refill**: Sneaking on the ground refills boosts twice as fast, so a boost returns in 2.5 seconds instead of 5.
 
 ### Improved & Balanced
+- **Box Bar**: The Boost Count bar now shows five boxes instead of five vertical lines.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [v4] - 2026-11-30 - HUD Black Box Fix
+
+#### Fixed
+- **Black Box**: Hid the small dark box that stayed in the middle of the screen behind the Boost Count label.
+
+#### Improved & Balanced
 - **Boost Count Label**: Moved the label lower so it sits below the coordinates and days count.
+
+</details>
 
 <details>
 <summary><b>3.0.x</b> (1 release)</summary>
