@@ -21,15 +21,15 @@ Jump as normal, then press jump again while you are in the air to get a second p
 - **Good To Know**: It works in Survival and Adventure only, and not while flying, gliding, swimming, climbing or in water.
 
 ### Boost Count Label
-- **What Happens**: A Boost Count label shows your boosts out of 3 and a five-segment bar that fills one segment per second.
-- **Good To Know**: The label appears as action bar text above the hotbar, so another pack that uses the action bar can replace it.
+- **What Happens**: A Boost Count label in the top-left corner, under the coordinates and days count, shows your boosts out of 3 and a five-segment bar that fills one segment per second.
+- **Good To Know**: Turn on both the behavior pack and the resource pack so the label appears.
 
 ### On and Off Switch
 - **What Happens**: Pick Double Jump: On or Double Jump: Off in the pack settings to turn the double jump on or off.
 
 ## How to Use
 
-1. Enable the pack in your world and choose Double Jump: On in its settings.
+1. Enable the behavior pack and the resource pack in your world and choose Double Jump: On in the behavior pack settings.
 2. Jump, release the jump button, then press jump again in the air.
 3. Watch the Boost Count label drop by one and refill after 5 seconds.
 

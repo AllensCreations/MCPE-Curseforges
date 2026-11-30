@@ -2,6 +2,11 @@
 
 ---
 
+## [v2] - 2026-11-30 - HUD Label
+
+### Improved & Balanced
+- **Boost Count Label**: The label now sits in the top-left corner under the coordinates and days count, drawn by a new resource pack instead of the action bar, so other packs' action bar text no longer replaces it.
+
 ## [1.0.0] - 2026-11-30 - First Release
 
 ### Added

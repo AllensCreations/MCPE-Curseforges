@@ -11,6 +11,8 @@ const COOLDOWN_TICKS = 6;
 const LIFT_STRENGTH = 0.55;
 const PUSH_STRENGTH = 0.25;
 const HUD_RESEND_TICKS = 30;
+const HUD_STAY_TICKS = 60;
+const HUD_PREFIX = "aln_dj:";
 const states = new Map();
 let enabled = true;
 let tickCount = 0;
@@ -88,7 +90,11 @@ function showHud(player, state) {
     if (text !== state.hudText || state.hudAge >= HUD_RESEND_TICKS) {
         state.hudText = text;
         state.hudAge = 0;
-        player.onScreenDisplay.setActionBar(text);
+        player.onScreenDisplay.setTitle(HUD_PREFIX + text, {
+            fadeInDuration: 0,
+            stayDuration: HUD_STAY_TICKS,
+            fadeOutDuration: 0,
+        });
     }
 }
 function step(player) {

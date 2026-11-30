@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:DoubleJump (v2)",
+    "description": "Boost Count label for the double jump. by ALNStudios. Not tested in game.",
+    "uuid": "cfe12dbf-2cae-40cf-9c50-807702112ac6",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4bc17f2e-c9e7-4d33-824d-c91594999817",
+      "version": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "2.0.0",
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon"
+  }
+}
