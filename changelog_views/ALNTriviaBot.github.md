@@ -1,14 +1,28 @@
 # Changelog — ALN:TriviaBot
 
-## [v3] - 2026-11-30 - Unkillable Host and Hermitcraft Inspiration
+## [v4] - 2026-11-30 - More Rewards and Consequences
 
 ### Added
+- **59 Rewards**: Correct answers now draw from 59 weighted rewards, including food, ores, tools, Ender Pearls, Totems of Undying and a rare Music Disc.
+- **56 Consequences**: A wrong answer or timeout now gives one of 56 random, harmless consequences, each with its own name, chat line, effects, sound and particles.
+
+### Fixed
+- **Reward Skipped On Sound Error**: A failed sound no longer cancels the reward or the consequence.
+
+<details>
+<summary><b>3.0.x</b> (1 release)</summary>
+
+### [v3] - 2026-11-30 - Unkillable Host and Hermitcraft Inspiration
+
+#### Added
 - **Hermitcraft Inspiration**: The description now says the bot is inspired by the Hermitcraft Trivia Bot.
 - **Hermitcraft Disclaimer**: Added a disclaimer that this add-on is inspired by the YouTubers called HermitCraft and is not affiliated with or endorsed by them.
 - **About Hooks**: Added the hook questions "How well do you know Hermitcraft? How well do you know Minecraft?" to the About section.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Cannot Be Killed**: The bot is now fire immune, never drowns or suffocates and has a very large health pool on top of ignoring all damage. If it ever falls out of the world it is lifted back up.
+
+</details>
 
 <details>
 <summary><b>2.0.x</b> (1 release)</summary>

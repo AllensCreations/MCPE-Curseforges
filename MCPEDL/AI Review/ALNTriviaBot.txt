@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Addons/ALNTriviaBot`
 - **Destination:** `MCPEDL/Addons/ALNTriviaBot`
-- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
+- **CURRENT VERSION: v4 / NEXT UPDATE: v5**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 20
+- **Text files:** 21
 - **Skipped binary:** 5
 - **Paths not found:** 0
 
@@ -16,6 +16,7 @@
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/manifest.json`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_manager.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_state.ts`
+- `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/consequences.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/event_spawner.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts`
@@ -187,7 +188,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v4 / NEXT UPDATE: v5).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -891,11 +892,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v3)",
+    "name": "ALN:TriviaBot (v4)",
     "description": "A floating game-show robot that quizzes players with Minecraft trivia. Inspired by the Hermitcraft Trivia Bot. by ALNStudios",
     "uuid": "4ec41dea-a521-46f2-a56c-d303ca502d94",
     "version": [
-      3,
+      4,
       0,
       0
     ],
@@ -910,7 +911,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "04de3a01-8554-4dbd-959f-da0a1d5c0b92",
       "version": [
-        3,
+        4,
         0,
         0
       ]
@@ -920,7 +921,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "6c078b4e-77d5-4410-bd61-1f6a856fde7a",
       "version": [
-        3,
+        4,
         0,
         0
       ],
@@ -931,7 +932,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
       "version": [
-        3,
+        4,
         0,
         0
       ]
@@ -950,7 +951,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "3.0.0"
+    "version": "4.0.0"
   }
 }
 ```
@@ -1605,6 +1606,79 @@ export function tickBots(): void {
 }
 ```
 
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/consequences.ts (69 lines, 8706 bytes)
+
+```
+export type EffectSpec = [string, number, number];
+
+export interface Consequence {
+  title: string;
+  text: string;
+  effects: EffectSpec[];
+  sound: string | undefined;
+  particle: string | undefined;
+}
+
+export const WRONG_CONSEQUENCES: Consequence[] = [
+  { title: "Sluggish", text: "You feel sluggish.", effects: [["slowness", 6, 1]], sound: undefined, particle: undefined },
+  { title: "Heavy Boots", text: "Your boots turned to lead.", effects: [["slowness", 8, 2]], sound: "random.anvil_land", particle: undefined },
+  { title: "Frozen Feet", text: "Your feet are stuck in jelly.", effects: [["slowness", 5, 3]], sound: undefined, particle: undefined },
+  { title: "Weak Arms", text: "Your arms feel like noodles.", effects: [["weakness", 10, 0]], sound: undefined, particle: undefined },
+  { title: "Noodle Arms", text: "Spaghetti arms! You can barely lift a thing.", effects: [["weakness", 6, 1]], sound: undefined, particle: undefined },
+  { title: "Sleepy Pickaxe", text: "Your tools got sleepy.", effects: [["mining_fatigue", 10, 0]], sound: undefined, particle: undefined },
+  { title: "Butterfingers", text: "You can barely swing.", effects: [["mining_fatigue", 8, 1]], sound: undefined, particle: undefined },
+  { title: "Dizzy", text: "The room is spinning.", effects: [["nausea", 7, 0]], sound: undefined, particle: undefined },
+  { title: "Spin Cycle", text: "You are stuck in the washing machine.", effects: [["nausea", 9, 0], ["slowness", 5, 0]], sound: "random.splash", particle: undefined },
+  { title: "Lights Out", text: "The studio lights went out.", effects: [["blindness", 4, 0]], sound: undefined, particle: undefined },
+  { title: "Darkness Falls", text: "The stage goes dark.", effects: [["darkness", 8, 0]], sound: "ambient.cave", particle: undefined },
+  { title: "Stage Fright", text: "Your knees will not stop shaking.", effects: [["darkness", 6, 0], ["slowness", 6, 1]], sound: undefined, particle: undefined },
+  { title: "Rumbly Tummy", text: "Your tummy rumbles loudly.", effects: [["hunger", 10, 0]], sound: "mob.pig.say", particle: undefined },
+  { title: "Starving Artist", text: "You are suddenly very hungry.", effects: [["hunger", 8, 2]], sound: undefined, particle: undefined },
+  { title: "Spotlight", text: "Everyone can see you now.", effects: [["glowing", 15, 0]], sound: undefined, particle: undefined },
+  { title: "Shame Spotlight", text: "The spotlight follows you everywhere.", effects: [["glowing", 20, 0], ["slowness", 5, 0]], sound: undefined, particle: undefined },
+  { title: "Mini Lift-off", text: "Up you go, gently.", effects: [["levitation", 2, 0], ["slow_falling", 10, 0]], sound: undefined, particle: undefined },
+  { title: "Balloon Head", text: "You float like a balloon.", effects: [["levitation", 1, 2], ["slow_falling", 10, 0], ["nausea", 4, 0]], sound: undefined, particle: undefined },
+  { title: "Sour Berries", text: "That answer left a sour taste.", effects: [["poison", 2, 0]], sound: undefined, particle: undefined },
+  { title: "Vanishing Act", text: "You turned invisible, perfect for hiding the shame.", effects: [["invisibility", 10, 0]], sound: undefined, particle: undefined },
+  { title: "Zoomies", text: "Too fast to think straight.", effects: [["speed", 6, 2], ["nausea", 4, 0]], sound: undefined, particle: undefined },
+  { title: "Trivia Hangover", text: "Too much thinking, not enough snacks.", effects: [["hunger", 8, 0], ["weakness", 8, 0], ["slowness", 6, 0]], sound: undefined, particle: undefined },
+  { title: "Brain Fog", text: "Everything gets hazy.", effects: [["darkness", 5, 0], ["nausea", 5, 0]], sound: undefined, particle: undefined },
+  { title: "Sad Trombone", text: "Womp womp.", effects: [["slowness", 3, 0]], sound: "mob.villager.no", particle: undefined },
+  { title: "Cat Hiss", text: "The bot's cat impression is scarily good.", effects: [["weakness", 5, 0]], sound: "mob.cat.hiss", particle: undefined },
+  { title: "Zombie Groan", text: "You feel a bit undead.", effects: [["slowness", 5, 1], ["hunger", 5, 0]], sound: "mob.zombie.say", particle: undefined },
+  { title: "Chicken Out", text: "Bawk bawk! You lost your nerve.", effects: [["weakness", 6, 0]], sound: "mob.chicken.say", particle: undefined },
+  { title: "Creeper Scare", text: "Ssssss...", effects: [["blindness", 2, 0], ["slowness", 4, 0]], sound: "mob.creeper.say", particle: "minecraft:large_explosion" },
+  { title: "Anvil Drop", text: "An imaginary anvil lands near you.", effects: [["slowness", 4, 2]], sound: "random.anvil_land", particle: undefined },
+  { title: "Witch Cackle", text: "The bot cackles. Your head swims.", effects: [["nausea", 6, 0]], sound: "mob.witch.ambient", particle: undefined },
+  { title: "Angry Villager", text: "Hrmmmm! Even the villagers are disappointed.", effects: [["mining_fatigue", 6, 0]], sound: "mob.villager.no", particle: "minecraft:villager_angry" },
+  { title: "Wolf Growl", text: "Grrr. You feel a bit weak.", effects: [["weakness", 6, 1]], sound: "mob.wolf.growl", particle: undefined },
+  { title: "Pig Snort", text: "Oink. Your stomach agrees.", effects: [["hunger", 6, 1]], sound: "mob.pig.say", particle: undefined },
+  { title: "Cave Noise", text: "Something spooky just echoed.", effects: [["darkness", 6, 0]], sound: "ambient.cave", particle: undefined },
+  { title: "Hot Seat", text: "It suddenly got toasty.", effects: [["slowness", 4, 1]], sound: undefined, particle: "minecraft:lava_particle" },
+  { title: "Soaked", text: "Splash! You feel soggy.", effects: [["slowness", 4, 0]], sound: "random.splash", particle: "minecraft:water_splash_particle" },
+  { title: "Smoke Signal", text: "Everyone knows you got it wrong.", effects: [["glowing", 10, 0]], sound: undefined, particle: "minecraft:basic_smoke_particle" },
+  { title: "Clumsy", text: "You trip over your own feet.", effects: [["nausea", 5, 0], ["mining_fatigue", 6, 0]], sound: undefined, particle: undefined },
+  { title: "Tired Legs", text: "Leg day came early.", effects: [["slowness", 10, 0]], sound: undefined, particle: undefined },
+  { title: "Mud Walk", text: "You are wading through mud.", effects: [["slowness", 7, 1], ["mining_fatigue", 5, 0]], sound: undefined, particle: undefined },
+  { title: "Fuzzy Vision", text: "Is that a bot or two bots?", effects: [["blindness", 3, 0], ["nausea", 5, 0]], sound: undefined, particle: undefined },
+  { title: "Short Circuit", text: "Bzzzt! You glitch for a moment.", effects: [["weakness", 5, 0], ["blindness", 2, 0]], sound: undefined, particle: undefined },
+  { title: "Ghost Mode", text: "You faded away and lost your strength.", effects: [["invisibility", 8, 0], ["weakness", 8, 0]], sound: "mob.ghast.moan", particle: undefined },
+  { title: "Cloud Walk", text: "You drift down like a cloud.", effects: [["slow_falling", 15, 0], ["slowness", 6, 0]], sound: undefined, particle: undefined },
+  { title: "Moon Hop", text: "You bounce like you are on the moon.", effects: [["levitation", 1, 0], ["slow_falling", 12, 0], ["glowing", 10, 0]], sound: undefined, particle: undefined },
+  { title: "Snack Attack", text: "You need a snack right now.", effects: [["hunger", 12, 1]], sound: undefined, particle: undefined },
+  { title: "Midnight Snack", text: "Your stomach demands food in the dark.", effects: [["hunger", 10, 0], ["darkness", 5, 0]], sound: undefined, particle: undefined },
+  { title: "Heavy Head", text: "Your head is full of wrong answers.", effects: [["slowness", 6, 0], ["nausea", 4, 0]], sound: undefined, particle: undefined },
+  { title: "Jelly Legs", text: "Wobble wobble.", effects: [["slowness", 6, 2], ["weakness", 4, 0]], sound: undefined, particle: undefined },
+  { title: "Quiz Fog", text: "A thick fog of confusion rolls in.", effects: [["darkness", 10, 0]], sound: undefined, particle: undefined },
+  { title: "Tiny Dart", text: "A tiny dart pricks you.", effects: [["poison", 3, 0], ["slowness", 4, 0]], sound: undefined, particle: undefined },
+  { title: "Fizzled Out", text: "You fizzle like a damp firework.", effects: [["weakness", 4, 0]], sound: undefined, particle: "minecraft:basic_smoke_particle" },
+  { title: "Spooked", text: "Something tapped your shoulder.", effects: [["darkness", 5, 0], ["glowing", 8, 0]], sound: "mob.ghast.moan", particle: undefined },
+  { title: "Gentle Tap", text: "A very mild penalty. The bot felt generous.", effects: [["slowness", 3, 0]], sound: undefined, particle: undefined },
+  { title: "Stuck in Syrup", text: "Sticky, sticky syrup.", effects: [["slowness", 9, 3]], sound: undefined, particle: undefined },
+  { title: "Slippery Fingers", text: "Everything slips out of your hands.", effects: [["mining_fatigue", 12, 0], ["weakness", 6, 0]], sound: undefined, particle: undefined },
+];
+```
+
 ## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/event_spawner.ts (125 lines, 3491 bytes)
 
 ```
@@ -1734,7 +1808,7 @@ export function startEventSpawner(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md (26 lines, 3049 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md (27 lines, 3275 bytes)
 
 ```
 # ALN:TriviaBot scripts
@@ -1748,7 +1822,8 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 - `lib/bot_manager.ts`: every 10 ticks it registers bots within 48 blocks of each player and opens a question for the nearest available bot within 5 blocks. Each player has one session with a 30 second deadline (`ANSWER_TIME_MS`) that keeps running when the form is closed, an action bar countdown every second, a reopen on interact, and a 45 second cooldown after a session. `VANISH_AFTER` decides per outcome whether the bot hovers away.
 - `lib/event_spawner.ts`: every 10 seconds it may spawn a bot 10 blocks above a player when the column above is clear, then the bot hovers down next to them. Timing, chance and height are in `EVENT_CONFIG`. The next-event time is stored per player in a dynamic property.
 - `lib/trivia_questions.ts`: the question pool (34 questions, 4 options each, with the correct option index). Option order is shuffled each time a question is shown.
-- `lib/reward_handler.ts`: plays the victory or buzzer sound, spawns happy or smoke particles, drops a weighted random reward on a correct answer (plus one bonus roll on every fifth correct answer) and applies a short Slowness penalty on a wrong answer or a timeout. All rewards and timings are in `REWARD_CONFIG`.
+- `lib/consequences.ts`: the list of 56 wrong-answer consequences. Each one has a title, a chat line, up to three potion effects as `[effect id, seconds, amplifier]`, and an optional sound and particle.
+- `lib/reward_handler.ts`: plays the victory or buzzer sound, spawns happy or smoke particles, drops a weighted random reward on a correct answer (plus one bonus roll on every fifth correct answer) and picks a random consequence on a wrong answer or a timeout. The reward table (59 items with weights) and timings are in `REWARD_CONFIG`.
 
 ## Ids used
 
@@ -1764,10 +1839,11 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 - A bot that is spawned by hand also hovers away after its first question. Set the flags in `VANISH_AFTER` to change that.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts (129 lines, 4151 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts (198 lines, 9894 bytes)
 
 ```
 import { Entity, ItemStack, Player, Vector3 } from "@minecraft/server";
+import { Consequence, WRONG_CONSEQUENCES } from "./consequences.js";
 
 export const SOUND_ALERT = "aln.triviabot.bot.alert";
 export const SOUND_CORRECT = "aln.triviabot.guess.correct";
@@ -1788,15 +1864,68 @@ export interface RewardEntry {
 
 export const REWARD_CONFIG = {
   table: [
-    { itemId: "minecraft:emerald", displayName: "Emerald", min: 1, max: 3, weight: 50 },
-    { itemId: "minecraft:experience_bottle", displayName: "Bottle o' Enchanting", min: 2, max: 4, weight: 25 },
-    { itemId: "minecraft:golden_apple", displayName: "Golden Apple", min: 1, max: 1, weight: 15 },
+    { itemId: "minecraft:emerald", displayName: "Emerald", min: 1, max: 3, weight: 60 },
+    { itemId: "minecraft:experience_bottle", displayName: "Bottle o' Enchanting", min: 2, max: 4, weight: 40 },
+    { itemId: "minecraft:iron_ingot", displayName: "Iron Ingot", min: 2, max: 5, weight: 45 },
+    { itemId: "minecraft:gold_ingot", displayName: "Gold Ingot", min: 1, max: 4, weight: 35 },
+    { itemId: "minecraft:copper_ingot", displayName: "Copper Ingot", min: 3, max: 8, weight: 40 },
+    { itemId: "minecraft:coal", displayName: "Coal", min: 4, max: 10, weight: 40 },
+    { itemId: "minecraft:lapis_lazuli", displayName: "Lapis Lazuli", min: 4, max: 10, weight: 35 },
+    { itemId: "minecraft:redstone", displayName: "Redstone Dust", min: 5, max: 12, weight: 35 },
+    { itemId: "minecraft:quartz", displayName: "Nether Quartz", min: 3, max: 8, weight: 30 },
+    { itemId: "minecraft:amethyst_shard", displayName: "Amethyst Shard", min: 3, max: 8, weight: 30 },
+    { itemId: "minecraft:glowstone_dust", displayName: "Glowstone Dust", min: 3, max: 8, weight: 28 },
+    { itemId: "minecraft:arrow", displayName: "Arrow", min: 8, max: 16, weight: 35 },
+    { itemId: "minecraft:bread", displayName: "Bread", min: 3, max: 6, weight: 40 },
+    { itemId: "minecraft:cooked_beef", displayName: "Steak", min: 2, max: 5, weight: 40 },
+    { itemId: "minecraft:cooked_porkchop", displayName: "Cooked Porkchop", min: 2, max: 5, weight: 38 },
+    { itemId: "minecraft:cooked_chicken", displayName: "Cooked Chicken", min: 2, max: 5, weight: 36 },
+    { itemId: "minecraft:cooked_salmon", displayName: "Cooked Salmon", min: 2, max: 5, weight: 34 },
+    { itemId: "minecraft:baked_potato", displayName: "Baked Potato", min: 3, max: 6, weight: 34 },
+    { itemId: "minecraft:golden_carrot", displayName: "Golden Carrot", min: 2, max: 4, weight: 26 },
+    { itemId: "minecraft:pumpkin_pie", displayName: "Pumpkin Pie", min: 1, max: 3, weight: 28 },
+    { itemId: "minecraft:cookie", displayName: "Cookie", min: 4, max: 10, weight: 32 },
+    { itemId: "minecraft:honey_bottle", displayName: "Honey Bottle", min: 1, max: 3, weight: 24 },
+    { itemId: "minecraft:apple", displayName: "Apple", min: 2, max: 5, weight: 36 },
+    { itemId: "minecraft:ender_pearl", displayName: "Ender Pearl", min: 1, max: 3, weight: 18 },
+    { itemId: "minecraft:blaze_rod", displayName: "Blaze Rod", min: 1, max: 3, weight: 16 },
+    { itemId: "minecraft:slime_ball", displayName: "Slimeball", min: 2, max: 5, weight: 22 },
+    { itemId: "minecraft:string", displayName: "String", min: 3, max: 8, weight: 28 },
+    { itemId: "minecraft:feather", displayName: "Feather", min: 3, max: 8, weight: 26 },
+    { itemId: "minecraft:leather", displayName: "Leather", min: 2, max: 5, weight: 26 },
+    { itemId: "minecraft:bone", displayName: "Bone", min: 3, max: 8, weight: 26 },
+    { itemId: "minecraft:name_tag", displayName: "Name Tag", min: 1, max: 1, weight: 14 },
+    { itemId: "minecraft:saddle", displayName: "Saddle", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:lead", displayName: "Lead", min: 1, max: 2, weight: 16 },
+    { itemId: "minecraft:book", displayName: "Book", min: 2, max: 5, weight: 22 },
+    { itemId: "minecraft:golden_apple", displayName: "Golden Apple", min: 1, max: 1, weight: 14 },
     { itemId: "minecraft:diamond", displayName: "Diamond", min: 1, max: 1, weight: 10 },
+    { itemId: "minecraft:enchanted_golden_apple", displayName: "Enchanted Golden Apple", min: 1, max: 1, weight: 2 },
+    { itemId: "minecraft:netherite_scrap", displayName: "Netherite Scrap", min: 1, max: 1, weight: 3 },
+    { itemId: "minecraft:totem_of_undying", displayName: "Totem of Undying", min: 1, max: 1, weight: 2 },
+    { itemId: "minecraft:nautilus_shell", displayName: "Nautilus Shell", min: 1, max: 1, weight: 6 },
+    { itemId: "minecraft:echo_shard", displayName: "Echo Shard", min: 1, max: 2, weight: 6 },
+    { itemId: "minecraft:spyglass", displayName: "Spyglass", min: 1, max: 1, weight: 10 },
+    { itemId: "minecraft:compass", displayName: "Compass", min: 1, max: 1, weight: 14 },
+    { itemId: "minecraft:clock", displayName: "Clock", min: 1, max: 1, weight: 14 },
+    { itemId: "minecraft:fishing_rod", displayName: "Fishing Rod", min: 1, max: 1, weight: 14 },
+    { itemId: "minecraft:firework_rocket", displayName: "Firework Rocket", min: 3, max: 8, weight: 22 },
+    { itemId: "minecraft:torch", displayName: "Torch", min: 8, max: 24, weight: 34 },
+    { itemId: "minecraft:obsidian", displayName: "Obsidian", min: 2, max: 5, weight: 16 },
+    { itemId: "minecraft:golden_pickaxe", displayName: "Golden Pickaxe", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:iron_pickaxe", displayName: "Iron Pickaxe", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:shield", displayName: "Shield", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:wind_charge", displayName: "Wind Charge", min: 3, max: 8, weight: 12 },
+    { itemId: "minecraft:glow_berries", displayName: "Glow Berries", min: 3, max: 8, weight: 28 },
+    { itemId: "minecraft:honeycomb", displayName: "Honeycomb", min: 2, max: 5, weight: 24 },
+    { itemId: "minecraft:phantom_membrane", displayName: "Phantom Membrane", min: 1, max: 3, weight: 10 },
+    { itemId: "minecraft:ghast_tear", displayName: "Ghast Tear", min: 1, max: 1, weight: 8 },
+    { itemId: "minecraft:prismarine_shard", displayName: "Prismarine Shard", min: 2, max: 6, weight: 16 },
+    { itemId: "minecraft:ink_sac", displayName: "Ink Sac", min: 2, max: 6, weight: 22 },
+    { itemId: "minecraft:music_disc_cat", displayName: "Music Disc (Cat)", min: 1, max: 1, weight: 3 },
   ] as RewardEntry[],
   bonusEveryCorrect: 5,
   bonusRolls: 1,
-  wrongSlownessSeconds: 6,
-  wrongSlownessAmplifier: 1,
   happyParticles: 24,
   smokeParticles: 16,
 };
@@ -1845,11 +1974,7 @@ export function getScore(player: Player): number {
 export function rewardCorrect(player: Player, bot: Entity | undefined): void {
   const total = getScore(player) + 1;
   player.setDynamicProperty(PROP_SCORE, total);
-  try {
-    player.playSound(SOUND_CORRECT, { volume: 1, pitch: 1 });
-  } catch {
-    return;
-  }
+  safeSound(player, SOUND_CORRECT);
   burst(player, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.4);
   if (bot) {
     burst(bot, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.6);
@@ -1874,26 +1999,45 @@ export function rewardCorrect(player: Player, bot: Entity | undefined): void {
   player.sendMessage(`§a§lCORRECT!§r §7Score: ${total}. You won: ${won.join(", ") || "nothing"}${bonus}`);
 }
 
-export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string, timedOut: boolean = false): void {
+function safeSound(player: Player, soundId: string): void {
   try {
-    player.playSound(SOUND_WRONG, { volume: 1, pitch: 1 });
+    player.playSound(soundId, { volume: 1, pitch: 1 });
   } catch {
     return;
   }
+}
+
+function pickConsequence(): Consequence {
+  return WRONG_CONSEQUENCES[Math.floor(Math.random() * WRONG_CONSEQUENCES.length)];
+}
+
+function applyConsequence(player: Player, consequence: Consequence): void {
+  for (const [effectId, seconds, amplifier] of consequence.effects) {
+    try {
+      player.addEffect(effectId, seconds * 20, { amplifier, showParticles: true });
+    } catch {
+      continue;
+    }
+  }
+  if (consequence.sound) {
+    safeSound(player, consequence.sound);
+  }
+  if (consequence.particle) {
+    burst(player, consequence.particle, 12, 0.6);
+  }
+}
+
+export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string, timedOut: boolean = false): void {
+  safeSound(player, SOUND_WRONG);
   burst(player, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.4);
   if (bot) {
     burst(bot, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.6);
   }
-  try {
-    player.addEffect("slowness", REWARD_CONFIG.wrongSlownessSeconds * 20, {
-      amplifier: REWARD_CONFIG.wrongSlownessAmplifier,
-      showParticles: true,
-    });
-  } catch {
-    return;
-  }
+  const consequence = pickConsequence();
+  applyConsequence(player, consequence);
   const headline = timedOut ? "§c§lTIME'S UP!§r" : "§c§lWRONG!§r";
-  player.sendMessage(`${headline} §7The answer was: §f${correctText}§7. You feel sluggish for ${REWARD_CONFIG.wrongSlownessSeconds} seconds.`);
+  player.sendMessage(`${headline} §7The answer was: §f${correctText}§7.`);
+  player.sendMessage(`§6Consequence: §e${consequence.title}§7 - ${consequence.text}`);
 }
 ```
 
@@ -2055,12 +2199,21 @@ if (interactEvent) {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (34 lines, 2027 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (43 lines, 2522 bytes)
 
 ```
 # Changelog — ALN:TriviaBot
 
 ---
+
+## [v4] - 2026-11-30 - More Rewards and Consequences
+
+### Added
+- **59 Rewards**: Correct answers now draw from 59 weighted rewards, including food, ores, tools, Ender Pearls, Totems of Undying and a rare Music Disc.
+- **56 Consequences**: A wrong answer or timeout now gives one of 56 random, harmless consequences, each with its own name, chat line, effects, sound and particles.
+
+### Fixed
+- **Reward Skipped On Sound Error**: A failed sound no longer cancels the reward or the consequence.
 
 ## [v3] - 2026-11-30 - Unkillable Host and Hermitcraft Inspiration
 
@@ -2093,7 +2246,7 @@ if (interactEvent) {
 - **Custom Sounds**: A game-show alert chime, a victory fanfare and a buzzer.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (99 lines, 6779 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (99 lines, 7444 bytes)
 
 ```
 # ALN:TriviaBot — Game-Show Host Quiz Robot
@@ -2105,7 +2258,7 @@ if (interactEvent) {
 
 **A floating game-show robot inspired by the Hermitcraft Trivia Bot. It follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
 
-> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win loot or take a short Slowness penalty before it floats away.
+> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win one of 59 different rewards or face one of 56 funny consequences before it floats away.
 
 ## About
 
@@ -2120,7 +2273,7 @@ ALN:TriviaBot is inspired by the Hermitcraft Trivia Bot idea: a quiz host that t
 
 ## Overview
 
-ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops loot near you and a wrong answer slows you down for a few seconds. After the quiz the bot spins upward and vanishes.
+ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops one of 59 rewards near you and a wrong answer hits you with one of 56 short, harmless consequences. After the quiz the bot spins upward and vanishes.
 
 ## Key Features
 
@@ -2133,12 +2286,12 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 - **Good To Know**: Each player has their own 30 second timer. You can close the question at any time, but the clock keeps running and the time left shows above your hotbar. Interact with the bot to open the question again. If time runs out, it counts as a wrong answer.
 
 ### Rewards
-- **What Happens**: A correct answer plays a victory sound, shows green happy particles and drops one reward: Emerald (1 to 3), Bottle o' Enchanting (2 to 4), Golden Apple (1) or Diamond (1).
-- **Good To Know**: Emerald is the most common reward and Diamond is the rarest. Every 5th correct answer drops a second reward. The bot cheers with bouncing, spinning rings and raised arms, then hovers up and vanishes.
+- **What Happens**: A correct answer plays a victory sound, shows green happy particles and drops one of 59 rewards, from Emeralds, Iron, Steak and Torches to Golden Apples, Diamonds, Ender Pearls, Netherite Scrap, Totems of Undying and even a Music Disc.
+- **Good To Know**: Every reward has its own chance: food, ores and basic items are common, while Diamonds, Enchanted Golden Apples, Totems of Undying and Music Discs are very rare. Every 5th correct answer drops a second reward. The bot cheers with bouncing, spinning rings and raised arms, then hovers up and vanishes.
 
 ### Wrong Answers
-- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you Slowness for 6 seconds. Chat then tells you the right answer.
-- **Good To Know**: The bot shakes its head and sinks sadly, then hovers up and vanishes.
+- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you one random consequence out of 56, such as Heavy Boots, Lights Out, Rumbly Tummy, Spotlight, Mini Lift-off, Creeper Scare or Vanishing Act. Chat tells you the right answer and the name of your consequence.
+- **Good To Know**: Consequences only use short potion effects (Slowness, Weakness, Mining Fatigue, Nausea, Blindness, Darkness, Hunger, Glowing, Levitation, Slow Falling, Invisibility, Speed and a tiny bit of Poison) plus sounds and particles. They never take your items and the Poison cannot kill you. The bot shakes its head and sinks sadly, then hovers up and vanishes.
 
 ### Following and Sky Visits
 - **What Happens**: The bot sometimes picks a player within 24 blocks and floats along behind them for 10 to 20 seconds. Each player also gets a surprise visit now and then, when the bot hovers down from 10 blocks up and lands beside them.
@@ -2152,7 +2305,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 1. Spawn an ALN:TriviaBot with its spawn egg.
 2. Walk within 5 blocks of the bot, or interact with it, or wait for one to hover down to you.
-3. Pick an answer within 30 seconds. A correct answer drops loot near you and a wrong answer or timeout slows you for 6 seconds.
+3. Pick an answer within 30 seconds. A correct answer drops loot near you and a wrong answer or timeout gives you a random funny consequence.
 4. Watch the bot hover up and vanish. Spawn another or wait for the next visit.
 
 ## Common Questions
@@ -2215,7 +2368,7 @@ Download the current release of **ALNTriviaBot** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V3.mcaddon)
+- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V4.mcaddon)
 
 ## Installation
 
@@ -2862,11 +3015,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v3)",
+    "name": "ALN:TriviaBot (v4)",
     "description": "Model, texture, animations and sounds for the ALN:TriviaBot game-show robot. by ALNStudios",
     "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
     "version": [
-      3,
+      4,
       0,
       0
     ],
@@ -2881,7 +3034,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "0534b4da-4fb2-4610-820b-f0217f14a0fa",
       "version": [
-        3,
+        4,
         0,
         0
       ]
@@ -2892,7 +3045,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "3.0.0"
+    "version": "4.0.0"
   }
 }
 ```
