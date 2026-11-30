@@ -41,6 +41,7 @@ on:
           - "MCPEDL/Addons/ALNOpCodex"
           - "MCPEDL/Addons/ALNPirateTokens"
           - "MCPEDL/Addons/ALNSpiritSphere"
+          - "MCPEDL/Addons/ALNTriviaBot"
           - "MCPEDL/Addons/ALNWarpScrolls"
           - "MCPEDL/Addons/Cheat-Stick"
           - "MCPEDL/Addons/Enchanter"
@@ -53,7 +54,6 @@ on:
           - "MCPEDL/Addons/Smart-Tool-Hub"
           - "MCPEDL/Addons/Talking-Pirate-Parrots_payload"
           - "MCPEDL/Addons/Tameable-Companion-Fox"
-          - "MCPEDL/Addons/Universal-Leash"
           # END registered
       publish_map_variant:
         description: "Maps only (default = auto, all = Creative + Survival + Hardcore). Other pack types ignore it and publish normally"
