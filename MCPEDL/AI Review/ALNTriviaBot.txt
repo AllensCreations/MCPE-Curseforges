@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Addons/ALNTriviaBot`
 - **Destination:** `MCPEDL/Addons/ALNTriviaBot`
-- **CURRENT VERSION: v1 / NEXT UPDATE: v2**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
+- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 18
+- **Text files:** 20
 - **Skipped binary:** 5
 - **Paths not found:** 0
 
@@ -15,6 +15,8 @@
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/entities/trivia_bot.json`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/manifest.json`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_manager.ts`
+- `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_state.ts`
+- `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/event_spawner.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/trivia_questions.ts`
@@ -185,7 +187,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v1 / NEXT UPDATE: v2).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -780,7 +782,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/entities/trivia_bot.json (73 lines, 1736 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/entities/trivia_bot.json (90 lines, 2001 bytes)
 
 ```
 {
@@ -790,11 +792,25 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "identifier": "aln:trivia_bot",
       "is_spawnable": true,
       "is_summonable": true,
-      "is_experimental": false
+      "is_experimental": false,
+      "properties": {
+        "aln:pose": {
+          "type": "int",
+          "default": 0,
+          "range": [
+            0,
+            4
+          ],
+          "client_sync": true
+        }
+      }
     },
     "components": {
       "minecraft:type_family": {
-        "family": ["aln_trivia_bot", "mob"]
+        "family": [
+          "aln_trivia_bot",
+          "mob"
+        ]
       },
       "minecraft:health": {
         "value": 20,
@@ -839,7 +855,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "y_dist": 3,
         "y_offset": -1,
         "interval": 120,
-        "hover_height": [1, 3]
+        "hover_height": [
+          1,
+          3
+        ]
       },
       "minecraft:behavior.look_at_player": {
         "priority": 6,
@@ -863,11 +882,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v1)",
+    "name": "ALN:TriviaBot (v2)",
     "description": "A floating game-show robot that quizzes players with Minecraft trivia. by ALNStudios",
     "uuid": "4ec41dea-a521-46f2-a56c-d303ca502d94",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -882,7 +901,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "04de3a01-8554-4dbd-959f-da0a1d5c0b92",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -892,7 +911,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "6c078b4e-77d5-4410-bd61-1f6a856fde7a",
       "version": [
-        1,
+        2,
         0,
         0
       ],
@@ -903,7 +922,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -922,32 +941,48 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_manager.ts (170 lines, 4975 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_manager.ts (305 lines, 8786 bytes)
 
 ```
 import { Entity, Player, system, world } from "@minecraft/server";
-import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
+import { ActionFormData, ActionFormResponse } from "@minecraft/server-ui";
 import { TRIVIA_QUESTIONS, TriviaQuestion } from "./trivia_questions.js";
+import { BOT_TYPE_ID, POSE, engage, getBotState, registerBot, returnToWander, setPose, startLeaving, tickBots } from "./bot_state.js";
 import { SOUND_ALERT, getScore, rewardCorrect, rewardWrong } from "./reward_handler.js";
 
-export const BOT_TYPE_ID = "aln:trivia_bot";
+export type Outcome = "correct" | "wrong" | "timeout";
+
 export const DETECT_RADIUS = 5;
+export const REGISTER_RADIUS = 48;
 export const SCAN_INTERVAL_TICKS = 10;
-export const HOLD_TICKS = 40;
-export const HOLD_AMPLIFIER = 6;
-export const COOLDOWN_ANSWERED_MS = 45000;
-export const COOLDOWN_CLOSED_MS = 15000;
-export const COOLDOWN_BUSY_MS = 3000;
+export const SESSION_INTERVAL_TICKS = 20;
+export const BOT_INTERVAL_TICKS = 2;
+export const ANSWER_TIME_MS = 30000;
+export const COOLDOWN_AFTER_SESSION_MS = 45000;
+export const BUSY_RETRY_TICKS = 40;
+export const CELEBRATE_TICKS = 56;
+export const VANISH_AFTER: Record<Outcome, boolean> = { correct: true, wrong: true, timeout: true };
 export const PROP_NEXT_ASK = "aln_trivia:next_ask";
 
-const openForms = new Set<string>();
+interface Session {
+  player: Player;
+  bot: Entity;
+  question: TriviaQuestion;
+  order: number[];
+  deadline: number;
+  formOpen: boolean;
+  resolved: boolean;
+}
+
+const sessions = new Map<string, Session>();
+const botBusy = new Set<string>();
 const lastQuestion = new Map<string, number>();
-let scannerHandle: number | undefined;
+let started = false;
 
 function getNextAsk(player: Player): number {
   const value = player.getDynamicProperty(PROP_NEXT_ASK);
@@ -969,43 +1004,13 @@ function distanceSquared(a: Entity, b: Entity): number {
   return dx * dx + dy * dy + dz * dz;
 }
 
-function findNearestBot(player: Player): Entity | undefined {
-  try {
-    const bots = player.dimension.getEntities({
-      type: BOT_TYPE_ID,
-      location: player.location,
-      maxDistance: DETECT_RADIUS,
-    });
-    let nearest: Entity | undefined;
-    let best = Infinity;
-    for (const bot of bots) {
-      const d = distanceSquared(player, bot);
-      if (d < best) {
-        best = d;
-        nearest = bot;
-      }
-    }
-    return nearest;
-  } catch {
-    return undefined;
-  }
-}
-
-function holdBot(bot: Entity): void {
-  try {
-    bot.addEffect("slowness", HOLD_TICKS, { amplifier: HOLD_AMPLIFIER, showParticles: false });
-  } catch {
-    return;
-  }
-}
-
-function pickQuestion(playerId: string): { index: number; question: TriviaQuestion } {
+function pickQuestion(playerId: string): TriviaQuestion {
   let index = Math.floor(Math.random() * TRIVIA_QUESTIONS.length);
   if (TRIVIA_QUESTIONS.length > 1 && index === lastQuestion.get(playerId)) {
     index = (index + 1) % TRIVIA_QUESTIONS.length;
   }
   lastQuestion.set(playerId, index);
-  return { index, question: TRIVIA_QUESTIONS[index] };
+  return TRIVIA_QUESTIONS[index];
 }
 
 function shuffledOrder(length: number): number[] {
@@ -1022,86 +1027,692 @@ function shuffledOrder(length: number): number[] {
   return order;
 }
 
-async function openTrivia(player: Player, bot: Entity): Promise<void> {
-  const id = player.id;
-  openForms.add(id);
-  try {
-    try {
-      player.playSound(SOUND_ALERT, { volume: 1, pitch: 1 });
-    } catch {
-      setCooldown(player, COOLDOWN_CLOSED_MS);
-    }
-    const { question } = pickQuestion(id);
-    const order = shuffledOrder(question.options.length);
-    const form = new ActionFormData()
-      .title("§bALN:TriviaBot")
-      .body(`§e[${question.category}]§r\n${question.question}\n\n§7Correct answers so far: ${getScore(player)}`);
-    for (const optionIndex of order) {
-      form.button(question.options[optionIndex]);
-    }
-    const response = await form.show(player);
-    if (response.canceled || response.selection === undefined) {
-      const busy = response.cancelationReason === FormCancelationReason.UserBusy;
-      setCooldown(player, busy ? COOLDOWN_BUSY_MS : COOLDOWN_CLOSED_MS);
-      return;
-    }
-    const chosen = order[response.selection];
-    setCooldown(player, COOLDOWN_ANSWERED_MS);
-    if (chosen === question.answer) {
-      rewardCorrect(player, bot);
-    } else {
-      rewardWrong(player, bot, question.options[question.answer]);
-    }
-  } catch {
-    setCooldown(player, COOLDOWN_CLOSED_MS);
-  } finally {
-    openForms.delete(id);
+function releaseSession(session: Session): void {
+  if (sessions.get(session.player.id) === session) {
+    sessions.delete(session.player.id);
+  }
+  botBusy.delete(session.bot.id);
+}
+
+function finishBot(bot: Entity, outcome: Outcome): void {
+  const state = getBotState(bot);
+  if (!state) {
+    return;
+  }
+  if (VANISH_AFTER[outcome]) {
+    startLeaving(state);
+    return;
+  }
+  setPose(bot, POSE.idle);
+  returnToWander(state);
+}
+
+function conclude(session: Session, outcome: Outcome): void {
+  if (session.resolved) {
+    return;
+  }
+  session.resolved = true;
+  releaseSession(session);
+  setCooldown(session.player, COOLDOWN_AFTER_SESSION_MS);
+  const { player, bot, question } = session;
+  if (outcome === "correct") {
+    setPose(bot, POSE.reward);
+    rewardCorrect(player, bot);
+  } else {
+    setPose(bot, POSE.wrong);
+    rewardWrong(player, bot, question.options[question.answer], outcome === "timeout");
+  }
+  const state = getBotState(bot);
+  if (state) {
+    engage(state, "celebrate", player, CELEBRATE_TICKS * 50 + 2000);
+  }
+  system.runTimeout(() => finishBot(bot, outcome), CELEBRATE_TICKS);
+}
+
+function abandon(session: Session): void {
+  if (session.resolved) {
+    return;
+  }
+  session.resolved = true;
+  releaseSession(session);
+  const state = getBotState(session.bot);
+  if (state) {
+    startLeaving(state);
   }
 }
 
-export function requestTrivia(player: Player, bot: Entity, forced: boolean): void {
-  if (openForms.has(player.id)) {
+function onResponse(session: Session, response: ActionFormResponse): void {
+  session.formOpen = false;
+  if (session.resolved) {
     return;
+  }
+  if (Date.now() >= session.deadline) {
+    conclude(session, "timeout");
+    return;
+  }
+  if (response.canceled || response.selection === undefined) {
+    if (String(response.cancelationReason) === "UserBusy") {
+      system.runTimeout(() => showForm(session), BUSY_RETRY_TICKS);
+    } else {
+      session.player.sendMessage("§7You closed the question. The clock keeps running: interact with the bot to answer!");
+    }
+    return;
+  }
+  const chosen = session.order[response.selection];
+  conclude(session, chosen === session.question.answer ? "correct" : "wrong");
+}
+
+function showForm(session: Session): void {
+  if (session.resolved || session.formOpen) {
+    return;
+  }
+  session.formOpen = true;
+  const secondsLeft = Math.max(0, Math.ceil((session.deadline - Date.now()) / 1000));
+  const form = new ActionFormData()
+    .title("§bALN:TriviaBot")
+    .body(
+      `§e[${session.question.category}]§r\n${session.question.question}\n\n§7Time left: ${secondsLeft}s | Correct answers so far: ${getScore(session.player)}`
+    );
+  for (const optionIndex of session.order) {
+    form.button(session.question.options[optionIndex]);
+  }
+  form
+    .show(session.player)
+    .then((response) => onResponse(session, response))
+    .catch(() => {
+      session.formOpen = false;
+    });
+}
+
+function startSession(player: Player, bot: Entity, forced: boolean): boolean {
+  if (sessions.has(player.id) || botBusy.has(bot.id)) {
+    return false;
+  }
+  const state = registerBot(bot);
+  if (state.mode !== "wander" && state.mode !== "follow") {
+    return false;
   }
   const wait = getNextAsk(player) - Date.now();
   if (wait > 0) {
     if (forced) {
       player.sendMessage(`§7The host is catching their breath. Come back in ${Math.ceil(wait / 1000)} seconds.`);
     }
+    return false;
+  }
+  const question = pickQuestion(player.id);
+  const session: Session = {
+    player,
+    bot,
+    question,
+    order: shuffledOrder(question.options.length),
+    deadline: Date.now() + ANSWER_TIME_MS,
+    formOpen: false,
+    resolved: false,
+  };
+  sessions.set(player.id, session);
+  botBusy.add(bot.id);
+  engage(state, "quiz", player, ANSWER_TIME_MS + 5000);
+  setPose(bot, POSE.talk);
+  try {
+    player.playSound(SOUND_ALERT, { volume: 1, pitch: 1 });
+  } catch {
+    session.formOpen = false;
+  }
+  player.sendMessage(`§b§lALN:TriviaBot§r §7You have ${ANSWER_TIME_MS / 1000} seconds to answer. Closing the question does not stop the clock.`);
+  showForm(session);
+  return true;
+}
+
+export function requestInteract(player: Player, bot: Entity): void {
+  const session = sessions.get(player.id);
+  if (session) {
+    if (session.bot.id === bot.id) {
+      showForm(session);
+    }
     return;
   }
-  holdBot(bot);
-  openTrivia(player, bot).catch(() => {
-    openForms.delete(player.id);
-  });
+  startSession(player, bot, true);
+}
+
+function tickSessions(): void {
+  const now = Date.now();
+  for (const session of Array.from(sessions.values())) {
+    if (session.resolved) {
+      continue;
+    }
+    try {
+      const here = session.player.location;
+      const there = session.bot.location;
+      if (!here || !there || session.player.dimension.id !== session.bot.dimension.id) {
+        abandon(session);
+        continue;
+      }
+    } catch {
+      abandon(session);
+      continue;
+    }
+    const left = session.deadline - now;
+    if (left <= 0) {
+      conclude(session, "timeout");
+      continue;
+    }
+    const hint = session.formOpen ? "" : " §7| interact with the bot to answer";
+    try {
+      session.player.onScreenDisplay.setActionBar(`§6Trivia time left: §f${Math.ceil(left / 1000)}s${hint}`);
+    } catch {
+      continue;
+    }
+  }
 }
 
 function scan(): void {
-  const players = world.getAllPlayers();
-  for (const player of players) {
-    const bot = findNearestBot(player);
-    if (!bot) {
+  for (const player of world.getAllPlayers()) {
+    let bots: Entity[];
+    try {
+      bots = player.dimension.getEntities({
+        type: BOT_TYPE_ID,
+        location: player.location,
+        maxDistance: REGISTER_RADIUS,
+      });
+    } catch {
       continue;
     }
-    holdBot(bot);
-    requestTrivia(player, bot, false);
+    let nearest: Entity | undefined;
+    let best = DETECT_RADIUS * DETECT_RADIUS;
+    for (const bot of bots) {
+      const state = registerBot(bot);
+      if (botBusy.has(bot.id) || (state.mode !== "wander" && state.mode !== "follow")) {
+        continue;
+      }
+      const d = distanceSquared(player, bot);
+      if (d <= best) {
+        best = d;
+        nearest = bot;
+      }
+    }
+    if (nearest && !sessions.has(player.id)) {
+      startSession(player, nearest, false);
+    }
   }
 }
 
-export function startProximityScanner(): void {
-  if (scannerHandle !== undefined) {
+export function startBotSystem(): void {
+  if (started) {
     return;
   }
-  scannerHandle = system.runInterval(scan, SCAN_INTERVAL_TICKS);
+  started = true;
+  system.runInterval(scan, SCAN_INTERVAL_TICKS);
+  system.runInterval(tickSessions, SESSION_INTERVAL_TICKS);
+  system.runInterval(tickBots, BOT_INTERVAL_TICKS);
 }
 
 export function forgetPlayer(playerId: string): void {
-  openForms.delete(playerId);
+  const session = sessions.get(playerId);
+  if (session) {
+    abandon(session);
+  }
   lastQuestion.delete(playerId);
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md (24 lines, 2117 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_state.ts (324 lines, 8245 bytes)
+
+```
+import { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
+import { PARTICLE_HAPPY } from "./reward_handler.js";
+
+export const BOT_TYPE_ID = "aln:trivia_bot";
+export const POSE_PROPERTY = "aln:pose";
+export const POSE = { idle: 0, talk: 1, reward: 2, wrong: 3, leave: 4 };
+
+export type BotMode = "wander" | "follow" | "descend" | "quiz" | "celebrate" | "leave";
+
+export const MOVE_CONFIG = {
+  followSpeed: 0.2,
+  descendSpeed: 0.4,
+  leaveSpeed: 0.38,
+  leaveSteps: 34,
+  orbitDistance: 3.2,
+  hoverHeight: 1.6,
+  descendExtraHeight: 0.8,
+  orbitStep: 0.05,
+  followRange: 24,
+  followMinMs: 10000,
+  followMaxMs: 20000,
+  restMinMs: 8000,
+  restMaxMs: 20000,
+  holdDurationTicks: 30,
+  holdRefreshMs: 700,
+  holdAmplifier: 6,
+};
+
+export interface BotState {
+  entity: Entity;
+  mode: BotMode;
+  target: Player | undefined;
+  modeUntil: number;
+  nextFollowAt: number;
+  nextHoldAt: number;
+  stepsLeft: number;
+  offsetX: number;
+  offsetZ: number;
+  angle: number;
+}
+
+const states = new Map<string, BotState>();
+
+export function randomRange(min: number, max: number): number {
+  return min + Math.random() * (max - min);
+}
+
+function distanceBetween(a: Vector3, b: Vector3): number {
+  const dx = a.x - b.x;
+  const dy = a.y - b.y;
+  const dz = a.z - b.z;
+  return Math.sqrt(dx * dx + dy * dy + dz * dz);
+}
+
+export function registerBot(entity: Entity): BotState {
+  const existing = states.get(entity.id);
+  if (existing) {
+    return existing;
+  }
+  const state: BotState = {
+    entity,
+    mode: "wander",
+    target: undefined,
+    modeUntil: 0,
+    nextFollowAt: Date.now() + randomRange(MOVE_CONFIG.restMinMs, MOVE_CONFIG.restMaxMs),
+    nextHoldAt: 0,
+    stepsLeft: 0,
+    offsetX: 0,
+    offsetZ: 0,
+    angle: Math.random() * Math.PI * 2,
+  };
+  states.set(entity.id, state);
+  return state;
+}
+
+export function getBotState(entity: Entity): BotState | undefined {
+  return states.get(entity.id);
+}
+
+export function setPose(entity: Entity, pose: number): void {
+  try {
+    entity.setProperty(POSE_PROPERTY, pose);
+  } catch {
+    return;
+  }
+}
+
+export function engage(state: BotState, mode: BotMode, target: Player | undefined, durationMs: number): void {
+  state.mode = mode;
+  state.target = target;
+  state.modeUntil = Date.now() + durationMs;
+}
+
+export function returnToWander(state: BotState): void {
+  state.mode = "wander";
+  state.target = undefined;
+  state.nextFollowAt = Date.now() + randomRange(MOVE_CONFIG.restMinMs, MOVE_CONFIG.restMaxMs);
+}
+
+export function startLeaving(state: BotState): void {
+  state.mode = "leave";
+  state.stepsLeft = MOVE_CONFIG.leaveSteps;
+  setPose(state.entity, POSE.leave);
+}
+
+function isPassable(dimension: Dimension, point: Vector3): boolean {
+  try {
+    const block = dimension.getBlock(point);
+    if (!block) {
+      return false;
+    }
+    return block.typeId.endsWith("air") || block.typeId === "minecraft:water";
+  } catch {
+    return false;
+  }
+}
+
+function isClear(dimension: Dimension, point: Vector3): boolean {
+  return (
+    isPassable(dimension, point) &&
+    isPassable(dimension, { x: point.x, y: point.y + 1, z: point.z }) &&
+    isPassable(dimension, { x: point.x, y: point.y + 1.8, z: point.z })
+  );
+}
+
+function moveToward(bot: Entity, goal: Vector3, speed: number, facing: Vector3): number {
+  const here = bot.location;
+  const dist = distanceBetween(here, goal);
+  if (dist < 0.05) {
+    return dist;
+  }
+  const k = Math.min(1, speed / dist);
+  let next: Vector3 = {
+    x: here.x + (goal.x - here.x) * k,
+    y: here.y + (goal.y - here.y) * k,
+    z: here.z + (goal.z - here.z) * k,
+  };
+  if (!isClear(bot.dimension, next)) {
+    const raised: Vector3 = { x: next.x, y: next.y + 0.6, z: next.z };
+    if (!isClear(bot.dimension, raised)) {
+      return dist;
+    }
+    next = raised;
+  }
+  bot.teleport(next, { facingLocation: facing });
+  return dist;
+}
+
+function holdAI(state: BotState, now: number): void {
+  if (now < state.nextHoldAt) {
+    return;
+  }
+  state.nextHoldAt = now + MOVE_CONFIG.holdRefreshMs;
+  try {
+    state.entity.addEffect("slowness", MOVE_CONFIG.holdDurationTicks, {
+      amplifier: MOVE_CONFIG.holdAmplifier,
+      showParticles: false,
+    });
+  } catch {
+    return;
+  }
+}
+
+function resolveTarget(state: BotState): Player | undefined {
+  const target = state.target;
+  if (!target) {
+    return undefined;
+  }
+  try {
+    const here = target.location;
+    if (here && target.dimension.id !== state.entity.dimension.id) {
+      return undefined;
+    }
+    return target;
+  } catch {
+    return undefined;
+  }
+}
+
+function hoverAround(state: BotState, player: Player, baseSpeed: number): void {
+  state.angle += MOVE_CONFIG.orbitStep;
+  const p = player.location;
+  const goal: Vector3 = {
+    x: p.x + Math.cos(state.angle) * MOVE_CONFIG.orbitDistance,
+    y: p.y + MOVE_CONFIG.hoverHeight,
+    z: p.z + Math.sin(state.angle) * MOVE_CONFIG.orbitDistance,
+  };
+  const dist = distanceBetween(state.entity.location, goal);
+  const speed = Math.min(baseSpeed * 4, Math.max(baseSpeed, dist * 0.18));
+  moveToward(state.entity, goal, speed, { x: p.x, y: p.y + 1.2, z: p.z });
+}
+
+function pickNearbyPlayer(bot: Entity): Player | undefined {
+  const here = bot.location;
+  const players = bot.dimension.getPlayers({ location: here, maxDistance: MOVE_CONFIG.followRange });
+  let nearest: Player | undefined;
+  let best = Infinity;
+  for (const player of players) {
+    const d = distanceBetween(here, player.location);
+    if (d < best) {
+      best = d;
+      nearest = player;
+    }
+  }
+  return nearest;
+}
+
+function puff(bot: Entity, count: number): void {
+  try {
+    const base = bot.location;
+    for (let i = 0; i < count; i++) {
+      bot.dimension.spawnParticle(PARTICLE_HAPPY, {
+        x: base.x + (Math.random() - 0.5) * 1.4,
+        y: base.y + Math.random() * 1.8,
+        z: base.z + (Math.random() - 0.5) * 1.4,
+      });
+    }
+  } catch {
+    return;
+  }
+}
+
+function removeBot(bot: Entity): void {
+  try {
+    bot.remove();
+  } catch {
+    try {
+      bot.kill();
+    } catch {
+      return;
+    }
+  }
+}
+
+function runWander(state: BotState, now: number): void {
+  if (now < state.nextFollowAt) {
+    return;
+  }
+  const player = pickNearbyPlayer(state.entity);
+  if (!player) {
+    state.nextFollowAt = now + 5000;
+    return;
+  }
+  engage(state, "follow", player, randomRange(MOVE_CONFIG.followMinMs, MOVE_CONFIG.followMaxMs));
+}
+
+function runLeave(state: BotState, states: Map<string, BotState>): void {
+  const bot = state.entity;
+  const here = bot.location;
+  state.stepsLeft -= 1;
+  if (state.stepsLeft % 3 === 0) {
+    puff(bot, 2);
+  }
+  if (state.stepsLeft <= 0) {
+    puff(bot, 14);
+    removeBot(bot);
+    states.delete(bot.id);
+    return;
+  }
+  bot.teleport({ x: here.x, y: here.y + MOVE_CONFIG.leaveSpeed, z: here.z });
+}
+
+function runState(state: BotState, now: number): void {
+  const bot = state.entity;
+  if (state.mode === "wander") {
+    runWander(state, now);
+    return;
+  }
+  if (state.mode === "leave") {
+    holdAI(state, now);
+    runLeave(state, states);
+    return;
+  }
+  const player = resolveTarget(state);
+  if (!player) {
+    if (state.mode === "quiz" || state.mode === "celebrate") {
+      startLeaving(state);
+    } else {
+      returnToWander(state);
+    }
+    return;
+  }
+  holdAI(state, now);
+  if (state.mode === "follow") {
+    if (now >= state.modeUntil) {
+      returnToWander(state);
+      return;
+    }
+    hoverAround(state, player, MOVE_CONFIG.followSpeed);
+    return;
+  }
+  if (state.mode === "descend") {
+    const p = player.location;
+    const goal: Vector3 = {
+      x: p.x + state.offsetX,
+      y: p.y + MOVE_CONFIG.hoverHeight + MOVE_CONFIG.descendExtraHeight,
+      z: p.z + state.offsetZ,
+    };
+    const dist = moveToward(bot, goal, MOVE_CONFIG.descendSpeed, { x: p.x, y: p.y + 1.2, z: p.z });
+    if (dist < 0.6 || now >= state.modeUntil) {
+      engage(state, "follow", player, 40000);
+    }
+    return;
+  }
+  hoverAround(state, player, MOVE_CONFIG.followSpeed);
+}
+
+export function tickBots(): void {
+  const now = Date.now();
+  for (const [id, state] of states) {
+    try {
+      state.entity.location;
+    } catch {
+      states.delete(id);
+      continue;
+    }
+    try {
+      runState(state, now);
+    } catch {
+      states.delete(id);
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/event_spawner.ts (125 lines, 3491 bytes)
+
+```
+import { Player, Vector3, system, world } from "@minecraft/server";
+import { BOT_TYPE_ID, engage, randomRange, registerBot } from "./bot_state.js";
+import { SOUND_ALERT } from "./reward_handler.js";
+
+export const EVENT_CONFIG = {
+  checkIntervalTicks: 200,
+  chancePercent: 35,
+  firstDelayMinMs: 60000,
+  firstDelayMaxMs: 120000,
+  gapMinMs: 180000,
+  gapMaxMs: 360000,
+  retryMs: 30000,
+  spawnHeight: 10,
+  landDistance: 3.5,
+  scanRadius: 48,
+  maxBotsNearPlayer: 1,
+  descendTimeoutMs: 20000,
+};
+
+export const PROP_NEXT_EVENT = "aln_trivia:next_event";
+
+let started = false;
+
+function getNextEvent(player: Player): number | undefined {
+  const value = player.getDynamicProperty(PROP_NEXT_EVENT);
+  return typeof value === "number" ? value : undefined;
+}
+
+function setNextEvent(player: Player, atMs: number): void {
+  try {
+    player.setDynamicProperty(PROP_NEXT_EVENT, atMs);
+  } catch {
+    return;
+  }
+}
+
+function botsNear(player: Player): number {
+  try {
+    return player.dimension.getEntities({
+      type: BOT_TYPE_ID,
+      location: player.location,
+      maxDistance: EVENT_CONFIG.scanRadius,
+    }).length;
+  } catch {
+    return EVENT_CONFIG.maxBotsNearPlayer;
+  }
+}
+
+function columnClear(player: Player, x: number, z: number, fromY: number, toY: number): boolean {
+  try {
+    for (let y = Math.floor(fromY); y <= Math.ceil(toY); y++) {
+      const block = player.dimension.getBlock({ x, y, z });
+      if (!block || !block.typeId.endsWith("air")) {
+        return false;
+      }
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function spawnEventBot(player: Player): boolean {
+  const base = player.location;
+  const angle = Math.random() * Math.PI * 2;
+  const offsetX = Math.cos(angle) * EVENT_CONFIG.landDistance;
+  const offsetZ = Math.sin(angle) * EVENT_CONFIG.landDistance;
+  const spawnAt: Vector3 = {
+    x: base.x + offsetX,
+    y: base.y + EVENT_CONFIG.spawnHeight,
+    z: base.z + offsetZ,
+  };
+  if (!columnClear(player, spawnAt.x, spawnAt.z, base.y + 1, spawnAt.y + 2)) {
+    return false;
+  }
+  try {
+    const bot = player.dimension.spawnEntity(BOT_TYPE_ID, spawnAt);
+    const state = registerBot(bot);
+    state.offsetX = offsetX;
+    state.offsetZ = offsetZ;
+    state.angle = Math.atan2(offsetZ, offsetX);
+    engage(state, "descend", player, EVENT_CONFIG.descendTimeoutMs);
+  } catch {
+    return false;
+  }
+  try {
+    player.playSound(SOUND_ALERT, { volume: 1, pitch: 1 });
+  } catch {
+    return true;
+  }
+  player.sendMessage("§b§lALN:TriviaBot§r §7A game-show host is hovering down from the sky...");
+  return true;
+}
+
+function rollEvents(): void {
+  const now = Date.now();
+  for (const player of world.getAllPlayers()) {
+    const next = getNextEvent(player);
+    if (next === undefined) {
+      setNextEvent(player, now + randomRange(EVENT_CONFIG.firstDelayMinMs, EVENT_CONFIG.firstDelayMaxMs));
+      continue;
+    }
+    if (now < next) {
+      continue;
+    }
+    if (Math.random() * 100 >= EVENT_CONFIG.chancePercent || botsNear(player) >= EVENT_CONFIG.maxBotsNearPlayer) {
+      setNextEvent(player, now + EVENT_CONFIG.retryMs);
+      continue;
+    }
+    if (spawnEventBot(player)) {
+      setNextEvent(player, now + randomRange(EVENT_CONFIG.gapMinMs, EVENT_CONFIG.gapMaxMs));
+    } else {
+      setNextEvent(player, now + EVENT_CONFIG.retryMs);
+    }
+  }
+}
+
+export function startEventSpawner(): void {
+  if (started) {
+    return;
+  }
+  started = true;
+  system.runInterval(rollEvents, EVENT_CONFIG.checkIntervalTicks);
+}
+```
+
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md (26 lines, 3049 bytes)
 
 ```
 # ALN:TriviaBot scripts
@@ -1110,26 +1721,28 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 
 ## Files
 
-- `main.ts`: entry point. Starts the proximity scanner when the world loads, forgets a player's in-memory state when they leave, and opens a question when a player interacts with the bot directly. Depends on `lib/bot_manager.ts`.
-- `lib/bot_manager.ts`: finds the nearest bot within 5 blocks of each player every 10 ticks, holds the bot in place with a Slowness effect, enforces per-player cooldowns stored in a dynamic property, and shows the multiple-choice form. Exports `startProximityScanner`, `requestTrivia`, `forgetPlayer` and its timing constants. Depends on `lib/trivia_questions.ts` and `lib/reward_handler.ts`.
+- `main.ts`: entry point. When the world loads it starts the bot system and the event spawner, forgets a player's in-memory state when they leave, and reopens or starts a question when a player interacts with the bot. Depends on `lib/bot_manager.ts`, `lib/bot_state.ts` and `lib/event_spawner.ts`.
+- `lib/bot_state.ts`: per-bot state machine and movement. Modes are `wander`, `follow`, `descend`, `quiz`, `celebrate` and `leave`. Scripted movement is a small teleport step every 2 ticks with a block-clearance check, the native hover AI is held with Slowness during scripted modes, and `leave` rises, puffs particles and removes the bot. Sets the entity property `aln:pose` (0 idle, 1 talk, 2 reward, 3 wrong, 4 leave) that the client animations read. All timings are in `MOVE_CONFIG`.
+- `lib/bot_manager.ts`: every 10 ticks it registers bots within 48 blocks of each player and opens a question for the nearest available bot within 5 blocks. Each player has one session with a 30 second deadline (`ANSWER_TIME_MS`) that keeps running when the form is closed, an action bar countdown every second, a reopen on interact, and a 45 second cooldown after a session. `VANISH_AFTER` decides per outcome whether the bot hovers away.
+- `lib/event_spawner.ts`: every 10 seconds it may spawn a bot 10 blocks above a player when the column above is clear, then the bot hovers down next to them. Timing, chance and height are in `EVENT_CONFIG`. The next-event time is stored per player in a dynamic property.
 - `lib/trivia_questions.ts`: the question pool (34 questions, 4 options each, with the correct option index). Option order is shuffled each time a question is shown.
-- `lib/reward_handler.ts`: plays the victory or buzzer sound, spawns happy or smoke particles, drops a weighted random reward on a correct answer (plus one bonus roll on every fifth correct answer) and applies a short Slowness penalty on a wrong answer. All rewards and timings are in `REWARD_CONFIG`.
+- `lib/reward_handler.ts`: plays the victory or buzzer sound, spawns happy or smoke particles, drops a weighted random reward on a correct answer (plus one bonus roll on every fifth correct answer) and applies a short Slowness penalty on a wrong answer or a timeout. All rewards and timings are in `REWARD_CONFIG`.
 
 ## Ids used
 
-- Entity: `aln:trivia_bot`
+- Entity: `aln:trivia_bot` with the integer property `aln:pose`
 - Sound events: `aln.triviabot.bot.alert`, `aln.triviabot.guess.correct`, `aln.triviabot.guess.wrong`
-- Dynamic properties on players: `aln_trivia:next_ask` (cooldown end, milliseconds) and `aln_trivia:correct_total` (correct answers)
+- Dynamic properties on players: `aln_trivia:next_ask` (cooldown end, milliseconds), `aln_trivia:next_event` (next sky visit, milliseconds) and `aln_trivia:correct_total` (correct answers)
 - Particles: `minecraft:villager_happy`, `minecraft:basic_smoke_particle`
 
 ## Known limits
 
-- The two script module versions in the Behavior Pack manifest are marked unverified placeholders and must be replaced with the current stable versions before release.
-- Every API member and JSON component used here was written without a documentation lookup and is not verified. The TypeScript compile check ran against local type stubs, not the official type packages.
-- The bot is held in place with Slowness, so a player standing nearby keeps it still until they leave.
+- Every API member and JSON component used here was written without a documentation lookup and is not verified. The first compile against the official type packages is the real check.
+- Scripted movement uses teleport steps, so a bot can look slightly steppy and only moves through air or water blocks.
+- A bot that is spawned by hand also hovers away after its first question. Set the flags in `VANISH_AFTER` to change that.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts (128 lines, 4055 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts (129 lines, 4151 bytes)
 
 ```
 import { Entity, ItemStack, Player, Vector3 } from "@minecraft/server";
@@ -1162,8 +1775,8 @@ export const REWARD_CONFIG = {
   bonusRolls: 1,
   wrongSlownessSeconds: 6,
   wrongSlownessAmplifier: 1,
-  happyParticles: 14,
-  smokeParticles: 12,
+  happyParticles: 24,
+  smokeParticles: 16,
 };
 
 function randomInt(min: number, max: number): number {
@@ -1191,9 +1804,9 @@ function burst(entity: Entity, particleId: string, count: number, height: number
     const base = entity.location;
     for (let i = 0; i < count; i++) {
       const point: Vector3 = {
-        x: base.x + (Math.random() - 0.5) * 1.6,
-        y: base.y + height + Math.random() * 0.8,
-        z: base.z + (Math.random() - 0.5) * 1.6,
+        x: base.x + (Math.random() - 0.5) * 1.8,
+        y: base.y + height + Math.random() * 1.2,
+        z: base.z + (Math.random() - 0.5) * 1.8,
       };
       entity.dimension.spawnParticle(particleId, point);
     }
@@ -1215,9 +1828,9 @@ export function rewardCorrect(player: Player, bot: Entity | undefined): void {
   } catch {
     return;
   }
-  burst(player, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.5);
+  burst(player, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.4);
   if (bot) {
-    burst(bot, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 1.2);
+    burst(bot, PARTICLE_HAPPY, REWARD_CONFIG.happyParticles, 0.6);
   }
   let rolls = 1;
   if (REWARD_CONFIG.bonusEveryCorrect > 0 && total % REWARD_CONFIG.bonusEveryCorrect === 0) {
@@ -1239,15 +1852,15 @@ export function rewardCorrect(player: Player, bot: Entity | undefined): void {
   player.sendMessage(`§a§lCORRECT!§r §7Score: ${total}. You won: ${won.join(", ") || "nothing"}${bonus}`);
 }
 
-export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string): void {
+export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string, timedOut: boolean = false): void {
   try {
     player.playSound(SOUND_WRONG, { volume: 1, pitch: 1 });
   } catch {
     return;
   }
-  burst(player, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.5);
+  burst(player, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.4);
   if (bot) {
-    burst(bot, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 1.2);
+    burst(bot, PARTICLE_SMOKE, REWARD_CONFIG.smokeParticles, 0.6);
   }
   try {
     player.addEffect("slowness", REWARD_CONFIG.wrongSlownessSeconds * 20, {
@@ -1257,7 +1870,8 @@ export function rewardWrong(player: Player, bot: Entity | undefined, correctText
   } catch {
     return;
   }
-  player.sendMessage(`§c§lWRONG!§r §7The answer was: §f${correctText}§7. You feel sluggish for ${REWARD_CONFIG.wrongSlownessSeconds} seconds.`);
+  const headline = timedOut ? "§c§lTIME'S UP!§r" : "§c§lWRONG!§r";
+  player.sendMessage(`${headline} §7The answer was: §f${correctText}§7. You feel sluggish for ${REWARD_CONFIG.wrongSlownessSeconds} seconds.`);
 }
 ```
 
@@ -1309,14 +1923,17 @@ export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
 ];
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/main.ts (20 lines, 600 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/main.ts (23 lines, 704 bytes)
 
 ```
 import { Player, world } from "@minecraft/server";
-import { BOT_TYPE_ID, forgetPlayer, requestTrivia, startProximityScanner } from "./lib/bot_manager.js";
+import { forgetPlayer, requestInteract, startBotSystem } from "./lib/bot_manager.js";
+import { BOT_TYPE_ID } from "./lib/bot_state.js";
+import { startEventSpawner } from "./lib/event_spawner.js";
 
 world.afterEvents.worldLoad.subscribe(() => {
-  startProximityScanner();
+  startBotSystem();
+  startEventSpawner();
 });
 
 world.afterEvents.playerLeave.subscribe((event) => {
@@ -1327,18 +1944,30 @@ const interactEvent = world.afterEvents.playerInteractWithEntity;
 if (interactEvent) {
   interactEvent.subscribe((event) => {
     if (event.target.typeId === BOT_TYPE_ID && event.player instanceof Player) {
-      requestTrivia(event.player, event.target, true);
+      requestInteract(event.player, event.target);
     }
   });
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (12 lines, 599 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (24 lines, 1321 bytes)
 
 ```
 # Changelog — ALN:TriviaBot
 
 ---
+
+## [2.0.0] - 2026-11-30 - Follow and Sky Visits
+
+### Added
+- **Following Bot**: The bot sometimes floats along behind a nearby player.
+- **Sky Visits**: Now and then the bot hovers down from the sky beside you with a quiz.
+- **Reward and Wrong Animations**: The bot cheers with bouncing rings and raised arms on a correct answer and shakes its head sadly on a wrong one.
+- **Hover Away**: After every quiz the bot spins upward and vanishes.
+
+### Improved & Balanced
+- **30 Second Timer**: You have 30 seconds to answer and the time left shows above your hotbar. Closing the question does not stop the clock, and a timeout counts as a wrong answer.
+- **Reopen Question**: Interact with the bot to bring the question back.
 
 ## [1.0.0] - 2026-11-29 - First Release
 
@@ -1349,7 +1978,7 @@ if (interactEvent) {
 - **Custom Sounds**: A game-show alert chime, a victory fanfare and a buzzer.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (80 lines, 4776 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (88 lines, 6010 bytes)
 
 ```
 # ALN:TriviaBot — Game-Show Host Quiz Robot
@@ -1359,13 +1988,13 @@ if (interactEvent) {
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**A floating game-show robot that asks 34 Minecraft trivia questions and pays out Emeralds, Diamonds and more.**
+**A floating game-show robot that follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
 
-> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. Walk up to it, answer a multiple-choice question, and win loot or take a short Slowness penalty.
+> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win loot or take a short Slowness penalty before it floats away.
 
 ## Overview
 
-ALN:TriviaBot is a mob that floats around your world holding a microphone. When you come within 5 blocks, it stops, plays an alert sound and opens a multiple-choice question. A right answer drops loot near you and a wrong answer slows you down for a few seconds. The bot cannot be hurt or knocked back, so it is always there to quiz you.
+ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops loot near you and a wrong answer slows you down for a few seconds. After the quiz the bot spins upward and vanishes.
 
 ## Key Features
 
@@ -1374,30 +2003,38 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. When 
 - **How It Works**: Questions cover mobs, items, blocks and general game facts. The same player never gets the same question twice in a row, and the prompt shows how many answers you have gotten right.
 
 ### Approach Detection
-- **What Happens**: When you stand within 5 blocks, the bot holds still, plays an alert sound and opens the question. You can also interact with the bot to open one.
-- **Good To Know**: After you answer, the bot waits 45 seconds before asking you again. If you close the prompt without answering, it waits 15 seconds. Each player has their own timer.
+- **What Happens**: When you stand within 5 blocks, the bot plays an alert sound and opens the question. You can also interact with the bot to open one.
+- **Good To Know**: Each player has their own 30 second timer. You can close the question at any time, but the clock keeps running and the time left shows above your hotbar. Interact with the bot to open the question again. If time runs out, it counts as a wrong answer.
 
 ### Rewards
 - **What Happens**: A correct answer plays a victory sound, shows green happy particles and drops one reward: Emerald (1 to 3), Bottle o' Enchanting (2 to 4), Golden Apple (1) or Diamond (1).
-- **Good To Know**: Emerald is the most common reward and Diamond is the rarest. Every 5th correct answer drops a second reward.
+- **Good To Know**: Emerald is the most common reward and Diamond is the rarest. Every 5th correct answer drops a second reward. The bot cheers with bouncing, spinning rings and raised arms, then hovers up and vanishes.
 
 ### Wrong Answers
-- **What Happens**: A wrong answer plays a buzzer sound, puffs smoke around you and gives you Slowness for 6 seconds. Chat then tells you the right answer.
+- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you Slowness for 6 seconds. Chat then tells you the right answer.
+- **Good To Know**: The bot shakes its head and sinks sadly, then hovers up and vanishes.
+
+### Following and Sky Visits
+- **What Happens**: The bot sometimes picks a player within 24 blocks and floats along behind them for 10 to 20 seconds. Each player also gets a surprise visit now and then, when the bot hovers down from 10 blocks up and lands beside them.
+- **Good To Know**: A surprise visit needs open sky above you and the first one comes 1 to 2 minutes after you join. Later visits are 3 to 6 minutes apart. The bot flies only through open air and water.
 
 ### Hovering Game-Show Host
 - **What Happens**: The bot has a slate-blue monitor head with green, yellow and red lights, a red suit with a white collar and tie, a microphone and glowing cyan hover rings.
-- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot takes no damage and cannot be pushed.
+- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It takes no damage and cannot be pushed.
 
 ## How to Use
 
 1. Spawn an ALN:TriviaBot with its spawn egg.
-2. Walk within 5 blocks of the bot, or interact with it.
-3. Pick an answer. A correct answer drops loot near you and a wrong answer slows you for 6 seconds.
+2. Walk within 5 blocks of the bot, or interact with it, or wait for one to hover down to you.
+3. Pick an answer within 30 seconds. A correct answer drops loot near you and a wrong answer or timeout slows you for 6 seconds.
+4. Watch the bot hover up and vanish. Spawn another or wait for the next visit.
 
 ## Common Questions
 
 - **Can the bot be killed?**: No. It takes no damage and cannot be knocked back.
-- **Why did the bot not ask me again right away?**: Each player waits 45 seconds after answering and 15 seconds after closing a question.
+- **Why did the bot not ask me again right away?**: Each player waits 45 seconds after a quiz ends.
+- **I closed the question. Can I answer later?**: Yes, interact with the bot before the 30 seconds end.
+- **Why did the bot disappear?**: It leaves after every quiz and a new one visits later.
 
 ## Compatibility
 
@@ -1452,7 +2089,7 @@ Download the current release of **ALNTriviaBot** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V1.mcaddon)
+- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V2.mcaddon)
 
 ## Installation
 
@@ -1465,7 +2102,7 @@ Download the current release of **ALNTriviaBot** for Minecraft Bedrock Edition.
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md).
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/resource_pack/animations/trivia_bot.animation.json (142 lines, 5190 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/resource_pack/animations/trivia_bot.animation.json (567 lines, 12657 bytes)
 
 ```
 {
@@ -1475,58 +2112,130 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "loop": true,
       "bones": {
         "root": {
-          "position": [0, "math.sin(query.life_time * 180) * 0.8", 0]
+          "position": [
+            0,
+            "math.sin(query.life_time * 180) * 0.8",
+            0
+          ]
         },
         "hover_rings": {
-          "rotation": [0, "query.life_time * 40", 0]
+          "rotation": [
+            0,
+            "query.life_time * 40",
+            0
+          ]
         },
         "ring_1": {
-          "rotation": ["math.sin(query.life_time * 200) * 3", "query.life_time * 90", "math.cos(query.life_time * 200) * 3"]
+          "rotation": [
+            "math.sin(query.life_time * 200) * 3",
+            "query.life_time * 90",
+            "math.cos(query.life_time * 200) * 3"
+          ]
         },
         "ring_2": {
-          "rotation": ["math.sin(query.life_time * 200 - 40) * 4", "query.life_time * -120", "math.cos(query.life_time * 200 - 40) * 4"]
+          "rotation": [
+            "math.sin(query.life_time * 200 - 40) * 4",
+            "query.life_time * -120",
+            "math.cos(query.life_time * 200 - 40) * 4"
+          ]
         },
         "ring_3": {
-          "rotation": ["math.sin(query.life_time * 200 - 80) * 5", "query.life_time * 150", "math.cos(query.life_time * 200 - 80) * 5"]
+          "rotation": [
+            "math.sin(query.life_time * 200 - 80) * 5",
+            "query.life_time * 150",
+            "math.cos(query.life_time * 200 - 80) * 5"
+          ]
         },
         "ring_4": {
-          "rotation": ["math.sin(query.life_time * 200 - 120) * 6", "query.life_time * -180", "math.cos(query.life_time * 200 - 120) * 6"]
+          "rotation": [
+            "math.sin(query.life_time * 200 - 120) * 6",
+            "query.life_time * -180",
+            "math.cos(query.life_time * 200 - 120) * 6"
+          ]
         },
         "waist": {
-          "rotation": [0, "math.sin(query.life_time * 90) * 4", "math.sin(query.life_time * 180) * 1.5"]
+          "rotation": [
+            0,
+            "math.sin(query.life_time * 90) * 4",
+            "math.sin(query.life_time * 180) * 1.5"
+          ]
         },
         "torso": {
-          "rotation": ["math.sin(query.life_time * 180 - 30) * 1.5", "math.sin(query.life_time * 90 - 25) * 3", 0]
+          "rotation": [
+            "math.sin(query.life_time * 180 - 30) * 1.5",
+            "math.sin(query.life_time * 90 - 25) * 3",
+            0
+          ]
         },
         "neck": {
-          "rotation": ["math.sin(query.life_time * 180 - 60) * 2", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 180 - 60) * 2",
+            0,
+            0
+          ]
         },
         "head": {
-          "rotation": ["math.sin(query.life_time * 180 - 90) * 2.5", "math.sin(query.life_time * 70) * 12", "math.sin(query.life_time * 140) * 3"]
+          "rotation": [
+            "math.sin(query.life_time * 180 - 90) * 2.5",
+            "math.sin(query.life_time * 70) * 12",
+            "math.sin(query.life_time * 140) * 3"
+          ]
         },
         "left_shoulder": {
-          "rotation": [0, 0, "math.sin(query.life_time * 180) * 2"]
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.life_time * 180) * 2"
+          ]
         },
         "left_arm": {
-          "rotation": ["math.sin(query.life_time * 180 - 40) * 4", 0, "math.sin(query.life_time * 180) * 2"]
+          "rotation": [
+            "math.sin(query.life_time * 180 - 40) * 4",
+            0,
+            "math.sin(query.life_time * 180) * 2"
+          ]
         },
         "left_forearm": {
-          "rotation": ["math.sin(query.life_time * 180 - 80) * 5", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 180 - 80) * 5",
+            0,
+            0
+          ]
         },
         "left_hand": {
-          "rotation": [0, 0, "math.sin(query.life_time * 360) * 6"]
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.life_time * 360) * 6"
+          ]
         },
         "right_shoulder": {
-          "rotation": [0, 0, "math.sin(query.life_time * 180 + 20) * -2"]
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.life_time * 180 + 20) * -2"
+          ]
         },
         "right_arm": {
-          "rotation": ["math.sin(query.life_time * 180 - 40) * 3", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 180 - 40) * 3",
+            0,
+            0
+          ]
         },
         "right_forearm": {
-          "rotation": ["math.sin(query.life_time * 180 - 80) * 4", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 180 - 80) * 4",
+            0,
+            0
+          ]
         },
         "right_hand": {
-          "rotation": ["math.sin(query.life_time * 360) * 5", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 360) * 5",
+            0,
+            0
+          ]
         }
       }
     },
@@ -1535,43 +2244,95 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "anim_time_update": "query.modified_distance_moved",
       "bones": {
         "root": {
-          "position": [0, "math.abs(math.sin(query.anim_time * 38.17)) * 0.6", 0]
+          "position": [
+            0,
+            "math.abs(math.sin(query.anim_time * 38.17)) * 0.6",
+            0
+          ]
         },
         "hover_rings": {
-          "rotation": ["math.sin(query.anim_time * 38.17) * 2", 0, "math.cos(query.anim_time * 38.17) * 3"]
+          "rotation": [
+            "math.sin(query.anim_time * 38.17) * 2",
+            0,
+            "math.cos(query.anim_time * 38.17) * 3"
+          ]
         },
         "ring_1": {
-          "rotation": [0, 0, "math.sin(query.anim_time * 38.17) * 4"]
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 38.17) * 4"
+          ]
         },
         "ring_3": {
-          "rotation": [0, 0, "math.sin(query.anim_time * 38.17 - 40) * 4"]
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 38.17 - 40) * 4"
+          ]
         },
         "waist": {
-          "rotation": ["math.abs(math.sin(query.anim_time * 38.17)) * 4", "math.sin(query.anim_time * 38.17) * 6", 0]
+          "rotation": [
+            "math.abs(math.sin(query.anim_time * 38.17)) * 4",
+            "math.sin(query.anim_time * 38.17) * 6",
+            0
+          ]
         },
         "torso": {
-          "rotation": [0, "math.sin(query.anim_time * 38.17) * -6", 0]
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 38.17) * -6",
+            0
+          ]
         },
         "neck": {
-          "rotation": ["math.abs(math.sin(query.anim_time * 38.17)) * -2", 0, 0]
+          "rotation": [
+            "math.abs(math.sin(query.anim_time * 38.17)) * -2",
+            0,
+            0
+          ]
         },
         "head": {
-          "rotation": [0, "math.sin(query.anim_time * 38.17) * 5", "math.sin(query.anim_time * 38.17) * 2"]
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 38.17) * 5",
+            "math.sin(query.anim_time * 38.17) * 2"
+          ]
         },
         "left_arm": {
-          "rotation": ["math.sin(query.anim_time * 38.17) * 20", 0, 0]
+          "rotation": [
+            "math.sin(query.anim_time * 38.17) * 20",
+            0,
+            0
+          ]
         },
         "left_forearm": {
-          "rotation": ["math.sin(query.anim_time * 38.17 - 30) * -12", 0, 0]
+          "rotation": [
+            "math.sin(query.anim_time * 38.17 - 30) * -12",
+            0,
+            0
+          ]
         },
         "left_hand": {
-          "rotation": ["math.sin(query.anim_time * 38.17 - 60) * 8", 0, 0]
+          "rotation": [
+            "math.sin(query.anim_time * 38.17 - 60) * 8",
+            0,
+            0
+          ]
         },
         "right_arm": {
-          "rotation": ["math.sin(query.anim_time * 38.17) * -6", 0, 0]
+          "rotation": [
+            "math.sin(query.anim_time * 38.17) * -6",
+            0,
+            0
+          ]
         },
         "right_forearm": {
-          "rotation": ["math.sin(query.anim_time * 38.17 - 30) * 5", 0, 0]
+          "rotation": [
+            "math.sin(query.anim_time * 38.17 - 30) * 5",
+            0,
+            0
+          ]
         }
       }
     },
@@ -1579,31 +2340,332 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "loop": true,
       "bones": {
         "torso": {
-          "rotation": ["math.sin(query.life_time * 600) * 1", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 600) * 1",
+            0,
+            0
+          ]
         },
         "neck": {
-          "rotation": ["math.sin(query.life_time * 600 - 30) * 2", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 600 - 30) * 2",
+            0,
+            0
+          ]
         },
         "head": {
-          "rotation": ["math.sin(query.life_time * 600) * 3", "math.sin(query.life_time * 150) * 6", 0]
+          "rotation": [
+            "math.sin(query.life_time * 600) * 3",
+            "math.sin(query.life_time * 150) * 6",
+            0
+          ]
         },
         "left_arm": {
-          "rotation": ["math.sin(query.life_time * 300) * 10", 0, "math.sin(query.life_time * 300) * 4"]
+          "rotation": [
+            "math.sin(query.life_time * 300) * 10",
+            0,
+            "math.sin(query.life_time * 300) * 4"
+          ]
         },
         "left_forearm": {
-          "rotation": ["math.sin(query.life_time * 300 - 60) * -14", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 300 - 60) * -14",
+            0,
+            0
+          ]
         },
         "left_hand": {
-          "rotation": [0, 0, "math.sin(query.life_time * 600) * 10"]
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.life_time * 600) * 10"
+          ]
         },
         "right_arm": {
-          "rotation": ["math.sin(query.life_time * 240) * 8", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 240) * 8",
+            0,
+            0
+          ]
         },
         "right_forearm": {
-          "rotation": ["math.sin(query.life_time * 240 - 40) * 10", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 240 - 40) * 10",
+            0,
+            0
+          ]
         },
         "right_hand": {
-          "rotation": ["math.sin(query.life_time * 480) * 8", 0, 0]
+          "rotation": [
+            "math.sin(query.life_time * 480) * 8",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.aln.trivia_bot.reward": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.abs(math.sin(query.life_time * 540)) * 2.2",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.life_time * 360) * 14",
+            0
+          ]
+        },
+        "hover_rings": {
+          "rotation": [
+            0,
+            "query.life_time * 720",
+            0
+          ]
+        },
+        "ring_1": {
+          "rotation": [
+            "math.sin(query.life_time * 600) * 8",
+            0,
+            "math.cos(query.life_time * 600) * 8"
+          ]
+        },
+        "ring_3": {
+          "rotation": [
+            "math.sin(query.life_time * 600 - 60) * 8",
+            0,
+            "math.cos(query.life_time * 600 - 60) * 8"
+          ]
+        },
+        "waist": {
+          "rotation": [
+            "math.sin(query.life_time * 540) * 3",
+            0,
+            0
+          ]
+        },
+        "torso": {
+          "rotation": [
+            "-6 + math.sin(query.life_time * 540) * 4",
+            0,
+            0
+          ]
+        },
+        "neck": {
+          "rotation": [
+            "math.sin(query.life_time * 540 - 40) * 3",
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            "-12 + math.sin(query.life_time * 540) * 6",
+            "math.sin(query.life_time * 270) * 20",
+            "math.sin(query.life_time * 270) * 6"
+          ]
+        },
+        "left_arm": {
+          "rotation": [
+            "-150 + math.sin(query.life_time * 720) * 14",
+            0,
+            -8
+          ]
+        },
+        "left_forearm": {
+          "rotation": [
+            "-10 + math.sin(query.life_time * 720 - 40) * 10",
+            0,
+            0
+          ]
+        },
+        "left_hand": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.life_time * 1080) * 12"
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            "-60 + math.sin(query.life_time * 720 + 90) * 14",
+            0,
+            0
+          ]
+        },
+        "right_forearm": {
+          "rotation": [
+            "math.sin(query.life_time * 720) * 8",
+            0,
+            0
+          ]
+        },
+        "right_hand": {
+          "rotation": [
+            "math.sin(query.life_time * 900) * 10",
+            0,
+            0
+          ]
+        },
+        "microphone": {
+          "rotation": [
+            "math.sin(query.life_time * 900) * 14",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.aln.trivia_bot.wrong": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "-0.8 + math.sin(query.life_time * 90) * 0.2",
+            0
+          ]
+        },
+        "hover_rings": {
+          "rotation": [
+            0,
+            "query.life_time * 60",
+            0
+          ]
+        },
+        "waist": {
+          "rotation": [
+            8,
+            0,
+            0
+          ]
+        },
+        "torso": {
+          "rotation": [
+            10,
+            "math.sin(query.life_time * 1080) * 5",
+            0
+          ]
+        },
+        "neck": {
+          "rotation": [
+            14,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            22,
+            "math.sin(query.life_time * 1260) * 26",
+            0
+          ]
+        },
+        "left_arm": {
+          "rotation": [
+            12,
+            0,
+            14
+          ]
+        },
+        "left_forearm": {
+          "rotation": [
+            8,
+            0,
+            0
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            30,
+            0,
+            0
+          ]
+        },
+        "right_forearm": {
+          "rotation": [
+            50,
+            0,
+            0
+          ]
+        },
+        "right_hand": {
+          "rotation": [
+            "math.sin(query.life_time * 1260) * 12",
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "animation.aln.trivia_bot.leave": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "rotation": [
+            0,
+            "query.life_time * 540",
+            0
+          ]
+        },
+        "hover_rings": {
+          "rotation": [
+            0,
+            "query.life_time * 900",
+            0
+          ]
+        },
+        "ring_2": {
+          "rotation": [
+            "math.sin(query.life_time * 500) * 10",
+            0,
+            "math.cos(query.life_time * 500) * 10"
+          ]
+        },
+        "torso": {
+          "rotation": [
+            -4,
+            0,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            -8,
+            "math.sin(query.life_time * 360) * 10",
+            0
+          ]
+        },
+        "left_arm": {
+          "rotation": [
+            -140,
+            0,
+            "math.sin(query.life_time * 900) * 25"
+          ]
+        },
+        "left_forearm": {
+          "rotation": [
+            -10,
+            0,
+            0
+          ]
+        },
+        "right_arm": {
+          "rotation": [
+            "-50 + math.sin(query.life_time * 720) * 10",
+            0,
+            0
+          ]
+        },
+        "right_hand": {
+          "rotation": [
+            "math.sin(query.life_time * 900) * 10",
+            0,
+            0
+          ]
         }
       }
     }
@@ -1611,7 +2673,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/resource_pack/entity/trivia_bot.entity.json (34 lines, 823 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/resource_pack/entity/trivia_bot.entity.json (53 lines, 1336 bytes)
 
 ```
 {
@@ -1631,15 +2693,34 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "animations": {
         "idle": "animation.aln.trivia_bot.idle",
         "walk": "animation.aln.trivia_bot.walk",
-        "talk": "animation.aln.trivia_bot.talk"
+        "talk": "animation.aln.trivia_bot.talk",
+        "reward": "animation.aln.trivia_bot.reward",
+        "wrong": "animation.aln.trivia_bot.wrong",
+        "leave": "animation.aln.trivia_bot.leave"
       },
       "scripts": {
         "animate": [
           "idle",
-          { "walk": "query.modified_distance_moved > 0.01" }
+          {
+            "walk": "query.modified_distance_moved > 0.01"
+          },
+          {
+            "talk": "query.property('aln:pose') == 1"
+          },
+          {
+            "reward": "query.property('aln:pose') == 2"
+          },
+          {
+            "wrong": "query.property('aln:pose') == 3"
+          },
+          {
+            "leave": "query.property('aln:pose') == 4"
+          }
         ]
       },
-      "render_controllers": ["controller.render.default"],
+      "render_controllers": [
+        "controller.render.default"
+      ],
       "spawn_egg": {
         "base_color": "#5f86a6",
         "overlay_color": "#c4372f"
@@ -1655,11 +2736,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v1)",
+    "name": "ALN:TriviaBot (v2)",
     "description": "Model, texture, animations and sounds for the ALN:TriviaBot game-show robot. by ALNStudios",
     "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -1674,7 +2755,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "0534b4da-4fb2-4610-820b-f0217f14a0fa",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -1685,7 +2766,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }
 ```

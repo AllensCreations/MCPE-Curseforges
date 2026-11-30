@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNTriviaBot** by ALNStudio
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNTriviaBot V1.mcaddon`** | `.mcaddon` | ~49 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V1.mcaddon) |
+| **`ALNTriviaBot V2.mcaddon`** | `.mcaddon` | ~60 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V2.mcaddon) |
 
 ---
 
