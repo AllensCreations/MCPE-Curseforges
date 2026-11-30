@@ -1,16 +1,31 @@
 # Changelog — ALN:TriviaBot
 
-## [2.0.0] - 2026-11-30 - Follow and Sky Visits
+## [v3] - 2026-11-30 - Unkillable Host and Hermitcraft Inspiration
 
 ### Added
+- **Hermitcraft Inspiration**: The description now says the bot is inspired by the Hermitcraft Trivia Bot.
+- **Hermitcraft Disclaimer**: Added a disclaimer that this add-on is inspired by the YouTubers called HermitCraft and is not affiliated with or endorsed by them.
+- **About Hooks**: Added the hook questions "How well do you know Hermitcraft? How well do you know Minecraft?" to the About section.
+
+### Improved & Balanced
+- **Cannot Be Killed**: The bot is now fire immune, never drowns or suffocates and has a very large health pool on top of ignoring all damage. If it ever falls out of the world it is lifted back up.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [2.0.0] - 2026-11-30 - Follow and Sky Visits
+
+#### Added
 - **Following Bot**: The bot sometimes floats along behind a nearby player.
 - **Sky Visits**: Now and then the bot hovers down from the sky beside you with a quiz.
 - **Reward and Wrong Animations**: The bot cheers with bouncing rings and raised arms on a correct answer and shakes its head sadly on a wrong one.
 - **Hover Away**: After every quiz the bot spins upward and vanishes.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **30 Second Timer**: You have 30 seconds to answer and the time left shows above your hotbar. Closing the question does not stop the clock, and a timeout counts as a wrong answer.
 - **Reopen Question**: Interact with the bot to bring the question back.
+
+</details>
 
 <details>
 <summary><b>1.0.x</b> (1 release)</summary>

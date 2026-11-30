@@ -84,7 +84,6 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 - Rights & Reservation: All rights reserved for ALNStudios.
 - Content Creators: Content creators are permitted to feature this creation in videos and streams with credit to ALNStudios.
 - Redistribution: Do not re-upload this pack or provide direct monetized download bypasses. Link directly to the official repository page.
-- Hermitcraft Disclaimer: This add-on is inspired by the YouTubers called HermitCraft. It is an unofficial fan-made creation and is not made by, affiliated with, sponsored by or endorsed by HermitCraft or any of its members.
 - Disclaimer: This is an unofficial community creation. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
 
 ---

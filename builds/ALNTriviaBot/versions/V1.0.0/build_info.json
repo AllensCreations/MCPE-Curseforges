@@ -1,8 +1,0 @@
-{
-  "changelog_version": "1.0.0",
-  "manifest_version": "1.0.0",
-  "packages": {
-    "ALNTriviaBot V1.mcaddon": "408386f6826395b79648f944118b8196bd6adc02f0d66996995e0c88e98565ab"
-  },
-  "source_sha256": "1b0f356d1d1fd0c234f688d5c9264cdbd9c731c860b1899e599002914bb3ce56"
-}

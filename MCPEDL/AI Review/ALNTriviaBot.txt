@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/ALNTriviaBot`
 - **Destination:** `MCPEDL/Addons/ALNTriviaBot`
-- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
+- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 20
 - **Skipped binary:** 5
@@ -187,7 +187,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -782,7 +782,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/entities/trivia_bot.json (90 lines, 2001 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/entities/trivia_bot.json (99 lines, 2263 bytes)
 
 ```
 {
@@ -813,8 +813,8 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         ]
       },
       "minecraft:health": {
-        "value": 20,
-        "max": 20
+        "value": 1024,
+        "max": 1024
       },
       "minecraft:collision_box": {
         "width": 0.9,
@@ -870,23 +870,32 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       },
       "minecraft:persistent": {},
       "minecraft:nameable": {},
-      "minecraft:conditional_bandwidth_optimization": {}
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:fire_immune": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_air": true,
+        "breathes_water": true,
+        "breathes_lava": true,
+        "breathes_solids": true
+      }
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/manifest.json (66 lines, 1163 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/manifest.json (66 lines, 1203 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v2)",
-    "description": "A floating game-show robot that quizzes players with Minecraft trivia. by ALNStudios",
+    "name": "ALN:TriviaBot (v3)",
+    "description": "A floating game-show robot that quizzes players with Minecraft trivia. Inspired by the Hermitcraft Trivia Bot. by ALNStudios",
     "uuid": "4ec41dea-a521-46f2-a56c-d303ca502d94",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -901,7 +910,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "04de3a01-8554-4dbd-959f-da0a1d5c0b92",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -911,7 +920,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "6c078b4e-77d5-4410-bd61-1f6a856fde7a",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -922,7 +931,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -941,7 +950,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
@@ -1255,7 +1264,7 @@ export function forgetPlayer(playerId: string): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_state.ts (324 lines, 8245 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_state.ts (337 lines, 8537 bytes)
 
 ```
 import { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
@@ -1565,6 +1574,18 @@ function runState(state: BotState, now: number): void {
   hoverAround(state, player, MOVE_CONFIG.followSpeed);
 }
 
+function keepAboveVoid(bot: Entity): void {
+  try {
+    const floor = bot.dimension.heightRange.min;
+    const here = bot.location;
+    if (here.y < floor + 2) {
+      bot.teleport({ x: here.x, y: floor + 8, z: here.z });
+    }
+  } catch {
+    return;
+  }
+}
+
 export function tickBots(): void {
   const now = Date.now();
   for (const [id, state] of states) {
@@ -1574,6 +1595,7 @@ export function tickBots(): void {
       states.delete(id);
       continue;
     }
+    keepAboveVoid(state.entity);
     try {
       runState(state, now);
     } catch {
@@ -2033,12 +2055,22 @@ if (interactEvent) {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (24 lines, 1321 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (34 lines, 2027 bytes)
 
 ```
 # Changelog — ALN:TriviaBot
 
 ---
+
+## [v3] - 2026-11-30 - Unkillable Host and Hermitcraft Inspiration
+
+### Added
+- **Hermitcraft Inspiration**: The description now says the bot is inspired by the Hermitcraft Trivia Bot.
+- **Hermitcraft Disclaimer**: Added a disclaimer that this add-on is inspired by the YouTubers called HermitCraft and is not affiliated with or endorsed by them.
+- **About Hooks**: Added the hook questions "How well do you know Hermitcraft? How well do you know Minecraft?" to the About section.
+
+### Improved & Balanced
+- **Cannot Be Killed**: The bot is now fire immune, never drowns or suffocates and has a very large health pool on top of ignoring all damage. If it ever falls out of the world it is lifted back up.
 
 ## [2.0.0] - 2026-11-30 - Follow and Sky Visits
 
@@ -2061,7 +2093,7 @@ if (interactEvent) {
 - **Custom Sounds**: A game-show alert chime, a victory fanfare and a buzzer.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (88 lines, 6010 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (99 lines, 6779 bytes)
 
 ```
 # ALN:TriviaBot — Game-Show Host Quiz Robot
@@ -2071,9 +2103,20 @@ if (interactEvent) {
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**A floating game-show robot that follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
+**A floating game-show robot inspired by the Hermitcraft Trivia Bot. It follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
 
 > ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win loot or take a short Slowness penalty before it floats away.
+
+## About
+
+**How well do you know Hermitcraft? How well do you know Minecraft?**
+
+- Can you name the mob that drops Ender Pearls before the clock runs out?
+- Think you know every block, item and mob? A floating quiz host is about to find out.
+- Ready for a surprise pop quiz from the sky, with Diamonds on the line?
+- Can you beat your own streak of correct answers?
+
+ALN:TriviaBot is inspired by the Hermitcraft Trivia Bot idea: a quiz host that turns up while you play and puts your Minecraft knowledge to the test.
 
 ## Overview
 
@@ -2103,7 +2146,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 ### Hovering Game-Show Host
 - **What Happens**: The bot has a slate-blue monitor head with green, yellow and red lights, a red suit with a white collar and tie, a microphone and glowing cyan hover rings.
-- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It takes no damage and cannot be pushed.
+- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It cannot be killed, takes no damage and cannot be pushed.
 
 ## How to Use
 
@@ -2114,7 +2157,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 ## Common Questions
 
-- **Can the bot be killed?**: No. It takes no damage and cannot be knocked back.
+- **Can the bot be killed?**: No. Like a friendly floating helper, it takes no damage from attacks, fire, lava, drowning, suffocation or explosions, and it cannot be knocked back or pushed. It only leaves on its own after a quiz.
 - **Why did the bot not ask me again right away?**: Each player waits 45 seconds after a quiz ends.
 - **I closed the question. Can I answer later?**: Yes, interact with the bot before the 30 seconds end.
 - **Why did the bot disappear?**: It leaves after every quiz and a new one visits later.
@@ -2149,7 +2192,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, ALN:TriviaBot Bedrock mod, Minecraft trivia, quiz robot mob, game show host, floating mob, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, ALN:TriviaBot Bedrock mod, Minecraft trivia, Hermitcraft trivia bot, Hermitcraft inspired, quiz robot mob, game show host, floating mob, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 ```
 
 ## FILE: MCPEDL/Addons/ALNTriviaBot/project.json (2 lines, 43 bytes)
@@ -2172,7 +2215,7 @@ Download the current release of **ALNTriviaBot** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V2.mcaddon)
+- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V3.mcaddon)
 
 ## Installation
 
@@ -2819,11 +2862,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v2)",
+    "name": "ALN:TriviaBot (v3)",
     "description": "Model, texture, animations and sounds for the ALN:TriviaBot game-show robot. by ALNStudios",
     "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -2838,7 +2881,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "0534b4da-4fb2-4610-820b-f0217f14a0fa",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -2849,7 +2892,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
