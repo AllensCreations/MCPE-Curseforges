@@ -1,5 +1,6 @@
 import { ItemStack } from "@minecraft/server";
 import { WRONG_CONSEQUENCES } from "./consequences.js";
+import { spawnMobs } from "./mob_events.js";
 export const SOUND_ALERT = "aln.triviabot.bot.alert";
 export const SOUND_CORRECT = "aln.triviabot.guess.correct";
 export const SOUND_WRONG = "aln.triviabot.guess.wrong";
@@ -164,6 +165,9 @@ function applyConsequence(player, consequence) {
     }
     if (consequence.particle) {
         burst(player, consequence.particle, 12, 0.6);
+    }
+    if (consequence.spawns && consequence.spawns.length > 0) {
+        spawnMobs(player, consequence.spawns);
     }
 }
 export function rewardWrong(player, bot, correctText, timedOut = false) {

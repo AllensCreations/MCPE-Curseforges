@@ -7,7 +7,7 @@
 
 **A floating game-show robot inspired by the Hermitcraft Trivia Bot. It follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
 
-> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win one of 59 different rewards or face one of 56 funny consequences before it floats away.
+> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win one of 59 different rewards or face one of 93 funny consequences, from potion effects to surprise mobs, before it floats away.
 
 ## About
 
@@ -22,7 +22,7 @@ ALN:TriviaBot is inspired by the Hermitcraft Trivia Bot idea: a quiz host that t
 
 ## Overview
 
-ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops one of 59 rewards near you and a wrong answer hits you with one of 56 short, harmless consequences. After the quiz the bot spins upward and vanishes.
+ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops one of 59 rewards near you and a wrong answer hits you with one of 93 consequences: short potion effects or a surprise mob spawn. After the quiz the bot spins upward and vanishes.
 
 ## Key Features
 
@@ -39,8 +39,8 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 - **Good To Know**: Every reward has its own chance: food, ores and basic items are common, while Diamonds, Enchanted Golden Apples, Totems of Undying and Music Discs are very rare. Every 5th correct answer drops a second reward. The bot cheers with bouncing, spinning rings and raised arms, then hovers up and vanishes.
 
 ### Wrong Answers
-- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you one random consequence out of 56, such as Heavy Boots, Lights Out, Rumbly Tummy, Spotlight, Mini Lift-off, Creeper Scare or Vanishing Act. Chat tells you the right answer and the name of your consequence.
-- **Good To Know**: Consequences only use short potion effects (Slowness, Weakness, Mining Fatigue, Nausea, Blindness, Darkness, Hunger, Glowing, Levitation, Slow Falling, Invisibility, Speed and a tiny bit of Poison) plus sounds and particles. They never take your items and the Poison cannot kill you. The bot shakes its head and sinks sadly, then hovers up and vanishes.
+- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you one random consequence out of 93. 56 are potion-effect consequences such as Heavy Boots, Lights Out, Rumbly Tummy, Spotlight, Mini Lift-off or Vanishing Act. 37 are mob surprises such as Creeper Rain, Zombie Jockey, Spider Jockey, Zombie Surprise, Silverfish Swarm, Chicken Shower, Cow Drop, Frog Pond or Armor Stand Statue. Chat tells you the right answer and the name of your consequence.
+- **Good To Know**: Consequences only use short potion effects (Slowness, Weakness, Mining Fatigue, Nausea, Blindness, Darkness, Hunger, Glowing, Levitation, Slow Falling, Invisibility, Speed and a tiny bit of Poison) plus sounds and particles. They never take your items and the Poison cannot kill you. Every mob spawned by a consequence is temporary: hostile mobs vanish after about 10 seconds, passive mobs after 20 to 30 seconds, and the raining creepers vanish in about 2 seconds, before they can explode. Spawned mobs are removed without drops. Zombies, skeletons and other hostile mobs can still hurt you while they are around. The bot shakes its head and sinks sadly, then hovers up and vanishes.
 
 ### Following and Sky Visits
 - **What Happens**: The bot sometimes picks a player within 24 blocks and floats along behind them for 10 to 20 seconds. Each player also gets a surprise visit now and then, when the bot hovers down from 10 blocks up and lands beside them.

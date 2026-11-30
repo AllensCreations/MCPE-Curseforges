@@ -1,3 +1,5 @@
+import { SpawnSpec } from "./mob_events.js";
+
 export type EffectSpec = [string, number, number];
 
 export interface Consequence {
@@ -6,6 +8,15 @@ export interface Consequence {
   effects: EffectSpec[];
   sound: string | undefined;
   particle: string | undefined;
+  spawns?: SpawnSpec[];
+}
+
+function mobs(type: string, count: number, radius: number, height: number, lifetimeTicks: number, event?: string): SpawnSpec {
+  return { type, count, radius, height, lifetimeTicks, event, special: undefined };
+}
+
+function jockey(special: "jockey" | "spider_jockey", count: number, lifetimeTicks: number): SpawnSpec {
+  return { type: "", count, radius: 6, height: 0, lifetimeTicks, event: undefined, special };
 }
 
 export const WRONG_CONSEQUENCES: Consequence[] = [
@@ -65,4 +76,41 @@ export const WRONG_CONSEQUENCES: Consequence[] = [
   { title: "Gentle Tap", text: "A very mild penalty. The bot felt generous.", effects: [["slowness", 3, 0]], sound: undefined, particle: undefined },
   { title: "Stuck in Syrup", text: "Sticky, sticky syrup.", effects: [["slowness", 9, 3]], sound: undefined, particle: undefined },
   { title: "Slippery Fingers", text: "Everything slips out of your hands.", effects: [["mining_fatigue", 12, 0], ["weakness", 6, 0]], sound: undefined, particle: undefined },
+  { title: "Creeper Rain", text: "It is raining creepers! They fizzle out before they can blow.", effects: [], sound: "mob.creeper.say", particle: undefined, spawns: [mobs("minecraft:creeper", 6, 6, 12, 38)] },
+  { title: "Zombie Jockey", text: "A baby zombie on a chicken charges in!", effects: [], sound: "mob.zombie.say", particle: undefined, spawns: [jockey("jockey", 1, 240)] },
+  { title: "Spider Jockey", text: "A skeleton riding a spider drops by.", effects: [], sound: "mob.spider.say", particle: undefined, spawns: [jockey("spider_jockey", 1, 240)] },
+  { title: "Zombie Surprise", text: "Two zombies crashed the show.", effects: [], sound: "mob.zombie.say", particle: undefined, spawns: [mobs("minecraft:zombie", 2, 6, 0, 200)] },
+  { title: "Baby Zombie Rush", text: "Tiny and very fast.", effects: [], sound: "mob.zombie.say", particle: undefined, spawns: [mobs("minecraft:zombie", 3, 6, 0, 200, "minecraft:as_baby")] },
+  { title: "Skeleton Squad", text: "Two skeletons rattle in.", effects: [], sound: "mob.skeleton.say", particle: undefined, spawns: [mobs("minecraft:skeleton", 2, 7, 0, 200)] },
+  { title: "Spider Drop", text: "Spiders lower themselves from above.", effects: [], sound: "mob.spider.say", particle: undefined, spawns: [mobs("minecraft:spider", 3, 6, 6, 200)] },
+  { title: "Silverfish Swarm", text: "Eight silverfish pour out of nowhere.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:silverfish", 8, 5, 0, 200)] },
+  { title: "Endermite Party", text: "Purple pests everywhere.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:endermite", 4, 5, 0, 200)] },
+  { title: "Husk Visit", text: "Two husks wander over.", effects: [], sound: "mob.zombie.say", particle: undefined, spawns: [mobs("minecraft:husk", 2, 6, 0, 200)] },
+  { title: "Drowned Surprise", text: "Two drowned climbed out of nowhere.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:drowned", 2, 6, 0, 200)] },
+  { title: "Phantom Flyby", text: "Two phantoms swoop in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:phantom", 2, 8, 6, 200)] },
+  { title: "Vex Visit", text: "Two vexes buzz around you.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:vex", 2, 5, 3, 160)] },
+  { title: "Witch Drop-in", text: "A witch stops by for a chat.", effects: [], sound: "mob.witch.ambient", particle: undefined, spawns: [mobs("minecraft:witch", 1, 6, 0, 240)] },
+  { title: "Slime Shower", text: "Slimes rain from the sky.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:slime", 3, 6, 8, 300)] },
+  { title: "Piglin Party", text: "Three piglins join the fun.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:piglin", 3, 6, 0, 300)] },
+  { title: "Bat Cave", text: "A cloud of bats appears.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:bat", 8, 4, 2, 300)] },
+  { title: "Chicken Shower", text: "Chickens fall from the sky.", effects: [], sound: "mob.chicken.say", particle: undefined, spawns: [mobs("minecraft:chicken", 8, 5, 10, 600)] },
+  { title: "Cow Drop", text: "Moo! Cows fall from the sky.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:cow", 3, 6, 10, 600)] },
+  { title: "Pig Parade", text: "Four pigs march in.", effects: [], sound: "mob.pig.say", particle: undefined, spawns: [mobs("minecraft:pig", 4, 5, 0, 600)] },
+  { title: "Sheep Rain", text: "Fluffy sheep drop in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:sheep", 5, 6, 10, 600)] },
+  { title: "Llama Drama", text: "Two llamas show up.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:llama", 2, 6, 6, 600)] },
+  { title: "Parrot Party", text: "Four parrots flap around you.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:parrot", 4, 4, 3, 600)] },
+  { title: "Cat Cafe", text: "Three cats move in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:cat", 3, 5, 0, 600)] },
+  { title: "Frog Pond", text: "Five frogs hop in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:frog", 5, 5, 0, 600)] },
+  { title: "Rabbit Hole", text: "Six rabbits pop up.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:rabbit", 6, 5, 0, 600)] },
+  { title: "Panda Surprise", text: "A panda wants a hug.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:panda", 1, 5, 6, 600)] },
+  { title: "Goat Gang", text: "Two goats are looking for someone to ram.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:goat", 2, 6, 0, 400)] },
+  { title: "Axolotl Rain", text: "Axolotls fall out of the sky.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:axolotl", 4, 5, 8, 300)] },
+  { title: "Fox Friends", text: "Three foxes trot in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:fox", 3, 6, 0, 600)] },
+  { title: "Mooshroom Moment", text: "Two mooshrooms drop by.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:mooshroom", 2, 6, 8, 600)] },
+  { title: "Villager Visit", text: "A villager shows up and judges you.", effects: [], sound: "mob.villager.no", particle: undefined, spawns: [mobs("minecraft:villager_v2", 1, 4, 0, 600)] },
+  { title: "Turtle Crew", text: "Three turtles crawl in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:turtle", 3, 5, 0, 600)] },
+  { title: "Horse Arrival", text: "Two wild horses gallop over.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:horse", 2, 7, 0, 600)] },
+  { title: "Camel Caravan", text: "A camel strolls by.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:camel", 1, 6, 0, 600)] },
+  { title: "Armor Stand Statue", text: "A statue of your mistake appears.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:armor_stand", 1, 4, 0, 400)] },
+  { title: "Mob Mix", text: "A random crowd of passive mobs falls in.", effects: [], sound: "mob.villager.no", particle: undefined, spawns: [mobs("minecraft:chicken", 2, 5, 8, 600), mobs("minecraft:pig", 2, 5, 8, 600), mobs("minecraft:cow", 1, 5, 8, 600)] },
 ];

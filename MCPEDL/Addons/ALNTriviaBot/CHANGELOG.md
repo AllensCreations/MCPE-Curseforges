@@ -2,6 +2,15 @@
 
 ---
 
+## [v5] - 2026-11-30 - Mob Surprises
+
+### Added
+- **37 Mob Consequences**: A wrong answer can now spawn surprise mobs around you: raining creepers, a zombie jockey, a spider jockey, zombies, skeletons, spiders, silverfish, endermites, phantoms, slimes, bats and a crowd of friendly animals such as chickens, cows, pigs, sheep, frogs, cats and pandas.
+- **Temporary Mobs**: Every spawned mob is tagged, limited to 10 per event and removed after a short time without drops. Raining creepers vanish before they can explode. Leftover mobs are cleaned up when the world loads or a player first spawns.
+
+### Improved & Balanced
+- **93 Consequences In Total**: The 56 potion-effect consequences stay and share the same random pool with the new mob ones.
+
 ## [v4] - 2026-11-30 - More Rewards and Consequences
 
 ### Added
