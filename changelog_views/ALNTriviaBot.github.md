@@ -1,13 +1,27 @@
 # Changelog — ALN:TriviaBot
 
-## [v4] - 2026-11-30 - More Rewards and Consequences
+## [v5] - 2026-11-30 - Mob Surprises
 
 ### Added
+- **37 Mob Consequences**: A wrong answer can now spawn surprise mobs around you: raining creepers, a zombie jockey, a spider jockey, zombies, skeletons, spiders, silverfish, endermites, phantoms, slimes, bats and a crowd of friendly animals such as chickens, cows, pigs, sheep, frogs, cats and pandas.
+- **Temporary Mobs**: Every spawned mob is tagged, limited to 10 per event and removed after a short time without drops. Raining creepers vanish before they can explode. Leftover mobs are cleaned up when the world loads or a player first spawns.
+
+### Improved & Balanced
+- **93 Consequences In Total**: The 56 potion-effect consequences stay and share the same random pool with the new mob ones.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [v4] - 2026-11-30 - More Rewards and Consequences
+
+#### Added
 - **59 Rewards**: Correct answers now draw from 59 weighted rewards, including food, ores, tools, Ender Pearls, Totems of Undying and a rare Music Disc.
 - **56 Consequences**: A wrong answer or timeout now gives one of 56 random, harmless consequences, each with its own name, chat line, effects, sound and particles.
 
-### Fixed
+#### Fixed
 - **Reward Skipped On Sound Error**: A failed sound no longer cancels the reward or the consequence.
+
+</details>
 
 <details>
 <summary><b>3.0.x</b> (1 release)</summary>

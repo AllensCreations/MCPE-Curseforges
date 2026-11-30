@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Addons/ALNTriviaBot`
 - **Destination:** `MCPEDL/Addons/ALNTriviaBot`
-- **CURRENT VERSION: v4 / NEXT UPDATE: v5**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
+- **CURRENT VERSION: v5 / NEXT UPDATE: v6**  (`MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 21
+- **Text files:** 22
 - **Skipped binary:** 5
 - **Paths not found:** 0
 
@@ -18,6 +18,7 @@
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/bot_state.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/consequences.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/event_spawner.ts`
+- `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/mob_events.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts`
 - `MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/trivia_questions.ts`
@@ -29,10 +30,13 @@
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/animations/trivia_bot.animation.json`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/entity/trivia_bot.entity.json`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/manifest.json`
-- `MCPEDL/Addons/ALNTriviaBot/resource_pack/models/entity/trivia_bot.geo.json`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/sounds/sound_definitions.json`
 - `MCPEDL/Addons/ALNTriviaBot/resource_pack/texts/en_US.lang`
 - `MCPEDL/Addons/ALNTriviaBot/texture_sources/trivia_bot.json`
+
+### Not inlined: 1 larger file(s), ask the user for the exact paths you need
+
+- `MCPEDL/Addons/ALNTriviaBot/resource_pack/models/entity/trivia_bot.geo.json` (46451 bytes)
 
 ### Skipped (binary): 5 file(s)
 
@@ -188,7 +192,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v4 / NEXT UPDATE: v5).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v5 / NEXT UPDATE: v6).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -892,11 +896,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v4)",
+    "name": "ALN:TriviaBot (v5)",
     "description": "A floating game-show robot that quizzes players with Minecraft trivia. Inspired by the Hermitcraft Trivia Bot. by ALNStudios",
     "uuid": "4ec41dea-a521-46f2-a56c-d303ca502d94",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -911,7 +915,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "04de3a01-8554-4dbd-959f-da0a1d5c0b92",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -921,7 +925,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "6c078b4e-77d5-4410-bd61-1f6a856fde7a",
       "version": [
-        4,
+        5,
         0,
         0
       ],
@@ -932,7 +936,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -951,7 +955,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
 }
 ```
@@ -1606,9 +1610,11 @@ export function tickBots(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/consequences.ts (69 lines, 8706 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/consequences.ts (117 lines, 15607 bytes)
 
 ```
+import { SpawnSpec } from "./mob_events.js";
+
 export type EffectSpec = [string, number, number];
 
 export interface Consequence {
@@ -1617,6 +1623,15 @@ export interface Consequence {
   effects: EffectSpec[];
   sound: string | undefined;
   particle: string | undefined;
+  spawns?: SpawnSpec[];
+}
+
+function mobs(type: string, count: number, radius: number, height: number, lifetimeTicks: number, event?: string): SpawnSpec {
+  return { type, count, radius, height, lifetimeTicks, event, special: undefined };
+}
+
+function jockey(special: "jockey" | "spider_jockey", count: number, lifetimeTicks: number): SpawnSpec {
+  return { type: "", count, radius: 6, height: 0, lifetimeTicks, event: undefined, special };
 }
 
 export const WRONG_CONSEQUENCES: Consequence[] = [
@@ -1676,6 +1691,43 @@ export const WRONG_CONSEQUENCES: Consequence[] = [
   { title: "Gentle Tap", text: "A very mild penalty. The bot felt generous.", effects: [["slowness", 3, 0]], sound: undefined, particle: undefined },
   { title: "Stuck in Syrup", text: "Sticky, sticky syrup.", effects: [["slowness", 9, 3]], sound: undefined, particle: undefined },
   { title: "Slippery Fingers", text: "Everything slips out of your hands.", effects: [["mining_fatigue", 12, 0], ["weakness", 6, 0]], sound: undefined, particle: undefined },
+  { title: "Creeper Rain", text: "It is raining creepers! They fizzle out before they can blow.", effects: [], sound: "mob.creeper.say", particle: undefined, spawns: [mobs("minecraft:creeper", 6, 6, 12, 38)] },
+  { title: "Zombie Jockey", text: "A baby zombie on a chicken charges in!", effects: [], sound: "mob.zombie.say", particle: undefined, spawns: [jockey("jockey", 1, 240)] },
+  { title: "Spider Jockey", text: "A skeleton riding a spider drops by.", effects: [], sound: "mob.spider.say", particle: undefined, spawns: [jockey("spider_jockey", 1, 240)] },
+  { title: "Zombie Surprise", text: "Two zombies crashed the show.", effects: [], sound: "mob.zombie.say", particle: undefined, spawns: [mobs("minecraft:zombie", 2, 6, 0, 200)] },
+  { title: "Baby Zombie Rush", text: "Tiny and very fast.", effects: [], sound: "mob.zombie.say", particle: undefined, spawns: [mobs("minecraft:zombie", 3, 6, 0, 200, "minecraft:as_baby")] },
+  { title: "Skeleton Squad", text: "Two skeletons rattle in.", effects: [], sound: "mob.skeleton.say", particle: undefined, spawns: [mobs("minecraft:skeleton", 2, 7, 0, 200)] },
+  { title: "Spider Drop", text: "Spiders lower themselves from above.", effects: [], sound: "mob.spider.say", particle: undefined, spawns: [mobs("minecraft:spider", 3, 6, 6, 200)] },
+  { title: "Silverfish Swarm", text: "Eight silverfish pour out of nowhere.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:silverfish", 8, 5, 0, 200)] },
+  { title: "Endermite Party", text: "Purple pests everywhere.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:endermite", 4, 5, 0, 200)] },
+  { title: "Husk Visit", text: "Two husks wander over.", effects: [], sound: "mob.zombie.say", particle: undefined, spawns: [mobs("minecraft:husk", 2, 6, 0, 200)] },
+  { title: "Drowned Surprise", text: "Two drowned climbed out of nowhere.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:drowned", 2, 6, 0, 200)] },
+  { title: "Phantom Flyby", text: "Two phantoms swoop in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:phantom", 2, 8, 6, 200)] },
+  { title: "Vex Visit", text: "Two vexes buzz around you.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:vex", 2, 5, 3, 160)] },
+  { title: "Witch Drop-in", text: "A witch stops by for a chat.", effects: [], sound: "mob.witch.ambient", particle: undefined, spawns: [mobs("minecraft:witch", 1, 6, 0, 240)] },
+  { title: "Slime Shower", text: "Slimes rain from the sky.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:slime", 3, 6, 8, 300)] },
+  { title: "Piglin Party", text: "Three piglins join the fun.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:piglin", 3, 6, 0, 300)] },
+  { title: "Bat Cave", text: "A cloud of bats appears.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:bat", 8, 4, 2, 300)] },
+  { title: "Chicken Shower", text: "Chickens fall from the sky.", effects: [], sound: "mob.chicken.say", particle: undefined, spawns: [mobs("minecraft:chicken", 8, 5, 10, 600)] },
+  { title: "Cow Drop", text: "Moo! Cows fall from the sky.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:cow", 3, 6, 10, 600)] },
+  { title: "Pig Parade", text: "Four pigs march in.", effects: [], sound: "mob.pig.say", particle: undefined, spawns: [mobs("minecraft:pig", 4, 5, 0, 600)] },
+  { title: "Sheep Rain", text: "Fluffy sheep drop in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:sheep", 5, 6, 10, 600)] },
+  { title: "Llama Drama", text: "Two llamas show up.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:llama", 2, 6, 6, 600)] },
+  { title: "Parrot Party", text: "Four parrots flap around you.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:parrot", 4, 4, 3, 600)] },
+  { title: "Cat Cafe", text: "Three cats move in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:cat", 3, 5, 0, 600)] },
+  { title: "Frog Pond", text: "Five frogs hop in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:frog", 5, 5, 0, 600)] },
+  { title: "Rabbit Hole", text: "Six rabbits pop up.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:rabbit", 6, 5, 0, 600)] },
+  { title: "Panda Surprise", text: "A panda wants a hug.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:panda", 1, 5, 6, 600)] },
+  { title: "Goat Gang", text: "Two goats are looking for someone to ram.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:goat", 2, 6, 0, 400)] },
+  { title: "Axolotl Rain", text: "Axolotls fall out of the sky.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:axolotl", 4, 5, 8, 300)] },
+  { title: "Fox Friends", text: "Three foxes trot in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:fox", 3, 6, 0, 600)] },
+  { title: "Mooshroom Moment", text: "Two mooshrooms drop by.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:mooshroom", 2, 6, 8, 600)] },
+  { title: "Villager Visit", text: "A villager shows up and judges you.", effects: [], sound: "mob.villager.no", particle: undefined, spawns: [mobs("minecraft:villager_v2", 1, 4, 0, 600)] },
+  { title: "Turtle Crew", text: "Three turtles crawl in.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:turtle", 3, 5, 0, 600)] },
+  { title: "Horse Arrival", text: "Two wild horses gallop over.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:horse", 2, 7, 0, 600)] },
+  { title: "Camel Caravan", text: "A camel strolls by.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:camel", 1, 6, 0, 600)] },
+  { title: "Armor Stand Statue", text: "A statue of your mistake appears.", effects: [], sound: undefined, particle: undefined, spawns: [mobs("minecraft:armor_stand", 1, 4, 0, 400)] },
+  { title: "Mob Mix", text: "A random crowd of passive mobs falls in.", effects: [], sound: "mob.villager.no", particle: undefined, spawns: [mobs("minecraft:chicken", 2, 5, 8, 600), mobs("minecraft:pig", 2, 5, 8, 600), mobs("minecraft:cow", 1, 5, 8, 600)] },
 ];
 ```
 
@@ -1808,7 +1860,158 @@ export function startEventSpawner(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md (27 lines, 3275 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/mob_events.ts (147 lines, 4186 bytes)
+
+```
+import { Dimension, Entity, Player, Vector3, system, world } from "@minecraft/server";
+
+export interface SpawnSpec {
+  type: string;
+  count: number;
+  radius: number;
+  height: number;
+  lifetimeTicks: number;
+  event: string | undefined;
+  special: "jockey" | "spider_jockey" | undefined;
+}
+
+export const TEMP_TAG = "aln_trivia_temp";
+
+export const MOB_CONFIG = {
+  maxPerEvent: 10,
+  placeAttempts: 8,
+  minDistance: 3,
+  puffParticle: "minecraft:large_explosion",
+  puffCount: 2,
+  dimensions: ["overworld", "nether", "the_end"],
+};
+
+function isAir(dimension: Dimension, point: Vector3): boolean {
+  try {
+    const block = dimension.getBlock(point);
+    return !!block && block.typeId.endsWith("air");
+  } catch {
+    return false;
+  }
+}
+
+function columnClear(dimension: Dimension, x: number, z: number, fromY: number, toY: number): boolean {
+  for (let y = Math.floor(fromY); y <= Math.ceil(toY); y += 2) {
+    if (!isAir(dimension, { x, y, z })) {
+      return false;
+    }
+  }
+  return isAir(dimension, { x, y: toY, z });
+}
+
+function pickPoint(player: Player, radius: number, height: number): Vector3 {
+  const base = player.location;
+  const dimension = player.dimension;
+  for (let attempt = 0; attempt < MOB_CONFIG.placeAttempts; attempt++) {
+    const angle = Math.random() * Math.PI * 2;
+    const dist = radius <= 0 ? 0 : MOB_CONFIG.minDistance + Math.random() * Math.max(0.5, radius - MOB_CONFIG.minDistance);
+    const x = base.x + Math.cos(angle) * dist;
+    const z = base.z + Math.sin(angle) * dist;
+    const y = base.y + 1 + height;
+    if (columnClear(dimension, x, z, base.y + 1, y) && isAir(dimension, { x, y: y + 1, z })) {
+      return { x, y, z };
+    }
+  }
+  return { x: base.x, y: base.y + 1, z: base.z };
+}
+
+function spawnOne(dimension: Dimension, type: string, event: string | undefined, point: Vector3): Entity | undefined {
+  const id = event ? `${type}<${event}>` : type;
+  try {
+    return dimension.spawnEntity(id, point);
+  } catch {
+    return event ? spawnOne(dimension, type, undefined, point) : undefined;
+  }
+}
+
+function removeTemporary(entity: Entity): void {
+  try {
+    const here = entity.location;
+    entity.dimension.spawnParticle(MOB_CONFIG.puffParticle, here);
+    entity.remove();
+  } catch {
+    return;
+  }
+}
+
+function track(entity: Entity, lifetimeTicks: number): void {
+  try {
+    entity.addTag(TEMP_TAG);
+  } catch {
+    return;
+  }
+  system.runTimeout(() => removeTemporary(entity), lifetimeTicks);
+}
+
+function spawnJockey(player: Player, spec: SpawnSpec): number {
+  const spider = spec.special === "spider_jockey";
+  const point = pickPoint(player, spec.radius, spec.height);
+  const mount = spawnOne(player.dimension, spider ? "minecraft:spider" : "minecraft:chicken", undefined, point);
+  const rider = spawnOne(player.dimension, spider ? "minecraft:skeleton" : "minecraft:zombie", spider ? undefined : "minecraft:as_baby", point);
+  let spawned = 0;
+  if (mount) {
+    track(mount, spec.lifetimeTicks);
+    spawned += 1;
+  }
+  if (rider) {
+    track(rider, spec.lifetimeTicks);
+    spawned += 1;
+  }
+  if (mount && rider) {
+    try {
+      const rideable = mount.getComponent("minecraft:rideable");
+      if (rideable) {
+        rideable.addRider(rider);
+      }
+    } catch {
+      return spawned;
+    }
+  }
+  return spawned;
+}
+
+export function spawnMobs(player: Player, specs: SpawnSpec[]): void {
+  let used = 0;
+  for (const spec of specs) {
+    const count = Math.min(spec.count, MOB_CONFIG.maxPerEvent - used);
+    for (let i = 0; i < count; i++) {
+      if (spec.special) {
+        used += spawnJockey(player, spec);
+        continue;
+      }
+      const point = pickPoint(player, spec.radius, spec.height);
+      const entity = spawnOne(player.dimension, spec.type, spec.event, point);
+      if (entity) {
+        track(entity, spec.lifetimeTicks);
+        used += 1;
+      }
+    }
+  }
+}
+
+export function purgeTemporaryMobs(): void {
+  for (const id of MOB_CONFIG.dimensions) {
+    try {
+      for (const entity of world.getDimension(id).getEntities({ tags: [TEMP_TAG] })) {
+        try {
+          entity.remove();
+        } catch {
+          continue;
+        }
+      }
+    } catch {
+      continue;
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/README.md (28 lines, 3783 bytes)
 
 ```
 # ALN:TriviaBot scripts
@@ -1822,7 +2025,8 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 - `lib/bot_manager.ts`: every 10 ticks it registers bots within 48 blocks of each player and opens a question for the nearest available bot within 5 blocks. Each player has one session with a 30 second deadline (`ANSWER_TIME_MS`) that keeps running when the form is closed, an action bar countdown every second, a reopen on interact, and a 45 second cooldown after a session. `VANISH_AFTER` decides per outcome whether the bot hovers away.
 - `lib/event_spawner.ts`: every 10 seconds it may spawn a bot 10 blocks above a player when the column above is clear, then the bot hovers down next to them. Timing, chance and height are in `EVENT_CONFIG`. The next-event time is stored per player in a dynamic property.
 - `lib/trivia_questions.ts`: the question pool (34 questions, 4 options each, with the correct option index). Option order is shuffled each time a question is shown.
-- `lib/consequences.ts`: the list of 56 wrong-answer consequences. Each one has a title, a chat line, up to three potion effects as `[effect id, seconds, amplifier]`, and an optional sound and particle.
+- `lib/consequences.ts`: the list of 93 wrong-answer consequences (56 potion-effect ones and 37 mob spawns). Each one has a title, a chat line, up to three potion effects as `[effect id, seconds, amplifier]`, an optional sound and particle, and an optional list of mob spawns.
+- `lib/mob_events.ts`: spawns the mobs of a consequence around the player (at most 10 per event), tags every one with `aln_trivia_temp`, removes it with a small puff after its lifetime, builds jockeys by seating a rider on a chicken or spider, and purges leftover tagged mobs when the world loads or a player first spawns. Counts, radius, height and lifetimes are set per consequence in `consequences.ts`; limits are in `MOB_CONFIG`.
 - `lib/reward_handler.ts`: plays the victory or buzzer sound, spawns happy or smoke particles, drops a weighted random reward on a correct answer (plus one bonus roll on every fifth correct answer) and picks a random consequence on a wrong answer or a timeout. The reward table (59 items with weights) and timings are in `REWARD_CONFIG`.
 
 ## Ids used
@@ -1839,11 +2043,12 @@ Reviewer notes for the TypeScript sources in `behavior_pack/scripts/`. The build
 - A bot that is spawned by hand also hovers away after its first question. Set the flags in `VANISH_AFTER` to change that.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts (198 lines, 9894 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/reward_handler.ts (202 lines, 10047 bytes)
 
 ```
 import { Entity, ItemStack, Player, Vector3 } from "@minecraft/server";
 import { Consequence, WRONG_CONSEQUENCES } from "./consequences.js";
+import { spawnMobs } from "./mob_events.js";
 
 export const SOUND_ALERT = "aln.triviabot.bot.alert";
 export const SOUND_CORRECT = "aln.triviabot.guess.correct";
@@ -2025,6 +2230,9 @@ function applyConsequence(player: Player, consequence: Consequence): void {
   if (consequence.particle) {
     burst(player, consequence.particle, 12, 0.6);
   }
+  if (consequence.spawns && consequence.spawns.length > 0) {
+    spawnMobs(player, consequence.spawns);
+  }
 }
 
 export function rewardWrong(player: Player, bot: Entity | undefined, correctText: string, timedOut: boolean = false): void {
@@ -2172,17 +2380,25 @@ export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
 ];
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/main.ts (23 lines, 704 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/main.ts (31 lines, 902 bytes)
 
 ```
 import { Player, world } from "@minecraft/server";
 import { forgetPlayer, requestInteract, startBotSystem } from "./lib/bot_manager.js";
 import { BOT_TYPE_ID } from "./lib/bot_state.js";
 import { startEventSpawner } from "./lib/event_spawner.js";
+import { purgeTemporaryMobs } from "./lib/mob_events.js";
 
 world.afterEvents.worldLoad.subscribe(() => {
+  purgeTemporaryMobs();
   startBotSystem();
   startEventSpawner();
+});
+
+world.afterEvents.playerSpawn.subscribe((event) => {
+  if (event.initialSpawn) {
+    purgeTemporaryMobs();
+  }
 });
 
 world.afterEvents.playerLeave.subscribe((event) => {
@@ -2199,12 +2415,21 @@ if (interactEvent) {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (43 lines, 2522 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/CHANGELOG.md (52 lines, 3270 bytes)
 
 ```
 # Changelog — ALN:TriviaBot
 
 ---
+
+## [v5] - 2026-11-30 - Mob Surprises
+
+### Added
+- **37 Mob Consequences**: A wrong answer can now spawn surprise mobs around you: raining creepers, a zombie jockey, a spider jockey, zombies, skeletons, spiders, silverfish, endermites, phantoms, slimes, bats and a crowd of friendly animals such as chickens, cows, pigs, sheep, frogs, cats and pandas.
+- **Temporary Mobs**: Every spawned mob is tagged, limited to 10 per event and removed after a short time without drops. Raining creepers vanish before they can explode. Leftover mobs are cleaned up when the world loads or a player first spawns.
+
+### Improved & Balanced
+- **93 Consequences In Total**: The 56 potion-effect consequences stay and share the same random pool with the new mob ones.
 
 ## [v4] - 2026-11-30 - More Rewards and Consequences
 
@@ -2246,7 +2471,7 @@ if (interactEvent) {
 - **Custom Sounds**: A game-show alert chime, a victory fanfare and a buzzer.
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (99 lines, 7444 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/DESCRIPTION.md (99 lines, 8030 bytes)
 
 ```
 # ALN:TriviaBot — Game-Show Host Quiz Robot
@@ -2258,7 +2483,7 @@ if (interactEvent) {
 
 **A floating game-show robot inspired by the Hermitcraft Trivia Bot. It follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
 
-> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win one of 59 different rewards or face one of 56 funny consequences before it floats away.
+> ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win one of 59 different rewards or face one of 93 funny consequences, from potion effects to surprise mobs, before it floats away.
 
 ## About
 
@@ -2273,7 +2498,7 @@ ALN:TriviaBot is inspired by the Hermitcraft Trivia Bot idea: a quiz host that t
 
 ## Overview
 
-ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops one of 59 rewards near you and a wrong answer hits you with one of 56 short, harmless consequences. After the quiz the bot spins upward and vanishes.
+ALN:TriviaBot is a mob that floats around your world holding a microphone. Every so often it follows a nearby player, and now and then it hovers down from the sky next to you. When you come within 5 blocks, it plays an alert sound and opens a multiple-choice question with a 30 second timer. A right answer drops one of 59 rewards near you and a wrong answer hits you with one of 93 consequences: short potion effects or a surprise mob spawn. After the quiz the bot spins upward and vanishes.
 
 ## Key Features
 
@@ -2290,8 +2515,8 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 - **Good To Know**: Every reward has its own chance: food, ores and basic items are common, while Diamonds, Enchanted Golden Apples, Totems of Undying and Music Discs are very rare. Every 5th correct answer drops a second reward. The bot cheers with bouncing, spinning rings and raised arms, then hovers up and vanishes.
 
 ### Wrong Answers
-- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you one random consequence out of 56, such as Heavy Boots, Lights Out, Rumbly Tummy, Spotlight, Mini Lift-off, Creeper Scare or Vanishing Act. Chat tells you the right answer and the name of your consequence.
-- **Good To Know**: Consequences only use short potion effects (Slowness, Weakness, Mining Fatigue, Nausea, Blindness, Darkness, Hunger, Glowing, Levitation, Slow Falling, Invisibility, Speed and a tiny bit of Poison) plus sounds and particles. They never take your items and the Poison cannot kill you. The bot shakes its head and sinks sadly, then hovers up and vanishes.
+- **What Happens**: A wrong answer or a timeout plays a buzzer sound, puffs smoke around you and gives you one random consequence out of 93. 56 are potion-effect consequences such as Heavy Boots, Lights Out, Rumbly Tummy, Spotlight, Mini Lift-off or Vanishing Act. 37 are mob surprises such as Creeper Rain, Zombie Jockey, Spider Jockey, Zombie Surprise, Silverfish Swarm, Chicken Shower, Cow Drop, Frog Pond or Armor Stand Statue. Chat tells you the right answer and the name of your consequence.
+- **Good To Know**: Consequences only use short potion effects (Slowness, Weakness, Mining Fatigue, Nausea, Blindness, Darkness, Hunger, Glowing, Levitation, Slow Falling, Invisibility, Speed and a tiny bit of Poison) plus sounds and particles. They never take your items and the Poison cannot kill you. Every mob spawned by a consequence is temporary: hostile mobs vanish after about 10 seconds, passive mobs after 20 to 30 seconds, and the raining creepers vanish in about 2 seconds, before they can explode. Spawned mobs are removed without drops. Zombies, skeletons and other hostile mobs can still hurt you while they are around. The bot shakes its head and sinks sadly, then hovers up and vanishes.
 
 ### Following and Sky Visits
 - **What Happens**: The bot sometimes picks a player within 24 blocks and floats along behind them for 10 to 20 seconds. Each player also gets a surprise visit now and then, when the bot hovers down from 10 blocks up and lands beside them.
@@ -2368,7 +2593,7 @@ Download the current release of **ALNTriviaBot** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V4.mcaddon)
+- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V5.mcaddon)
 
 ## Installation
 
@@ -3015,11 +3240,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v4)",
+    "name": "ALN:TriviaBot (v5)",
     "description": "Model, texture, animations and sounds for the ALN:TriviaBot game-show robot. by ALNStudios",
     "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -3034,7 +3259,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "0534b4da-4fb2-4610-820b-f0217f14a0fa",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -3045,2120 +3270,8 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
-}
-```
-
-## FILE: MCPEDL/Addons/ALNTriviaBot/resource_pack/models/entity/trivia_bot.geo.json (2108 lines, 46451 bytes)
-
-```
-{
-  "format_version": "1.21.0",
-  "minecraft:geometry": [
-    {
-      "description": {
-        "identifier": "geometry.aln.trivia_bot",
-        "texture_width": 32,
-        "texture_height": 32,
-        "visible_bounds_width": 2.5,
-        "visible_bounds_height": 2,
-        "visible_bounds_offset": [
-          0,
-          0.9,
-          0
-        ]
-      },
-      "bones": [
-        {
-          "name": "root",
-          "pivot": [
-            0,
-            0,
-            0
-          ]
-        },
-        {
-          "name": "hover_rings",
-          "parent": "root",
-          "pivot": [
-            0,
-            4,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -1,
-                1,
-                -1
-              ],
-              "size": [
-                2,
-                6,
-                2
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -1.5,
-                0,
-                -1.5
-              ],
-              "size": [
-                3,
-                1,
-                3
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "ring_4",
-          "parent": "hover_rings",
-          "pivot": [
-            0,
-            2,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -2.5,
-                1.5,
-                -2.5
-              ],
-              "size": [
-                5,
-                1,
-                5
-              ],
-              "pivot": [
-                0,
-                2,
-                0
-              ],
-              "rotation": [
-                0,
-                45,
-                0
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "ring_3",
-          "parent": "hover_rings",
-          "pivot": [
-            0,
-            3.5,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -3,
-                3,
-                -3
-              ],
-              "size": [
-                6,
-                1,
-                6
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "ring_2",
-          "parent": "hover_rings",
-          "pivot": [
-            0,
-            5,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -3.5,
-                4.5,
-                -3.5
-              ],
-              "size": [
-                7,
-                1,
-                7
-              ],
-              "pivot": [
-                0,
-                5,
-                0
-              ],
-              "rotation": [
-                0,
-                45,
-                0
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "ring_1",
-          "parent": "hover_rings",
-          "pivot": [
-            0,
-            6.5,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -4,
-                6,
-                -4
-              ],
-              "size": [
-                8,
-                1,
-                8
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    22,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "waist",
-          "parent": "root",
-          "pivot": [
-            0,
-            8,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -4,
-                7,
-                -2.5
-              ],
-              "size": [
-                8,
-                2,
-                5
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "torso",
-          "parent": "waist",
-          "pivot": [
-            0,
-            9,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -5,
-                9,
-                -3
-              ],
-              "size": [
-                10,
-                7,
-                6
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    0,
-                    8
-                  ],
-                  "uv_size": [
-                    10,
-                    7
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    16,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    16,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -1,
-                10,
-                -4
-              ],
-              "size": [
-                2,
-                5,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                1,
-                13,
-                -3.5
-              ],
-              "size": [
-                3,
-                3,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -4,
-                13,
-                -3.5
-              ],
-              "size": [
-                3,
-                3,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    18,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "neck",
-          "parent": "torso",
-          "pivot": [
-            0,
-            16,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -2,
-                16,
-                -2
-              ],
-              "size": [
-                4,
-                1.5,
-                4
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "head",
-          "parent": "neck",
-          "pivot": [
-            0,
-            17.5,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -6,
-                17.5,
-                -5
-              ],
-              "size": [
-                12,
-                10,
-                10
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    10,
-                    0
-                  ],
-                  "uv_size": [
-                    12,
-                    10
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -4.5,
-                19,
-                -5.5
-              ],
-              "size": [
-                9,
-                7,
-                0.5
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    0,
-                    0
-                  ],
-                  "uv_size": [
-                    9,
-                    7
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -4,
-                18.5,
-                5
-              ],
-              "size": [
-                8,
-                6,
-                3
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "left_shoulder",
-          "parent": "torso",
-          "pivot": [
-            7,
-            15,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                5,
-                13,
-                -2.5
-              ],
-              "size": [
-                4,
-                3,
-                5
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "left_arm",
-          "parent": "left_shoulder",
-          "pivot": [
-            7,
-            14,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                5.5,
-                9,
-                -2
-              ],
-              "size": [
-                3,
-                4,
-                4
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "left_forearm",
-          "parent": "left_arm",
-          "pivot": [
-            7,
-            9,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                5.5,
-                5,
-                -1.5
-              ],
-              "size": [
-                3,
-                4,
-                3
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "left_hand",
-          "parent": "left_forearm",
-          "pivot": [
-            7,
-            5,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                5.5,
-                3,
-                -1.5
-              ],
-              "size": [
-                3,
-                2,
-                3
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "right_shoulder",
-          "parent": "torso",
-          "pivot": [
-            -7,
-            15,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -9,
-                13,
-                -2.5
-              ],
-              "size": [
-                4,
-                3,
-                5
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "right_arm",
-          "parent": "right_shoulder",
-          "pivot": [
-            -7,
-            14,
-            0
-          ],
-          "rotation": [
-            -35,
-            15,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -8.5,
-                9,
-                -2
-              ],
-              "size": [
-                3,
-                4,
-                4
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    14,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "right_forearm",
-          "parent": "right_arm",
-          "pivot": [
-            -7,
-            9,
-            0
-          ],
-          "rotation": [
-            -95,
-            0,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -8.5,
-                5,
-                -1.5
-              ],
-              "size": [
-                3,
-                4,
-                3
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    6,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "right_hand",
-          "parent": "right_forearm",
-          "pivot": [
-            -7,
-            5,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -9.5,
-                1,
-                -2.5
-              ],
-              "size": [
-                5,
-                4,
-                5
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    2,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        },
-        {
-          "name": "microphone",
-          "parent": "right_hand",
-          "pivot": [
-            -7,
-            1,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -7.5,
-                -2,
-                -0.5
-              ],
-              "size": [
-                1,
-                3,
-                1
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    4,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -8.5,
-                -5,
-                -1.5
-              ],
-              "size": [
-                3,
-                3,
-                3
-              ],
-              "uv": {
-                "north": {
-                  "uv": [
-                    20,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    20,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    20,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    20,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "up": {
-                  "uv": [
-                    20,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    20,
-                    30
-                  ],
-                  "uv_size": [
-                    2,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
 }
 ```
 

@@ -55,7 +55,7 @@ Source files for established Minecraft Bedrock add-ons by ALNStudios.
 | ALNOpCodex | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNOpCodex/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOpCodex/ALNOpCodex%20V8.mcaddon) |
 | ALN Wireless Hopper | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALN-Wireless-Hopper/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-Wireless-Hopper/ALNWirelessHopper%20V2.0.5.mcaddon) |
 | Light Hostile Overlay | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/Light-Hostile-Overlay/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Light-Hostile-Overlay/LightHostileOverlay%20V3.mcaddon) |
-| ALNTriviaBot | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNTriviaBot/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V4.mcaddon) |
+| ALNTriviaBot | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNTriviaBot/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V5.mcaddon) |
 | ALNDoubleJump | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNDoubleJump/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNDoubleJump/ALNDoubleJump%20V3.mcaddon) |
 
 Download links point to the currently published package files.

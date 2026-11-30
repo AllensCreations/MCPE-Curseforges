@@ -1,8 +1,8 @@
 {
-  "changelog_version": "4.0.0",
-  "manifest_version": "4.0.0",
+  "changelog_version": "5.0.0",
+  "manifest_version": "5.0.0",
   "packages": {
-    "ALNTriviaBot V4.mcaddon": "0ffdbe26f42d98fe42a9fb8d9152c45b5fb92ad9b1ea2cd80662fb7a7ca24ca1"
+    "ALNTriviaBot V5.mcaddon": "7aeef47217614b4c008e94be1f91f4229c1269f8396b3ed67058feac68b3ec5a"
   },
-  "source_sha256": "2906634ad25a4d395fdcc5a7b9dd96150db2382f9cbd791fb6d34aaeacd2e96e"
+  "source_sha256": "17a471f5c6e7c614415a8a72d90360819c4b5d90fd26329111723d938fb370a0"
 }

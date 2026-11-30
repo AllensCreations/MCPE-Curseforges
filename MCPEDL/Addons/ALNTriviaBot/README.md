@@ -9,7 +9,7 @@ Download the current release of **ALNTriviaBot** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V4.mcaddon)
+- **Direct download:** [Download ALNTriviaBot (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNTriviaBot/ALNTriviaBot%20V5.mcaddon)
 
 ## Installation
 
