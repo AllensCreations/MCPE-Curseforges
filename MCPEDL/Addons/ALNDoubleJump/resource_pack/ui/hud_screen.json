@@ -4,14 +4,23 @@
     "type": "label",
     "anchor_from": "top_left",
     "anchor_to": "top_left",
-    "offset": [4, 26],
+    "offset": [
+      4,
+      46
+    ],
     "layer": 20,
     "shadow": true,
-    "color": [1, 1, 1],
+    "color": [
+      1,
+      1,
+      1
+    ],
     "localize": false,
     "text": "#text",
     "bindings": [
-      { "binding_name": "#hud_title_text_string" },
+      {
+        "binding_name": "#hud_title_text_string"
+      },
       {
         "binding_type": "view",
         "source_property_name": "(#hud_title_text_string - 'aln_dj:')",
@@ -43,6 +52,18 @@
           "source_property_name": "((#text - 'aln_dj:') = #text)",
           "target_property_name": "#visible"
         }
+      }
+    ]
+  },
+  "hud_title_text/title_frame/title_background": {
+    "bindings": [
+      {
+        "binding_name": "#hud_title_text_string"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#hud_title_text_string - 'aln_dj:') = #hud_title_text_string)",
+        "target_property_name": "#visible"
       }
     ]
   },

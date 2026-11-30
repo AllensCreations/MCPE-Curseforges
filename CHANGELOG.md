@@ -4,6 +4,16 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v350] - 2026-11-30 - HUD Black Box Fix
+
+**Spec**: spec_v350.txt | **Target**: MCPEDL/Addons/ALNDoubleJump | **Files edited**: 2
+
+### Fixed
+- **Black Box**: Hid the small dark box that stayed in the middle of the screen behind the Boost Count label.
+
+### Improved & Balanced
+- **Boost Count Label**: Moved the label lower so it sits below the coordinates and days count.
+
 ## [v349] - 2026-11-30 - Entrance Fanfare
 
 **Spec**: spec_v349.txt | **Target**: MCPEDL/Addons/ALNTriviaBot | **Files edited**: 8

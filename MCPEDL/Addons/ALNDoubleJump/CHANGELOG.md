@@ -2,6 +2,14 @@
 
 ---
 
+## [v4] - 2026-11-30 - HUD Black Box Fix
+
+### Fixed
+- **Black Box**: Hid the small dark box that stayed in the middle of the screen behind the Boost Count label.
+
+### Improved & Balanced
+- **Boost Count Label**: Moved the label lower so it sits below the coordinates and days count.
+
 ## [v3] - 2026-11-30 - HUD Label Fix
 
 ### Fixed
