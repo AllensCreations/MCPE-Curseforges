@@ -1,9 +1,19 @@
 # Changelog — ALN:DoubleJump
 
-## [1.0.0] - 2026-11-30 - First Release
+## [v2] - 2026-11-30 - HUD Label
 
-### Added
+### Improved & Balanced
+- **Boost Count Label**: The label now sits in the top-left corner under the coordinates and days count, drawn by a new resource pack instead of the action bar, so other packs' action bar text no longer replaces it.
+
+<details>
+<summary><b>1.0.x</b> (1 release)</summary>
+
+### [1.0.0] - 2026-11-30 - First Release
+
+#### Added
 - **Double Jump**: Press jump again while in the air to launch upward and slightly forward.
 - **Three Boosts**: Each air jump uses one of 3 boosts, and each boost refills after 5 seconds.
 - **Boost Count Label**: A Boost Count label with a five-segment bar shows how close the next boost is to refilling.
 - **On and Off Switch**: Choose Double Jump: On or Double Jump: Off in the pack's settings.
+
+</details>

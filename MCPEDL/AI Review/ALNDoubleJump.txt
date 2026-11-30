@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Addons/ALNDoubleJump`
 - **Destination:** `MCPEDL/Addons/ALNDoubleJump`
-- **CURRENT VERSION: v1 / NEXT UPDATE: v2**  (`MCPEDL/Addons/ALNDoubleJump/CHANGELOG.md`)
+- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNDoubleJump/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 10
+- **Text files:** 12
 - **Skipped binary:** 1
 - **Paths not found:** 0
 
@@ -22,6 +22,8 @@
 - `MCPEDL/Addons/ALNDoubleJump/DESCRIPTION.md`
 - `MCPEDL/Addons/ALNDoubleJump/project.json`
 - `MCPEDL/Addons/ALNDoubleJump/README.md`
+- `MCPEDL/Addons/ALNDoubleJump/resource_pack/manifest.json`
+- `MCPEDL/Addons/ALNDoubleJump/resource_pack/ui/hud_screen.json`
 
 ### Skipped (binary): 1 file(s)
 
@@ -173,7 +175,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v1 / NEXT UPDATE: v2).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -774,17 +776,17 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 scoreboard players set enabled aln_dj_cfg 1
 ```
 
-## FILE: MCPEDL/Addons/ALNDoubleJump/behavior_pack/manifest.json (66 lines, 1187 bytes)
+## FILE: MCPEDL/Addons/ALNDoubleJump/behavior_pack/manifest.json (74 lines, 1313 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:DoubleJump (v1)",
+    "name": "ALN:DoubleJump (v2)",
     "description": "Press jump again in the air to double jump with 3 refilling boosts. by ALNStudios. Not tested in game.",
     "uuid": "fcf01e66-0e32-4bc7-893f-171d47e636b4",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -799,7 +801,7 @@ scoreboard players set enabled aln_dj_cfg 1
       "type": "data",
       "uuid": "2d791d58-1c90-40b8-aabe-f2fbdfe64e64",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -809,7 +811,7 @@ scoreboard players set enabled aln_dj_cfg 1
       "language": "javascript",
       "uuid": "e96085d1-43cc-4f29-9b20-f546b0ec3250",
       "version": [
-        1,
+        2,
         0,
         0
       ],
@@ -820,6 +822,14 @@ scoreboard players set enabled aln_dj_cfg 1
     {
       "module_name": "@minecraft/server",
       "version": "2.11.0"
+    },
+    {
+      "uuid": "cfe12dbf-2cae-40cf-9c50-807702112ac6",
+      "version": [
+        2,
+        0,
+        0
+      ]
     }
   ],
   "subpacks": [
@@ -835,7 +845,7 @@ scoreboard players set enabled aln_dj_cfg 1
     }
   ],
   "metadata": {
-    "version": "1.0.0",
+    "version": "2.0.0",
     "authors": [
       "ALNStudios"
     ],
@@ -844,7 +854,7 @@ scoreboard players set enabled aln_dj_cfg 1
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNDoubleJump/behavior_pack/scripts/lib/README.md (10 lines, 1101 bytes)
+## FILE: MCPEDL/Addons/ALNDoubleJump/behavior_pack/scripts/lib/README.md (10 lines, 1298 bytes)
 
 ```
 # Script notes
@@ -852,13 +862,13 @@ scoreboard players set enabled aln_dj_cfg 1
 `lib/` holds no `.js` files yet: all logic lives in `scripts/main.ts`, compiled to `scripts/main.js`.
 
 - `main.ts`: registers `world.afterEvents.worldLoad` (reads the on/off flag, starts a 1-tick loop), `world.afterEvents.playerSpawn` (refills boosts on respawn). Depends on `@minecraft/server`.
-- Loop per player: refills one boost every 100 ticks up to 3, detects a second jump press while airborne, applies a small upward and forward knockback, shows `Boost Count` with a 5-segment bar through the action bar.
+- Loop per player: refills one boost every 100 ticks up to 3, detects a second jump press while airborne, applies a small upward and forward knockback, sends `Boost Count` with a 5-segment bar as title text starting with `aln_dj:`, resent every 30 ticks; the resource pack draws it.
 - On/off: the scoreboard objective `aln_dj_cfg` (fake player `enabled`) is set by `functions/aln_dj/state.mcfunction`; the `on` and `off` subpacks each carry their own copy. The flag is re-read every 100 ticks. Missing flag means on.
 - Ids used: objective `aln_dj_cfg`, function `aln_dj/state`. No custom items or entities.
-- Known limits: survival and adventure only, skipped while flying, gliding, swimming, climbing or in water. The action bar can clash with other packs that also use it. The subpack on/off switch and the jump-input property are not verified in game.
+- Known limits: survival and adventure only, skipped while flying, gliding, swimming, climbing or in water. Title text can clash with other packs that also send titles. `resource_pack/ui/hud_screen.json` shows the label top-left and hides that title in the middle of the screen. The subpack on/off switch, the jump-input property and the label position are not verified in game.
 ```
 
-## FILE: MCPEDL/Addons/ALNDoubleJump/behavior_pack/scripts/main.ts (194 lines, 4559 bytes)
+## FILE: MCPEDL/Addons/ALNDoubleJump/behavior_pack/scripts/main.ts (200 lines, 4721 bytes)
 
 ```
 import { world, system, GameMode, Player } from "@minecraft/server";
@@ -875,6 +885,8 @@ const COOLDOWN_TICKS = 6;
 const LIFT_STRENGTH = 0.55;
 const PUSH_STRENGTH = 0.25;
 const HUD_RESEND_TICKS = 30;
+const HUD_STAY_TICKS = 60;
+const HUD_PREFIX = "aln_dj:";
 
 interface BoostState {
   boosts: number;
@@ -972,7 +984,11 @@ function showHud(player: Player, state: BoostState): void {
   if (text !== state.hudText || state.hudAge >= HUD_RESEND_TICKS) {
     state.hudText = text;
     state.hudAge = 0;
-    player.onScreenDisplay.setActionBar(text);
+    player.onScreenDisplay.setTitle(HUD_PREFIX + text, {
+      fadeInDuration: 0,
+      stayDuration: HUD_STAY_TICKS,
+      fadeOutDuration: 0,
+    });
   }
 }
 
@@ -1068,12 +1084,17 @@ scoreboard players set enabled aln_dj_cfg 0
 scoreboard players set enabled aln_dj_cfg 1
 ```
 
-## FILE: MCPEDL/Addons/ALNDoubleJump/CHANGELOG.md (12 lines, 485 bytes)
+## FILE: MCPEDL/Addons/ALNDoubleJump/CHANGELOG.md (17 lines, 760 bytes)
 
 ```
 # Changelog — ALN:DoubleJump
 
 ---
+
+## [v2] - 2026-11-30 - HUD Label
+
+### Improved & Balanced
+- **Boost Count Label**: The label now sits in the top-left corner under the coordinates and days count, drawn by a new resource pack instead of the action bar, so other packs' action bar text no longer replaces it.
 
 ## [1.0.0] - 2026-11-30 - First Release
 
@@ -1084,7 +1105,7 @@ scoreboard players set enabled aln_dj_cfg 1
 - **On and Off Switch**: Choose Double Jump: On or Double Jump: Off in the pack's settings.
 ```
 
-## FILE: MCPEDL/Addons/ALNDoubleJump/DESCRIPTION.md (68 lines, 3673 bytes)
+## FILE: MCPEDL/Addons/ALNDoubleJump/DESCRIPTION.md (68 lines, 3743 bytes)
 
 ```
 # ALN:DoubleJump — Air Jump With Three Refilling Boosts
@@ -1110,15 +1131,15 @@ Jump as normal, then press jump again while you are in the air to get a second p
 - **Good To Know**: It works in Survival and Adventure only, and not while flying, gliding, swimming, climbing or in water.
 
 ### Boost Count Label
-- **What Happens**: A Boost Count label shows your boosts out of 3 and a five-segment bar that fills one segment per second.
-- **Good To Know**: The label appears as action bar text above the hotbar, so another pack that uses the action bar can replace it.
+- **What Happens**: A Boost Count label in the top-left corner, under the coordinates and days count, shows your boosts out of 3 and a five-segment bar that fills one segment per second.
+- **Good To Know**: Turn on both the behavior pack and the resource pack so the label appears.
 
 ### On and Off Switch
 - **What Happens**: Pick Double Jump: On or Double Jump: Off in the pack settings to turn the double jump on or off.
 
 ## How to Use
 
-1. Enable the pack in your world and choose Double Jump: On in its settings.
+1. Enable the behavior pack and the resource pack in your world and choose Double Jump: On in the behavior pack settings.
 2. Jump, release the jump button, then press jump again in the air.
 3. Watch the Boost Count label drop by one and refill after 5 seconds.
 
@@ -1164,17 +1185,21 @@ Minecraft Bedrock add-on, ALN:DoubleJump Bedrock mod, double jump, boost count, 
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNDoubleJump/README.md (19 lines, 787 bytes)
+## FILE: MCPEDL/Addons/ALNDoubleJump/README.md (23 lines, 1028 bytes)
 
 ```
 # ALNDoubleJump
+
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALNDoubleJump** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNDoubleJump (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNDoubleJump/ALNDoubleJump%20V1.mcaddon)
+- **Direct download:** [Download ALNDoubleJump (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNDoubleJump/ALNDoubleJump%20V2.mcaddon)
 
 ## Installation
 
@@ -1185,4 +1210,101 @@ Download the current release of **ALNDoubleJump** for Minecraft Bedrock Edition.
 ## Pack Information
 
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNDoubleJump/DESCRIPTION.md).
+```
+
+## FILE: MCPEDL/Addons/ALNDoubleJump/resource_pack/manifest.json (37 lines, 628 bytes)
+
+```
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:DoubleJump (v2)",
+    "description": "Boost Count label for the double jump. by ALNStudios. Not tested in game.",
+    "uuid": "cfe12dbf-2cae-40cf-9c50-807702112ac6",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4bc17f2e-c9e7-4d33-824d-c91594999817",
+      "version": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "2.0.0",
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon"
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNDoubleJump/resource_pack/ui/hud_screen.json (52 lines, 1330 bytes)
+
+```
+{
+  "namespace": "hud",
+  "aln_boost_label": {
+    "type": "label",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [4, 26],
+    "layer": 20,
+    "shadow": true,
+    "color": [1, 1, 1],
+    "text": "#text",
+    "visible": false,
+    "bindings": [
+      { "binding_name": "#hud_title_text_string" },
+      {
+        "binding_type": "view",
+        "source_name": "#hud_title_text_string",
+        "target_name": "#text",
+        "source_property_name": "(#hud_title_text_string - 'aln_dj:')"
+      },
+      {
+        "binding_type": "view",
+        "source_name": "#hud_title_text_string",
+        "target_name": "#visible",
+        "source_property_name": "(not ((#hud_title_text_string - 'aln_dj:') = #hud_title_text_string))"
+      }
+    ]
+  },
+  "hud_title_text": {
+    "bindings": [
+      { "binding_name": "#hud_title_text_string" },
+      {
+        "binding_type": "view",
+        "source_name": "#hud_title_text_string",
+        "target_name": "#visible",
+        "source_property_name": "((#hud_title_text_string - 'aln_dj:') = #hud_title_text_string)"
+      }
+    ]
+  },
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          { "aln_boost_label@hud.aln_boost_label": {} }
+        ]
+      }
+    ]
+  }
+}
 ```

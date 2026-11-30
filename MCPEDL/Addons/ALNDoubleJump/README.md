@@ -9,7 +9,7 @@ Download the current release of **ALNDoubleJump** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNDoubleJump (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNDoubleJump/ALNDoubleJump%20V1.mcaddon)
+- **Direct download:** [Download ALNDoubleJump (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNDoubleJump/ALNDoubleJump%20V2.mcaddon)
 
 ## Installation
 
