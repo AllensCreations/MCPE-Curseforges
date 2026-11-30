@@ -1875,7 +1875,7 @@ export function rewardWrong(player: Player, bot: Entity | undefined, correctText
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/trivia_questions.ts (44 lines, 5554 bytes)
+## FILE: MCPEDL/Addons/ALNTriviaBot/behavior_pack/scripts/lib/trivia_questions.ts (127 lines, 19846 bytes)
 
 ```
 export interface TriviaQuestion {
@@ -1886,6 +1886,7 @@ export interface TriviaQuestion {
 }
 
 export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
+  // ================= MINECRAFT: MOBS =================
   { category: "Mobs", question: "Which mob drops Ender Pearls?", options: ["Enderman", "Shulker", "Blaze", "Ghast"], answer: 0 },
   { category: "Mobs", question: "Which mob explodes when it gets close to a player?", options: ["Zombie", "Creeper", "Skeleton", "Witch"], answer: 1 },
   { category: "Mobs", question: "Which mob do Creepers run away from?", options: ["Wolves", "Iron Golems", "Cats", "Villagers"], answer: 2 },
@@ -1898,28 +1899,110 @@ export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
   { category: "Mobs", question: "Which mob guards Ocean Monuments?", options: ["Drowned", "Guardian", "Squid", "Dolphin"], answer: 1 },
   { category: "Mobs", question: "What happens when you look directly at an Enderman's head?", options: ["It teleports away", "It falls asleep", "It becomes hostile", "It drops a pearl"], answer: 2 },
   { category: "Mobs", question: "Which biome is the only natural home of Mooshrooms?", options: ["Swamp", "Taiga", "Jungle", "Mushroom Fields"], answer: 3 },
+  { category: "Mobs", question: "Which blind mob is summoned by Sculk Shriekers in the Deep Dark?", options: ["The Warden", "The Wither", "The Breeze", "The Ravager"], answer: 0 },
+  { category: "Mobs", question: "What item do you feed an Axolotl to breed it?", options: ["Raw Cod", "Bucket of Tropical Fish", "Kelp", "Seagrass"], answer: 1 },
+  { category: "Mobs", question: "Which mob steals blocks like grass, sand, and TNT?", options: ["Zombie", "Silverfish", "Enderman", "Endermite"], answer: 2 },
+  { category: "Mobs", question: "What happens when a Villager is struck by lightning?", options: ["It becomes a Zombie Villager", "It becomes a Pillager", "It vanishes", "It becomes a Witch"], answer: 3 },
+  { category: "Mobs", question: "Which mob drops Breeze Rods in Trial Chambers?", options: ["The Breeze", "The Bogged", "The Stray", "The Husk"], answer: 0 },
+  { category: "Mobs", question: "What armor piece stops Piglins from attacking you on sight?", options: ["Iron Helmet", "Gold Boots", "Diamond Chestplate", "Leather Tunic"], answer: 1 },
+  { category: "Mobs", question: "Which mob drops Shulker Shells?", options: ["Endermite", "Ender Dragon", "Shulker", "Phantom"], answer: 2 },
+  { category: "Mobs", question: "What does a Frog eat to produce Froglights?", options: ["Slimes", "Spiders", "Fireflies", "Small Magma Cubes"], answer: 3 },
+  { category: "Mobs", question: "Which mob can only spawn during thunderstorms?", options: ["Skeleton Horseman", "Phantom", "Drowned", "Husk"], answer: 0 },
+  { category: "Mobs", question: "Which hostile mob shoots arrows of Slowness in snowy biomes?", options: ["Bogged", "Stray", "Wither Skeleton", "Pillager"], answer: 1 },
+
+  // ================= MINECRAFT: ITEMS =================
   { category: "Items", question: "An Eye of Ender is crafted from an Ender Pearl and which item?", options: ["Blaze Powder", "Ghast Tear", "Gunpowder", "Nether Star"], answer: 0 },
   { category: "Items", question: "Netherite Ingots are crafted from Netherite Scraps and which item?", options: ["Diamonds", "Gold Ingots", "Iron Ingots", "Emeralds"], answer: 1 },
   { category: "Items", question: "Which item do you use to steer a Pig while riding it?", options: ["Wheat", "Lead", "Carrot on a Stick", "Saddle"], answer: 2 },
-  { category: "Items", question: "Which item lets a player glide through the air?", options: ["Feather", "Phantom Membrane", "Firework Rocket", "Elytra"], answer: 0 },
+  { category: "Items", question: "Which item lets a player glide through the air?", options: ["Elytra", "Phantom Membrane", "Firework Rocket", "Feather"], answer: 0 },
   { category: "Items", question: "Which item do you need to tame a Wolf?", options: ["Raw Beef", "Bones", "Rotten Flesh", "Fish"], answer: 1 },
   { category: "Items", question: "Which item do you use to breed Cows?", options: ["Carrots", "Seeds", "Wheat", "Apples"], answer: 2 },
   { category: "Items", question: "What does a Beacon need besides Obsidian and Glass?", options: ["Diamond", "Emerald", "Gold Ingot", "Nether Star"], answer: 3 },
   { category: "Items", question: "Which block do you break to sometimes get Flint?", options: ["Gravel", "Sand", "Clay", "Dirt"], answer: 0 },
   { category: "Items", question: "Which dye do you get from Lapis Lazuli?", options: ["Cyan Dye", "Blue Dye", "Light Blue Dye", "Purple Dye"], answer: 1 },
   { category: "Items", question: "What do you get from smelting Cobblestone?", options: ["Gravel", "Deepslate", "Stone", "Andesite"], answer: 2 },
+  { category: "Items", question: "Which weapon deals more damage the farther you fall before hitting?", options: ["Trident", "Netherite Sword", "Crossbow", "Mace"], answer: 3 },
+  { category: "Items", question: "Which item is needed to repair an Elytra on an Anvil?", options: ["Phantom Membrane", "Leather", "Feather", "Rabbit Hide"], answer: 0 },
+  { category: "Items", question: "What food item gives you Fire Resistance and Regeneration when eaten?", options: ["Golden Carrot", "Enchanted Golden Apple", "Glistering Melon", "Chorus Fruit"], answer: 1 },
+  { category: "Items", question: "Which item teleports you randomly nearby when eaten?", options: ["Golden Apple", "Spider Eye", "Chorus Fruit", "Pufferfish"], answer: 2 },
+  { category: "Items", question: "What do you need to craft a Recovery Compass?", options: ["Ender Pearls", "Amethyst Shards", "Netherite Scrap", "Echo Shards"], answer: 3 },
+  { category: "Items", question: "Which item prevents the Warden from hearing your footsteps when worn?", options: ["Swift Sneak Pants", "Feather Falling Boots", "Turtle Shell", "Gold Boots"], answer: 0 },
+  { category: "Items", question: "What currency do Villagers use for trading?", options: ["Gold Nuggets", "Emeralds", "Diamonds", "Rubies"], answer: 1 },
+  { category: "Items", question: "Which item is required alongside a Smithing Template to upgrade Diamond gear to Netherite?", options: ["Blaze Rod", "Ancient Debris", "Netherite Ingot", "Nether Star"], answer: 2 },
+
+  // ================= MINECRAFT: BLOCKS =================
   { category: "Blocks", question: "Which block do Librarian villagers use as their job site?", options: ["Lectern", "Composter", "Barrel", "Smithing Table"], answer: 0 },
   { category: "Blocks", question: "What is the lowest height level of the Overworld in modern Minecraft?", options: ["0", "-64", "-32", "-128"], answer: 1 },
   { category: "Blocks", question: "In which dimension is Ancient Debris found?", options: ["The Overworld", "The End", "The Nether", "The Deep Dark"], answer: 2 },
   { category: "Blocks", question: "Which block do you place beside bookshelves to enchant items?", options: ["Anvil", "Grindstone", "Brewing Stand", "Enchanting Table"], answer: 3 },
+  { category: "Blocks", question: "Which block explodes if you try to sleep in it inside the Nether?", options: ["Bed", "Respawn Anchor", "Crying Obsidian", "Lodestone"], answer: 0 },
+  { category: "Blocks", question: "How many bookshelves are needed around an Enchanting Table for maximum level 30 enchants?", options: ["12", "15", "18", "20"], answer: 1 },
+  { category: "Blocks", question: "Which block pulls items from containers above it?", options: ["Dropper", "Dispenser", "Hopper", "Observer"], answer: 2 },
+  { category: "Blocks", question: "Which block emits a redstone signal when it detects a block update in front of it?", options: ["Repeater", "Comparator", "Target Block", "Observer"], answer: 3 },
+  { category: "Blocks", question: "What block is used to set your spawn point in the Nether?", options: ["Respawn Anchor", "Lodestone", "Soul Campfire", "Beacon"], answer: 0 },
+  { category: "Blocks", question: "Which wood type has a bright pink color?", options: ["Crimson", "Cherry", "Mangrove", "Acacia"], answer: 1 },
+  { category: "Blocks", question: "Which block is completely unbreakable in Survival mode?", options: ["Obsidian", "Reinforced Deepslate", "Bedrock", "Ancient Debris"], answer: 2 },
+  { category: "Blocks", question: "Which block keeps its inventory when broken and picked up?", options: ["Ender Chest", "Barrel", "Trapped Chest", "Shulker Box"], answer: 3 },
+  { category: "Blocks", question: "Which block slows entities down and prevents fall damage when landed on?", options: ["Honey Block", "Slime Block", "Hay Bale", "Cobweb"], answer: 0 },
+  { category: "Blocks", question: "What job site block turns a Villager into a Farmer?", options: ["Smoker", "Composter", "Cauldron", "Loom"], answer: 1 },
+
+  // ================= MINECRAFT: GAME =================
   { category: "Game", question: "How many hearts does a player have at full health by default?", options: ["10", "20", "5", "15"], answer: 0 },
   { category: "Game", question: "What is the maximum level of the Sharpness enchantment?", options: ["4", "5", "3", "6"], answer: 1 },
   { category: "Game", question: "How many End Portal frame blocks make a complete End Portal?", options: ["8", "10", "12", "16"], answer: 2 },
-  { category: "Game", question: "Killing a raid captain gives you which status effect?", options: ["Hero of the Village", "Strength", "Luck", "Bad Omen"], answer: 3 },
+  { category: "Game", question: "Killing a raid captain gives you which status effect or item in modern versions?", options: ["Hero of the Village", "Strength", "Luck", "Ominous Bottle / Bad Omen"], answer: 3 },
   { category: "Game", question: "Which boss is summoned with Soul Sand and three Wither Skeleton Skulls?", options: ["The Wither", "The Ender Dragon", "The Warden", "The Elder Guardian"], answer: 0 },
   { category: "Game", question: "Curing a Zombie Villager needs a Golden Apple and a potion of what?", options: ["Healing", "Weakness", "Slowness", "Poison"], answer: 1 },
   { category: "Game", question: "What is the minimum number of Obsidian blocks for a Nether Portal frame, corners not needed?", options: ["14", "12", "10", "8"], answer: 2 },
   { category: "Game", question: "Who originally created Minecraft?", options: ["Jens Bergensten", "Axel Rose", "Yu Suzuki", "Markus Persson"], answer: 3 },
+  { category: "Game", question: "How many blocks in the Overworld equal 1 block traveled in the Nether?", options: ["8", "4", "16", "10"], answer: 0 },
+  { category: "Game", question: "What enchantment allows a Trident to return to the player after being thrown?", options: ["Riptide", "Loyalty", "Channeling", "Impaling"], answer: 1 },
+  { category: "Game", question: "Which enchantment lets you walk on water by turning it into Frosted Ice?", options: ["Depth Strider", "Soul Speed", "Frost Walker", "Feather Falling"], answer: 2 },
+  { category: "Game", question: "What happens if you name a mob 'Dinnerbone' or 'Grumm'?", options: ["It turns rainbow", "It shrinks", "It glows", "It flips upside down"], answer: 3 },
+  { category: "Game", question: "What happens if you name a Sheep 'jeb_'?", options: ["Its wool cycles rainbow colors", "It turns upside down", "It runs super fast", "It drops diamonds"], answer: 0 },
+  { category: "Game", question: "Which enchantment prevents an item from breaking by repairing it with XP orbs?", options: ["Unbreaking III", "Mending", "Infinity", "Fortune III"], answer: 1 },
+
+  // ================= HERMITCRAFT: SEASONS & LORE =================
+  { category: "Hermitcraft", question: "Who founded the Hermitcraft server in April 2012?", options: ["Generikb", "Xisumavoid", "Mumbo Jumbo", "BdoubleO100"], answer: 0 },
+  { category: "Hermitcraft", question: "Who has served as the primary admin of Hermitcraft for most of its history?", options: ["Grian", "Xisumavoid", "Docm77", "EthosLab"], answer: 1 },
+  { category: "Hermitcraft", question: "Which season of Hermitcraft featured the famous Civil War started by Grian's prank?", options: ["Season 5", "Season 7", "Season 6", "Season 8"], answer: 2 },
+  { category: "Hermitcraft", question: "In Hermitcraft Season 7, who ran the Mycelium Resistance against Mayor Scar?", options: ["Mumbo Jumbo", "ImpulseSV", "TangoTek", "Grian"], answer: 3 },
+  { category: "Hermitcraft", question: "Who won the Hermitcraft Season 7 Mayoral Election?", options: ["GoodTimesWithScar", "Mumbo Jumbo", "FalseSymmetry", "Stressmonster101"], answer: 0 },
+  { category: "Hermitcraft", question: "What was the name of the mega-store founded by Grian, Mumbo, and Iskall in Season 6?", options: ["ConCorp", "Sahara", "Boatem", "Pacific"], answer: 1 },
+  { category: "Hermitcraft", question: "What impending disaster ended Hermitcraft Season 8?", options: ["A giant meteor", "A void flood", "The Moon crashing into the world", "A wither storm"], answer: 2 },
+  { category: "Hermitcraft", question: "Which group of Hermits lived together in a giant hole in Season 8?", options: ["The Big Eyes Crew", "The Swaggon", "The Buttercups", "The Boatem Crew"], answer: 3 },
+  { category: "Hermitcraft", question: "What was the name of the giant cross-server rift event in Season 9?", options: ["The Empires Crossover", "The Hermit Matrix", "The Nether Collapse", "The Void Rift"], answer: 0 },
+  { category: "Hermitcraft", question: "Which Hermit created the iconic Season 7 and Season 9 dungeon-crawler mini-game 'Decked Out'?", options: ["Zedaph", "TangoTek", "Cubfan135", "EthosLab"], answer: 1 },
+  { category: "Hermitcraft", question: "Who won the Season 6 Civil War?", options: ["Team STAR", "ConCorp", "The G-Team", "The Architects"], answer: 2 },
+  { category: "Hermitcraft", question: "What was the name of Cubfan135 and GoodTimesWithScar's rival corporation to Sahara in Season 6?", options: ["Idea", "Omega", "Llamadad", "ConCorp"], answer: 3 },
+  { category: "Hermitcraft", question: "Which Hermit started the 'Demise' mini-game in Season 6?", options: ["Grian", "Iskall85", "Mumbo Jumbo", "Docm77"], answer: 0 },
+  { category: "Hermitcraft", question: "Who was the last Hermit standing in Season 6's Demise?", options: ["FalseSymmetry", "Iskall85", "Docm77", "ZombieCleo"], answer: 1 },
+  { category: "Hermitcraft", question: "What was Mumbo Jumbo's Season 8 campaign slogan during the Season 7 Mayoral race?", options: ["Mumbo for Mayor", "Vote Stache", "Peace, Love and Plants", "Redstone Ready"], answer: 0 },
+  { category: "Hermitcraft", question: "Actually, what WAS Mumbo Jumbo's Season 7 Mayoral campaign slogan?", options: ["Peace, Love and Plants", "Mumbo for Mayor", "Vote Potato", "Redstone For All"], answer: 1 },
+  { category: "Hermitcraft", question: "What did Mumbo Jumbo become in Season 8 when he swore off killing any mobs?", options: ["A Vegan Farmer", "A Redstone Monk", "A Potato Boy (Peace, Love and Plants)", "A Bee Keeper"], answer: 2 },
+  { category: "Hermitcraft", question: "Which Hermit is famous for building the Perimeter and breaking Minecraft mechanics with 'The Hive Mind'?", options: ["TangoTek", "ImpulseSV", "Xisumavoid", "Docm77"], answer: 3 },
+
+  // ================= HERMITCRAFT: MEMBERS & SIGNATURES =================
+  { category: "Hermitcraft", question: "Which Hermit is known for his signature mustache and redstone tutorials?", options: ["Mumbo Jumbo", "Grian", "Keralis", "BdoubleO100"], answer: 0 },
+  { category: "Hermitcraft", question: "Which Hermit always forgets to build the back of his mansion and bases?", options: ["GoodTimesWithScar", "Grian", "Rendog", "Welsknight"], answer: 1 },
+  { category: "Hermitcraft", question: "What is the name of GoodTimesWithScar's beloved real-life cat memorialized in-game as a Jellie cat?", options: ["Maui", "Mittens", "Jellie", "Patches"], answer: 2 },
+  { category: "Hermitcraft", question: "Which Hermit is famous for his wide-eyed skin, love of bushes, and saying 'Look into my eyes'?", options: ["BdoubleO100", "VintageBeef", "Zedaph", "Keralis"], answer: 3 },
+  { category: "Hermitcraft", question: "Which Hermit is obsessed with sleeping immediately at sunset and shouting 'Gotta shreep!'?", options: ["BdoubleO100", "ImpulseSV", "TangoTek", "Skizzleman"], answer: 0 },
+  { category: "Hermitcraft", question: "Which Hermit is known for the catchphrase 'Hallo!' and his obsession with Diorite hatred?", options: ["Rendog", "Iskall85", "Docm77", "Cubfan135"], answer: 1 },
+  { category: "Hermitcraft", question: "Which Hermit created the collectible card game 'Hermitcraft TCG' in Season 9?", options: ["TangoTek", "Cubfan135", "VintageBeef", "JoeHills"], answer: 2 },
+  { category: "Hermitcraft", question: "Which Hermit is known for her armor stand art and storytelling across Hermitcraft?", options: ["FalseSymmetry", "PearlescentMoon", "GeminiTay", "ZombieCleo"], answer: 3 },
+  { category: "Hermitcraft", question: "Which Australian Hermit joined in Season 8 and is famous for upside-down builds and the 'Cleaning Lady'?", options: ["PearlescentMoon", "GeminiTay", "Stressmonster101", "FalseSymmetry"], answer: 0 },
+  { category: "Hermitcraft", question: "Which Canadian Hermit joined in Season 8 and is known for cottagecore builds and the catchphrase 'GeminiSlay'?", options: ["PearlescentMoon", "GeminiTay", "FalseSymmetry", "ZombieCleo"], answer: 1 },
+  { category: "Hermitcraft", question: "Which Hermit is a longtime PvP champion and the 'Queen of Heads, Hearts, and Body Parts'?", options: ["ZombieCleo", "GeminiTay", "FalseSymmetry", "PearlescentMoon"], answer: 2 },
+  { category: "Hermitcraft", question: "Which Hermit is known for his Kakashi Hatake skin and legendary redstone contraptions?", options: ["Xisumavoid", "Mumbo Jumbo", "ImpulseSV", "EthosLab"], answer: 3 },
+  { category: "Hermitcraft", question: "Which Hermit is known for 'Zedvancements'—bizarre, self-imposed Minecraft challenges?", options: ["Zedaph", "JoeHills", "hypnotizd", "xBCrafted"], answer: 0 },
+  { category: "Hermitcraft", question: "Which Nashville-based Hermit never uses diamonds for himself and reads poetry?", options: ["TinfoilChef", "JoeHills", "Welsknight", "iJevin"], answer: 1 },
+  { category: "Hermitcraft", question: "Which Hermit is known for his 'Red King' persona and Cyberdog skin?", options: ["Docm77", "ImpulseSV", "Rendog", "Skizzleman"], answer: 2 },
+  { category: "Hermitcraft", question: "Which longtime friend of ImpulseSV joined Hermitcraft in Season 10 alongside SmallishBeans?", options: ["Pixlriffs", "SolidarityGaming", "InTheLittleWood", "Skizzleman"], answer: 3 },
+  { category: "Hermitcraft", question: "Which Hermit joined in Season 10 and is known for his Shrek skin and over-the-top tall builds?", options: ["SmallishBeans", "Skizzleman", "GoodTimesWithScar", "Grian"], answer: 0 },
+  { category: "Hermitcraft", question: "What is the name of the prankster persona Grian used in Season 6 with a salmon head?", options: ["Salmon Ghost", "Poultry Man", "Cod Boy", "The Masked Hermit"], answer: 1 },
+  { category: "Hermitcraft", question: "Who were the four members of the Season 9 'Soup Group'?", options: ["Grian, Mumbo, Scar, Iskall", "Tango, Impulse, Zedaph, Skizz", "ImpulseSV, PearlescentMoon, GeminiTay, GoodTimesWithScar", "Docm77, Ren, Etho, Beef"], answer: 2 },
+  { category: "Hermitcraft", question: "What was the name of the Season 10 group formed by Grian, Mumbo, Scar, Gem, Pearl, Impulse, and Skizz?", options: ["The Boatem Crew", "The Buttercups", "The Soup Group", "The Magic Mountain Crew"], answer: 3 },
 ];
 ```
 
