@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:TriviaBot (v2)",
-    "description": "A floating game-show robot that quizzes players with Minecraft trivia. by ALNStudios",
+    "name": "ALN:TriviaBot (v3)",
+    "description": "A floating game-show robot that quizzes players with Minecraft trivia. Inspired by the Hermitcraft Trivia Bot. by ALNStudios",
     "uuid": "4ec41dea-a521-46f2-a56c-d303ca502d94",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "data",
       "uuid": "04de3a01-8554-4dbd-959f-da0a1d5c0b92",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -30,7 +30,7 @@
       "language": "javascript",
       "uuid": "6c078b4e-77d5-4410-bd61-1f6a856fde7a",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -41,7 +41,7 @@
     {
       "uuid": "5889cfae-1bf8-4a53-a245-1f7fce6d5d03",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -60,6 +60,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }

@@ -305,6 +305,18 @@ function runState(state: BotState, now: number): void {
   hoverAround(state, player, MOVE_CONFIG.followSpeed);
 }
 
+function keepAboveVoid(bot: Entity): void {
+  try {
+    const floor = bot.dimension.heightRange.min;
+    const here = bot.location;
+    if (here.y < floor + 2) {
+      bot.teleport({ x: here.x, y: floor + 8, z: here.z });
+    }
+  } catch {
+    return;
+  }
+}
+
 export function tickBots(): void {
   const now = Date.now();
   for (const [id, state] of states) {
@@ -314,6 +326,7 @@ export function tickBots(): void {
       states.delete(id);
       continue;
     }
+    keepAboveVoid(state.entity);
     try {
       runState(state, now);
     } catch {

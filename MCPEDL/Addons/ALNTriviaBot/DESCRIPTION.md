@@ -5,9 +5,20 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**A floating game-show robot that follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
+**A floating game-show robot inspired by the Hermitcraft Trivia Bot. It follows you, drops from the sky for surprise quizzes and pays out Emeralds, Diamonds and more.**
 
 > ALN:TriviaBot adds a hovering quiz host with a slate-blue monitor head, a red suit and glowing cyan hover rings. It follows you around, answer its question within 30 seconds, and win loot or take a short Slowness penalty before it floats away.
+
+## About
+
+**How well do you know Hermitcraft? How well do you know Minecraft?**
+
+- Can you name the mob that drops Ender Pearls before the clock runs out?
+- Think you know every block, item and mob? A floating quiz host is about to find out.
+- Ready for a surprise pop quiz from the sky, with Diamonds on the line?
+- Can you beat your own streak of correct answers?
+
+ALN:TriviaBot is inspired by the Hermitcraft Trivia Bot idea: a quiz host that turns up while you play and puts your Minecraft knowledge to the test.
 
 ## Overview
 
@@ -37,7 +48,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 ### Hovering Game-Show Host
 - **What Happens**: The bot has a slate-blue monitor head with green, yellow and red lights, a red suit with a white collar and tie, a microphone and glowing cyan hover rings.
-- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It takes no damage and cannot be pushed.
+- **Good To Know**: The hover rings spin and bob, and the arms sway gently. The bot has separate cheering, sad and waving poses. It cannot be killed, takes no damage and cannot be pushed.
 
 ## How to Use
 
@@ -48,7 +59,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 ## Common Questions
 
-- **Can the bot be killed?**: No. It takes no damage and cannot be knocked back.
+- **Can the bot be killed?**: No. Like a friendly floating helper, it takes no damage from attacks, fire, lava, drowning, suffocation or explosions, and it cannot be knocked back or pushed. It only leaves on its own after a quiz.
 - **Why did the bot not ask me again right away?**: Each player waits 45 seconds after a quiz ends.
 - **I closed the question. Can I answer later?**: Yes, interact with the bot before the 30 seconds end.
 - **Why did the bot disappear?**: It leaves after every quiz and a new one visits later.
@@ -73,6 +84,7 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 - Rights & Reservation: All rights reserved for ALNStudios.
 - Content Creators: Content creators are permitted to feature this creation in videos and streams with credit to ALNStudios.
 - Redistribution: Do not re-upload this pack or provide direct monetized download bypasses. Link directly to the official repository page.
+- Hermitcraft Disclaimer: This add-on is inspired by the YouTubers called HermitCraft. It is an unofficial fan-made creation and is not made by, affiliated with, sponsored by or endorsed by HermitCraft or any of its members.
 - Disclaimer: This is an unofficial community creation. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
 
 ---
@@ -83,5 +95,5 @@ ALN:TriviaBot is a mob that floats around your world holding a microphone. Every
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, ALN:TriviaBot Bedrock mod, Minecraft trivia, quiz robot mob, game show host, floating mob, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, ALN:TriviaBot Bedrock mod, Minecraft trivia, Hermitcraft trivia bot, Hermitcraft inspired, quiz robot mob, game show host, floating mob, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 
