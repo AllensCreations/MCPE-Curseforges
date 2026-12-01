@@ -4986,7 +4986,7 @@ OneBlock Void Survival v1.2 [ALNStudios]
   {
     "pack_id": "6f42a0f9-6c11-4974-9bb5-075b3447d2d9",
     "version": [
-      10,
+      11,
       0,
       0
     ]
