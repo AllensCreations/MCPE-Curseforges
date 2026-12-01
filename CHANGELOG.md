@@ -4,6 +4,20 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v355] - 2026-12-01 - Clean Glass
+
+**Spec**: spec_v355.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 14
+
+### Added
+- **Clear a side**: Paint a Glass side with Glass to remove its paint.
+
+### Improved & Balanced
+- **One painted glass block**: Glass painted with different blocks now joins together. Replace glass painted before this update.
+
+### Fixed
+- **Inner frames**: Faces between painted glass blocks and against solid blocks are hidden.
+- **Doors and trapdoors**: The back side no longer shows through see-through paint.
+
 ## [v354] - 2026-12-01 - One-Way Glass
 
 **Spec**: spec_v354.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 12

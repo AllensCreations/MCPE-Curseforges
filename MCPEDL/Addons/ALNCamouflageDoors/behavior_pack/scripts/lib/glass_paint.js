@@ -1,7 +1,7 @@
 import { world, BlockPermutation, ItemStack, Direction } from "@minecraft/server";
-import { splitIndex } from "./itemCatalog.js";
+import { splitIndex, PAINTABLE } from "./itemCatalog.js";
 const GLASS_ID = "minecraft:glass";
-const GLASS_BLOCK_IDS = ["aln:painted_glass", "aln:painted_glass_1", "aln:painted_glass_2"];
+const PAINTED_ID = "aln:painted_glass";
 function faceBit(face) {
     switch (face) {
         case Direction.North:
@@ -19,30 +19,35 @@ function faceBit(face) {
     }
 }
 function paintedFaces(permutation) {
-    if (GLASS_BLOCK_IDS.indexOf(permutation.type.id) < 0) {
+    if (permutation.type.id !== PAINTED_ID) {
         return 0;
     }
     return Number(permutation.getState("aln:f1")) | (Number(permutation.getState("aln:f2")) << 3);
 }
 export function isPaintableGlassBlock(typeId) {
-    return typeId === GLASS_ID || GLASS_BLOCK_IDS.indexOf(typeId) >= 0;
+    return typeId === GLASS_ID || typeId === PAINTED_ID;
 }
 export function paintGlass(block, index, face) {
     if (!isPaintableGlassBlock(block.typeId)) {
         return false;
     }
-    const faces = paintedFaces(block.permutation) | faceBit(face);
+    const glassIndex = PAINTABLE[GLASS_ID].door;
+    const permutation = block.permutation;
+    const erase = index === glassIndex;
+    const faces = erase ? paintedFaces(permutation) & ~faceBit(face) : paintedFaces(permutation) | faceBit(face);
+    const keep = erase && permutation.type.id === PAINTED_ID;
     const parts = splitIndex(index);
-    block.setPermutation(BlockPermutation.resolve(GLASS_BLOCK_IDS[parts.block], {
-        "aln:a": parts.a,
-        "aln:b": parts.b,
+    block.setPermutation(BlockPermutation.resolve(PAINTED_ID, {
+        "aln:page": keep ? Number(permutation.getState("aln:page")) : parts.block,
+        "aln:a": keep ? Number(permutation.getState("aln:a")) : parts.a,
+        "aln:b": keep ? Number(permutation.getState("aln:b")) : parts.b,
         "aln:f1": faces & 7,
         "aln:f2": faces >> 3,
     }));
     return true;
 }
 function onBroken(event) {
-    if (GLASS_BLOCK_IDS.indexOf(event.brokenBlockPermutation.type.id) < 0) {
+    if (event.brokenBlockPermutation.type.id !== PAINTED_ID) {
         return;
     }
     const block = event.block;

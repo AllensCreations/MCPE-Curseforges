@@ -8,4 +8,4 @@
 - Each painted block holds 256 textures in two 16-value states (`aln:a`, `aln:b`), so each block id covers 256 texture indexes and the next id covers the next 256.
 - Script events used: block startup registration, interact-with-block (before), block broken (after).
 - Known limits: explosions and pistons break a painted block without a drop. The unpainted half of a door keeps the look of its own door type.
-- `lib/glass_paint.ts`: paints single faces of glass by swapping it for a painted glass block (one paint texture per block, any mix of its six faces) and drops glass when it is broken by a player. Imported by `paintbrush.ts` and `main.ts`. Custom ids: `aln:painted_glass`, `aln:painted_glass_1`, `aln:painted_glass_2`.
+- `lib/glass_paint.ts`: paints single faces of glass by swapping it for the painted glass block (one paint texture per block, any mix of its six faces), removes a face when the paint is Glass, and drops glass when a player breaks it. Faces between painted glass blocks and against solid blocks are hidden by `block_culling/painted_glass.json`. Imported by `paintbrush.ts` and `main.ts`. Custom id: `aln:painted_glass`.
