@@ -1,0 +1,8 @@
+{
+  "changelog_version": "8.0.0",
+  "manifest_version": "8.0.0",
+  "packages": {
+    "ALNCamouflageDoors V8.mcaddon": "b713195a0a0fac828c421421fe8634cd59ecf2c9dc415ba016906f7dfc481d3a"
+  },
+  "source_sha256": "bc7f7805e0e8cfafc318c31718966dd50c4c24f0488facb7447e0a75378dfb90"
+}

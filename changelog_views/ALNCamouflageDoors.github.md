@@ -1,14 +1,32 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v7] - 2026-12-01 - Paintbrush
+## [v8] - 2026-12-01 - Hotbar Paint
 
 ### Added
+- **Any block**: Over 1,000 vanilla blocks can now be used as paint, including slabs, stairs, glass and more.
+
+### Improved & Balanced
+- **Hotbar paint**: The brush now paints with the block in the hotbar slot to the right of it. You no longer click a block to copy it.
+
+### Fixed
+- **Door type**: The half you don't paint now keeps the look of its own door type instead of turning into an oak door.
+- **Sneak and click**: Sneaking with the brush no longer opens or closes the door.
+- **Brush name**: The Paintbrush now shows its proper name.
+
+<details>
+<summary><b>7.0.x</b> (1 release)</summary>
+
+### [v7] - 2026-12-01 - Paintbrush
+
+#### Added
 - **Paintbrush**: Right-click a block to copy it as the paint color, then sneak and right-click a door or trapdoor to paint it.
 - **Vanilla drops**: Breaking a painted door or trapdoor drops the original vanilla item.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Door Painter replaced**: The Door Painter block and its screen are gone. Use the Paintbrush instead.
 - **Painted doors**: Painted doors keep the direction, open state and hinge side of the door they replace.
+
+</details>
 
 <details>
 <summary><b>6.0.x</b> (1 release)</summary>

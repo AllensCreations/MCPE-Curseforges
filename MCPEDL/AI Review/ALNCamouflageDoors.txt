@@ -4,16 +4,16 @@
 
 - **Export request:** `MCPEDL/Addons/ALNCamouflageDoors`
 - **Destination:** `MCPEDL/Addons/ALNCamouflageDoors`
-- **CURRENT VERSION: v7 / NEXT UPDATE: v8**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
+- **CURRENT VERSION: v8 / NEXT UPDATE: v9**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 25
+- **Text files:** 27
 - **Skipped binary:** 10
 - **Paths not found:** 0
 
 ### Files in this export
 
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_1.json`
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor_1.json`
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_2.json`
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor_2.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/items/paintbrush.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/loot_tables/aln_empty.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/manifest.json`
@@ -34,12 +34,14 @@
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/item_texture.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/texture_sources/paintbrush.json`
 
-### Not inlined: 4 larger file(s), ask the user for the exact paths you need
+### Not inlined: 6 larger file(s), ask the user for the exact paths you need
 
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door.json` (89124 bytes)
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor.json` (84708 bytes)
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/itemCatalog.ts` (50687 bytes)
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/terrain_texture.json` (49292 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door.json` (51376 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_1.json` (51490 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor.json` (49335 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor_1.json` (49449 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/itemCatalog.ts` (85850 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/terrain_texture.json` (100471 bytes)
 
 ### Skipped (binary): 10 file(s)
 
@@ -200,7 +202,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v7 / NEXT UPDATE: v8).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v8 / NEXT UPDATE: v9).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -795,1749 +797,19 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_1.json (893 lines, 22132 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_2.json (2 lines, 22942 bytes)
 
 ```
-{
-  "format_version": "1.21.100",
-  "minecraft:block": {
-    "description": {
-      "identifier": "aln:painted_door_1",
-      "menu_category": {
-        "category": "none"
-      },
-      "states": {
-        "aln:a": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "aln:b": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "aln:kind": [
-          "wood",
-          "iron"
-        ],
-        "aln:dir": [
-          "north",
-          "south",
-          "east",
-          "west"
-        ],
-        "aln:open": [
-          false,
-          true
-        ],
-        "aln:half": [
-          "lower",
-          "upper"
-        ],
-        "aln:hinge": [
-          false,
-          true
-        ]
-      }
-    },
-    "components": {
-      "minecraft:geometry": "geometry.aln_painted_door_closed_north",
-      "minecraft:material_instances": {
-        "*": {
-          "texture": "aln_cd_d256",
-          "render_method": "alpha_test"
-        }
-      },
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          3
-        ]
-      },
-      "minecraft:selection_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          3
-        ]
-      },
-      "minecraft:loot": "loot_tables/aln_empty.json",
-      "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 3
-      },
-      "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 15
-      },
-      "aln:painted_door_use": {}
-    },
-    "permutations": [
-      {
-        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_closed_north",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_open_north",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_openr_north",
-          "minecraft:collision_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_closed_south",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_open_south",
-          "minecraft:collision_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_openr_south",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_closed_east",
-          "minecraft:collision_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_open_east",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_openr_east",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_closed_west",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_open_west",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_door_openr_west",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 0",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d256",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 1",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d257",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 2",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d258",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 3",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d259",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 4",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d260",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 5",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d261",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 6",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d262",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 7",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d263",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 8",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d264",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 9",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d265",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 10",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d266",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 11",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d267",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 12",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d268",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 13",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d269",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 14",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d270",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 15",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d271",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 0",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d272",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 1",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d273",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 2",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d274",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 3",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d275",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 4",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d276",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 5",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d277",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 6",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d278",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 7",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d279",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 8",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d280",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 9",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d281",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 10",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d282",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 11",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d283",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 12",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d284",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 13",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d285",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 14",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d286",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 15",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d287",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 0",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d288",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 1",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d289",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 2",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d290",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 3",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d291",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 4",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d292",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 5",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_d293",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      }
-    ]
-  }
-}
+{"format_version":"1.21.100","minecraft:block":{"description":{"identifier":"aln:painted_door_2","menu_category":{"category":"none"},"states":{"aln:a":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"aln:b":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"aln:kind":["wood","iron"],"aln:dir":["north","south","east","west"],"aln:open":[false,true],"aln:half":["lower","upper"],"aln:hinge":[false,true]}},"components":{"minecraft:geometry":"geometry.aln_painted_door_closed_north","minecraft:material_instances":{"*":{"texture":"aln_cd_d512","render_method":"alpha_test"}},"minecraft:collision_box":{"origin":[-8,0,-8],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[16,16,3]},"minecraft:loot":"loot_tables/aln_empty.json","minecraft:destructible_by_mining":{"seconds_to_destroy":3},"minecraft:destructible_by_explosion":{"explosion_resistance":15},"aln:painted_door_use":{}},"permutations":[{"condition":"q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == false","components":{"minecraft:geometry":"geometry.aln_painted_door_closed_north","minecraft:collision_box":{"origin":[-8,0,-8],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[16,16,3]}}},{"condition":"q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false","components":{"minecraft:geometry":"geometry.aln_painted_door_open_north","minecraft:collision_box":{"origin":[-8,0,-8],"size":[3,16,16]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[3,16,16]}}},{"condition":"q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true","components":{"minecraft:geometry":"geometry.aln_painted_door_openr_north","minecraft:collision_box":{"origin":[5,0,-8],"size":[3,16,16]},"minecraft:selection_box":{"origin":[5,0,-8],"size":[3,16,16]}}},{"condition":"q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == false","components":{"minecraft:geometry":"geometry.aln_painted_door_closed_south","minecraft:collision_box":{"origin":[-8,0,5],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,5],"size":[16,16,3]}}},{"condition":"q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false","components":{"minecraft:geometry":"geometry.aln_painted_door_open_south","minecraft:collision_box":{"origin":[5,0,-8],"size":[3,16,16]},"minecraft:selection_box":{"origin":[5,0,-8],"size":[3,16,16]}}},{"condition":"q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true","components":{"minecraft:geometry":"geometry.aln_painted_door_openr_south","minecraft:collision_box":{"origin":[-8,0,-8],"size":[3,16,16]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[3,16,16]}}},{"condition":"q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == false","components":{"minecraft:geometry":"geometry.aln_painted_door_closed_east","minecraft:collision_box":{"origin":[5,0,-8],"size":[3,16,16]},"minecraft:selection_box":{"origin":[5,0,-8],"size":[3,16,16]}}},{"condition":"q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false","components":{"minecraft:geometry":"geometry.aln_painted_door_open_east","minecraft:collision_box":{"origin":[-8,0,-8],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[16,16,3]}}},{"condition":"q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true","components":{"minecraft:geometry":"geometry.aln_painted_door_openr_east","minecraft:collision_box":{"origin":[-8,0,5],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,5],"size":[16,16,3]}}},{"condition":"q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == false","components":{"minecraft:geometry":"geometry.aln_painted_door_closed_west","minecraft:collision_box":{"origin":[-8,0,-8],"size":[3,16,16]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[3,16,16]}}},{"condition":"q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false","components":{"minecraft:geometry":"geometry.aln_painted_door_open_west","minecraft:collision_box":{"origin":[-8,0,5],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,5],"size":[16,16,3]}}},{"condition":"q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true","components":{"minecraft:geometry":"geometry.aln_painted_door_openr_west","minecraft:collision_box":{"origin":[-8,0,-8],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[16,16,3]}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d512","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d513","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d514","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d515","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d516","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d517","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d518","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d519","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d520","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d521","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d522","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d523","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d524","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d525","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d526","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d527","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d528","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d529","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d530","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d531","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d532","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d533","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d534","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d535","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d536","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d537","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d538","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d539","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d540","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d541","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d542","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d543","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d544","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d545","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d546","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d547","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d548","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d549","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d550","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d551","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d552","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d553","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d554","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d555","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d556","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d557","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d558","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d559","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d560","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d561","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d562","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d563","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d564","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d565","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d566","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d567","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d568","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d569","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d570","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d571","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d572","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d573","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d574","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d575","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d576","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d577","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d578","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d579","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d580","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d581","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d582","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d583","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d584","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d585","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d586","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d587","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d588","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d589","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d590","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d591","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d592","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d593","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d594","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d595","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d596","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d597","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d598","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d599","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d600","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d601","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d602","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d603","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d604","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d605","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d606","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d607","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d608","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d609","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d610","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_d611","render_method":"alpha_test"}}}}]}}
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor_1.json (841 lines, 21406 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor_2.json (2 lines, 22176 bytes)
 
 ```
-{
-  "format_version": "1.21.100",
-  "minecraft:block": {
-    "description": {
-      "identifier": "aln:painted_trapdoor_1",
-      "menu_category": {
-        "category": "none"
-      },
-      "states": {
-        "aln:a": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "aln:b": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          11,
-          12,
-          13,
-          14,
-          15
-        ],
-        "aln:kind": [
-          "wood",
-          "iron"
-        ],
-        "aln:dir": [
-          "north",
-          "south",
-          "east",
-          "west"
-        ],
-        "aln:open": [
-          false,
-          true
-        ],
-        "aln:half": [
-          "bottom",
-          "top"
-        ]
-      }
-    },
-    "components": {
-      "minecraft:geometry": "geometry.aln_painted_trapdoor_closed_bottom",
-      "minecraft:material_instances": {
-        "*": {
-          "texture": "aln_cd_t256",
-          "render_method": "alpha_test"
-        }
-      },
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          3,
-          16
-        ]
-      },
-      "minecraft:selection_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          3,
-          16
-        ]
-      },
-      "minecraft:loot": "loot_tables/aln_empty.json",
-      "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 3
-      },
-      "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 15
-      },
-      "aln:painted_trapdoor_use": {}
-    },
-    "permutations": [
-      {
-        "condition": "q.block_state('aln:half') == 'bottom' && q.block_state('aln:open') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_trapdoor_closed_bottom",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              3,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              3,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:half') == 'top' && q.block_state('aln:open') == false",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_trapdoor_closed_top",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              13,
-              -8
-            ],
-            "size": [
-              16,
-              3,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              13,
-              -8
-            ],
-            "size": [
-              16,
-              3,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_trapdoor_open_north",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_trapdoor_open_south",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              5
-            ],
-            "size": [
-              16,
-              16,
-              3
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_trapdoor_open_east",
-          "minecraft:collision_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              5,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true",
-        "components": {
-          "minecraft:geometry": "geometry.aln_painted_trapdoor_open_west",
-          "minecraft:collision_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          },
-          "minecraft:selection_box": {
-            "origin": [
-              -8,
-              0,
-              -8
-            ],
-            "size": [
-              3,
-              16,
-              16
-            ]
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 0",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t256",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 1",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t257",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 2",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t258",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 3",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t259",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 4",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t260",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 5",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t261",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 6",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t262",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 7",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t263",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 8",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t264",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 9",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t265",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 10",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t266",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 11",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t267",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 12",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t268",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 13",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t269",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 14",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t270",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 0 && q.block_state('aln:b') == 15",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t271",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 0",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t272",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 1",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t273",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 2",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t274",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 3",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t275",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 4",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t276",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 5",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t277",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 6",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t278",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 7",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t279",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 8",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t280",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 9",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t281",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 10",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t282",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 11",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t283",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 12",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t284",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 13",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t285",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 14",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t286",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 1 && q.block_state('aln:b') == 15",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t287",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 0",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t288",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 1",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t289",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 2",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t290",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 3",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t291",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 4",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t292",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 5",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t293",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 6",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t294",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 7",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t295",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 8",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t296",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 9",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t297",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 10",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t298",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 11",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t299",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 12",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t300",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 13",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t301",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 14",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t302",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 2 && q.block_state('aln:b') == 15",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t303",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 3 && q.block_state('aln:b') == 0",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t304",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      },
-      {
-        "condition": "q.block_state('aln:a') == 3 && q.block_state('aln:b') == 1",
-        "components": {
-          "minecraft:material_instances": {
-            "*": {
-              "texture": "aln_cd_t305",
-              "render_method": "alpha_test"
-            }
-          }
-        }
-      }
-    ]
-  }
-}
+{"format_version":"1.21.100","minecraft:block":{"description":{"identifier":"aln:painted_trapdoor_2","menu_category":{"category":"none"},"states":{"aln:a":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"aln:b":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"aln:kind":["wood","iron"],"aln:dir":["north","south","east","west"],"aln:open":[false,true],"aln:half":["bottom","top"]}},"components":{"minecraft:geometry":"geometry.aln_painted_trapdoor_closed_bottom","minecraft:material_instances":{"*":{"texture":"aln_cd_t512","render_method":"alpha_test"}},"minecraft:collision_box":{"origin":[-8,0,-8],"size":[16,3,16]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[16,3,16]},"minecraft:loot":"loot_tables/aln_empty.json","minecraft:destructible_by_mining":{"seconds_to_destroy":3},"minecraft:destructible_by_explosion":{"explosion_resistance":15},"aln:painted_trapdoor_use":{}},"permutations":[{"condition":"q.block_state('aln:half') == 'bottom' && q.block_state('aln:open') == false","components":{"minecraft:geometry":"geometry.aln_painted_trapdoor_closed_bottom","minecraft:collision_box":{"origin":[-8,0,-8],"size":[16,3,16]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[16,3,16]}}},{"condition":"q.block_state('aln:half') == 'top' && q.block_state('aln:open') == false","components":{"minecraft:geometry":"geometry.aln_painted_trapdoor_closed_top","minecraft:collision_box":{"origin":[-8,13,-8],"size":[16,3,16]},"minecraft:selection_box":{"origin":[-8,13,-8],"size":[16,3,16]}}},{"condition":"q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true","components":{"minecraft:geometry":"geometry.aln_painted_trapdoor_open_north","minecraft:collision_box":{"origin":[-8,0,-8],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[16,16,3]}}},{"condition":"q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true","components":{"minecraft:geometry":"geometry.aln_painted_trapdoor_open_south","minecraft:collision_box":{"origin":[-8,0,5],"size":[16,16,3]},"minecraft:selection_box":{"origin":[-8,0,5],"size":[16,16,3]}}},{"condition":"q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true","components":{"minecraft:geometry":"geometry.aln_painted_trapdoor_open_east","minecraft:collision_box":{"origin":[5,0,-8],"size":[3,16,16]},"minecraft:selection_box":{"origin":[5,0,-8],"size":[3,16,16]}}},{"condition":"q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true","components":{"minecraft:geometry":"geometry.aln_painted_trapdoor_open_west","minecraft:collision_box":{"origin":[-8,0,-8],"size":[3,16,16]},"minecraft:selection_box":{"origin":[-8,0,-8],"size":[3,16,16]}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t512","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t513","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t514","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t515","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t516","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t517","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t518","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t519","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t520","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t521","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t522","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t523","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t524","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t525","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t526","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 0 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t527","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t528","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t529","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t530","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t531","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t532","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t533","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t534","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t535","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t536","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t537","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t538","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t539","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t540","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t541","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t542","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 1 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t543","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t544","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t545","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t546","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t547","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t548","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t549","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t550","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t551","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t552","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t553","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t554","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t555","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t556","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t557","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t558","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 2 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t559","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t560","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t561","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t562","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t563","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t564","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t565","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t566","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t567","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t568","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t569","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t570","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t571","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t572","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t573","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t574","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 3 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t575","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t576","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t577","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t578","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t579","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t580","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t581","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t582","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t583","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t584","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t585","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t586","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t587","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t588","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t589","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t590","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 4 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t591","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t592","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t593","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t594","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t595","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t596","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t597","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t598","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t599","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t600","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t601","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t602","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 11","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t603","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 12","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t604","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 13","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t605","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 14","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t606","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 5 && q.block_state('aln:b') == 15","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t607","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 0","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t608","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 1","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t609","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 2","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t610","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 3","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t611","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 4","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t612","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 5","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t613","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 6","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t614","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 7","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t615","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 8","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t616","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 9","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t617","render_method":"alpha_test"}}}},{"condition":"q.block_state('aln:a') == 6 && q.block_state('aln:b') == 10","components":{"minecraft:material_instances":{"*":{"texture":"aln_cd_t618","render_method":"alpha_test"}}}}]}}
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/items/paintbrush.json (20 lines, 360 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/items/paintbrush.json (23 lines, 440 bytes)
 
 ```
 {
@@ -2554,6 +826,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "textures": {
           "default": "aln_paintbrush"
         }
+      },
+      "minecraft:display_name": {
+        "value": "\u00a7bPaintbrush"
       },
       "minecraft:max_stack_size": 1
     }
@@ -2575,11 +850,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v7)",
+    "name": "ALN:CamouflageDoors (v8)",
     "description": "Door Painter workstation and camouflage doors by ALNStudios",
     "uuid": "1893c240-881d-4f0f-a0ff-046f09947711",
     "version": [
-      7,
+      8,
       0,
       0
     ],
@@ -2594,7 +869,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "52f368ae-f610-4d1c-92f5-fbc32af756b9",
       "version": [
-        7,
+        8,
         0,
         0
       ]
@@ -2604,7 +879,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "14c9afed-4aa9-4296-b823-aa64b3d62c22",
       "version": [
-        7,
+        8,
         0,
         0
       ],
@@ -2615,7 +890,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
       "version": [
-        7,
+        8,
         0,
         0
       ]
@@ -2634,7 +909,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "7.0.0"
+    "version": "8.0.0"
   }
 }
 ```
@@ -2675,41 +950,39 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (82 lines, 2773 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (73 lines, 2465 bytes)
 
 ```
 import { world, system, EntityComponentTypes, Player, Dimension, Vector3, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
-import { PAINTABLE, itemLabel } from "./itemCatalog.js";
-import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor } from "./painted_block_handler.js";
+import { PAINTABLE, colorName } from "./itemCatalog.js";
+import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor, currentOpen } from "./painted_block_handler.js";
 
 const BRUSH_ID = "aln:paintbrush";
-const COLOR_PROPERTY = "aln:color";
+const LAST_HOTBAR_SLOT = 8;
 
 function say(player: Player, text: string): void {
   player.onScreenDisplay.setActionBar(text);
 }
 
-function storeColor(player: Player, typeId: string): void {
+function hotbarColor(player: Player): string | undefined {
+  const slot = player.selectedSlotIndex + 1;
+  if (slot > LAST_HOTBAR_SLOT) {
+    return undefined;
+  }
   const inventory = player.getComponent(EntityComponentTypes.Inventory);
   const container = inventory ? inventory.container : undefined;
-  if (!container) {
-    return;
-  }
-  const slot = player.selectedSlotIndex;
-  const item = container.getItem(slot);
-  if (!item || item.typeId !== BRUSH_ID) {
-    return;
-  }
-  item.setDynamicProperty(COLOR_PROPERTY, typeId);
-  item.setLore(["§bColor: §f" + itemLabel(typeId)]);
-  container.setItem(slot, item);
-  say(player, "§aPaint color: §f" + itemLabel(typeId));
+  const item = container ? container.getItem(slot) : undefined;
+  return item ? item.typeId : undefined;
 }
 
-function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined): void {
-  const entry = color ? PAINTABLE[color] : undefined;
-  if (!color || !entry) {
-    say(player, "§eClick a block with the brush to pick a paint color first");
+function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined): void {
+  if (!color) {
+    say(player, "§ePut a block in the hotbar slot to the right of the brush");
+    return;
+  }
+  const entry = PAINTABLE[color];
+  if (!entry) {
+    say(player, "§cThat item can't be used as paint");
     return;
   }
   const block = dimension.getBlock(location);
@@ -2718,11 +991,11 @@ function paintTarget(player: Player, dimension: Dimension, location: Vector3, co
   }
   let painted = false;
   if (isPaintableDoorBlock(block.typeId)) {
-    painted = paintDoor(block, entry.door);
+    painted = paintDoor(block, entry.door, wasOpen);
   } else if (isPaintableTrapdoorBlock(block.typeId)) {
-    painted = paintTrapdoor(block, entry.trap);
+    painted = paintTrapdoor(block, entry.trap, wasOpen);
   }
-  say(player, painted ? "§aPainted with §f" + itemLabel(color) : "§cThat door could not be painted");
+  say(player, painted ? "§aPainted with §f" + colorName(color) : "§cThat door could not be painted");
 }
 
 function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
@@ -2732,28 +1005,21 @@ function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
   }
   const player = event.player;
   const block = event.block;
-  const typeId = block.typeId;
-  if (player.isSneaking) {
-    if (isPaintableDoorBlock(typeId) || isPaintableTrapdoorBlock(typeId)) {
-      event.cancel = true;
-      if (!event.isFirstEvent) {
-        return;
-      }
-      const stored = item.getDynamicProperty(COLOR_PROPERTY);
-      const color = typeof stored === "string" ? stored : undefined;
-      const dimension = block.dimension;
-      const location = block.location;
-      system.run(() => paintTarget(player, dimension, location, color));
-    }
+  if (!player.isSneaking) {
     return;
   }
-  if (PAINTABLE[typeId] !== undefined) {
-    event.cancel = true;
-    if (!event.isFirstEvent) {
-      return;
-    }
-    system.run(() => storeColor(player, typeId));
+  if (!isPaintableDoorBlock(block.typeId) && !isPaintableTrapdoorBlock(block.typeId)) {
+    return;
   }
+  event.cancel = true;
+  if (!event.isFirstEvent) {
+    return;
+  }
+  const color = hotbarColor(player);
+  const wasOpen = currentOpen(block);
+  const dimension = block.dimension;
+  const location = block.location;
+  system.run(() => paintTarget(player, dimension, location, color, wasOpen));
 }
 
 export function initPaintbrush(): void {
@@ -2761,10 +1027,10 @@ export function initPaintbrush(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (227 lines, 8288 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (253 lines, 10021 bytes)
 
 ```
-import { world, BlockPermutation, ItemStack, Block, BlockComponentRegistry, PlayerBreakBlockAfterEvent } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, PlayerBreakBlockAfterEvent } from "@minecraft/server";
 import {
   DOOR_BLOCK_IDS,
   TRAPDOOR_BLOCK_IDS,
@@ -2779,6 +1045,7 @@ import {
 type Kind = "wood" | "iron";
 type Edge = "north" | "south" | "east" | "west";
 
+const BRUSH_ID = "aln:paintbrush";
 const OPPOSITE: Record<Edge, Edge> = { north: "south", south: "north", east: "west", west: "east" };
 const TRAP_DIRECTION_EDGE: Edge[] = ["east", "west", "south", "north"];
 
@@ -2848,22 +1115,38 @@ export function isPaintableTrapdoorBlock(typeId: string): boolean {
   return isPaintedTrapdoor(typeId) || isTrapdoorItem(typeId);
 }
 
-function repaintDoor(block: Block, index: number): boolean {
+export function currentOpen(block: Block): boolean | undefined {
   const permutation = block.permutation;
+  const id = block.typeId;
+  if (isPaintedDoor(id) || isPaintedTrapdoor(id)) {
+    return stateOf(permutation, "aln:open") === true;
+  }
+  if (isDoorItem(id)) {
+    const isUpper = stateOf(permutation, "upper_block_bit") === true;
+    const lower = isUpper ? block.below() : block;
+    return lower ? stateOf(lower.permutation, "open_bit") === true : undefined;
+  }
+  if (isTrapdoorItem(id)) {
+    return stateOf(permutation, "open_bit") === true;
+  }
+  return undefined;
+}
+
+function repaintDoor(block: Block, index: number, forceOpen: boolean | undefined): boolean {
+  const permutation = block.permutation;
+  const open = forceOpen !== undefined ? forceOpen : stateOf(permutation, "aln:open") === true;
+  const half = String(stateOf(permutation, "aln:half"));
   block.setPermutation(
-    doorPermutation(
-      index,
-      String(stateOf(permutation, "aln:half")),
-      kindOf(permutation),
-      toEdge(stateOf(permutation, "aln:dir")),
-      stateOf(permutation, "aln:open") === true,
-      stateOf(permutation, "aln:hinge") === true,
-    ),
+    doorPermutation(index, half, kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), open, stateOf(permutation, "aln:hinge") === true),
   );
+  const other = half === "lower" ? block.above() : block.below();
+  if (other && isPaintedDoor(other.typeId)) {
+    other.setPermutation(withStateOf(other.permutation, "aln:open", open));
+  }
   return true;
 }
 
-function convertDoor(block: Block, index: number): boolean {
+function convertDoor(block: Block, index: number, forceOpen: boolean | undefined): boolean {
   const isUpper = stateOf(block.permutation, "upper_block_bit") === true;
   const lower = isUpper ? block.below() : block;
   const upper = isUpper ? block : block.above();
@@ -2872,57 +1155,52 @@ function convertDoor(block: Block, index: number): boolean {
   }
   const kind = metalKind(block.typeId);
   const edge = OPPOSITE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
-  const open = stateOf(lower.permutation, "open_bit") === true;
+  const open = forceOpen !== undefined ? forceOpen : stateOf(lower.permutation, "open_bit") === true;
   const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
   world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);
-  const lowerIndex = isUpper ? vanillaDoorIndex(kind, "lower") : index;
-  const upperIndex = isUpper ? index : vanillaDoorIndex(kind, "upper");
+  const lowerIndex = isUpper ? vanillaDoorIndex(block.typeId, "lower") : index;
+  const upperIndex = isUpper ? index : vanillaDoorIndex(block.typeId, "upper");
   lower.setPermutation(doorPermutation(lowerIndex, "lower", kind, edge, open, hinge));
   upper.setPermutation(doorPermutation(upperIndex, "upper", kind, edge, open, hinge));
   return true;
 }
 
-export function paintDoor(block: Block, index: number): boolean {
+export function paintDoor(block: Block, index: number, forceOpen?: boolean): boolean {
   if (isPaintedDoor(block.typeId)) {
-    return repaintDoor(block, index);
+    return repaintDoor(block, index, forceOpen);
   }
   if (isDoorItem(block.typeId)) {
-    return convertDoor(block, index);
+    return convertDoor(block, index, forceOpen);
   }
   return false;
 }
 
-function repaintTrapdoor(block: Block, index: number): boolean {
+function repaintTrapdoor(block: Block, index: number, forceOpen: boolean | undefined): boolean {
   const permutation = block.permutation;
+  const open = forceOpen !== undefined ? forceOpen : stateOf(permutation, "aln:open") === true;
   block.setPermutation(
-    trapPermutation(
-      index,
-      String(stateOf(permutation, "aln:half")),
-      kindOf(permutation),
-      toEdge(stateOf(permutation, "aln:dir")),
-      stateOf(permutation, "aln:open") === true,
-    ),
+    trapPermutation(index, String(stateOf(permutation, "aln:half")), kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), open),
   );
   return true;
 }
 
-function convertTrapdoor(block: Block, index: number): boolean {
+function convertTrapdoor(block: Block, index: number, forceOpen: boolean | undefined): boolean {
   const permutation = block.permutation;
   const kind = metalKind(block.typeId);
   const edge = TRAP_DIRECTION_EDGE[Number(stateOf(permutation, "direction"))] ?? "north";
   const half = stateOf(permutation, "upside_down_bit") === true ? "top" : "bottom";
-  const open = stateOf(permutation, "open_bit") === true;
+  const open = forceOpen !== undefined ? forceOpen : stateOf(permutation, "open_bit") === true;
   world.setDynamicProperty(originKey(block.dimension.id, block.x, block.y, block.z), block.typeId);
   block.setPermutation(trapPermutation(index, half, kind, edge, open));
   return true;
 }
 
-export function paintTrapdoor(block: Block, index: number): boolean {
+export function paintTrapdoor(block: Block, index: number, forceOpen?: boolean): boolean {
   if (isPaintedTrapdoor(block.typeId)) {
-    return repaintTrapdoor(block, index);
+    return repaintTrapdoor(block, index, forceOpen);
   }
   if (isTrapdoorItem(block.typeId)) {
-    return convertTrapdoor(block, index);
+    return convertTrapdoor(block, index, forceOpen);
   }
   return false;
 }
@@ -2957,6 +1235,16 @@ function onBroken(event: PlayerBreakBlockAfterEvent): void {
   event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
 }
 
+function holdingBrushSneaking(player: Player | undefined): boolean {
+  if (!player || !player.isSneaking) {
+    return false;
+  }
+  const inventory = player.getComponent(EntityComponentTypes.Inventory);
+  const container = inventory ? inventory.container : undefined;
+  const item = container ? container.getItem(player.selectedSlotIndex) : undefined;
+  return item !== undefined && item.typeId === BRUSH_ID;
+}
+
 function toggleDoor(block: Block): void {
   const permutation = block.permutation;
   const open = stateOf(permutation, "aln:open") === true;
@@ -2977,12 +1265,16 @@ function toggleTrapdoor(block: Block): void {
 export function registerPaintedBlocks(registry: BlockComponentRegistry): void {
   registry.registerCustomComponent("aln:painted_door_use", {
     onPlayerInteract(event) {
-      toggleDoor(event.block);
+      if (!holdingBrushSneaking(event.player)) {
+        toggleDoor(event.block);
+      }
     },
   });
   registry.registerCustomComponent("aln:painted_trapdoor_use", {
     onPlayerInteract(event) {
-      toggleTrapdoor(event.block);
+      if (!holdingBrushSneaking(event.player)) {
+        toggleTrapdoor(event.block);
+      }
     },
   });
 }
@@ -2992,19 +1284,19 @@ export function initPaintedBlockEvents(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/README.md (11 lines, 1735 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/README.md (11 lines, 1739 bytes)
 
 ```
 # Script library
 
 - `main.ts`: entry point. Registers the two painted block components on startup and starts the paintbrush and block break events one tick later.
-- `lib/itemCatalog.ts`: generated data. The paintable vanilla blocks (item id, display name, icon, door and trapdoor texture index), the painted block ids, and helpers for door and trapdoor id checks. Imported by the other files.
-- `lib/paintbrush.ts`: the paintbrush. A right-click on a paintable block stores that block as the brush color (item dynamic property and lore). A sneak and right-click on a door or trapdoor paints it. Depends on `@minecraft/server`, `itemCatalog.ts`, `painted_block_handler.ts`.
-- `lib/painted_block_handler.ts`: swaps vanilla doors and trapdoors for painted blocks (keeping direction, open state and hinge), repaints painted blocks, opens and closes them, and drops the original vanilla item when a painted block breaks. The original item id is kept in world dynamic properties keyed by dimension and position. Exports `paintDoor`, `paintTrapdoor`, `isPaintableDoorBlock`, `isPaintableTrapdoorBlock`, `registerPaintedBlocks`, `initPaintedBlockEvents`.
-- Custom ids used: item `aln:paintbrush`; blocks `aln:painted_door`, `aln:painted_door_1`, `aln:painted_trapdoor`, `aln:painted_trapdoor_1`; components `aln:painted_door_use`, `aln:painted_trapdoor_use`.
-- Each painted block holds 256 textures in two 16-value states (`aln:a`, `aln:b`), so one block id covers texture indexes 0 to 255 and the next covers 256 and up.
+- `lib/itemCatalog.ts`: generated data. Every paintable vanilla block (item id mapped to a door texture index and a trapdoor texture index), the vanilla look of each door and trapdoor type, the painted block ids, and helpers. Imported by the other files.
+- `lib/paintbrush.ts`: the paintbrush. While sneaking, a right-click on a door or trapdoor paints it with the block item in the hotbar slot to the right of the brush. Depends on `@minecraft/server`, `itemCatalog.ts`, `painted_block_handler.ts`.
+- `lib/painted_block_handler.ts`: swaps vanilla doors and trapdoors for painted blocks (keeping direction, open state, hinge and the door type's own look on unpainted halves), repaints painted blocks, opens and closes them (not while sneaking with the brush), and drops the original vanilla item when a painted block breaks. The original item id is kept in world dynamic properties keyed by dimension and position.
+- Custom ids used: item `aln:paintbrush`; blocks `aln:painted_door`, `aln:painted_door_1`, `aln:painted_door_2`, `aln:painted_trapdoor`, `aln:painted_trapdoor_1`, `aln:painted_trapdoor_2`; components `aln:painted_door_use`, `aln:painted_trapdoor_use`.
+- Each painted block holds 256 textures in two 16-value states (`aln:a`, `aln:b`), so each block id covers 256 texture indexes and the next id covers the next 256.
 - Script events used: block startup registration, interact-with-block (before), block broken (after).
-- Known limits: only full vanilla cube blocks are listed; explosions and pistons break a painted block without a drop.
+- Known limits: explosions and pistons break a painted block without a drop. The unpainted half of a door keeps the look of its own door type.
 ```
 
 ## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/main.ts (13 lines, 385 bytes)
@@ -3030,6 +1322,19 @@ system.run(() => {
 # Changelog — ALN:CamouflageDoors
 
 ---
+
+## [v8] - 2026-12-01 - Hotbar Paint
+
+### Added
+- **Any block**: Over 1,000 vanilla blocks can now be used as paint, including slabs, stairs, glass and more.
+
+### Improved & Balanced
+- **Hotbar paint**: The brush now paints with the block in the hotbar slot to the right of it. You no longer click a block to copy it.
+
+### Fixed
+- **Door type**: The half you don't paint now keeps the look of its own door type instead of turning into an oak door.
+- **Sneak and click**: Sneaking with the brush no longer opens or closes the door.
+- **Brush name**: The Paintbrush now shows its proper name.
 
 ## [v7] - 2026-12-01 - Paintbrush
 
@@ -3074,24 +1379,11 @@ system.run(() => {
 ### Improved & Balanced
 - **Item picker**: Choosing an item shows a scrolling list with icons, and Empty slot clears a slot.
 
-## [v3] - 2026-11-28 - Painted Door Fix
-
-### Fixed
-- **Painted Door item**: Taking the result in the Door Painter no longer fails, and the painted door keeps its bottom and top blocks.
-
-## [v2] - 2026-11-28 - Right-Click Fix
-
-### Added
-- **Chat diagnostics**: The add-on posts a start-up check result when you join and a chat message for each Door Painter and Painted Door step, so a failing step shows up in chat.
-
-### Fixed
-- **Door Painter menu**: Right-clicking the Door Painter now opens the paint menu.
-- **Painted Door**: Right-clicking a placed Painted Door now opens and closes it.
 
 (older entries omitted; ask for the full file if needed)
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/DESCRIPTION.md (77 lines, 4033 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/DESCRIPTION.md (77 lines, 4131 bytes)
 
 ```
 # ALN:CamouflageDoors — Paint doors with real block textures
@@ -3101,23 +1393,23 @@ system.run(() => {
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Craft the Paintbrush, click one of 340 vanilla blocks for its color, then sneak-click a door to paint it.**
+**Craft the Paintbrush, put any of over 1,000 vanilla blocks beside it in your hotbar, then sneak-click a door to paint it.**
 
 > Adds the Paintbrush, which copies a block's texture onto doors and trapdoors. Suits builders who want secret entrances that sit flush in a wall.
 
 ## Overview
 
-Craft a Paintbrush and hold it. Right-click any block to copy it as your paint color. Then sneak and right-click a door or trapdoor to paint it. Click the lower half of a door to paint its bottom half, and the upper half to paint its top half, so each half can have a different color.
+Craft a Paintbrush and hold it. Put a block in the hotbar slot to the right of the brush, and that block is your paint color. Then sneak and right-click a door or trapdoor to paint it. Click the lower half of a door to paint its bottom half, and the upper half to paint its top half, so each half can have a different color.
 
 ## Key Features
 
 ### Paintbrush
-- **What Happens**: Right-click a block with it to copy that block as the paint color. The color shows in the brush's description.
+- **What Happens**: The block in the hotbar slot to the right of the brush is the paint color. Change the block in that slot to change the color.
 - **How It Works**: Craft it from 1 White Wool above 2 Sticks.
 
 ### Painting Doors
 - **What Happens**: Sneak and right-click a door with the brush. The half you click takes the color.
-- **Good To Know**: Any full vanilla block can be used, and the door shows that block's side view. Painted doors still open and close with a right-click and can be painted again.
+- **Good To Know**: Almost any vanilla block can be used, and the door shows that block's side view. The half you don't paint keeps the look of its own door type. Sneaking with the brush never opens the door.
 
 ### Painting Trapdoors
 - **What Happens**: Sneak and right-click a trapdoor with the brush to paint it with a block's top view.
@@ -3130,13 +1422,13 @@ Craft a Paintbrush and hold it. Right-click any block to copy it as your paint c
 ## How to Use
 
 1. Craft a Paintbrush and hold it.
-2. Right-click a block to copy it as your paint color.
+2. Put a block in the hotbar slot to the right of the brush.
 3. Sneak and right-click a door or trapdoor to paint it, then right-click it normally to open it.
 
 ## Common Questions
 
 - **Can I paint only one half?**: Yes. A click paints only the half you click, and the other half keeps its look.
-- **Do I need to sneak to pick a color?**: No. A normal right-click on a block picks the color. Only painting needs sneaking.
+- **What if the brush is in the last hotbar slot?**: It needs a slot to its right, so move the brush left to use it.
 
 ## Compatibility
 
@@ -3194,7 +1486,7 @@ Download the current release of **ALNCamouflageDoors** for Minecraft Bedrock Edi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V7.mcaddon)
+- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V8.mcaddon)
 
 ## Installation
 
@@ -3213,11 +1505,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v7)",
+    "name": "ALN:CamouflageDoors (v8)",
     "description": "Textures and models for the Door Painter by ALNStudios",
     "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
     "version": [
-      7,
+      8,
       0,
       0
     ],
@@ -3232,7 +1524,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "b5d5298f-4e37-4ff6-9bb5-63dabccba333",
       "version": [
-        7,
+        8,
         0,
         0
       ]
@@ -3243,7 +1535,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "7.0.0"
+    "version": "8.0.0"
   }
 }
 ```
@@ -5068,13 +3360,15 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/en_US.lang (6 lines, 216 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/en_US.lang (8 lines, 308 bytes)
 
 ```
 tile.aln:painted_door.name=Painted Door
 tile.aln:painted_door_1.name=Painted Door
+tile.aln:painted_door_2.name=Painted Door
 tile.aln:painted_trapdoor.name=Painted Trapdoor
 tile.aln:painted_trapdoor_1.name=Painted Trapdoor
+tile.aln:painted_trapdoor_2.name=Painted Trapdoor
 item.aln:paintbrush.name=Paintbrush
 ```
 
