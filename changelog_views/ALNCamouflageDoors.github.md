@@ -1,16 +1,31 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v6] - 2026-11-29 - Workstation Screen
+## [v7] - 2026-12-01 - Paintbrush
 
 ### Added
-- **Anvil-style look**: The Door Painter screen now looks like the vanilla Anvil screen, with a title bar, a summary bar, framed slots with a gold highlight on the selected slot, and plus and arrow signs between the slots.
+- **Paintbrush**: Right-click a block to copy it as the paint color, then sneak and right-click a door or trapdoor to paint it.
+- **Vanilla drops**: Breaking a painted door or trapdoor drops the original vanilla item.
 
 ### Improved & Balanced
+- **Door Painter replaced**: The Door Painter block and its screen are gone. Use the Paintbrush instead.
+- **Painted doors**: Painted doors keep the direction, open state and hinge side of the door they replace.
+
+<details>
+<summary><b>6.0.x</b> (1 release)</summary>
+
+### [v6] - 2026-11-29 - Workstation Screen
+
+#### Added
+- **Anvil-style look**: The Door Painter screen now looks like the vanilla Anvil screen, with a title bar, a summary bar, framed slots with a gold highlight on the selected slot, and plus and arrow signs between the slots.
+
+#### Improved & Balanced
 - **Screen stays open**: The screen stays open after each tap until you close it.
 - **Anvil sound**: Taking the painted item plays the anvil sound.
 
-### Fixed
+#### Fixed
 - **Chat messages**: Removed the last chat messages from the Door Painter.
+
+</details>
 
 <details>
 <summary><b>5.0.x</b> (1 release)</summary>

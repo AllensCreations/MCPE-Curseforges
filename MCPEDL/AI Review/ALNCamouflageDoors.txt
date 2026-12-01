@@ -4,23 +4,22 @@
 
 - **Export request:** `MCPEDL/Addons/ALNCamouflageDoors`
 - **Destination:** `MCPEDL/Addons/ALNCamouflageDoors`
-- **CURRENT VERSION: v6 / NEXT UPDATE: v7**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
+- **CURRENT VERSION: v7 / NEXT UPDATE: v8**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 28
+- **Text files:** 25
 - **Skipped binary:** 10
 - **Paths not found:** 0
 
 ### Files in this export
 
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/door_painter.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_1.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor_1.json`
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/items/paintbrush.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/loot_tables/aln_empty.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/manifest.json`
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/recipes/door_painter.json`
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/inventory_utils.ts`
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/recipes/paintbrush.json`
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts`
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painter_anvil_ui.ts`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/main.ts`
 - `MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`
@@ -28,34 +27,32 @@
 - `MCPEDL/Addons/ALNCamouflageDoors/project.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/README.md`
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/manifest.json`
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/models/blocks/door_painter.geo.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/models/blocks/painted_door.geo.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/models/blocks/painted_trapdoor.geo.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/en_US.lang`
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/languages.json`
-- `MCPEDL/Addons/ALNCamouflageDoors/texture_sources/door_painter.json`
-- `MCPEDL/Addons/ALNCamouflageDoors/texture_sources/ui_screen.json`
+- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/item_texture.json`
+- `MCPEDL/Addons/ALNCamouflageDoors/texture_sources/paintbrush.json`
 
-### Not inlined: 5 larger file(s), ask the user for the exact paths you need
+### Not inlined: 4 larger file(s), ask the user for the exact paths you need
 
-- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door.json` (86030 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door.json` (89124 bytes)
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor.json` (84708 bytes)
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/itemCatalog.ts` (50687 bytes)
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/terrain_texture.json` (49378 bytes)
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/ui/server_form.json` (29776 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/terrain_texture.json` (49292 bytes)
 
 ### Skipped (binary): 10 file(s)
 
 - `MCPEDL/Addons/ALNCamouflageDoors/assets/banner.png`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/items/aln_paintbrush.png`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/items/aln_paintbrush_label.png`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/items/paintbrush.png`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/items/paintbrush_label.png`
 - `MCPEDL/Addons/ALNCamouflageDoors/assets/recipes/door_painter_recipe.png`
 - `MCPEDL/Addons/ALNCamouflageDoors/assets/recipes/door_painter_recipe_label.png`
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/blocks/aln_door_painter.png`
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/items/ui/aln_ui_arrow.png`
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/items/ui/aln_ui_field.png`
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/items/ui/aln_ui_plus.png`
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/items/ui/aln_ui_slot.png`
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/items/ui/aln_ui_slot_off.png`
-- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/items/ui/aln_ui_slot_sel.png`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/recipes/paintbrush_recipe.png`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/recipes/paintbrush_recipe_label.png`
+- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/items/aln_paintbrush.png`
 
 ---
 
@@ -203,7 +200,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v6 / NEXT UPDATE: v7).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v7 / NEXT UPDATE: v8).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -798,63 +795,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/door_painter.json (52 lines, 1012 bytes)
-
-```
-{
-  "format_version": "1.21.100",
-  "minecraft:block": {
-    "description": {
-      "identifier": "aln:door_painter",
-      "menu_category": {
-        "category": "construction"
-      }
-    },
-    "components": {
-      "minecraft:geometry": "geometry.aln_door_painter",
-      "minecraft:material_instances": {
-        "*": {
-          "texture": "aln_door_painter",
-          "render_method": "opaque"
-        }
-      },
-      "minecraft:collision_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ]
-      },
-      "minecraft:selection_box": {
-        "origin": [
-          -8,
-          0,
-          -8
-        ],
-        "size": [
-          16,
-          16,
-          16
-        ]
-      },
-      "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 2.5
-      },
-      "minecraft:destructible_by_explosion": {
-        "explosion_resistance": 10
-      },
-      "aln:door_painter_use": {}
-    }
-  }
-}
-```
-
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_1.json (769 lines, 19038 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_1.json (893 lines, 22132 bytes)
 
 ```
 {
@@ -919,6 +860,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "aln:half": [
           "lower",
           "upper"
+        ],
+        "aln:hinge": [
+          false,
+          true
         ]
       }
     },
@@ -995,7 +940,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         }
       },
       {
-        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true",
+        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
         "components": {
           "minecraft:geometry": "geometry.aln_painted_door_open_north",
           "minecraft:collision_box": {
@@ -1013,6 +958,36 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:selection_box": {
             "origin": [
               -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
+        "components": {
+          "minecraft:geometry": "geometry.aln_painted_door_openr_north",
+          "minecraft:collision_box": {
+            "origin": [
+              5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              5,
               0,
               -8
             ],
@@ -1055,7 +1030,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         }
       },
       {
-        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true",
+        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
         "components": {
           "minecraft:geometry": "geometry.aln_painted_door_open_south",
           "minecraft:collision_box": {
@@ -1073,6 +1048,36 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:selection_box": {
             "origin": [
               5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
+        "components": {
+          "minecraft:geometry": "geometry.aln_painted_door_openr_south",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
               0,
               -8
             ],
@@ -1115,7 +1120,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         }
       },
       {
-        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true",
+        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
         "components": {
           "minecraft:geometry": "geometry.aln_painted_door_open_east",
           "minecraft:collision_box": {
@@ -1135,6 +1140,36 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
               -8,
               0,
               -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
+        "components": {
+          "minecraft:geometry": "geometry.aln_painted_door_openr_east",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              5
             ],
             "size": [
               16,
@@ -1175,7 +1210,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         }
       },
       {
-        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true",
+        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
         "components": {
           "minecraft:geometry": "geometry.aln_painted_door_open_west",
           "minecraft:collision_box": {
@@ -1195,6 +1230,36 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
               -8,
               0,
               5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
+        "components": {
+          "minecraft:geometry": "geometry.aln_painted_door_openr_west",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
             ],
             "size": [
               16,
@@ -2472,6 +2537,30 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/items/paintbrush.json (20 lines, 360 bytes)
+
+```
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:paintbrush",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "aln_paintbrush"
+        }
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}
+```
+
 ## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/loot_tables/aln_empty.json (4 lines, 18 bytes)
 
 ```
@@ -2486,11 +2575,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v6)",
+    "name": "ALN:CamouflageDoors (v7)",
     "description": "Door Painter workstation and camouflage doors by ALNStudios",
     "uuid": "1893c240-881d-4f0f-a0ff-046f09947711",
     "version": [
-      6,
+      7,
       0,
       0
     ],
@@ -2505,7 +2594,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "52f368ae-f610-4d1c-92f5-fbc32af756b9",
       "version": [
-        6,
+        7,
         0,
         0
       ]
@@ -2515,7 +2604,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "14c9afed-4aa9-4296-b823-aa64b3d62c22",
       "version": [
-        6,
+        7,
         0,
         0
       ],
@@ -2526,7 +2615,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
       "version": [
-        6,
+        7,
         0,
         0
       ]
@@ -2545,37 +2634,38 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "6.0.0"
+    "version": "7.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/recipes/door_painter.json (31 lines, 512 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/recipes/paintbrush.json (32 lines, 499 bytes)
 
 ```
 {
   "format_version": "1.20.10",
   "minecraft:recipe_shaped": {
     "description": {
-      "identifier": "aln:door_painter_recipe"
+      "identifier": "aln:paintbrush"
     },
     "tags": [
       "crafting_table"
     ],
     "pattern": [
-      "III",
-      "ICI"
+      "W",
+      "S",
+      "S"
     ],
     "key": {
-      "I": {
-        "item": "minecraft:iron_ingot"
+      "W": {
+        "item": "minecraft:white_wool"
       },
-      "C": {
-        "item": "minecraft:crafting_table"
+      "S": {
+        "item": "minecraft:stick"
       }
     },
     "result": {
-      "item": "aln:door_painter",
+      "item": "aln:paintbrush",
       "count": 1
     },
     "unlock": {
@@ -2585,132 +2675,112 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/inventory_utils.ts (68 lines, 1801 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (82 lines, 2773 bytes)
 
 ```
-import { EntityComponentTypes, Container, ItemStack, Player } from "@minecraft/server";
+import { world, system, EntityComponentTypes, Player, Dimension, Vector3, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
+import { PAINTABLE, itemLabel } from "./itemCatalog.js";
+import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor } from "./painted_block_handler.js";
 
-export interface SlotInfo {
-  slot: number;
-  typeId: string;
-  amount: number;
+const BRUSH_ID = "aln:paintbrush";
+const COLOR_PROPERTY = "aln:color";
+
+function say(player: Player, text: string): void {
+  player.onScreenDisplay.setActionBar(text);
 }
 
-export interface Need {
-  typeId: string;
-  count: number;
-}
-
-export function getContainer(player: Player): Container | undefined {
+function storeColor(player: Player, typeId: string): void {
   const inventory = player.getComponent(EntityComponentTypes.Inventory);
-  return inventory ? inventory.container : undefined;
-}
-
-export function snapshot(player: Player): (SlotInfo | undefined)[] {
-  const container = getContainer(player);
-  const result: (SlotInfo | undefined)[] = [];
+  const container = inventory ? inventory.container : undefined;
   if (!container) {
-    return result;
+    return;
   }
-  for (let slot = 0; slot < container.size; slot++) {
-    const item = container.getItem(slot);
-    result.push(item ? { slot, typeId: item.typeId, amount: item.amount } : undefined);
+  const slot = player.selectedSlotIndex;
+  const item = container.getItem(slot);
+  if (!item || item.typeId !== BRUSH_ID) {
+    return;
   }
-  return result;
+  item.setDynamicProperty(COLOR_PROPERTY, typeId);
+  item.setLore(["§bColor: §f" + itemLabel(typeId)]);
+  container.setItem(slot, item);
+  say(player, "§aPaint color: §f" + itemLabel(typeId));
 }
 
-export function consume(player: Player, needs: Map<number, Need>): boolean {
-  const container = getContainer(player);
-  if (!container) {
-    return false;
+function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined): void {
+  const entry = color ? PAINTABLE[color] : undefined;
+  if (!color || !entry) {
+    say(player, "§eClick a block with the brush to pick a paint color first");
+    return;
   }
-  for (const [slot, need] of needs) {
-    const item = container.getItem(slot);
-    if (!item || item.typeId !== need.typeId || item.amount < need.count) {
-      return false;
-    }
+  const block = dimension.getBlock(location);
+  if (!block) {
+    return;
   }
-  for (const [slot, need] of needs) {
-    const item = container.getItem(slot);
-    if (!item) {
-      continue;
-    }
-    if (item.amount <= need.count) {
-      container.setItem(slot, undefined);
-    } else {
-      item.amount -= need.count;
-      container.setItem(slot, item);
-    }
+  let painted = false;
+  if (isPaintableDoorBlock(block.typeId)) {
+    painted = paintDoor(block, entry.door);
+  } else if (isPaintableTrapdoorBlock(block.typeId)) {
+    painted = paintTrapdoor(block, entry.trap);
   }
-  return true;
+  say(player, painted ? "§aPainted with §f" + itemLabel(color) : "§cThat door could not be painted");
 }
 
-export function giveOrDrop(player: Player, item: ItemStack): void {
-  const container = getContainer(player);
-  let leftover: ItemStack | undefined = item;
-  if (container) {
-    leftover = container.addItem(item);
+function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
+  const item = event.itemStack;
+  if (!item || item.typeId !== BRUSH_ID) {
+    return;
   }
-  if (leftover) {
-    player.dimension.spawnItem(leftover, player.location);
+  const player = event.player;
+  const block = event.block;
+  const typeId = block.typeId;
+  if (player.isSneaking) {
+    if (isPaintableDoorBlock(typeId) || isPaintableTrapdoorBlock(typeId)) {
+      event.cancel = true;
+      if (!event.isFirstEvent) {
+        return;
+      }
+      const stored = item.getDynamicProperty(COLOR_PROPERTY);
+      const color = typeof stored === "string" ? stored : undefined;
+      const dimension = block.dimension;
+      const location = block.location;
+      system.run(() => paintTarget(player, dimension, location, color));
+    }
+    return;
   }
+  if (PAINTABLE[typeId] !== undefined) {
+    event.cancel = true;
+    if (!event.isFirstEvent) {
+      return;
+    }
+    system.run(() => storeColor(player, typeId));
+  }
+}
+
+export function initPaintbrush(): void {
+  world.beforeEvents.playerInteractWithBlock.subscribe(onUse);
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (337 lines, 10320 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (227 lines, 8288 bytes)
 
 ```
-import {
-  world,
-  system,
-  BlockPermutation,
-  ItemStack,
-  Direction,
-  Block,
-  Player,
-  BlockComponentRegistry,
-  PlayerInteractWithBlockBeforeEvent,
-  PlayerPlaceBlockAfterEvent,
-  PlayerBreakBlockAfterEvent,
-} from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Block, BlockComponentRegistry, PlayerBreakBlockAfterEvent } from "@minecraft/server";
 import {
   DOOR_BLOCK_IDS,
   TRAPDOOR_BLOCK_IDS,
-  DOOR_NAMES,
-  TRAPDOOR_NAMES,
-  DOOR_VANILLA_COUNT,
-  TRAP_VANILLA_COUNT,
   splitIndex,
   joinIndex,
   vanillaDoorIndex,
-  vanillaTrapdoorIndex,
+  metalKind,
+  isDoorItem,
+  isTrapdoorItem,
 } from "./itemCatalog.js";
 
 type Kind = "wood" | "iron";
 type Edge = "north" | "south" | "east" | "west";
 
-interface DoorPaint {
-  type: "door";
-  kind: Kind;
-  bottom: number;
-  top: number;
-  dir: Edge;
-  tick: number;
-}
-
-interface TrapPaint {
-  type: "trap";
-  kind: Kind;
-  block: number;
-  dir: Edge;
-  half: "bottom" | "top";
-  tick: number;
-}
-
-type Pending = DoorPaint | TrapPaint;
-
-const pending = new Map<string, Pending>();
 const OPPOSITE: Record<Edge, Edge> = { north: "south", south: "north", east: "west", west: "east" };
+const TRAP_DIRECTION_EDGE: Edge[] = ["east", "west", "south", "north"];
 
 function stateOf(permutation: BlockPermutation, name: string): string | number | boolean | undefined {
   return permutation.getState(name as never);
@@ -2720,101 +2790,11 @@ function withStateOf(permutation: BlockPermutation, name: string, value: boolean
   return permutation.withState(name as never, value as never);
 }
 
-function stripCodes(line: string): string {
-  return line.replace(/§./g, "");
+function toEdge(value: string | number | boolean | undefined): Edge {
+  return value === "north" || value === "south" || value === "east" || value === "west" ? value : "north";
 }
 
-function findName(names: string[], vanillaCount: number, name: string): number {
-  for (let i = vanillaCount; i < names.length; i++) {
-    if (names[i] === name) {
-      return i;
-    }
-  }
-  return -1;
-}
-
-export function createPaintedDoorItem(kind: Kind, bottom: number, top: number): ItemStack {
-  const item = new ItemStack(DOOR_BLOCK_IDS[0], 1);
-  item.setLore([
-    "§b" + (kind === "iron" ? "Iron" : "Wooden") + " Door, painted",
-    "§aBottom: §f" + DOOR_NAMES[bottom],
-    "§dTop: §f" + DOOR_NAMES[top],
-  ]);
-  return item;
-}
-
-export function createPaintedTrapdoorItem(kind: Kind, block: number): ItemStack {
-  const item = new ItemStack(TRAPDOOR_BLOCK_IDS[0], 1);
-  item.setLore([
-    "§b" + (kind === "iron" ? "Iron" : "Wooden") + " Trapdoor, painted",
-    "§aBlock: §f" + TRAPDOOR_NAMES[block],
-  ]);
-  return item;
-}
-
-function readDoorItem(item: ItemStack): { kind: Kind; bottom: number; top: number } {
-  let kind: Kind = "wood";
-  let bottomName = "";
-  let topName = "";
-  for (const raw of item.getLore()) {
-    const line = stripCodes(raw);
-    if (line.startsWith("Iron Door")) {
-      kind = "iron";
-    } else if (line.startsWith("Bottom: ")) {
-      bottomName = line.slice(8);
-    } else if (line.startsWith("Top: ")) {
-      topName = line.slice(5);
-    }
-  }
-  const bottom = findName(DOOR_NAMES, DOOR_VANILLA_COUNT, bottomName);
-  const top = findName(DOOR_NAMES, DOOR_VANILLA_COUNT, topName);
-  return {
-    kind,
-    bottom: bottom >= 0 ? bottom : vanillaDoorIndex(kind, "lower"),
-    top: top >= 0 ? top : vanillaDoorIndex(kind, "upper"),
-  };
-}
-
-function readTrapItem(item: ItemStack): { kind: Kind; block: number } {
-  let kind: Kind = "wood";
-  let blockName = "";
-  for (const raw of item.getLore()) {
-    const line = stripCodes(raw);
-    if (line.startsWith("Iron Trapdoor")) {
-      kind = "iron";
-    } else if (line.startsWith("Block: ")) {
-      blockName = line.slice(7);
-    }
-  }
-  const block = findName(TRAPDOOR_NAMES, TRAP_VANILLA_COUNT, blockName);
-  return { kind, block: block >= 0 ? block : vanillaTrapdoorIndex(kind) };
-}
-
-function facingEdge(player: Player): Edge {
-  const yaw = player.getRotation().y;
-  if (yaw >= -45 && yaw < 45) {
-    return "south";
-  }
-  if (yaw >= 45 && yaw < 135) {
-    return "west";
-  }
-  if (yaw >= -135 && yaw < -45) {
-    return "east";
-  }
-  return "north";
-}
-
-function trapHalf(face: Direction, y: number): "bottom" | "top" {
-  if (face === Direction.Down) {
-    return "top";
-  }
-  if (face === Direction.Up) {
-    return "bottom";
-  }
-  return y >= 0.5 ? "top" : "bottom";
-}
-
-function doorPermutation(index: number, half: string, kind: Kind, dir: Edge, open: boolean): BlockPermutation {
+function doorPermutation(index: number, half: string, kind: Kind, dir: Edge, open: boolean, hinge: boolean): BlockPermutation {
   const parts = splitIndex(index);
   return BlockPermutation.resolve(DOOR_BLOCK_IDS[parts.block], {
     "aln:half": half,
@@ -2823,6 +2803,7 @@ function doorPermutation(index: number, half: string, kind: Kind, dir: Edge, ope
     "aln:kind": kind,
     "aln:dir": dir,
     "aln:open": open,
+    "aln:hinge": hinge,
   });
 }
 
@@ -2840,122 +2821,140 @@ function trapPermutation(index: number, half: string, kind: Kind, dir: Edge, ope
 
 function indexOfPermutation(permutation: BlockPermutation, ids: string[]): number {
   const block = ids.indexOf(permutation.type.id);
-  const a = Number(stateOf(permutation, "aln:a"));
-  const b = Number(stateOf(permutation, "aln:b"));
-  return joinIndex(block < 0 ? 0 : block, a, b);
+  return joinIndex(block < 0 ? 0 : block, Number(stateOf(permutation, "aln:a")), Number(stateOf(permutation, "aln:b")));
 }
 
 function kindOf(permutation: BlockPermutation): Kind {
   return stateOf(permutation, "aln:kind") === "iron" ? "iron" : "wood";
 }
 
-function centerOf(block: Block): { x: number; y: number; z: number } {
-  return { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 };
+function originKey(dimensionId: string, x: number, y: number, z: number): string {
+  return "aln_orig:" + dimensionId + ":" + x + ":" + y + ":" + z;
 }
 
-function onInteractBefore(event: PlayerInteractWithBlockBeforeEvent): void {
-  const item = event.itemStack;
-  if (!item) {
-    return;
-  }
-  if (item.typeId === DOOR_BLOCK_IDS[0]) {
-    const data = readDoorItem(item);
-    pending.set(event.player.id, {
-      type: "door",
-      kind: data.kind,
-      bottom: data.bottom,
-      top: data.top,
-      dir: OPPOSITE[facingEdge(event.player)],
-      tick: system.currentTick,
-    });
-  } else if (item.typeId === TRAPDOOR_BLOCK_IDS[0]) {
-    const data = readTrapItem(item);
-    pending.set(event.player.id, {
-      type: "trap",
-      kind: data.kind,
-      block: data.block,
-      dir: facingEdge(event.player),
-      half: trapHalf(event.blockFace, event.faceLocation.y),
-      tick: system.currentTick,
-    });
-  }
+function isPaintedDoor(typeId: string): boolean {
+  return DOOR_BLOCK_IDS.indexOf(typeId) >= 0;
 }
 
-function placeDoor(event: PlayerPlaceBlockAfterEvent, info: Pending | undefined): void {
-  const block = event.block;
-  const data: DoorPaint =
-    info && info.type === "door" && system.currentTick - info.tick <= 10
-      ? info
-      : {
-          type: "door",
-          kind: "wood",
-          bottom: vanillaDoorIndex("wood", "lower"),
-          top: vanillaDoorIndex("wood", "upper"),
-          dir: OPPOSITE[facingEdge(event.player)],
-          tick: 0,
-        };
-  const upper = block.above();
-  if (!upper || !upper.isAir) {
-    block.setPermutation(BlockPermutation.resolve("minecraft:air"));
-    event.player.dimension.spawnItem(createPaintedDoorItem(data.kind, data.bottom, data.top), centerOf(block));
-    return;
-  }
-  block.setPermutation(doorPermutation(data.bottom, "lower", data.kind, data.dir, false));
-  upper.setPermutation(doorPermutation(data.top, "upper", data.kind, data.dir, false));
+function isPaintedTrapdoor(typeId: string): boolean {
+  return TRAPDOOR_BLOCK_IDS.indexOf(typeId) >= 0;
 }
 
-function placeTrapdoor(event: PlayerPlaceBlockAfterEvent, info: Pending | undefined): void {
-  const data: TrapPaint =
-    info && info.type === "trap" && system.currentTick - info.tick <= 10
-      ? info
-      : {
-          type: "trap",
-          kind: "wood",
-          block: vanillaTrapdoorIndex("wood"),
-          dir: facingEdge(event.player),
-          half: "bottom",
-          tick: 0,
-        };
-  event.block.setPermutation(trapPermutation(data.block, data.half, data.kind, data.dir, false));
+export function isPaintableDoorBlock(typeId: string): boolean {
+  return isPaintedDoor(typeId) || isDoorItem(typeId);
 }
 
-function onPlaced(event: PlayerPlaceBlockAfterEvent): void {
-  const typeId = event.block.typeId;
-  if (typeId !== DOOR_BLOCK_IDS[0] && typeId !== TRAPDOOR_BLOCK_IDS[0]) {
-    return;
+export function isPaintableTrapdoorBlock(typeId: string): boolean {
+  return isPaintedTrapdoor(typeId) || isTrapdoorItem(typeId);
+}
+
+function repaintDoor(block: Block, index: number): boolean {
+  const permutation = block.permutation;
+  block.setPermutation(
+    doorPermutation(
+      index,
+      String(stateOf(permutation, "aln:half")),
+      kindOf(permutation),
+      toEdge(stateOf(permutation, "aln:dir")),
+      stateOf(permutation, "aln:open") === true,
+      stateOf(permutation, "aln:hinge") === true,
+    ),
+  );
+  return true;
+}
+
+function convertDoor(block: Block, index: number): boolean {
+  const isUpper = stateOf(block.permutation, "upper_block_bit") === true;
+  const lower = isUpper ? block.below() : block;
+  const upper = isUpper ? block : block.above();
+  if (!lower || !upper || lower.typeId !== block.typeId || upper.typeId !== block.typeId) {
+    return false;
   }
-  const info = pending.get(event.player.id);
-  pending.delete(event.player.id);
-  if (typeId === DOOR_BLOCK_IDS[0]) {
-    placeDoor(event, info);
-  } else {
-    placeTrapdoor(event, info);
+  const kind = metalKind(block.typeId);
+  const edge = OPPOSITE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
+  const open = stateOf(lower.permutation, "open_bit") === true;
+  const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
+  world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);
+  const lowerIndex = isUpper ? vanillaDoorIndex(kind, "lower") : index;
+  const upperIndex = isUpper ? index : vanillaDoorIndex(kind, "upper");
+  lower.setPermutation(doorPermutation(lowerIndex, "lower", kind, edge, open, hinge));
+  upper.setPermutation(doorPermutation(upperIndex, "upper", kind, edge, open, hinge));
+  return true;
+}
+
+export function paintDoor(block: Block, index: number): boolean {
+  if (isPaintedDoor(block.typeId)) {
+    return repaintDoor(block, index);
   }
+  if (isDoorItem(block.typeId)) {
+    return convertDoor(block, index);
+  }
+  return false;
+}
+
+function repaintTrapdoor(block: Block, index: number): boolean {
+  const permutation = block.permutation;
+  block.setPermutation(
+    trapPermutation(
+      index,
+      String(stateOf(permutation, "aln:half")),
+      kindOf(permutation),
+      toEdge(stateOf(permutation, "aln:dir")),
+      stateOf(permutation, "aln:open") === true,
+    ),
+  );
+  return true;
+}
+
+function convertTrapdoor(block: Block, index: number): boolean {
+  const permutation = block.permutation;
+  const kind = metalKind(block.typeId);
+  const edge = TRAP_DIRECTION_EDGE[Number(stateOf(permutation, "direction"))] ?? "north";
+  const half = stateOf(permutation, "upside_down_bit") === true ? "top" : "bottom";
+  const open = stateOf(permutation, "open_bit") === true;
+  world.setDynamicProperty(originKey(block.dimension.id, block.x, block.y, block.z), block.typeId);
+  block.setPermutation(trapPermutation(index, half, kind, edge, open));
+  return true;
+}
+
+export function paintTrapdoor(block: Block, index: number): boolean {
+  if (isPaintedTrapdoor(block.typeId)) {
+    return repaintTrapdoor(block, index);
+  }
+  if (isTrapdoorItem(block.typeId)) {
+    return convertTrapdoor(block, index);
+  }
+  return false;
+}
+
+function dropOrigin(dimensionId: string, x: number, y: number, z: number, fallback: string): ItemStack {
+  const key = originKey(dimensionId, x, y, z);
+  const stored = world.getDynamicProperty(key);
+  world.setDynamicProperty(key, undefined);
+  return new ItemStack(typeof stored === "string" ? stored : fallback, 1);
 }
 
 function onBroken(event: PlayerBreakBlockAfterEvent): void {
   const permutation = event.brokenBlockPermutation;
   const id = permutation.type.id;
-  if (TRAPDOOR_BLOCK_IDS.indexOf(id) >= 0) {
-    const index = indexOfPermutation(permutation, TRAPDOOR_BLOCK_IDS);
-    event.dimension.spawnItem(createPaintedTrapdoorItem(kindOf(permutation), index), centerOf(event.block));
-    return;
-  }
-  if (DOOR_BLOCK_IDS.indexOf(id) < 0) {
-    return;
-  }
+  const block = event.block;
   const kind = kindOf(permutation);
+  if (isPaintedTrapdoor(id)) {
+    const item = dropOrigin(event.dimension.id, block.x, block.y, block.z, kind === "iron" ? "minecraft:iron_trapdoor" : "minecraft:trapdoor");
+    event.dimension.spawnItem(item, { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
+    return;
+  }
+  if (!isPaintedDoor(id)) {
+    return;
+  }
   const isLower = stateOf(permutation, "aln:half") === "lower";
-  const own = indexOfPermutation(permutation, DOOR_BLOCK_IDS);
-  const other = isLower ? event.block.above() : event.block.below();
-  let otherIndex = vanillaDoorIndex(kind, isLower ? "upper" : "lower");
-  if (other && DOOR_BLOCK_IDS.indexOf(other.typeId) >= 0) {
-    otherIndex = indexOfPermutation(other.permutation, DOOR_BLOCK_IDS);
+  const other = isLower ? block.above() : block.below();
+  if (other && isPaintedDoor(other.typeId)) {
     other.setPermutation(BlockPermutation.resolve("minecraft:air"));
   }
-  const bottom = isLower ? own : otherIndex;
-  const top = isLower ? otherIndex : own;
-  event.dimension.spawnItem(createPaintedDoorItem(kind, bottom, top), centerOf(event.block));
+  const lowerY = isLower ? block.y : block.y - 1;
+  const item = dropOrigin(event.dimension.id, block.x, lowerY, block.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
+  event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
 }
 
 function toggleDoor(block: Block): void {
@@ -2964,7 +2963,7 @@ function toggleDoor(block: Block): void {
   const isLower = stateOf(permutation, "aln:half") === "lower";
   const other = isLower ? block.above() : block.below();
   block.setPermutation(withStateOf(permutation, "aln:open", !open));
-  if (other && DOOR_BLOCK_IDS.indexOf(other.typeId) >= 0) {
+  if (other && isPaintedDoor(other.typeId)) {
     other.setPermutation(withStateOf(other.permutation, "aln:open", !open));
   }
 }
@@ -2989,315 +2988,58 @@ export function registerPaintedBlocks(registry: BlockComponentRegistry): void {
 }
 
 export function initPaintedBlockEvents(): void {
-  world.beforeEvents.playerInteractWithBlock.subscribe(onInteractBefore);
-  world.afterEvents.playerPlaceBlock.subscribe(onPlaced);
   world.afterEvents.playerBreakBlock.subscribe(onBroken);
-  world.afterEvents.playerLeave.subscribe((event) => {
-    pending.delete(event.playerId);
-  });
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painter_anvil_ui.ts (256 lines, 7769 bytes)
-
-```
-import { Player, ItemStack, BlockComponentRegistry } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
-import {
-  PAINTABLE,
-  isDoorItem,
-  isTrapdoorItem,
-  metalKind,
-  vanillaDoorIndex,
-  vanillaTrapdoorIndex,
-  itemLabel,
-  iconFor,
-} from "./itemCatalog.js";
-import { snapshot, consume, giveOrDrop, SlotInfo, Need } from "./inventory_utils.js";
-import { createPaintedDoorItem, createPaintedTrapdoorItem } from "./painted_block_handler.js";
-
-type SlotName = "door" | "bottom" | "top";
-
-interface Selection {
-  slot: number;
-  typeId: string;
-}
-
-interface Session {
-  door?: Selection;
-  bottom?: Selection;
-  top?: Selection;
-  selected: SlotName;
-}
-
-const SCREEN_ID = "ALNPAINTER";
-const FLAG_SLOT = "|SLOT";
-const FLAG_SEL = "|SEL";
-const FLAG_UNUSED = "|UNUSED";
-const SLOT_COUNT = 4;
-const ROWS: number[][] = [
-  [9, 10, 11, 12, 13, 14, 15, 16, 17],
-  [18, 19, 20, 21, 22, 23, 24, 25, 26],
-  [27, 28, 29, 30, 31, 32, 33, 34, 35],
-  [0, 1, 2, 3, 4, 5, 6, 7, 8],
-];
-const FLAT_ORDER: number[] = ROWS.reduce((all: number[], row: number[]) => all.concat(row), []);
-const sessions = new Map<string, Session>();
-
-function getSession(player: Player): Session {
-  let session = sessions.get(player.id);
-  if (!session) {
-    session = { selected: "door" };
-    sessions.set(player.id, session);
-  }
-  return session;
-}
-
-function isTrapMode(session: Session): boolean {
-  return session.door !== undefined && isTrapdoorItem(session.door.typeId);
-}
-
-function stillValid(slots: (SlotInfo | undefined)[], selection: Selection | undefined): boolean {
-  if (!selection) {
-    return false;
-  }
-  const info = slots[selection.slot];
-  return info !== undefined && info.typeId === selection.typeId;
-}
-
-function refresh(session: Session, slots: (SlotInfo | undefined)[]): void {
-  if (!stillValid(slots, session.door)) {
-    session.door = undefined;
-  }
-  if (!stillValid(slots, session.bottom)) {
-    session.bottom = undefined;
-  }
-  if (!stillValid(slots, session.top) || isTrapMode(session)) {
-    session.top = undefined;
-  }
-}
-
-function labelOf(selection: Selection | undefined, fallback: string): string {
-  return selection ? itemLabel(selection.typeId) : fallback;
-}
-
-function summary(session: Session): string {
-  if (!session.door) {
-    return "Tap a slot, then tap an item below";
-  }
-  if (isTrapMode(session)) {
-    return labelOf(session.door, "") + " + " + labelOf(session.bottom, "Vanilla");
-  }
-  return labelOf(session.door, "") + " + " + labelOf(session.bottom, "Vanilla") + " / " + labelOf(session.top, "Vanilla");
-}
-
-function pad(text: string, width: number): string {
-  let padded = text;
-  while (padded.length < width) {
-    padded += " ";
-  }
-  return padded.slice(0, width);
-}
-
-function slotText(session: Session, name: SlotName | "result", caption: string, unused: boolean): string {
-  const selected = name !== "result" && session.selected === name;
-  return pad(caption, 8) + FLAG_SLOT + (selected ? FLAG_SEL : "") + (unused ? FLAG_UNUSED : "");
-}
-
-function iconOf(selection: Selection | undefined): string | undefined {
-  return selection ? iconFor(selection.typeId) : undefined;
-}
-
-function nextSlot(session: Session, name: SlotName): SlotName {
-  if (name === "door") {
-    return "bottom";
-  }
-  if (name === "bottom" && !isTrapMode(session)) {
-    return "top";
-  }
-  return name;
-}
-
-function assign(session: Session, info: SlotInfo): void {
-  const selection: Selection = { slot: info.slot, typeId: info.typeId };
-  if (isDoorItem(info.typeId) || isTrapdoorItem(info.typeId)) {
-    session.door = selection;
-    if (isTrapdoorItem(info.typeId)) {
-      session.top = undefined;
-    }
-    session.selected = "bottom";
-    return;
-  }
-  if (PAINTABLE[info.typeId] === undefined) {
-    return;
-  }
-  let target: SlotName = session.selected === "door" ? "bottom" : session.selected;
-  if (target === "top" && isTrapMode(session)) {
-    target = "bottom";
-  }
-  session[target] = selection;
-  session.selected = nextSlot(session, target);
-}
-
-function pressSlot(session: Session, name: SlotName): void {
-  if (name === "top" && isTrapMode(session)) {
-    return;
-  }
-  if (session.selected === name && session[name]) {
-    session[name] = undefined;
-    return;
-  }
-  session.selected = name;
-}
-
-function addNeed(needs: Map<number, Need>, selection: Selection | undefined): void {
-  if (!selection) {
-    return;
-  }
-  const current = needs.get(selection.slot);
-  if (current) {
-    current.count += 1;
-  } else {
-    needs.set(selection.slot, { typeId: selection.typeId, count: 1 });
-  }
-}
-
-function paint(player: Player, session: Session): void {
-  const door = session.door;
-  if (!door) {
-    return;
-  }
-  const needs = new Map<number, Need>();
-  addNeed(needs, door);
-  addNeed(needs, session.bottom);
-  if (!isTrapMode(session)) {
-    addNeed(needs, session.top);
-  }
-  if (!consume(player, needs)) {
-    return;
-  }
-  const kind = metalKind(door.typeId);
-  let result: ItemStack;
-  if (isTrapMode(session)) {
-    const entry = session.bottom ? PAINTABLE[session.bottom.typeId] : undefined;
-    result = createPaintedTrapdoorItem(kind, entry ? entry.trap : vanillaTrapdoorIndex(kind));
-  } else {
-    const bottom = session.bottom ? PAINTABLE[session.bottom.typeId] : undefined;
-    const top = session.top ? PAINTABLE[session.top.typeId] : undefined;
-    result = createPaintedDoorItem(
-      kind,
-      bottom ? bottom.door : vanillaDoorIndex(kind, "lower"),
-      top ? top.door : vanillaDoorIndex(kind, "upper"),
-    );
-  }
-  giveOrDrop(player, result);
-  player.playSound("random.anvil_use");
-  session.door = undefined;
-  session.bottom = undefined;
-  session.top = undefined;
-  session.selected = "door";
-}
-
-function buildForm(session: Session, slots: (SlotInfo | undefined)[]): ActionFormData {
-  const trap = isTrapMode(session);
-  const form = new ActionFormData();
-  form.title(SCREEN_ID);
-  form.body(summary(session));
-  form.button(slotText(session, "door", "Door", false), iconOf(session.door));
-  form.button(slotText(session, "bottom", trap ? "Block" : "Bottom", false), iconOf(session.bottom));
-  form.button(slotText(session, "top", trap ? "Unused" : "Top", trap), trap ? undefined : iconOf(session.top));
-  form.button(slotText(session, "result", "Result", false), session.door ? iconOf(session.door) : undefined);
-  for (let row = 0; row < ROWS.length; row++) {
-    for (const slot of ROWS[row]) {
-      const info = slots[slot];
-      const icon = info ? iconFor(info.typeId) : undefined;
-      const count = info && icon !== undefined && info.amount > 1 ? String(info.amount) : "";
-      form.button(count + "|R" + row, icon);
-    }
-  }
-  return form;
-}
-
-async function runScreen(player: Player): Promise<void> {
-  const session = getSession(player);
-  while (true) {
-    const slots = snapshot(player);
-    refresh(session, slots);
-    const response = await buildForm(session, slots).show(player);
-    if (response.canceled || response.selection === undefined) {
-      return;
-    }
-    const choice = response.selection;
-    if (choice === 0) {
-      pressSlot(session, "door");
-    } else if (choice === 1) {
-      pressSlot(session, "bottom");
-    } else if (choice === 2) {
-      pressSlot(session, "top");
-    } else if (choice === 3) {
-      paint(player, session);
-    } else {
-      const slot = FLAT_ORDER[choice - SLOT_COUNT];
-      const info = slot === undefined ? undefined : snapshot(player)[slot];
-      if (info) {
-        assign(session, info);
-      }
-    }
-  }
-}
-
-export function registerPainterBlock(registry: BlockComponentRegistry): void {
-  registry.registerCustomComponent("aln:door_painter_use", {
-    onPlayerInteract(event) {
-      const player = event.player;
-      if (player) {
-        runScreen(player).catch(() => undefined);
-      }
-    },
-  });
-}
-```
-
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/README.md (13 lines, 2289 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/README.md (11 lines, 1735 bytes)
 
 ```
 # Script library
 
-- `main.ts`: entry point. Registers the three block components on startup and starts the door and trapdoor events one tick later.
-- `lib/itemCatalog.ts`: generated data. The paintable vanilla blocks (item id, display name, icon, door and trapdoor texture index), the painted block ids, and helpers for door and trapdoor item checks. Imported by the other files.
-- `lib/inventory_utils.ts`: inventory helpers (snapshot of all slots, check and consume items, give or drop an item). Depends on `@minecraft/server`.
-- `lib/painter_anvil_ui.ts`: registers the Door Painter right-click component and runs the Anvil-style screen in a loop until the player closes it. Buttons 0 to 3 are the slots (Door, Bottom, Top, Result) and buttons 4 to 39 are the inventory cells (three main rows, then the hotbar). The form title `ALNPAINTER` and the button text flags `|SLOT`, `|SEL`, `|UNUSED`, `|R0` to `|R3` are read by the resource pack's `ui/server_form.json`. Depends on `@minecraft/server-ui`, `itemCatalog.ts`, `inventory_utils.ts`, `painted_block_handler.ts`.
-- `lib/painted_block_handler.ts`: builds the painted door and trapdoor items (the choices are kept in the item lore because block items are stackable), registers the open and close components, and handles placing and breaking. Exports `createPaintedDoorItem`, `createPaintedTrapdoorItem`, `registerPaintedBlocks`, `initPaintedBlockEvents`. Depends on `@minecraft/server`, `itemCatalog.ts`.
-- Custom ids used: blocks `aln:door_painter`, `aln:painted_door`, `aln:painted_door_1`, `aln:painted_trapdoor`, `aln:painted_trapdoor_1`; components `aln:door_painter_use`, `aln:painted_door_use`, `aln:painted_trapdoor_use`.
+- `main.ts`: entry point. Registers the two painted block components on startup and starts the paintbrush and block break events one tick later.
+- `lib/itemCatalog.ts`: generated data. The paintable vanilla blocks (item id, display name, icon, door and trapdoor texture index), the painted block ids, and helpers for door and trapdoor id checks. Imported by the other files.
+- `lib/paintbrush.ts`: the paintbrush. A right-click on a paintable block stores that block as the brush color (item dynamic property and lore). A sneak and right-click on a door or trapdoor paints it. Depends on `@minecraft/server`, `itemCatalog.ts`, `painted_block_handler.ts`.
+- `lib/painted_block_handler.ts`: swaps vanilla doors and trapdoors for painted blocks (keeping direction, open state and hinge), repaints painted blocks, opens and closes them, and drops the original vanilla item when a painted block breaks. The original item id is kept in world dynamic properties keyed by dimension and position. Exports `paintDoor`, `paintTrapdoor`, `isPaintableDoorBlock`, `isPaintableTrapdoorBlock`, `registerPaintedBlocks`, `initPaintedBlockEvents`.
+- Custom ids used: item `aln:paintbrush`; blocks `aln:painted_door`, `aln:painted_door_1`, `aln:painted_trapdoor`, `aln:painted_trapdoor_1`; components `aln:painted_door_use`, `aln:painted_trapdoor_use`.
 - Each painted block holds 256 textures in two 16-value states (`aln:a`, `aln:b`), so one block id covers texture indexes 0 to 255 and the next covers 256 and up.
-- Script events used: block startup registration, interact-with-block (before), block placed (after), block broken (after), player leave (after).
-- UI textures: `texture_sources/ui_screen.json` renders six 32x32 images to `resource_pack/textures/items/ui/` (slot, slot highlight, slot disabled overlay, text plate, plus sign, arrow).
-- Known limits: only full vanilla cube blocks are listed; explosions break a painted block without a drop.
+- Script events used: block startup registration, interact-with-block (before), block broken (after).
+- Known limits: only full vanilla cube blocks are listed; explosions and pistons break a painted block without a drop.
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/main.ts (13 lines, 435 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/main.ts (13 lines, 385 bytes)
 
 ```
 import { system } from "@minecraft/server";
-import { registerPainterBlock } from "./lib/painter_anvil_ui.js";
 import { registerPaintedBlocks, initPaintedBlockEvents } from "./lib/painted_block_handler.js";
+import { initPaintbrush } from "./lib/paintbrush.js";
 
 system.beforeEvents.startup.subscribe((initEvent) => {
-  registerPainterBlock(initEvent.blockComponentRegistry);
   registerPaintedBlocks(initEvent.blockComponentRegistry);
 });
 
 system.run(() => {
   initPaintedBlockEvents();
+  initPaintbrush();
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md (59 lines, 2583 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md (62 lines, 2625 bytes)
 
 ```
 # Changelog — ALN:CamouflageDoors
 
 ---
+
+## [v7] - 2026-12-01 - Paintbrush
+
+### Added
+- **Paintbrush**: Right-click a block to copy it as the paint color, then sneak and right-click a door or trapdoor to paint it.
+- **Vanilla drops**: Breaking a painted door or trapdoor drops the original vanilla item.
+
+### Improved & Balanced
+- **Door Painter replaced**: The Door Painter block and its screen are gone. Use the Paintbrush instead.
+- **Painted doors**: Painted doors keep the direction, open state and hinge side of the door they replace.
 
 ## [v6] - 2026-11-29 - Workstation Screen
 
@@ -3345,17 +3087,11 @@ system.run(() => {
 ### Fixed
 - **Door Painter menu**: Right-clicking the Door Painter now opens the paint menu.
 - **Painted Door**: Right-clicking a placed Painted Door now opens and closes it.
-- **Silent failures**: Menu, placing and opening errors now report the failing step instead of doing nothing.
 
-## [1.0.0] - 2026-11-27 - Door Painter
-
-### Added
-- **Door Painter**: A craftable workstation with a custom 3D model that opens the paint menu on a normal right-click.
-- **Anvil-Style Paint Menu**: Combine a door with a bottom block and a top block to get a Painted Door.
-- **Painted Door**: A two-block-tall door that shows the chosen block textures on each half and opens and closes with a right-click.
+(older entries omitted; ask for the full file if needed)
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/DESCRIPTION.md (81 lines, 4647 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/DESCRIPTION.md (77 lines, 4033 bytes)
 
 ```
 # ALN:CamouflageDoors — Paint doors with real block textures
@@ -3365,46 +3101,42 @@ system.run(() => {
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Craft the Door Painter and give any door the textures of two blocks, so it blends into your wall.**
+**Craft the Paintbrush, click one of 340 vanilla blocks for its color, then sneak-click a door to paint it.**
 
-> Adds the Door Painter workstation and the Painted Door, which uses a block texture on each half. Suits builders who want secret entrances that sit flush in a wall.
+> Adds the Paintbrush, which copies a block's texture onto doors and trapdoors. Suits builders who want secret entrances that sit flush in a wall.
 
 ## Overview
 
-Craft a Door Painter and place it. Right-click it, choose a door or trapdoor from your inventory, then choose a block for each half. A trapdoor takes one block. Take the Painted Door, place it in a wall, and it shows those exact block faces instead of a door texture. A half left empty keeps the normal door look.
+Craft a Paintbrush and hold it. Right-click any block to copy it as your paint color. Then sneak and right-click a door or trapdoor to paint it. Click the lower half of a door to paint its bottom half, and the upper half to paint its top half, so each half can have a different color.
 
 ## Key Features
 
-### Door Painter
-- **What Happens**: A workstation with its own 3D model. Right-click it to open the paint menu. No sneaking needed.
-- **How It Works**: Craft it from 5 Iron Ingots and 1 Crafting Table.
+### Paintbrush
+- **What Happens**: Right-click a block with it to copy that block as the paint color. The color shows in the brush's description.
+- **How It Works**: Craft it from 1 White Wool above 2 Sticks.
 
-### Anvil-Style Paint Menu
-- **What Happens**: A custom screen styled like the vanilla Anvil shows Door + Bottom Block + Top Block = Result in a row, with your own inventory under it. Tap a slot to select it, tap an item in your inventory to fill it, then tap Result to take the painted item.
-- **Good To Know**: Painting uses 1 door or trapdoor and 1 of each chosen block. Empty block slots cost nothing. A trapdoor uses one block slot.
+### Painting Doors
+- **What Happens**: Sneak and right-click a door with the brush. The half you click takes the color.
+- **Good To Know**: Any full vanilla block can be used, and the door shows that block's side view. Painted doors still open and close with a right-click and can be painted again.
 
-### Painted Door
-- **What Happens**: The result is a Painted Door that remembers its bottom and top blocks and lists them in its description.
-- **Good To Know**: Any full vanilla block can be painted onto a door, using its side view. Iron and copper doors keep the metal look on any empty half.
+### Painting Trapdoors
+- **What Happens**: Sneak and right-click a trapdoor with the brush to paint it with a block's top view.
+- **Good To Know**: A painted trapdoor keeps its direction and its open or closed state.
 
-### Painted Trapdoor
-- **What Happens**: A trapdoor painted with one block shows that block's top view, so it blends into a floor or ceiling. Right-click it to open and close it.
-- **Good To Know**: Place it on the top or bottom half of a block, the same way as a normal trapdoor.
-
-### Flush Wall Placement
-- **What Happens**: A placed Painted Door is two blocks tall and sits on the side of the block facing you. Right-click it to open and close it.
-- **Good To Know**: Breaking either half drops one Painted Door with the same blocks.
+### Vanilla Drops
+- **What Happens**: Breaking a painted door or trapdoor drops the original vanilla item.
+- **Good To Know**: Painting is free and the brush is never used up.
 
 ## How to Use
 
-1. Craft a Door Painter and place it in the world.
-2. Right-click it, tap a door or trapdoor in your inventory, then tap blocks for each half, and press Result.
-3. Place the Painted Door in your wall and right-click it to open it.
+1. Craft a Paintbrush and hold it.
+2. Right-click a block to copy it as your paint color.
+3. Sneak and right-click a door or trapdoor to paint it, then right-click it normally to open it.
 
 ## Common Questions
 
-- **Can I paint only one half?**: Yes. Leave a block slot empty and that half keeps the normal door look.
-- **Do I need to sneak to open the menu?**: No. A normal right-click opens it.
+- **Can I paint only one half?**: Yes. A click paints only the half you click, and the other half keeps its look.
+- **Do I need to sneak to pick a color?**: No. A normal right-click on a block picks the color. Only painting needs sneaking.
 
 ## Compatibility
 
@@ -3436,7 +3168,7 @@ Craft a Door Painter and place it. Right-click it, choose a door or trapdoor fro
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, ALN:CamouflageDoors Bedrock mod, secret door, painted door, door painter workstation, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, ALN:CamouflageDoors Bedrock mod, secret door, painted door, paintbrush, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 ```
 
 ## FILE: MCPEDL/Addons/ALNCamouflageDoors/project.json (5 lines, 55 bytes)
@@ -3462,7 +3194,7 @@ Download the current release of **ALNCamouflageDoors** for Minecraft Bedrock Edi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V6.mcaddon)
+- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V7.mcaddon)
 
 ## Installation
 
@@ -3481,11 +3213,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v6)",
+    "name": "ALN:CamouflageDoors (v7)",
     "description": "Textures and models for the Door Painter by ALNStudios",
     "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
     "version": [
-      6,
+      7,
       0,
       0
     ],
@@ -3500,7 +3232,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "b5d5298f-4e37-4ff6-9bb5-63dabccba333",
       "version": [
-        6,
+        7,
         0,
         0
       ]
@@ -3511,344 +3243,12 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "6.0.0"
+    "version": "7.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/models/blocks/door_painter.geo.json (328 lines, 7263 bytes)
-
-```
-{
-  "format_version": "1.12.0",
-  "minecraft:geometry": [
-    {
-      "description": {
-        "identifier": "geometry.aln_door_painter",
-        "texture_width": 32,
-        "texture_height": 32,
-        "visible_bounds_width": 2,
-        "visible_bounds_height": 2,
-        "visible_bounds_offset": [
-          0,
-          0.5,
-          0
-        ]
-      },
-      "bones": [
-        {
-          "name": "painter",
-          "pivot": [
-            0,
-            0,
-            0
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -7,
-                0,
-                -7
-              ],
-              "size": [
-                14,
-                3,
-                14
-              ],
-              "uv": {
-                "up": {
-                  "uv": [
-                    0,
-                    16
-                  ],
-                  "uv_size": [
-                    14,
-                    14
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    0,
-                    16
-                  ],
-                  "uv_size": [
-                    14,
-                    14
-                  ]
-                },
-                "north": {
-                  "uv": [
-                    0,
-                    16
-                  ],
-                  "uv_size": [
-                    14,
-                    3
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    0,
-                    16
-                  ],
-                  "uv_size": [
-                    14,
-                    3
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    0,
-                    16
-                  ],
-                  "uv_size": [
-                    14,
-                    3
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    0,
-                    16
-                  ],
-                  "uv_size": [
-                    14,
-                    3
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -4,
-                3,
-                -4
-              ],
-              "size": [
-                8,
-                7,
-                8
-              ],
-              "uv": {
-                "up": {
-                  "uv": [
-                    16,
-                    16
-                  ],
-                  "uv_size": [
-                    8,
-                    8
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    16,
-                    16
-                  ],
-                  "uv_size": [
-                    8,
-                    8
-                  ]
-                },
-                "north": {
-                  "uv": [
-                    16,
-                    16
-                  ],
-                  "uv_size": [
-                    8,
-                    7
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    16,
-                    16
-                  ],
-                  "uv_size": [
-                    8,
-                    7
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    16,
-                    16
-                  ],
-                  "uv_size": [
-                    8,
-                    7
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    16,
-                    16
-                  ],
-                  "uv_size": [
-                    8,
-                    7
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -8,
-                10,
-                -8
-              ],
-              "size": [
-                16,
-                4,
-                16
-              ],
-              "uv": {
-                "up": {
-                  "uv": [
-                    0,
-                    0
-                  ],
-                  "uv_size": [
-                    16,
-                    16
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    0,
-                    16
-                  ],
-                  "uv_size": [
-                    16,
-                    16
-                  ]
-                },
-                "north": {
-                  "uv": [
-                    16,
-                    0
-                  ],
-                  "uv_size": [
-                    16,
-                    4
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    16,
-                    0
-                  ],
-                  "uv_size": [
-                    16,
-                    4
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    16,
-                    0
-                  ],
-                  "uv_size": [
-                    16,
-                    4
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    16,
-                    0
-                  ],
-                  "uv_size": [
-                    16,
-                    4
-                  ]
-                }
-              }
-            },
-            {
-              "origin": [
-                -3,
-                14,
-                -3
-              ],
-              "size": [
-                6,
-                2,
-                6
-              ],
-              "uv": {
-                "up": {
-                  "uv": [
-                    16,
-                    24
-                  ],
-                  "uv_size": [
-                    6,
-                    6
-                  ]
-                },
-                "down": {
-                  "uv": [
-                    16,
-                    24
-                  ],
-                  "uv_size": [
-                    6,
-                    6
-                  ]
-                },
-                "north": {
-                  "uv": [
-                    16,
-                    24
-                  ],
-                  "uv_size": [
-                    6,
-                    2
-                  ]
-                },
-                "south": {
-                  "uv": [
-                    16,
-                    24
-                  ],
-                  "uv_size": [
-                    6,
-                    2
-                  ]
-                },
-                "east": {
-                  "uv": [
-                    16,
-                    24
-                  ],
-                  "uv_size": [
-                    6,
-                    2
-                  ]
-                },
-                "west": {
-                  "uv": [
-                    16,
-                    24
-                  ],
-                  "uv_size": [
-                    6,
-                    2
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      ]
-    }
-  ]
-}
-```
-
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/models/blocks/painted_door.geo.json (806 lines, 17471 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/models/blocks/painted_door.geo.json (1206 lines, 26175 bytes)
 
 ```
 {
@@ -3979,6 +3379,106 @@ For gameplay features, usage details, compatibility notes, and other project inf
             {
               "origin": [
                 -8,
+                0,
+                -8
+              ],
+              "size": [
+                3,
+                16,
+                16
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.aln_painted_door_openr_north",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "panel",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5,
                 0,
                 -8
               ],
@@ -4256,6 +3756,106 @@ For gameplay features, usage details, compatibility notes, and other project inf
     },
     {
       "description": {
+        "identifier": "geometry.aln_painted_door_openr_south",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "panel",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                -8
+              ],
+              "size": [
+                3,
+                16,
+                16
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
         "identifier": "geometry.aln_painted_door_closed_east",
         "texture_width": 16,
         "texture_height": 16,
@@ -4456,6 +4056,106 @@ For gameplay features, usage details, compatibility notes, and other project inf
     },
     {
       "description": {
+        "identifier": "geometry.aln_painted_door_openr_east",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "panel",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                5
+              ],
+              "size": [
+                16,
+                16,
+                3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    3
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    3
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
         "identifier": "geometry.aln_painted_door_closed_west",
         "texture_width": 16,
         "texture_height": 16,
@@ -4581,6 +4281,106 @@ For gameplay features, usage details, compatibility notes, and other project inf
                 -8,
                 0,
                 5
+              ],
+              "size": [
+                16,
+                16,
+                3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    16
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    3,
+                    16
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    3
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    16,
+                    3
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.aln_painted_door_openr_west",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          0.5,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "panel",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8,
+                0,
+                -8
               ],
               "size": [
                 16,
@@ -5268,14 +5068,14 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/en_US.lang (6 lines, 220 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/en_US.lang (6 lines, 216 bytes)
 
 ```
-tile.aln:door_painter.name=Door Painter
 tile.aln:painted_door.name=Painted Door
 tile.aln:painted_door_1.name=Painted Door
 tile.aln:painted_trapdoor.name=Painted Trapdoor
 tile.aln:painted_trapdoor_1.name=Painted Trapdoor
+item.aln:paintbrush.name=Paintbrush
 ```
 
 ## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/languages.json (4 lines, 14 bytes)
@@ -5286,14 +5086,22 @@ tile.aln:painted_trapdoor_1.name=Painted Trapdoor
 ]
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/texture_sources/door_painter.json (2 lines, 3427 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/item_texture.json (10 lines, 189 bytes)
 
 ```
-[{"name": "aln_door_painter", "size": 32, "folder": "blocks", "palette": {"0": "#00000000", "1": "#3d2817", "2": "#6b4423", "3": "#9a6a37", "4": "#2b2f36", "5": "#50565f", "6": "#8a929e", "7": "#e03c31", "8": "#3fa7e8", "9": "#f2c230", "10": "#4cc24a"}, "pixels": [[4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1], [4, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1], [4, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1], [4, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1], [4, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [4, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 4, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1], [4, 5, 3, 7, 7, 7, 3, 8, 8, 8, 3, 9, 9, 9, 5, 4, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1], [4, 5, 1, 7, 7, 7, 1, 8, 8, 8, 1, 9, 9, 9, 5, 4, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1], [4, 5, 2, 7, 7, 7, 2, 8, 8, 8, 2, 9, 9, 9, 5, 4, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1], [4, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [4, 5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 5, 4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1], [4, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1], [4, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1], [4, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 4, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1], [4, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 6, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 1], [4, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6], [5, 6, 5, 6, 5, 6, 5, 6, 5, 6, 5, 6, 5, 6, 5, 6, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5], [4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5], [4, 6, 5, 6, 5, 5, 5, 5, 5, 5, 5, 5, 6, 5, 5, 4, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5], [4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5], [4, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5], [4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5], [4, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5, 4, 5, 5, 5], [4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4], [4, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10], [4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10], [4, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10], [4, 5, 5, 6, 5, 5, 5, 5, 5, 5, 5, 5, 6, 5, 5, 4, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10], [4, 6, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10], [4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 4, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10], [4, 6, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4]]}]
+{
+  "resource_pack_name": "aln_camouflage_doors",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "aln_paintbrush": {
+      "textures": "textures/items/aln_paintbrush"
+    }
+  }
+}
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/texture_sources/ui_screen.json (2 lines, 19649 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/texture_sources/paintbrush.json (2 lines, 3351 bytes)
 
 ```
-[{"name": "aln_ui_slot", "size": 32, "folder": "items/ui", "palette": {"0": "#00000000", "1": "#373737", "2": "#8b8b8b", "3": "#ffffff"}, "pixels": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]]}, {"name": "aln_ui_slot_sel", "size": 32, "folder": "items/ui", "palette": {"0": "#00000000", "1": "#ffe040", "2": "#ff9f1c"}, "pixels": [[2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2], [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2], [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2], [2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]]}, {"name": "aln_ui_slot_off", "size": 32, "folder": "items/ui", "palette": {"0": "#00000000", "1": "#101828b8"}, "pixels": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]]}, {"name": "aln_ui_field", "size": 32, "folder": "items/ui", "palette": {"0": "#00000000", "1": "#0b132b", "2": "#14213d", "3": "#ffffff"}, "pixels": [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3], [1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3], [1, 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]]}, {"name": "aln_ui_plus", "size": 32, "folder": "items/ui", "palette": {"0": "#00000000", "1": "#14213d", "2": "#ffffff"}, "pixels": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0], [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0], [0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]}, {"name": "aln_ui_arrow", "size": 32, "folder": "items/ui", "palette": {"0": "#00000000", "1": "#14213d", "2": "#ffffff"}, "pixels": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0], [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0, 0], [0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]}]
+[{"name": "aln_paintbrush", "size": 32, "folder": "items", "palette": {"0": "#00000000", "1": "#2a1b0e", "2": "#8a5a2b", "3": "#b07a3e", "4": "#c9ccd1", "5": "#7b7f86", "6": "#e03c31", "7": "#ff8a7a"}, "pixels": [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 7, 7, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 7, 7, 6, 6, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 7, 7, 7, 6, 6, 6, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 7, 7, 7, 6, 6, 6, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 7, 7, 7, 7, 6, 6, 6, 6, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 7, 7, 7, 6, 6, 6, 6, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 7, 6, 6, 6, 6, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 5, 1, 1, 6, 6, 6, 1, 1, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 4, 4, 5, 1, 1, 6, 6, 1, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 5, 4, 5, 4, 4, 5, 1, 1, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5, 5, 4, 5, 4, 4, 1, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4, 5, 5, 4, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 4, 5, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 2, 3, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]]}]
 ```

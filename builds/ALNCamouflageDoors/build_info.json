@@ -1,8 +1,8 @@
 {
-  "changelog_version": "6.0.0",
-  "manifest_version": "6.0.0",
+  "changelog_version": "7.0.0",
+  "manifest_version": "7.0.0",
   "packages": {
-    "ALNCamouflageDoors V6.mcaddon": "b9956318ed74300691ca28711d5d0f9768e6f1815cbbb56abd6addcd03020009"
+    "ALNCamouflageDoors V7.mcaddon": "d3ead1edb8dc8d95c977e2a4b736172fb3047b7150a391e80bbb30221f54f031"
   },
-  "source_sha256": "1cc59b77204804d603e0050162dc914009c70f3f01e1e5306a2dee302030c676"
+  "source_sha256": "ff9938f50d5a73a579d44c18fd7e013a41d5908a5cba116c7c9ef1ba60882149"
 }
