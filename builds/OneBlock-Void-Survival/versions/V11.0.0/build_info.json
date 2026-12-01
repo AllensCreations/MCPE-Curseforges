@@ -1,0 +1,8 @@
+{
+  "changelog_version": "11.0.0",
+  "manifest_version": "11.0.0",
+  "packages": {
+    "VoidSurvival V11.mcworld": "9d23172a9683c86acc24a0204d29f7a32873db4442aac09f5b8fd1bac355c895"
+  },
+  "source_sha256": "b10bf858545f4a3bf2c458617fa06a7357b054c9c6ecf61a9d40e317934a5737"
+}

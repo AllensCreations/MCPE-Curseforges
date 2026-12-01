@@ -1,9 +1,20 @@
 # Changelog — OneBlock Void Survival
 
-## [v10] - 2026-11-23 - Latest Minecraft Update Support
+## [v11] - 2026-12-01 - Shifter Variety
 
 ### Improved & Balanced
+- **Five Different Offers Per Visit**: The Dimension Shifter no longer offers the same item twice in one visit. Each of the 5 offers is now a different item.
+- **End Legendary Offer**: In the End, the Legendary tier now sells a Netherite Ingot instead of a second Elytra, which is already offered at the Fabled tier.
+
+<details>
+<summary><b>10.0.x</b> (1 release)</summary>
+
+### [v10] - 2026-11-23 - Latest Minecraft Update Support
+
+#### Improved & Balanced
 - **Updated For Minecraft 1.26.50**: The pack now asks for Minecraft Bedrock 1.26.50 or newer and uses the current stable script modules (`@minecraft/server` 2.10.0 and `@minecraft/server-ui` 2.2.0) instead of the old 1.15.0 and 1.3.0 modules. The scripts were checked against the changes listed for the 2.0 script modules and nothing in the pack uses a removed feature.
+
+</details>
 
 <details>
 <summary><b>9.0.x</b> (1 release)</summary>
