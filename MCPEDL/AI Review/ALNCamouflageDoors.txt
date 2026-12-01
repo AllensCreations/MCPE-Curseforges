@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Addons/ALNCamouflageDoors`
 - **Destination:** `MCPEDL/Addons/ALNCamouflageDoors`
-- **CURRENT VERSION: v8 / NEXT UPDATE: v9**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
+- **CURRENT VERSION: v9 / NEXT UPDATE: v10**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 27
+- **Text files:** 32
 - **Skipped binary:** 10
 - **Paths not found:** 0
 
@@ -18,6 +18,7 @@
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/loot_tables/aln_empty.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/manifest.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/recipes/paintbrush.json`
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/glass_paint.ts`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts`
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/README.md`
@@ -34,13 +35,17 @@
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/item_texture.json`
 - `MCPEDL/Addons/ALNCamouflageDoors/texture_sources/paintbrush.json`
 
-### Not inlined: 6 larger file(s), ask the user for the exact paths you need
+### Not inlined: 10 larger file(s), ask the user for the exact paths you need
 
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door.json` (51376 bytes)
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_door_1.json` (51490 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_glass.json` (69406 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_glass_1.json` (79204 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_glass_2.json` (36904 bytes)
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor.json` (49335 bytes)
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/blocks/painted_trapdoor_1.json` (49449 bytes)
 - `MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/itemCatalog.ts` (85850 bytes)
+- `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/models/blocks/painted_glass.geo.json` (37800 bytes)
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/terrain_texture.json` (100471 bytes)
 
 ### Skipped (binary): 10 file(s)
@@ -202,7 +207,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v8 / NEXT UPDATE: v9).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v9 / NEXT UPDATE: v10).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -850,11 +855,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v8)",
+    "name": "ALN:CamouflageDoors (v9)",
     "description": "Door Painter workstation and camouflage doors by ALNStudios",
     "uuid": "1893c240-881d-4f0f-a0ff-046f09947711",
     "version": [
-      8,
+      9,
       0,
       0
     ],
@@ -869,7 +874,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "52f368ae-f610-4d1c-92f5-fbc32af756b9",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -879,7 +884,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "14c9afed-4aa9-4296-b823-aa64b3d62c22",
       "version": [
-        8,
+        9,
         0,
         0
       ],
@@ -890,7 +895,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -909,7 +914,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "8.0.0"
+    "version": "9.0.0"
   }
 }
 ```
@@ -950,10 +955,78 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (73 lines, 2465 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/glass_paint.ts (63 lines, 1873 bytes)
 
 ```
-import { world, system, EntityComponentTypes, Player, Dimension, Vector3, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Block, Direction, PlayerBreakBlockAfterEvent } from "@minecraft/server";
+import { splitIndex } from "./itemCatalog.js";
+
+const GLASS_ID = "minecraft:glass";
+const GLASS_BLOCK_IDS = ["aln:painted_glass", "aln:painted_glass_1", "aln:painted_glass_2"];
+
+function faceBit(face: Direction): number {
+  switch (face) {
+    case Direction.North:
+      return 1;
+    case Direction.South:
+      return 2;
+    case Direction.East:
+      return 4;
+    case Direction.West:
+      return 8;
+    case Direction.Up:
+      return 16;
+    default:
+      return 32;
+  }
+}
+
+function paintedFaces(permutation: BlockPermutation): number {
+  if (GLASS_BLOCK_IDS.indexOf(permutation.type.id) < 0) {
+    return 0;
+  }
+  return Number(permutation.getState("aln:f1" as never)) | (Number(permutation.getState("aln:f2" as never)) << 3);
+}
+
+export function isPaintableGlassBlock(typeId: string): boolean {
+  return typeId === GLASS_ID || GLASS_BLOCK_IDS.indexOf(typeId) >= 0;
+}
+
+export function paintGlass(block: Block, index: number, face: Direction): boolean {
+  if (!isPaintableGlassBlock(block.typeId)) {
+    return false;
+  }
+  const faces = paintedFaces(block.permutation) | faceBit(face);
+  const parts = splitIndex(index);
+  block.setPermutation(
+    BlockPermutation.resolve(GLASS_BLOCK_IDS[parts.block], {
+      "aln:a": parts.a,
+      "aln:b": parts.b,
+      "aln:f1": faces & 7,
+      "aln:f2": faces >> 3,
+    }),
+  );
+  return true;
+}
+
+function onBroken(event: PlayerBreakBlockAfterEvent): void {
+  if (GLASS_BLOCK_IDS.indexOf(event.brokenBlockPermutation.type.id) < 0) {
+    return;
+  }
+  const block = event.block;
+  event.dimension.spawnItem(new ItemStack(GLASS_ID, 1), { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
+}
+
+export function initGlassPaintEvents(): void {
+  world.afterEvents.playerBreakBlock.subscribe(onBroken);
+}
+```
+
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (77 lines, 2745 bytes)
+
+```
+import { world, system, EntityComponentTypes, Player, Dimension, Vector3, Direction, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
+import { isPaintableGlassBlock, paintGlass } from "./glass_paint.js";
 import { PAINTABLE, colorName } from "./itemCatalog.js";
 import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor, currentOpen } from "./painted_block_handler.js";
 
@@ -975,7 +1048,7 @@ function hotbarColor(player: Player): string | undefined {
   return item ? item.typeId : undefined;
 }
 
-function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined): void {
+function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined, face: Direction): void {
   if (!color) {
     say(player, "§ePut a block in the hotbar slot to the right of the brush");
     return;
@@ -994,8 +1067,10 @@ function paintTarget(player: Player, dimension: Dimension, location: Vector3, co
     painted = paintDoor(block, entry.door, wasOpen);
   } else if (isPaintableTrapdoorBlock(block.typeId)) {
     painted = paintTrapdoor(block, entry.trap, wasOpen);
+  } else if (isPaintableGlassBlock(block.typeId)) {
+    painted = paintGlass(block, entry.door, face);
   }
-  say(player, painted ? "§aPainted with §f" + colorName(color) : "§cThat door could not be painted");
+  say(player, painted ? "§aPainted with §f" + colorName(color) : "§cThat block could not be painted");
 }
 
 function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
@@ -1008,7 +1083,7 @@ function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
   if (!player.isSneaking) {
     return;
   }
-  if (!isPaintableDoorBlock(block.typeId) && !isPaintableTrapdoorBlock(block.typeId)) {
+  if (!isPaintableDoorBlock(block.typeId) && !isPaintableTrapdoorBlock(block.typeId) && !isPaintableGlassBlock(block.typeId)) {
     return;
   }
   event.cancel = true;
@@ -1019,7 +1094,8 @@ function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
   const wasOpen = currentOpen(block);
   const dimension = block.dimension;
   const location = block.location;
-  system.run(() => paintTarget(player, dimension, location, color, wasOpen));
+  const face = event.blockFace;
+  system.run(() => paintTarget(player, dimension, location, color, wasOpen, face));
 }
 
 export function initPaintbrush(): void {
@@ -1027,7 +1103,7 @@ export function initPaintbrush(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (253 lines, 10021 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (253 lines, 10023 bytes)
 
 ```
 import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, PlayerBreakBlockAfterEvent } from "@minecraft/server";
@@ -1046,7 +1122,7 @@ type Kind = "wood" | "iron";
 type Edge = "north" | "south" | "east" | "west";
 
 const BRUSH_ID = "aln:paintbrush";
-const OPPOSITE: Record<Edge, Edge> = { north: "south", south: "north", east: "west", west: "east" };
+const CLOCKWISE: Record<Edge, Edge> = { north: "east", east: "south", south: "west", west: "north" };
 const TRAP_DIRECTION_EDGE: Edge[] = ["east", "west", "south", "north"];
 
 function stateOf(permutation: BlockPermutation, name: string): string | number | boolean | undefined {
@@ -1154,7 +1230,7 @@ function convertDoor(block: Block, index: number, forceOpen: boolean | undefined
     return false;
   }
   const kind = metalKind(block.typeId);
-  const edge = OPPOSITE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
+  const edge = CLOCKWISE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
   const open = forceOpen !== undefined ? forceOpen : stateOf(lower.permutation, "open_bit") === true;
   const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
   world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);
@@ -1284,7 +1360,7 @@ export function initPaintedBlockEvents(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/README.md (11 lines, 1739 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/README.md (12 lines, 2058 bytes)
 
 ```
 # Script library
@@ -1297,14 +1373,16 @@ export function initPaintedBlockEvents(): void {
 - Each painted block holds 256 textures in two 16-value states (`aln:a`, `aln:b`), so each block id covers 256 texture indexes and the next id covers the next 256.
 - Script events used: block startup registration, interact-with-block (before), block broken (after).
 - Known limits: explosions and pistons break a painted block without a drop. The unpainted half of a door keeps the look of its own door type.
+- `lib/glass_paint.ts`: paints single faces of glass by swapping it for a painted glass block (one paint texture per block, any mix of its six faces) and drops glass when it is broken by a player. Imported by `paintbrush.ts` and `main.ts`. Custom ids: `aln:painted_glass`, `aln:painted_glass_1`, `aln:painted_glass_2`.
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/main.ts (13 lines, 385 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/main.ts (15 lines, 472 bytes)
 
 ```
 import { system } from "@minecraft/server";
 import { registerPaintedBlocks, initPaintedBlockEvents } from "./lib/painted_block_handler.js";
 import { initPaintbrush } from "./lib/paintbrush.js";
+import { initGlassPaintEvents } from "./lib/glass_paint.js";
 
 system.beforeEvents.startup.subscribe((initEvent) => {
   registerPaintedBlocks(initEvent.blockComponentRegistry);
@@ -1313,15 +1391,27 @@ system.beforeEvents.startup.subscribe((initEvent) => {
 system.run(() => {
   initPaintedBlockEvents();
   initPaintbrush();
+  initGlassPaintEvents();
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md (62 lines, 2625 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md (62 lines, 2591 bytes)
 
 ```
 # Changelog — ALN:CamouflageDoors
 
 ---
+
+## [v9] - 2026-12-01 - One-Way Glass
+
+### Added
+- **One-way glass**: Paint any side of a Glass block, one side or several.
+
+### Improved & Balanced
+- **Brush message**: The failure message now says block instead of door.
+
+### Fixed
+- **Door position**: A painted door now stays on the same side of its space instead of turning. Replace doors painted before this update.
 
 ## [v8] - 2026-12-01 - Hotbar Paint
 
@@ -1368,22 +1458,11 @@ system.run(() => {
 ### Improved & Balanced
 - **Door textures**: Painted doors use the side view of the chosen block.
 
-### Fixed
-- **Chat messages**: Removed the debug messages that appeared in chat.
-
-## [v4] - 2026-11-28 - Anvil Screen
-
-### Added
-- **Anvil-style screen**: The Door Painter now opens a custom screen with Door, Bottom Block, Top Block and Result slots, each showing an item icon.
-
-### Improved & Balanced
-- **Item picker**: Choosing an item shows a scrolling list with icons, and Empty slot clears a slot.
-
 
 (older entries omitted; ask for the full file if needed)
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/DESCRIPTION.md (77 lines, 4131 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/DESCRIPTION.md (81 lines, 4502 bytes)
 
 ```
 # ALN:CamouflageDoors — Paint doors with real block textures
@@ -1414,6 +1493,10 @@ Craft a Paintbrush and hold it. Put a block in the hotbar slot to the right of t
 ### Painting Trapdoors
 - **What Happens**: Sneak and right-click a trapdoor with the brush to paint it with a block's top view.
 - **Good To Know**: A painted trapdoor keeps its direction and its open or closed state.
+
+### Painting Glass
+- **What Happens**: Sneak and right-click a side of a Glass block to paint only that side. The painted side looks solid from outside and you can see out through it from the other side.
+- **Good To Know**: You can paint several sides of one block. All painted sides of a block share one paint, so a new paint updates them all. Breaking it drops Glass.
 
 ### Vanilla Drops
 - **What Happens**: Breaking a painted door or trapdoor drops the original vanilla item.
@@ -1486,7 +1569,7 @@ Download the current release of **ALNCamouflageDoors** for Minecraft Bedrock Edi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V8.mcaddon)
+- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V9.mcaddon)
 
 ## Installation
 
@@ -1505,11 +1588,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v8)",
+    "name": "ALN:CamouflageDoors (v9)",
     "description": "Textures and models for the Door Painter by ALNStudios",
     "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
     "version": [
-      8,
+      9,
       0,
       0
     ],
@@ -1524,7 +1607,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "b5d5298f-4e37-4ff6-9bb5-63dabccba333",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -1535,7 +1618,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "8.0.0"
+    "version": "9.0.0"
   }
 }
 ```
@@ -3360,7 +3443,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/en_US.lang (8 lines, 308 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/en_US.lang (11 lines, 438 bytes)
 
 ```
 tile.aln:painted_door.name=Painted Door
@@ -3370,6 +3453,9 @@ tile.aln:painted_trapdoor.name=Painted Trapdoor
 tile.aln:painted_trapdoor_1.name=Painted Trapdoor
 tile.aln:painted_trapdoor_2.name=Painted Trapdoor
 item.aln:paintbrush.name=Paintbrush
+tile.aln:painted_glass.name=Painted Glass
+tile.aln:painted_glass_1.name=Painted Glass
+tile.aln:painted_glass_2.name=Painted Glass
 ```
 
 ## FILE: MCPEDL/Addons/ALNCamouflageDoors/resource_pack/texts/languages.json (4 lines, 14 bytes)

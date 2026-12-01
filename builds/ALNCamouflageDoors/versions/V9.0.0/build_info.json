@@ -1,0 +1,8 @@
+{
+  "changelog_version": "9.0.0",
+  "manifest_version": "9.0.0",
+  "packages": {
+    "ALNCamouflageDoors V9.mcaddon": "e6cd7b4a53d907a8eb3badd7cd73996e663e34b10961905d72bec8ca91146771"
+  },
+  "source_sha256": "668781946f704bd68bbcef68463ca6d63ace8f8281bc8cfbcfbbcceb3472739f"
+}

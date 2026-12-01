@@ -1,17 +1,33 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v8] - 2026-12-01 - Hotbar Paint
+## [v9] - 2026-12-01 - One-Way Glass
 
 ### Added
-- **Any block**: Over 1,000 vanilla blocks can now be used as paint, including slabs, stairs, glass and more.
+- **One-way glass**: Paint any side of a Glass block, one side or several.
 
 ### Improved & Balanced
-- **Hotbar paint**: The brush now paints with the block in the hotbar slot to the right of it. You no longer click a block to copy it.
+- **Brush message**: The failure message now says block instead of door.
 
 ### Fixed
+- **Door position**: A painted door now stays on the same side of its space instead of turning. Replace doors painted before this update.
+
+<details>
+<summary><b>8.0.x</b> (1 release)</summary>
+
+### [v8] - 2026-12-01 - Hotbar Paint
+
+#### Added
+- **Any block**: Over 1,000 vanilla blocks can now be used as paint, including slabs, stairs, glass and more.
+
+#### Improved & Balanced
+- **Hotbar paint**: The brush now paints with the block in the hotbar slot to the right of it. You no longer click a block to copy it.
+
+#### Fixed
 - **Door type**: The half you don't paint now keeps the look of its own door type instead of turning into an oak door.
 - **Sneak and click**: Sneaking with the brush no longer opens or closes the door.
 - **Brush name**: The Paintbrush now shows its proper name.
+
+</details>
 
 <details>
 <summary><b>7.0.x</b> (1 release)</summary>
