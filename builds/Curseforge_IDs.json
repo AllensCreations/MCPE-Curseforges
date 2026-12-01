@@ -32,6 +32,9 @@
   "MCPEDL/Addons/ALN-Wireless-Hopper": {
     "project_id": "1841743"
   },
+  "MCPEDL/Addons/ALNCamouflageDoors": {
+    "project_id": "1844112"
+  },
   "MCPEDL/Addons/ALNDoubleJump": {
     "project_id": "1841674",
     "last_published_version": "4",
