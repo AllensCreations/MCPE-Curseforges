@@ -33,7 +33,7 @@ Craft a Paintbrush and hold it. Put a block in the hotbar slot to the right of t
 
 ### Vanilla Drops
 - **What Happens**: Breaking a painted door or trapdoor drops the original vanilla item.
-- **Good To Know**: Painting is free and the brush is never used up.
+- **Good To Know**: Painting is free and the brush is never used up. Explosions also drop the original item, and pistons cannot move painted blocks.
 
 ## How to Use
 

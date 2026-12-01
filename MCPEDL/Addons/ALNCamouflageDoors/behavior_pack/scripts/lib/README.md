@@ -7,5 +7,5 @@
 - Custom ids used: item `aln:paintbrush`; blocks `aln:painted_door`, `aln:painted_door_1`, `aln:painted_door_2`, `aln:painted_trapdoor`, `aln:painted_trapdoor_1`, `aln:painted_trapdoor_2`; components `aln:painted_door_use`, `aln:painted_trapdoor_use`.
 - Each painted block holds 256 textures in two 16-value states (`aln:a`, `aln:b`), so each block id covers 256 texture indexes and the next id covers the next 256.
 - Script events used: block startup registration, interact-with-block (before), block broken (after).
-- Known limits: explosions and pistons break a painted block without a drop. The unpainted half of a door keeps the look of its own door type.
+- Explosions drop the original item, and pistons cannot move painted blocks. The unpainted half of a door keeps the look of its own door type.
 - `lib/glass_paint.ts`: paints single faces of glass by swapping it for the painted glass block (one paint texture per block, any mix of its six faces), removes a face when the paint is Glass, and drops glass when a player breaks it. Faces between painted glass blocks and against solid blocks are hidden by `block_culling/painted_glass.json`. Imported by `paintbrush.ts` and `main.ts`. Custom id: `aln:painted_glass`.

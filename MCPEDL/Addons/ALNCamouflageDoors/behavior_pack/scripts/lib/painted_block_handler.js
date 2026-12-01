@@ -164,6 +164,30 @@ function onBroken(event) {
     const item = dropOrigin(event.dimension.id, block.x, lowerY, block.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
     event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
 }
+function onExploded(event) {
+    const permutation = event.explodedBlockPermutation;
+    const id = permutation.type.id;
+    const isDoor = isPaintedDoor(id);
+    if (!isDoor && !isPaintedTrapdoor(id)) {
+        return;
+    }
+    const block = event.block;
+    const isUpper = isDoor && stateOf(permutation, "aln:half") === "upper";
+    const y = isUpper ? block.y - 1 : block.y;
+    if (isDoor) {
+        const other = isUpper ? block.below() : block.above();
+        if (other && isPaintedDoor(other.typeId)) {
+            other.setPermutation(BlockPermutation.resolve("minecraft:air"));
+        }
+    }
+    const key = originKey(event.dimension.id, block.x, y, block.z);
+    const stored = world.getDynamicProperty(key);
+    if (typeof stored !== "string") {
+        return;
+    }
+    world.setDynamicProperty(key, undefined);
+    event.dimension.spawnItem(new ItemStack(stored, 1), { x: block.x + 0.5, y: y + 0.5, z: block.z + 0.5 });
+}
 function holdingBrushSneaking(player) {
     if (!player || !player.isSneaking) {
         return false;
@@ -206,4 +230,5 @@ export function registerPaintedBlocks(registry) {
 }
 export function initPaintedBlockEvents() {
     world.afterEvents.playerBreakBlock.subscribe(onBroken);
+    world.afterEvents.blockExplode.subscribe(onExploded);
 }

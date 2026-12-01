@@ -1,4 +1,4 @@
-import { world, BlockPermutation, ItemStack, Block, Direction, PlayerBreakBlockAfterEvent } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Block, Direction, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
 import { splitIndex, PAINTABLE } from "./itemCatalog.js";
 
 const GLASS_ID = "minecraft:glass";
@@ -62,6 +62,15 @@ function onBroken(event: PlayerBreakBlockAfterEvent): void {
   event.dimension.spawnItem(new ItemStack(GLASS_ID, 1), { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
 }
 
+function onExploded(event: BlockExplodeAfterEvent): void {
+  if (event.explodedBlockPermutation.type.id !== PAINTED_ID) {
+    return;
+  }
+  const block = event.block;
+  event.dimension.spawnItem(new ItemStack(GLASS_ID, 1), { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
+}
+
 export function initGlassPaintEvents(): void {
+  world.afterEvents.blockExplode.subscribe(onExploded);
   world.afterEvents.playerBreakBlock.subscribe(onBroken);
 }

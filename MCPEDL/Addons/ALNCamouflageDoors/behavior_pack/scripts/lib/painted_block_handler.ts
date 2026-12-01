@@ -1,4 +1,4 @@
-import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, PlayerBreakBlockAfterEvent } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
 import {
   DOOR_BLOCK_IDS,
   TRAPDOOR_BLOCK_IDS,
@@ -203,6 +203,31 @@ function onBroken(event: PlayerBreakBlockAfterEvent): void {
   event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
 }
 
+function onExploded(event: BlockExplodeAfterEvent): void {
+  const permutation = event.explodedBlockPermutation;
+  const id = permutation.type.id;
+  const isDoor = isPaintedDoor(id);
+  if (!isDoor && !isPaintedTrapdoor(id)) {
+    return;
+  }
+  const block = event.block;
+  const isUpper = isDoor && stateOf(permutation, "aln:half") === "upper";
+  const y = isUpper ? block.y - 1 : block.y;
+  if (isDoor) {
+    const other = isUpper ? block.below() : block.above();
+    if (other && isPaintedDoor(other.typeId)) {
+      other.setPermutation(BlockPermutation.resolve("minecraft:air"));
+    }
+  }
+  const key = originKey(event.dimension.id, block.x, y, block.z);
+  const stored = world.getDynamicProperty(key);
+  if (typeof stored !== "string") {
+    return;
+  }
+  world.setDynamicProperty(key, undefined);
+  event.dimension.spawnItem(new ItemStack(stored, 1), { x: block.x + 0.5, y: y + 0.5, z: block.z + 0.5 });
+}
+
 function holdingBrushSneaking(player: Player | undefined): boolean {
   if (!player || !player.isSneaking) {
     return false;
@@ -249,4 +274,5 @@ export function registerPaintedBlocks(registry: BlockComponentRegistry): void {
 
 export function initPaintedBlockEvents(): void {
   world.afterEvents.playerBreakBlock.subscribe(onBroken);
+  world.afterEvents.blockExplode.subscribe(onExploded);
 }

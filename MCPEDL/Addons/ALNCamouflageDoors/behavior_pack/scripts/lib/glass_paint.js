@@ -53,6 +53,14 @@ function onBroken(event) {
     const block = event.block;
     event.dimension.spawnItem(new ItemStack(GLASS_ID, 1), { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
 }
+function onExploded(event) {
+    if (event.explodedBlockPermutation.type.id !== PAINTED_ID) {
+        return;
+    }
+    const block = event.block;
+    event.dimension.spawnItem(new ItemStack(GLASS_ID, 1), { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
+}
 export function initGlassPaintEvents() {
+    world.afterEvents.blockExplode.subscribe(onExploded);
     world.afterEvents.playerBreakBlock.subscribe(onBroken);
 }

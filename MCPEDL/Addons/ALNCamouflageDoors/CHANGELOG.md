@@ -2,6 +2,17 @@
 
 ---
 
+## [v11] - 2026-12-01 - Safe Blocks
+
+### Added
+- **Explosion drops**: Painted doors, trapdoors and glass now drop their item when blown up.
+
+### Improved & Balanced
+- **Pack text**: The pack description no longer mentions the Door Painter.
+
+### Fixed
+- **Pistons**: Pistons can no longer move or destroy painted blocks.
+
 ## [v10] - 2026-12-01 - Clean Glass
 
 ### Added
