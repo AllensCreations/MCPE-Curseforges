@@ -1,35 +1,33 @@
 import { world, system, EntityComponentTypes, Player, Dimension, Vector3, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
-import { PAINTABLE, itemLabel } from "./itemCatalog.js";
-import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor } from "./painted_block_handler.js";
+import { PAINTABLE, colorName } from "./itemCatalog.js";
+import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor, currentOpen } from "./painted_block_handler.js";
 
 const BRUSH_ID = "aln:paintbrush";
-const COLOR_PROPERTY = "aln:color";
+const LAST_HOTBAR_SLOT = 8;
 
 function say(player: Player, text: string): void {
   player.onScreenDisplay.setActionBar(text);
 }
 
-function storeColor(player: Player, typeId: string): void {
+function hotbarColor(player: Player): string | undefined {
+  const slot = player.selectedSlotIndex + 1;
+  if (slot > LAST_HOTBAR_SLOT) {
+    return undefined;
+  }
   const inventory = player.getComponent(EntityComponentTypes.Inventory);
   const container = inventory ? inventory.container : undefined;
-  if (!container) {
-    return;
-  }
-  const slot = player.selectedSlotIndex;
-  const item = container.getItem(slot);
-  if (!item || item.typeId !== BRUSH_ID) {
-    return;
-  }
-  item.setDynamicProperty(COLOR_PROPERTY, typeId);
-  item.setLore(["§bColor: §f" + itemLabel(typeId)]);
-  container.setItem(slot, item);
-  say(player, "§aPaint color: §f" + itemLabel(typeId));
+  const item = container ? container.getItem(slot) : undefined;
+  return item ? item.typeId : undefined;
 }
 
-function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined): void {
-  const entry = color ? PAINTABLE[color] : undefined;
-  if (!color || !entry) {
-    say(player, "§eClick a block with the brush to pick a paint color first");
+function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined): void {
+  if (!color) {
+    say(player, "§ePut a block in the hotbar slot to the right of the brush");
+    return;
+  }
+  const entry = PAINTABLE[color];
+  if (!entry) {
+    say(player, "§cThat item can't be used as paint");
     return;
   }
   const block = dimension.getBlock(location);
@@ -38,11 +36,11 @@ function paintTarget(player: Player, dimension: Dimension, location: Vector3, co
   }
   let painted = false;
   if (isPaintableDoorBlock(block.typeId)) {
-    painted = paintDoor(block, entry.door);
+    painted = paintDoor(block, entry.door, wasOpen);
   } else if (isPaintableTrapdoorBlock(block.typeId)) {
-    painted = paintTrapdoor(block, entry.trap);
+    painted = paintTrapdoor(block, entry.trap, wasOpen);
   }
-  say(player, painted ? "§aPainted with §f" + itemLabel(color) : "§cThat door could not be painted");
+  say(player, painted ? "§aPainted with §f" + colorName(color) : "§cThat door could not be painted");
 }
 
 function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
@@ -52,28 +50,21 @@ function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
   }
   const player = event.player;
   const block = event.block;
-  const typeId = block.typeId;
-  if (player.isSneaking) {
-    if (isPaintableDoorBlock(typeId) || isPaintableTrapdoorBlock(typeId)) {
-      event.cancel = true;
-      if (!event.isFirstEvent) {
-        return;
-      }
-      const stored = item.getDynamicProperty(COLOR_PROPERTY);
-      const color = typeof stored === "string" ? stored : undefined;
-      const dimension = block.dimension;
-      const location = block.location;
-      system.run(() => paintTarget(player, dimension, location, color));
-    }
+  if (!player.isSneaking) {
     return;
   }
-  if (PAINTABLE[typeId] !== undefined) {
-    event.cancel = true;
-    if (!event.isFirstEvent) {
-      return;
-    }
-    system.run(() => storeColor(player, typeId));
+  if (!isPaintableDoorBlock(block.typeId) && !isPaintableTrapdoorBlock(block.typeId)) {
+    return;
   }
+  event.cancel = true;
+  if (!event.isFirstEvent) {
+    return;
+  }
+  const color = hotbarColor(player);
+  const wasOpen = currentOpen(block);
+  const dimension = block.dimension;
+  const location = block.location;
+  system.run(() => paintTarget(player, dimension, location, color, wasOpen));
 }
 
 export function initPaintbrush(): void {

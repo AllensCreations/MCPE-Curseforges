@@ -13,6 +13,9 @@
           "default": "aln_paintbrush"
         }
       },
+      "minecraft:display_name": {
+        "value": "\u00a7bPaintbrush"
+      },
       "minecraft:max_stack_size": 1
     }
   }

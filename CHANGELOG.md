@@ -4,6 +4,21 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v353] - 2026-12-01 - Hotbar Paint
+
+**Spec**: spec_v353.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 15
+
+### Added
+- **Any block**: Over 1,000 vanilla blocks can now be used as paint, including slabs, stairs, glass and more.
+
+### Improved & Balanced
+- **Hotbar paint**: The brush now paints with the block in the hotbar slot to the right of it. You no longer click a block to copy it.
+
+### Fixed
+- **Door type**: The half you don't paint now keeps the look of its own door type instead of turning into an oak door.
+- **Sneak and click**: Sneaking with the brush no longer opens or closes the door.
+- **Brush name**: The Paintbrush now shows its proper name.
+
 ## [v352] - 2026-12-01 - Paintbrush
 
 **Spec**: spec_v352.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 15

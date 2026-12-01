@@ -5,1804 +5,3697 @@
   "num_mip_levels": 4,
   "texture_data": {
     "aln_cd_d0": {
-      "textures": "textures/blocks/door_wood_lower"
+      "textures": "textures/blocks/door_acacia_lower"
     },
     "aln_cd_d1": {
-      "textures": "textures/blocks/door_wood_upper"
+      "textures": "textures/blocks/door_acacia_upper"
     },
     "aln_cd_d2": {
-      "textures": "textures/blocks/door_iron_lower"
+      "textures": "textures/blocks/bamboo_door_bottom"
     },
     "aln_cd_d3": {
-      "textures": "textures/blocks/door_iron_upper"
+      "textures": "textures/blocks/bamboo_door_top"
     },
     "aln_cd_d4": {
-      "textures": "textures/blocks/log_acacia"
+      "textures": "textures/blocks/door_birch_lower"
     },
     "aln_cd_d5": {
-      "textures": "textures/blocks/planks_acacia"
+      "textures": "textures/blocks/door_birch_upper"
     },
     "aln_cd_d6": {
-      "textures": "textures/blocks/amethyst_block"
+      "textures": "textures/blocks/cherry_door_bottom"
     },
     "aln_cd_d7": {
-      "textures": "textures/blocks/ancient_debris_side"
+      "textures": "textures/blocks/cherry_door_top"
     },
     "aln_cd_d8": {
-      "textures": "textures/blocks/stone_andesite"
+      "textures": "textures/blocks/copper_door_bottom"
     },
     "aln_cd_d9": {
-      "textures": "textures/blocks/basalt_side"
+      "textures": "textures/blocks/copper_door_top"
     },
     "aln_cd_d10": {
-      "textures": "textures/blocks/bedrock"
+      "textures": "textures/blocks/huge_fungus/crimson_door_lower"
     },
     "aln_cd_d11": {
-      "textures": "textures/blocks/log_birch"
+      "textures": "textures/blocks/huge_fungus/crimson_door_top"
     },
     "aln_cd_d12": {
-      "textures": "textures/blocks/planks_birch"
+      "textures": "textures/blocks/door_dark_oak_lower"
     },
     "aln_cd_d13": {
-      "textures": "textures/blocks/concrete_black"
+      "textures": "textures/blocks/door_dark_oak_upper"
     },
     "aln_cd_d14": {
-      "textures": "textures/blocks/concrete_powder_black"
+      "textures": "textures/blocks/exposed_copper_door_bottom"
     },
     "aln_cd_d15": {
-      "textures": "textures/blocks/glazed_terracotta_black"
+      "textures": "textures/blocks/exposed_copper_door_top"
     },
     "aln_cd_d16": {
-      "textures": "textures/blocks/hardened_clay_stained_black"
+      "textures": "textures/blocks/door_iron_lower"
     },
     "aln_cd_d17": {
-      "textures": "textures/blocks/wool_colored_black"
+      "textures": "textures/blocks/door_iron_upper"
     },
     "aln_cd_d18": {
-      "textures": "textures/blocks/blackstone"
+      "textures": "textures/blocks/door_jungle_lower"
     },
     "aln_cd_d19": {
-      "textures": "textures/blocks/concrete_blue"
+      "textures": "textures/blocks/door_jungle_upper"
     },
     "aln_cd_d20": {
-      "textures": "textures/blocks/concrete_powder_blue"
+      "textures": "textures/blocks/mangrove_door_bottom"
     },
     "aln_cd_d21": {
-      "textures": "textures/blocks/glazed_terracotta_blue"
+      "textures": "textures/blocks/mangrove_door_top"
     },
     "aln_cd_d22": {
-      "textures": "textures/blocks/hardened_clay_stained_blue"
+      "textures": "textures/blocks/door_wood_lower"
     },
     "aln_cd_d23": {
-      "textures": "textures/blocks/wool_colored_blue"
+      "textures": "textures/blocks/door_wood_upper"
     },
     "aln_cd_d24": {
-      "textures": "textures/blocks/bone_block_side"
+      "textures": "textures/blocks/oxidized_copper_door_bottom"
     },
     "aln_cd_d25": {
-      "textures": "textures/blocks/coral_pink"
+      "textures": "textures/blocks/oxidized_copper_door_top"
     },
     "aln_cd_d26": {
-      "textures": "textures/blocks/brick"
+      "textures": "textures/blocks/pale_oak_door_bottom"
     },
     "aln_cd_d27": {
-      "textures": "textures/blocks/concrete_brown"
+      "textures": "textures/blocks/pale_oak_door_top"
     },
     "aln_cd_d28": {
-      "textures": "textures/blocks/concrete_powder_brown"
+      "textures": "textures/blocks/poplar_door_bottom"
     },
     "aln_cd_d29": {
-      "textures": "textures/blocks/glazed_terracotta_brown"
+      "textures": "textures/blocks/poplar_door_top"
     },
     "aln_cd_d30": {
-      "textures": "textures/blocks/mushroom_block_inside"
+      "textures": "textures/blocks/door_spruce_lower"
     },
     "aln_cd_d31": {
-      "textures": "textures/blocks/hardened_clay_stained_brown"
+      "textures": "textures/blocks/door_spruce_upper"
     },
     "aln_cd_d32": {
-      "textures": "textures/blocks/wool_colored_brown"
+      "textures": "textures/blocks/huge_fungus/warped_door_lower"
     },
     "aln_cd_d33": {
-      "textures": "textures/blocks/coral_purple"
+      "textures": "textures/blocks/huge_fungus/warped_door_top"
     },
     "aln_cd_d34": {
-      "textures": "textures/blocks/budding_amethyst"
+      "textures": "textures/blocks/weathered_copper_door_bottom"
     },
     "aln_cd_d35": {
-      "textures": "textures/blocks/calcite"
+      "textures": "textures/blocks/weathered_copper_door_top"
     },
     "aln_cd_d36": {
-      "textures": "textures/blocks/cartography_table_side3"
-    },
-    "aln_cd_d37": {
-      "textures": "textures/blocks/pumpkin_side"
-    },
-    "aln_cd_d38": {
-      "textures": "textures/blocks/cherry_log_side"
-    },
-    "aln_cd_d39": {
-      "textures": "textures/blocks/cherry_planks"
-    },
-    "aln_cd_d40": {
-      "textures": "textures/blocks/chiseled_cinnabar"
-    },
-    "aln_cd_d41": {
-      "textures": "textures/blocks/chiseled_copper"
-    },
-    "aln_cd_d42": {
-      "textures": "textures/blocks/deepslate/chiseled_deepslate"
-    },
-    "aln_cd_d43": {
-      "textures": "textures/blocks/chiseled_nether_bricks"
-    },
-    "aln_cd_d44": {
-      "textures": "textures/blocks/chiseled_polished_blackstone"
-    },
-    "aln_cd_d45": {
-      "textures": "textures/blocks/quartz_block_chiseled"
-    },
-    "aln_cd_d46": {
-      "textures": "textures/blocks/red_sandstone_carved"
-    },
-    "aln_cd_d47": {
-      "textures": "textures/blocks/chiseled_resin_bricks"
-    },
-    "aln_cd_d48": {
-      "textures": "textures/blocks/sandstone_carved"
-    },
-    "aln_cd_d49": {
-      "textures": "textures/blocks/stonebrick_carved"
-    },
-    "aln_cd_d50": {
-      "textures": "textures/blocks/chiseled_sulfur"
-    },
-    "aln_cd_d51": {
-      "textures": "textures/blocks/chiseled_tuff"
-    },
-    "aln_cd_d52": {
-      "textures": "textures/blocks/chiseled_tuff_bricks"
-    },
-    "aln_cd_d53": {
-      "textures": "textures/blocks/cinnabar"
-    },
-    "aln_cd_d54": {
-      "textures": "textures/blocks/cinnabar_bricks"
-    },
-    "aln_cd_d55": {
-      "textures": "textures/blocks/clay"
-    },
-    "aln_cd_d56": {
-      "textures": "textures/blocks/coal_block"
-    },
-    "aln_cd_d57": {
-      "textures": "textures/blocks/coal_ore"
-    },
-    "aln_cd_d58": {
-      "textures": "textures/blocks/coarse_dirt"
-    },
-    "aln_cd_d59": {
-      "textures": "textures/blocks/deepslate/cobbled_deepslate"
-    },
-    "aln_cd_d60": {
-      "textures": "textures/blocks/cobblestone"
-    },
-    "aln_cd_d61": {
-      "textures": "textures/blocks/copper_block"
-    },
-    "aln_cd_d62": {
-      "textures": "textures/blocks/copper_bulb"
-    },
-    "aln_cd_d63": {
-      "textures": "textures/blocks/copper_grate"
-    },
-    "aln_cd_d64": {
-      "textures": "textures/blocks/copper_ore"
-    },
-    "aln_cd_d65": {
-      "textures": "textures/blocks/coral_blue"
-    },
-    "aln_cd_d66": {
-      "textures": "textures/blocks/deepslate/cracked_deepslate_bricks"
-    },
-    "aln_cd_d67": {
-      "textures": "textures/blocks/deepslate/cracked_deepslate_tiles"
-    },
-    "aln_cd_d68": {
-      "textures": "textures/blocks/cracked_nether_bricks"
-    },
-    "aln_cd_d69": {
-      "textures": "textures/blocks/cracked_polished_blackstone_bricks"
-    },
-    "aln_cd_d70": {
-      "textures": "textures/blocks/stonebrick_cracked"
-    },
-    "aln_cd_d71": {
-      "textures": "textures/blocks/crafting_table_front"
-    },
-    "aln_cd_d72": {
-      "textures": "textures/blocks/crimson_nylium_side"
-    },
-    "aln_cd_d73": {
-      "textures": "textures/blocks/huge_fungus/crimson_planks"
-    },
-    "aln_cd_d74": {
-      "textures": "textures/blocks/cut_copper"
-    },
-    "aln_cd_d75": {
-      "textures": "textures/blocks/red_sandstone_smooth"
-    },
-    "aln_cd_d76": {
-      "textures": "textures/blocks/sandstone_smooth"
-    },
-    "aln_cd_d77": {
-      "textures": "textures/blocks/concrete_cyan"
-    },
-    "aln_cd_d78": {
-      "textures": "textures/blocks/concrete_powder_cyan"
-    },
-    "aln_cd_d79": {
-      "textures": "textures/blocks/glazed_terracotta_cyan"
-    },
-    "aln_cd_d80": {
-      "textures": "textures/blocks/hardened_clay_stained_cyan"
-    },
-    "aln_cd_d81": {
-      "textures": "textures/blocks/wool_colored_cyan"
-    },
-    "aln_cd_d82": {
-      "textures": "textures/blocks/log_big_oak"
-    },
-    "aln_cd_d83": {
-      "textures": "textures/blocks/planks_big_oak"
-    },
-    "aln_cd_d84": {
-      "textures": "textures/blocks/prismarine_dark"
-    },
-    "aln_cd_d85": {
-      "textures": "textures/blocks/coral_pink_dead"
-    },
-    "aln_cd_d86": {
-      "textures": "textures/blocks/coral_purple_dead"
-    },
-    "aln_cd_d87": {
-      "textures": "textures/blocks/coral_red_dead"
-    },
-    "aln_cd_d88": {
-      "textures": "textures/blocks/coral_yellow_dead"
-    },
-    "aln_cd_d89": {
-      "textures": "textures/blocks/coral_blue_dead"
-    },
-    "aln_cd_d90": {
-      "textures": "textures/blocks/deepslate/deepslate"
-    },
-    "aln_cd_d91": {
-      "textures": "textures/blocks/deepslate/deepslate_bricks"
-    },
-    "aln_cd_d92": {
-      "textures": "textures/blocks/deepslate/deepslate_coal_ore"
-    },
-    "aln_cd_d93": {
-      "textures": "textures/blocks/deepslate/deepslate_copper_ore"
-    },
-    "aln_cd_d94": {
-      "textures": "textures/blocks/deepslate/deepslate_diamond_ore"
-    },
-    "aln_cd_d95": {
-      "textures": "textures/blocks/deepslate/deepslate_emerald_ore"
-    },
-    "aln_cd_d96": {
-      "textures": "textures/blocks/deepslate/deepslate_gold_ore"
-    },
-    "aln_cd_d97": {
-      "textures": "textures/blocks/deepslate/deepslate_iron_ore"
-    },
-    "aln_cd_d98": {
-      "textures": "textures/blocks/deepslate/deepslate_lapis_ore"
-    },
-    "aln_cd_d99": {
-      "textures": "textures/blocks/deepslate/deepslate_redstone_ore"
-    },
-    "aln_cd_d100": {
-      "textures": "textures/blocks/deepslate/deepslate_tiles"
-    },
-    "aln_cd_d101": {
-      "textures": "textures/blocks/diamond_block"
-    },
-    "aln_cd_d102": {
-      "textures": "textures/blocks/diamond_ore"
-    },
-    "aln_cd_d103": {
-      "textures": "textures/blocks/stone_diorite"
-    },
-    "aln_cd_d104": {
-      "textures": "textures/blocks/dirt"
-    },
-    "aln_cd_d105": {
-      "textures": "textures/blocks/dripstone_block"
-    },
-    "aln_cd_d106": {
-      "textures": "textures/blocks/emerald_block"
-    },
-    "aln_cd_d107": {
-      "textures": "textures/blocks/emerald_ore"
-    },
-    "aln_cd_d108": {
-      "textures": "textures/blocks/end_bricks"
-    },
-    "aln_cd_d109": {
-      "textures": "textures/blocks/end_stone"
-    },
-    "aln_cd_d110": {
-      "textures": "textures/blocks/exposed_chiseled_copper"
-    },
-    "aln_cd_d111": {
-      "textures": "textures/blocks/exposed_copper"
-    },
-    "aln_cd_d112": {
-      "textures": "textures/blocks/exposed_copper_bulb"
-    },
-    "aln_cd_d113": {
-      "textures": "textures/blocks/exposed_copper_grate"
-    },
-    "aln_cd_d114": {
-      "textures": "textures/blocks/exposed_cut_copper"
-    },
-    "aln_cd_d115": {
-      "textures": "textures/blocks/coral_red"
-    },
-    "aln_cd_d116": {
-      "textures": "textures/blocks/fletcher_table_side1"
-    },
-    "aln_cd_d117": {
-      "textures": "textures/blocks/gilded_blackstone"
-    },
-    "aln_cd_d118": {
-      "textures": "textures/blocks/glowstone"
-    },
-    "aln_cd_d119": {
-      "textures": "textures/blocks/gold_block"
-    },
-    "aln_cd_d120": {
-      "textures": "textures/blocks/gold_ore"
-    },
-    "aln_cd_d121": {
-      "textures": "textures/blocks/stone_granite"
-    },
-    "aln_cd_d122": {
-      "textures": "textures/blocks/gravel"
-    },
-    "aln_cd_d123": {
-      "textures": "textures/blocks/concrete_gray"
-    },
-    "aln_cd_d124": {
-      "textures": "textures/blocks/concrete_powder_gray"
-    },
-    "aln_cd_d125": {
-      "textures": "textures/blocks/glazed_terracotta_gray"
-    },
-    "aln_cd_d126": {
-      "textures": "textures/blocks/hardened_clay_stained_gray"
-    },
-    "aln_cd_d127": {
-      "textures": "textures/blocks/wool_colored_gray"
-    },
-    "aln_cd_d128": {
-      "textures": "textures/blocks/concrete_green"
-    },
-    "aln_cd_d129": {
-      "textures": "textures/blocks/concrete_powder_green"
-    },
-    "aln_cd_d130": {
-      "textures": "textures/blocks/glazed_terracotta_green"
-    },
-    "aln_cd_d131": {
-      "textures": "textures/blocks/hardened_clay_stained_green"
-    },
-    "aln_cd_d132": {
-      "textures": "textures/blocks/wool_colored_green"
-    },
-    "aln_cd_d133": {
-      "textures": "textures/blocks/hay_block_side"
-    },
-    "aln_cd_d134": {
-      "textures": "textures/blocks/honey_side"
-    },
-    "aln_cd_d135": {
-      "textures": "textures/blocks/honeycomb"
-    },
-    "aln_cd_d136": {
-      "textures": "textures/blocks/coral_yellow"
-    },
-    "aln_cd_d137": {
-      "textures": "textures/blocks/stonebrick_mossy"
-    },
-    "aln_cd_d138": {
-      "textures": "textures/blocks/stone"
-    },
-    "aln_cd_d139": {
-      "textures": "textures/blocks/stonebrick"
-    },
-    "aln_cd_d140": {
-      "textures": "textures/blocks/iron_block"
-    },
-    "aln_cd_d141": {
-      "textures": "textures/blocks/iron_ore"
-    },
-    "aln_cd_d142": {
-      "textures": "textures/blocks/log_jungle"
-    },
-    "aln_cd_d143": {
-      "textures": "textures/blocks/planks_jungle"
-    },
-    "aln_cd_d144": {
-      "textures": "textures/blocks/lapis_block"
-    },
-    "aln_cd_d145": {
-      "textures": "textures/blocks/lapis_ore"
-    },
-    "aln_cd_d146": {
-      "textures": "textures/blocks/concrete_light_blue"
-    },
-    "aln_cd_d147": {
-      "textures": "textures/blocks/concrete_powder_light_blue"
-    },
-    "aln_cd_d148": {
-      "textures": "textures/blocks/glazed_terracotta_light_blue"
-    },
-    "aln_cd_d149": {
-      "textures": "textures/blocks/hardened_clay_stained_light_blue"
-    },
-    "aln_cd_d150": {
-      "textures": "textures/blocks/wool_colored_light_blue"
-    },
-    "aln_cd_d151": {
-      "textures": "textures/blocks/concrete_silver"
-    },
-    "aln_cd_d152": {
-      "textures": "textures/blocks/concrete_powder_silver"
-    },
-    "aln_cd_d153": {
-      "textures": "textures/blocks/hardened_clay_stained_silver"
-    },
-    "aln_cd_d154": {
-      "textures": "textures/blocks/wool_colored_silver"
-    },
-    "aln_cd_d155": {
-      "textures": "textures/blocks/concrete_lime"
-    },
-    "aln_cd_d156": {
-      "textures": "textures/blocks/concrete_powder_lime"
-    },
-    "aln_cd_d157": {
-      "textures": "textures/blocks/glazed_terracotta_lime"
-    },
-    "aln_cd_d158": {
-      "textures": "textures/blocks/hardened_clay_stained_lime"
-    },
-    "aln_cd_d159": {
-      "textures": "textures/blocks/wool_colored_lime"
-    },
-    "aln_cd_d160": {
-      "textures": "textures/blocks/lodestone_side"
-    },
-    "aln_cd_d161": {
-      "textures": "textures/blocks/concrete_magenta"
-    },
-    "aln_cd_d162": {
-      "textures": "textures/blocks/concrete_powder_magenta"
-    },
-    "aln_cd_d163": {
-      "textures": "textures/blocks/glazed_terracotta_magenta"
-    },
-    "aln_cd_d164": {
-      "textures": "textures/blocks/hardened_clay_stained_magenta"
-    },
-    "aln_cd_d165": {
-      "textures": "textures/blocks/wool_colored_magenta"
-    },
-    "aln_cd_d166": {
-      "textures": "textures/blocks/mangrove_log_side"
-    },
-    "aln_cd_d167": {
-      "textures": "textures/blocks/mangrove_planks"
-    },
-    "aln_cd_d168": {
-      "textures": "textures/blocks/melon_side"
-    },
-    "aln_cd_d169": {
-      "textures": "textures/blocks/cobblestone_mossy"
-    },
-    "aln_cd_d170": {
-      "textures": "textures/blocks/mud"
-    },
-    "aln_cd_d171": {
-      "textures": "textures/blocks/nether_brick"
-    },
-    "aln_cd_d172": {
-      "textures": "textures/blocks/nether_gold_ore"
-    },
-    "aln_cd_d173": {
-      "textures": "textures/blocks/netherite_block"
-    },
-    "aln_cd_d174": {
-      "textures": "textures/blocks/netherrack"
-    },
-    "aln_cd_d175": {
-      "textures": "textures/blocks/log_oak"
-    },
-    "aln_cd_d176": {
-      "textures": "textures/blocks/planks_oak"
-    },
-    "aln_cd_d177": {
-      "textures": "textures/blocks/obsidian"
-    },
-    "aln_cd_d178": {
-      "textures": "textures/blocks/ochre_froglight_side"
-    },
-    "aln_cd_d179": {
-      "textures": "textures/blocks/concrete_orange"
-    },
-    "aln_cd_d180": {
-      "textures": "textures/blocks/concrete_powder_orange"
-    },
-    "aln_cd_d181": {
-      "textures": "textures/blocks/glazed_terracotta_orange"
-    },
-    "aln_cd_d182": {
-      "textures": "textures/blocks/hardened_clay_stained_orange"
-    },
-    "aln_cd_d183": {
-      "textures": "textures/blocks/wool_colored_orange"
-    },
-    "aln_cd_d184": {
-      "textures": "textures/blocks/oxidized_chiseled_copper"
-    },
-    "aln_cd_d185": {
-      "textures": "textures/blocks/oxidized_copper"
-    },
-    "aln_cd_d186": {
-      "textures": "textures/blocks/oxidized_copper_bulb"
-    },
-    "aln_cd_d187": {
-      "textures": "textures/blocks/oxidized_copper_grate"
-    },
-    "aln_cd_d188": {
-      "textures": "textures/blocks/oxidized_cut_copper"
-    },
-    "aln_cd_d189": {
-      "textures": "textures/blocks/packed_mud"
-    },
-    "aln_cd_d190": {
-      "textures": "textures/blocks/pale_oak_log_side"
-    },
-    "aln_cd_d191": {
-      "textures": "textures/blocks/pale_oak_planks"
-    },
-    "aln_cd_d192": {
-      "textures": "textures/blocks/pearlescent_froglight_side"
-    },
-    "aln_cd_d193": {
-      "textures": "textures/blocks/concrete_pink"
-    },
-    "aln_cd_d194": {
-      "textures": "textures/blocks/concrete_powder_pink"
-    },
-    "aln_cd_d195": {
-      "textures": "textures/blocks/glazed_terracotta_pink"
-    },
-    "aln_cd_d196": {
-      "textures": "textures/blocks/hardened_clay_stained_pink"
-    },
-    "aln_cd_d197": {
-      "textures": "textures/blocks/wool_colored_pink"
-    },
-    "aln_cd_d198": {
-      "textures": "textures/blocks/stone_andesite_smooth"
-    },
-    "aln_cd_d199": {
-      "textures": "textures/blocks/polished_basalt_side"
-    },
-    "aln_cd_d200": {
-      "textures": "textures/blocks/polished_blackstone"
-    },
-    "aln_cd_d201": {
-      "textures": "textures/blocks/polished_blackstone_bricks"
-    },
-    "aln_cd_d202": {
-      "textures": "textures/blocks/polished_cinnabar"
-    },
-    "aln_cd_d203": {
-      "textures": "textures/blocks/deepslate/polished_deepslate"
-    },
-    "aln_cd_d204": {
-      "textures": "textures/blocks/stone_diorite_smooth"
-    },
-    "aln_cd_d205": {
-      "textures": "textures/blocks/stone_granite_smooth"
-    },
-    "aln_cd_d206": {
-      "textures": "textures/blocks/polished_sulfur"
-    },
-    "aln_cd_d207": {
-      "textures": "textures/blocks/polished_tuff"
-    },
-    "aln_cd_d208": {
-      "textures": "textures/blocks/poplar_log_side"
-    },
-    "aln_cd_d209": {
-      "textures": "textures/blocks/poplar_planks"
-    },
-    "aln_cd_d210": {
-      "textures": "textures/blocks/potent_sulfur"
-    },
-    "aln_cd_d211": {
-      "textures": "textures/blocks/prismarine_bricks"
-    },
-    "aln_cd_d212": {
-      "textures": "textures/blocks/concrete_purple"
-    },
-    "aln_cd_d213": {
-      "textures": "textures/blocks/concrete_powder_purple"
-    },
-    "aln_cd_d214": {
-      "textures": "textures/blocks/glazed_terracotta_purple"
-    },
-    "aln_cd_d215": {
-      "textures": "textures/blocks/hardened_clay_stained_purple"
-    },
-    "aln_cd_d216": {
-      "textures": "textures/blocks/wool_colored_purple"
-    },
-    "aln_cd_d217": {
-      "textures": "textures/blocks/purpur_block"
-    },
-    "aln_cd_d218": {
-      "textures": "textures/blocks/purpur_pillar"
-    },
-    "aln_cd_d219": {
-      "textures": "textures/blocks/quartz_block_side"
-    },
-    "aln_cd_d220": {
-      "textures": "textures/blocks/quartz_bricks"
-    },
-    "aln_cd_d221": {
-      "textures": "textures/blocks/quartz_ore"
-    },
-    "aln_cd_d222": {
-      "textures": "textures/blocks/quartz_block_lines"
-    },
-    "aln_cd_d223": {
-      "textures": "textures/blocks/raw_copper_block"
-    },
-    "aln_cd_d224": {
-      "textures": "textures/blocks/raw_gold_block"
-    },
-    "aln_cd_d225": {
-      "textures": "textures/blocks/raw_iron_block"
-    },
-    "aln_cd_d226": {
-      "textures": "textures/blocks/concrete_red"
-    },
-    "aln_cd_d227": {
-      "textures": "textures/blocks/concrete_powder_red"
-    },
-    "aln_cd_d228": {
-      "textures": "textures/blocks/glazed_terracotta_red"
-    },
-    "aln_cd_d229": {
-      "textures": "textures/blocks/red_nether_brick"
-    },
-    "aln_cd_d230": {
-      "textures": "textures/blocks/red_sand"
-    },
-    "aln_cd_d231": {
-      "textures": "textures/blocks/red_sandstone_normal"
-    },
-    "aln_cd_d232": {
-      "textures": "textures/blocks/hardened_clay_stained_red"
-    },
-    "aln_cd_d233": {
-      "textures": "textures/blocks/wool_colored_red"
-    },
-    "aln_cd_d234": {
-      "textures": "textures/blocks/redstone_block"
-    },
-    "aln_cd_d235": {
-      "textures": "textures/blocks/redstone_lamp_off"
-    },
-    "aln_cd_d236": {
-      "textures": "textures/blocks/redstone_ore"
-    },
-    "aln_cd_d237": {
-      "textures": "textures/blocks/resin_block"
-    },
-    "aln_cd_d238": {
-      "textures": "textures/blocks/resin_bricks"
-    },
-    "aln_cd_d239": {
-      "textures": "textures/blocks/sand"
-    },
-    "aln_cd_d240": {
-      "textures": "textures/blocks/sandstone_normal"
-    },
-    "aln_cd_d241": {
-      "textures": "textures/blocks/shroomlight"
-    },
-    "aln_cd_d242": {
-      "textures": "textures/blocks/glazed_terracotta_silver"
-    },
-    "aln_cd_d243": {
-      "textures": "textures/blocks/slime"
-    },
-    "aln_cd_d244": {
-      "textures": "textures/blocks/smithing_table_front"
-    },
-    "aln_cd_d245": {
-      "textures": "textures/blocks/smooth_basalt"
-    },
-    "aln_cd_d246": {
-      "textures": "textures/blocks/quartz_block_bottom"
-    },
-    "aln_cd_d247": {
-      "textures": "textures/blocks/red_sandstone_top"
-    },
-    "aln_cd_d248": {
-      "textures": "textures/blocks/sandstone_top"
-    },
-    "aln_cd_d249": {
-      "textures": "textures/blocks/stone_slab_top"
-    },
-    "aln_cd_d250": {
-      "textures": "textures/blocks/snow"
-    },
-    "aln_cd_d251": {
-      "textures": "textures/blocks/soul_sand"
-    },
-    "aln_cd_d252": {
-      "textures": "textures/blocks/soul_soil"
-    },
-    "aln_cd_d253": {
-      "textures": "textures/blocks/sponge"
-    },
-    "aln_cd_d254": {
-      "textures": "textures/blocks/log_spruce"
-    },
-    "aln_cd_d255": {
-      "textures": "textures/blocks/planks_spruce"
-    },
-    "aln_cd_d256": {
-      "textures": "textures/blocks/stripped_acacia_log"
-    },
-    "aln_cd_d257": {
-      "textures": "textures/blocks/stripped_birch_log"
-    },
-    "aln_cd_d258": {
-      "textures": "textures/blocks/stripped_cherry_log_side"
-    },
-    "aln_cd_d259": {
-      "textures": "textures/blocks/huge_fungus/stripped_crimson_stem_side"
-    },
-    "aln_cd_d260": {
-      "textures": "textures/blocks/stripped_dark_oak_log"
-    },
-    "aln_cd_d261": {
-      "textures": "textures/blocks/stripped_jungle_log"
-    },
-    "aln_cd_d262": {
-      "textures": "textures/blocks/stripped_mangrove_log_side"
-    },
-    "aln_cd_d263": {
-      "textures": "textures/blocks/stripped_oak_log"
-    },
-    "aln_cd_d264": {
-      "textures": "textures/blocks/stripped_pale_oak_log_side"
-    },
-    "aln_cd_d265": {
-      "textures": "textures/blocks/stripped_poplar_log_side"
-    },
-    "aln_cd_d266": {
-      "textures": "textures/blocks/stripped_spruce_log"
-    },
-    "aln_cd_d267": {
-      "textures": "textures/blocks/huge_fungus/stripped_warped_stem_side"
-    },
-    "aln_cd_d268": {
-      "textures": "textures/blocks/sulfur"
-    },
-    "aln_cd_d269": {
-      "textures": "textures/blocks/sulfur_bricks"
-    },
-    "aln_cd_d270": {
-      "textures": "textures/blocks/suspicious_gravel_0"
-    },
-    "aln_cd_d271": {
-      "textures": "textures/blocks/suspicious_sand_0"
-    },
-    "aln_cd_d272": {
-      "textures": "textures/blocks/tuff"
-    },
-    "aln_cd_d273": {
-      "textures": "textures/blocks/tuff_bricks"
-    },
-    "aln_cd_d274": {
-      "textures": "textures/blocks/verdant_froglight_side"
-    },
-    "aln_cd_d275": {
-      "textures": "textures/blocks/warped_nylium_side"
-    },
-    "aln_cd_d276": {
-      "textures": "textures/blocks/huge_fungus/warped_planks"
-    },
-    "aln_cd_d277": {
-      "textures": "textures/blocks/warped_wart_block"
-    },
-    "aln_cd_d278": {
-      "textures": "textures/blocks/weathered_chiseled_copper"
-    },
-    "aln_cd_d279": {
-      "textures": "textures/blocks/weathered_copper"
-    },
-    "aln_cd_d280": {
-      "textures": "textures/blocks/weathered_copper_bulb"
-    },
-    "aln_cd_d281": {
-      "textures": "textures/blocks/weathered_copper_grate"
-    },
-    "aln_cd_d282": {
-      "textures": "textures/blocks/weathered_cut_copper"
-    },
-    "aln_cd_d283": {
-      "textures": "textures/blocks/sponge_wet"
-    },
-    "aln_cd_d284": {
-      "textures": "textures/blocks/concrete_white"
-    },
-    "aln_cd_d285": {
-      "textures": "textures/blocks/concrete_powder_white"
-    },
-    "aln_cd_d286": {
-      "textures": "textures/blocks/glazed_terracotta_white"
-    },
-    "aln_cd_d287": {
-      "textures": "textures/blocks/hardened_clay_stained_white"
-    },
-    "aln_cd_d288": {
-      "textures": "textures/blocks/wool_colored_white"
-    },
-    "aln_cd_d289": {
-      "textures": "textures/blocks/concrete_yellow"
-    },
-    "aln_cd_d290": {
-      "textures": "textures/blocks/concrete_powder_yellow"
-    },
-    "aln_cd_d291": {
-      "textures": "textures/blocks/glazed_terracotta_yellow"
-    },
-    "aln_cd_d292": {
-      "textures": "textures/blocks/hardened_clay_stained_yellow"
-    },
-    "aln_cd_d293": {
-      "textures": "textures/blocks/wool_colored_yellow"
-    },
-    "aln_cd_t0": {
-      "textures": "textures/blocks/trapdoor"
-    },
-    "aln_cd_t1": {
-      "textures": "textures/blocks/iron_trapdoor"
-    },
-    "aln_cd_t2": {
-      "textures": "textures/blocks/log_acacia_top"
-    },
-    "aln_cd_t3": {
       "textures": "textures/blocks/planks_acacia"
     },
-    "aln_cd_t4": {
+    "aln_cd_d37": {
+      "textures": "textures/blocks/door_wood_upper"
+    },
+    "aln_cd_d38": {
+      "textures": "textures/blocks/leaves_acacia"
+    },
+    "aln_cd_d39": {
       "textures": "textures/blocks/log_acacia"
     },
-    "aln_cd_t5": {
+    "aln_cd_d40": {
+      "textures": "textures/blocks/sapling_acacia"
+    },
+    "aln_cd_d41": {
+      "textures": "textures/blocks/acacia_trapdoor"
+    },
+    "aln_cd_d42": {
+      "textures": "textures/blocks/rail_activator"
+    },
+    "aln_cd_d43": {
+      "textures": "textures/blocks/flower_allium"
+    },
+    "aln_cd_d44": {
       "textures": "textures/blocks/amethyst_block"
     },
-    "aln_cd_t6": {
-      "textures": "textures/blocks/ancient_debris_top"
+    "aln_cd_d45": {
+      "textures": "textures/blocks/amethyst_cluster"
     },
-    "aln_cd_t7": {
+    "aln_cd_d46": {
+      "textures": "textures/blocks/ancient_debris_side"
+    },
+    "aln_cd_d47": {
       "textures": "textures/blocks/stone_andesite"
     },
-    "aln_cd_t8": {
-      "textures": "textures/blocks/basalt_top"
+    "aln_cd_d48": {
+      "textures": "textures/blocks/anvil_base"
     },
-    "aln_cd_t9": {
+    "aln_cd_d49": {
+      "textures": "textures/blocks/azalea_side"
+    },
+    "aln_cd_d50": {
+      "textures": "textures/blocks/azalea_leaves"
+    },
+    "aln_cd_d51": {
+      "textures": "textures/blocks/azalea_leaves_flowers"
+    },
+    "aln_cd_d52": {
+      "textures": "textures/blocks/flower_houstonia"
+    },
+    "aln_cd_d53": {
+      "textures": "textures/blocks/bamboo_stem"
+    },
+    "aln_cd_d54": {
+      "textures": "textures/blocks/bamboo_block"
+    },
+    "aln_cd_d55": {
+      "textures": "textures/blocks/bamboo_planks"
+    },
+    "aln_cd_d56": {
+      "textures": "textures/blocks/bamboo_door_top"
+    },
+    "aln_cd_d57": {
+      "textures": "textures/blocks/bamboo_fence"
+    },
+    "aln_cd_d58": {
+      "textures": "textures/blocks/bamboo_fence_gate"
+    },
+    "aln_cd_d59": {
+      "textures": "textures/blocks/bamboo_mosaic"
+    },
+    "aln_cd_d60": {
+      "textures": "textures/blocks/bamboo_sapling"
+    },
+    "aln_cd_d61": {
+      "textures": "textures/blocks/bamboo_trapdoor"
+    },
+    "aln_cd_d62": {
+      "textures": "textures/blocks/barrel_top"
+    },
+    "aln_cd_d63": {
+      "textures": "textures/blocks/basalt_side"
+    },
+    "aln_cd_d64": {
+      "textures": "textures/blocks/glass"
+    },
+    "aln_cd_d65": {
       "textures": "textures/blocks/bedrock"
     },
-    "aln_cd_t10": {
-      "textures": "textures/blocks/log_birch_top"
+    "aln_cd_d66": {
+      "textures": "textures/blocks/bee_nest_side"
     },
-    "aln_cd_t11": {
+    "aln_cd_d67": {
+      "textures": "textures/blocks/beehive_side"
+    },
+    "aln_cd_d68": {
+      "textures": "textures/blocks/beetroots_stage_0"
+    },
+    "aln_cd_d69": {
+      "textures": "textures/blocks/big_dripleaf_stem"
+    },
+    "aln_cd_d70": {
       "textures": "textures/blocks/planks_birch"
     },
-    "aln_cd_t12": {
+    "aln_cd_d71": {
+      "textures": "textures/blocks/leaves_birch"
+    },
+    "aln_cd_d72": {
       "textures": "textures/blocks/log_birch"
     },
-    "aln_cd_t13": {
-      "textures": "textures/blocks/concrete_black"
+    "aln_cd_d73": {
+      "textures": "textures/blocks/sapling_birch"
     },
-    "aln_cd_t14": {
-      "textures": "textures/blocks/concrete_powder_black"
+    "aln_cd_d74": {
+      "textures": "textures/blocks/birch_trapdoor"
     },
-    "aln_cd_t15": {
-      "textures": "textures/blocks/glazed_terracotta_black"
+    "aln_cd_d75": {
+      "textures": "textures/blocks/candles/black_candle"
     },
-    "aln_cd_t16": {
-      "textures": "textures/blocks/hardened_clay_stained_black"
+    "aln_cd_d76": {
+      "textures": "textures/blocks/cake_side"
     },
-    "aln_cd_t17": {
+    "aln_cd_d77": {
       "textures": "textures/blocks/wool_colored_black"
     },
-    "aln_cd_t18": {
-      "textures": "textures/blocks/blackstone_top"
+    "aln_cd_d78": {
+      "textures": "textures/blocks/concrete_black"
     },
-    "aln_cd_t19": {
-      "textures": "textures/blocks/concrete_blue"
+    "aln_cd_d79": {
+      "textures": "textures/blocks/concrete_powder_black"
     },
-    "aln_cd_t20": {
-      "textures": "textures/blocks/concrete_powder_blue"
+    "aln_cd_d80": {
+      "textures": "textures/blocks/glazed_terracotta_black"
     },
-    "aln_cd_t21": {
-      "textures": "textures/blocks/glazed_terracotta_blue"
+    "aln_cd_d81": {
+      "textures": "textures/blocks/glass_black"
     },
-    "aln_cd_t22": {
-      "textures": "textures/blocks/hardened_clay_stained_blue"
+    "aln_cd_d82": {
+      "textures": "textures/blocks/hardened_clay_stained_black"
     },
-    "aln_cd_t23": {
+    "aln_cd_d83": {
+      "textures": "textures/blocks/blackstone"
+    },
+    "aln_cd_d84": {
+      "textures": "textures/blocks/blast_furnace_side"
+    },
+    "aln_cd_d85": {
+      "textures": "textures/blocks/candles/blue_candle"
+    },
+    "aln_cd_d86": {
       "textures": "textures/blocks/wool_colored_blue"
     },
-    "aln_cd_t24": {
-      "textures": "textures/blocks/bone_block_top"
+    "aln_cd_d87": {
+      "textures": "textures/blocks/concrete_blue"
     },
-    "aln_cd_t25": {
+    "aln_cd_d88": {
+      "textures": "textures/blocks/concrete_powder_blue"
+    },
+    "aln_cd_d89": {
+      "textures": "textures/blocks/glazed_terracotta_blue"
+    },
+    "aln_cd_d90": {
+      "textures": "textures/blocks/blue_ice"
+    },
+    "aln_cd_d91": {
+      "textures": "textures/blocks/flower_blue_orchid"
+    },
+    "aln_cd_d92": {
+      "textures": "textures/blocks/glass_blue"
+    },
+    "aln_cd_d93": {
+      "textures": "textures/blocks/hardened_clay_stained_blue"
+    },
+    "aln_cd_d94": {
+      "textures": "textures/blocks/bone_block_side"
+    },
+    "aln_cd_d95": {
+      "textures": "textures/blocks/bookshelf"
+    },
+    "aln_cd_d96": {
+      "textures": "textures/blocks/coral_plant_pink"
+    },
+    "aln_cd_d97": {
       "textures": "textures/blocks/coral_pink"
     },
-    "aln_cd_t26": {
+    "aln_cd_d98": {
+      "textures": "textures/blocks/coral_fan_pink"
+    },
+    "aln_cd_d99": {
+      "textures": "textures/blocks/brewing_stand"
+    },
+    "aln_cd_d100": {
       "textures": "textures/blocks/brick"
     },
-    "aln_cd_t27": {
-      "textures": "textures/blocks/concrete_brown"
+    "aln_cd_d101": {
+      "textures": "textures/blocks/candles/brown_candle"
     },
-    "aln_cd_t28": {
-      "textures": "textures/blocks/concrete_powder_brown"
-    },
-    "aln_cd_t29": {
-      "textures": "textures/blocks/glazed_terracotta_brown"
-    },
-    "aln_cd_t30": {
-      "textures": "textures/blocks/mushroom_block_inside"
-    },
-    "aln_cd_t31": {
-      "textures": "textures/blocks/hardened_clay_stained_brown"
-    },
-    "aln_cd_t32": {
+    "aln_cd_d102": {
       "textures": "textures/blocks/wool_colored_brown"
     },
-    "aln_cd_t33": {
+    "aln_cd_d103": {
+      "textures": "textures/blocks/concrete_brown"
+    },
+    "aln_cd_d104": {
+      "textures": "textures/blocks/concrete_powder_brown"
+    },
+    "aln_cd_d105": {
+      "textures": "textures/blocks/glazed_terracotta_brown"
+    },
+    "aln_cd_d106": {
+      "textures": "textures/blocks/mushroom_brown"
+    },
+    "aln_cd_d107": {
+      "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "aln_cd_d108": {
+      "textures": "textures/blocks/glass_brown"
+    },
+    "aln_cd_d109": {
+      "textures": "textures/blocks/hardened_clay_stained_brown"
+    },
+    "aln_cd_d110": {
+      "textures": "textures/blocks/coral_plant_purple"
+    },
+    "aln_cd_d111": {
       "textures": "textures/blocks/coral_purple"
     },
-    "aln_cd_t34": {
+    "aln_cd_d112": {
+      "textures": "textures/blocks/coral_fan_purple"
+    },
+    "aln_cd_d113": {
       "textures": "textures/blocks/budding_amethyst"
     },
-    "aln_cd_t35": {
+    "aln_cd_d114": {
+      "textures": "textures/blocks/bush"
+    },
+    "aln_cd_d115": {
+      "textures": "textures/blocks/cactus_side"
+    },
+    "aln_cd_d116": {
+      "textures": "textures/blocks/cactus_flower"
+    },
+    "aln_cd_d117": {
       "textures": "textures/blocks/calcite"
     },
-    "aln_cd_t36": {
-      "textures": "textures/blocks/cartography_table_top"
+    "aln_cd_d118": {
+      "textures": "textures/blocks/sculk_sensor_side"
     },
-    "aln_cd_t37": {
-      "textures": "textures/blocks/pumpkin_top"
+    "aln_cd_d119": {
+      "textures": "textures/blocks/candles/candle"
     },
-    "aln_cd_t38": {
-      "textures": "textures/blocks/cherry_log_top"
-    },
-    "aln_cd_t39": {
-      "textures": "textures/blocks/cherry_planks"
-    },
-    "aln_cd_t40": {
-      "textures": "textures/blocks/cherry_log_side"
-    },
-    "aln_cd_t41": {
-      "textures": "textures/blocks/chiseled_cinnabar"
-    },
-    "aln_cd_t42": {
-      "textures": "textures/blocks/chiseled_copper"
-    },
-    "aln_cd_t43": {
-      "textures": "textures/blocks/deepslate/chiseled_deepslate"
-    },
-    "aln_cd_t44": {
-      "textures": "textures/blocks/chiseled_nether_bricks"
-    },
-    "aln_cd_t45": {
-      "textures": "textures/blocks/chiseled_polished_blackstone"
-    },
-    "aln_cd_t46": {
-      "textures": "textures/blocks/quartz_block_chiseled_top"
-    },
-    "aln_cd_t47": {
-      "textures": "textures/blocks/red_sandstone_top"
-    },
-    "aln_cd_t48": {
-      "textures": "textures/blocks/chiseled_resin_bricks"
-    },
-    "aln_cd_t49": {
-      "textures": "textures/blocks/sandstone_top"
-    },
-    "aln_cd_t50": {
-      "textures": "textures/blocks/stonebrick_carved"
-    },
-    "aln_cd_t51": {
-      "textures": "textures/blocks/chiseled_sulfur"
-    },
-    "aln_cd_t52": {
-      "textures": "textures/blocks/chiseled_tuff_top"
-    },
-    "aln_cd_t53": {
-      "textures": "textures/blocks/chiseled_tuff_bricks_top"
-    },
-    "aln_cd_t54": {
-      "textures": "textures/blocks/cinnabar"
-    },
-    "aln_cd_t55": {
-      "textures": "textures/blocks/cinnabar_bricks"
-    },
-    "aln_cd_t56": {
-      "textures": "textures/blocks/clay"
-    },
-    "aln_cd_t57": {
-      "textures": "textures/blocks/coal_block"
-    },
-    "aln_cd_t58": {
-      "textures": "textures/blocks/coal_ore"
-    },
-    "aln_cd_t59": {
-      "textures": "textures/blocks/coarse_dirt"
-    },
-    "aln_cd_t60": {
-      "textures": "textures/blocks/deepslate/cobbled_deepslate"
-    },
-    "aln_cd_t61": {
-      "textures": "textures/blocks/cobblestone"
-    },
-    "aln_cd_t62": {
-      "textures": "textures/blocks/copper_block"
-    },
-    "aln_cd_t63": {
-      "textures": "textures/blocks/copper_bulb"
-    },
-    "aln_cd_t64": {
-      "textures": "textures/blocks/copper_grate"
-    },
-    "aln_cd_t65": {
-      "textures": "textures/blocks/copper_ore"
-    },
-    "aln_cd_t66": {
-      "textures": "textures/blocks/coral_blue"
-    },
-    "aln_cd_t67": {
-      "textures": "textures/blocks/deepslate/cracked_deepslate_bricks"
-    },
-    "aln_cd_t68": {
-      "textures": "textures/blocks/deepslate/cracked_deepslate_tiles"
-    },
-    "aln_cd_t69": {
-      "textures": "textures/blocks/cracked_nether_bricks"
-    },
-    "aln_cd_t70": {
-      "textures": "textures/blocks/cracked_polished_blackstone_bricks"
-    },
-    "aln_cd_t71": {
-      "textures": "textures/blocks/stonebrick_cracked"
-    },
-    "aln_cd_t72": {
-      "textures": "textures/blocks/crafting_table_top"
-    },
-    "aln_cd_t73": {
-      "textures": "textures/blocks/crimson_nylium_top"
-    },
-    "aln_cd_t74": {
-      "textures": "textures/blocks/huge_fungus/crimson_planks"
-    },
-    "aln_cd_t75": {
-      "textures": "textures/blocks/cut_copper"
-    },
-    "aln_cd_t76": {
-      "textures": "textures/blocks/concrete_cyan"
-    },
-    "aln_cd_t77": {
-      "textures": "textures/blocks/concrete_powder_cyan"
-    },
-    "aln_cd_t78": {
-      "textures": "textures/blocks/glazed_terracotta_cyan"
-    },
-    "aln_cd_t79": {
-      "textures": "textures/blocks/hardened_clay_stained_cyan"
-    },
-    "aln_cd_t80": {
-      "textures": "textures/blocks/wool_colored_cyan"
-    },
-    "aln_cd_t81": {
-      "textures": "textures/blocks/log_big_oak_top"
-    },
-    "aln_cd_t82": {
-      "textures": "textures/blocks/planks_big_oak"
-    },
-    "aln_cd_t83": {
-      "textures": "textures/blocks/log_big_oak"
-    },
-    "aln_cd_t84": {
-      "textures": "textures/blocks/prismarine_dark"
-    },
-    "aln_cd_t85": {
-      "textures": "textures/blocks/coral_pink_dead"
-    },
-    "aln_cd_t86": {
-      "textures": "textures/blocks/coral_purple_dead"
-    },
-    "aln_cd_t87": {
-      "textures": "textures/blocks/coral_red_dead"
-    },
-    "aln_cd_t88": {
-      "textures": "textures/blocks/coral_yellow_dead"
-    },
-    "aln_cd_t89": {
-      "textures": "textures/blocks/coral_blue_dead"
-    },
-    "aln_cd_t90": {
-      "textures": "textures/blocks/deepslate/deepslate_top"
-    },
-    "aln_cd_t91": {
-      "textures": "textures/blocks/deepslate/deepslate_bricks"
-    },
-    "aln_cd_t92": {
-      "textures": "textures/blocks/deepslate/deepslate_coal_ore"
-    },
-    "aln_cd_t93": {
-      "textures": "textures/blocks/deepslate/deepslate_copper_ore"
-    },
-    "aln_cd_t94": {
-      "textures": "textures/blocks/deepslate/deepslate_diamond_ore"
-    },
-    "aln_cd_t95": {
-      "textures": "textures/blocks/deepslate/deepslate_emerald_ore"
-    },
-    "aln_cd_t96": {
-      "textures": "textures/blocks/deepslate/deepslate_gold_ore"
-    },
-    "aln_cd_t97": {
-      "textures": "textures/blocks/deepslate/deepslate_iron_ore"
-    },
-    "aln_cd_t98": {
-      "textures": "textures/blocks/deepslate/deepslate_lapis_ore"
-    },
-    "aln_cd_t99": {
-      "textures": "textures/blocks/deepslate/deepslate_redstone_ore"
-    },
-    "aln_cd_t100": {
-      "textures": "textures/blocks/deepslate/deepslate_tiles"
-    },
-    "aln_cd_t101": {
-      "textures": "textures/blocks/diamond_block"
-    },
-    "aln_cd_t102": {
-      "textures": "textures/blocks/diamond_ore"
-    },
-    "aln_cd_t103": {
-      "textures": "textures/blocks/stone_diorite"
-    },
-    "aln_cd_t104": {
-      "textures": "textures/blocks/dirt"
-    },
-    "aln_cd_t105": {
-      "textures": "textures/blocks/dripstone_block"
-    },
-    "aln_cd_t106": {
-      "textures": "textures/blocks/emerald_block"
-    },
-    "aln_cd_t107": {
-      "textures": "textures/blocks/emerald_ore"
-    },
-    "aln_cd_t108": {
-      "textures": "textures/blocks/end_bricks"
-    },
-    "aln_cd_t109": {
-      "textures": "textures/blocks/end_stone"
-    },
-    "aln_cd_t110": {
-      "textures": "textures/blocks/exposed_chiseled_copper"
-    },
-    "aln_cd_t111": {
-      "textures": "textures/blocks/exposed_copper"
-    },
-    "aln_cd_t112": {
-      "textures": "textures/blocks/exposed_copper_bulb"
-    },
-    "aln_cd_t113": {
-      "textures": "textures/blocks/exposed_copper_grate"
-    },
-    "aln_cd_t114": {
-      "textures": "textures/blocks/exposed_cut_copper"
-    },
-    "aln_cd_t115": {
-      "textures": "textures/blocks/coral_red"
-    },
-    "aln_cd_t116": {
-      "textures": "textures/blocks/fletcher_table_top"
-    },
-    "aln_cd_t117": {
-      "textures": "textures/blocks/gilded_blackstone"
-    },
-    "aln_cd_t118": {
-      "textures": "textures/blocks/glowstone"
-    },
-    "aln_cd_t119": {
-      "textures": "textures/blocks/gold_block"
-    },
-    "aln_cd_t120": {
-      "textures": "textures/blocks/gold_ore"
-    },
-    "aln_cd_t121": {
-      "textures": "textures/blocks/stone_granite"
-    },
-    "aln_cd_t122": {
-      "textures": "textures/blocks/gravel"
-    },
-    "aln_cd_t123": {
-      "textures": "textures/blocks/concrete_gray"
-    },
-    "aln_cd_t124": {
-      "textures": "textures/blocks/concrete_powder_gray"
-    },
-    "aln_cd_t125": {
-      "textures": "textures/blocks/glazed_terracotta_gray"
-    },
-    "aln_cd_t126": {
-      "textures": "textures/blocks/hardened_clay_stained_gray"
-    },
-    "aln_cd_t127": {
-      "textures": "textures/blocks/wool_colored_gray"
-    },
-    "aln_cd_t128": {
-      "textures": "textures/blocks/concrete_green"
-    },
-    "aln_cd_t129": {
-      "textures": "textures/blocks/concrete_powder_green"
-    },
-    "aln_cd_t130": {
-      "textures": "textures/blocks/glazed_terracotta_green"
-    },
-    "aln_cd_t131": {
-      "textures": "textures/blocks/hardened_clay_stained_green"
-    },
-    "aln_cd_t132": {
-      "textures": "textures/blocks/wool_colored_green"
-    },
-    "aln_cd_t133": {
-      "textures": "textures/blocks/hay_block_top"
-    },
-    "aln_cd_t134": {
-      "textures": "textures/blocks/honey_top"
-    },
-    "aln_cd_t135": {
-      "textures": "textures/blocks/honeycomb"
-    },
-    "aln_cd_t136": {
-      "textures": "textures/blocks/coral_yellow"
-    },
-    "aln_cd_t137": {
-      "textures": "textures/blocks/stonebrick_mossy"
-    },
-    "aln_cd_t138": {
-      "textures": "textures/blocks/stone"
-    },
-    "aln_cd_t139": {
-      "textures": "textures/blocks/stonebrick"
-    },
-    "aln_cd_t140": {
-      "textures": "textures/blocks/iron_block"
-    },
-    "aln_cd_t141": {
-      "textures": "textures/blocks/iron_ore"
-    },
-    "aln_cd_t142": {
-      "textures": "textures/blocks/log_jungle_top"
-    },
-    "aln_cd_t143": {
-      "textures": "textures/blocks/planks_jungle"
-    },
-    "aln_cd_t144": {
-      "textures": "textures/blocks/log_jungle"
-    },
-    "aln_cd_t145": {
-      "textures": "textures/blocks/lapis_block"
-    },
-    "aln_cd_t146": {
-      "textures": "textures/blocks/lapis_ore"
-    },
-    "aln_cd_t147": {
-      "textures": "textures/blocks/concrete_light_blue"
-    },
-    "aln_cd_t148": {
-      "textures": "textures/blocks/concrete_powder_light_blue"
-    },
-    "aln_cd_t149": {
-      "textures": "textures/blocks/glazed_terracotta_light_blue"
-    },
-    "aln_cd_t150": {
-      "textures": "textures/blocks/hardened_clay_stained_light_blue"
-    },
-    "aln_cd_t151": {
-      "textures": "textures/blocks/wool_colored_light_blue"
-    },
-    "aln_cd_t152": {
-      "textures": "textures/blocks/concrete_silver"
-    },
-    "aln_cd_t153": {
-      "textures": "textures/blocks/concrete_powder_silver"
-    },
-    "aln_cd_t154": {
-      "textures": "textures/blocks/hardened_clay_stained_silver"
-    },
-    "aln_cd_t155": {
-      "textures": "textures/blocks/wool_colored_silver"
-    },
-    "aln_cd_t156": {
-      "textures": "textures/blocks/concrete_lime"
-    },
-    "aln_cd_t157": {
-      "textures": "textures/blocks/concrete_powder_lime"
-    },
-    "aln_cd_t158": {
-      "textures": "textures/blocks/glazed_terracotta_lime"
-    },
-    "aln_cd_t159": {
-      "textures": "textures/blocks/hardened_clay_stained_lime"
-    },
-    "aln_cd_t160": {
-      "textures": "textures/blocks/wool_colored_lime"
-    },
-    "aln_cd_t161": {
-      "textures": "textures/blocks/lodestone_top"
-    },
-    "aln_cd_t162": {
-      "textures": "textures/blocks/concrete_magenta"
-    },
-    "aln_cd_t163": {
-      "textures": "textures/blocks/concrete_powder_magenta"
-    },
-    "aln_cd_t164": {
-      "textures": "textures/blocks/glazed_terracotta_magenta"
-    },
-    "aln_cd_t165": {
-      "textures": "textures/blocks/hardened_clay_stained_magenta"
-    },
-    "aln_cd_t166": {
-      "textures": "textures/blocks/wool_colored_magenta"
-    },
-    "aln_cd_t167": {
-      "textures": "textures/blocks/mangrove_log_top"
-    },
-    "aln_cd_t168": {
-      "textures": "textures/blocks/mangrove_planks"
-    },
-    "aln_cd_t169": {
-      "textures": "textures/blocks/mangrove_log_side"
-    },
-    "aln_cd_t170": {
-      "textures": "textures/blocks/melon_top"
-    },
-    "aln_cd_t171": {
-      "textures": "textures/blocks/cobblestone_mossy"
-    },
-    "aln_cd_t172": {
-      "textures": "textures/blocks/mud"
-    },
-    "aln_cd_t173": {
-      "textures": "textures/blocks/nether_brick"
-    },
-    "aln_cd_t174": {
-      "textures": "textures/blocks/nether_gold_ore"
-    },
-    "aln_cd_t175": {
-      "textures": "textures/blocks/netherite_block"
-    },
-    "aln_cd_t176": {
-      "textures": "textures/blocks/netherrack"
-    },
-    "aln_cd_t177": {
-      "textures": "textures/blocks/log_oak_top"
-    },
-    "aln_cd_t178": {
-      "textures": "textures/blocks/planks_oak"
-    },
-    "aln_cd_t179": {
-      "textures": "textures/blocks/log_oak"
-    },
-    "aln_cd_t180": {
-      "textures": "textures/blocks/obsidian"
-    },
-    "aln_cd_t181": {
-      "textures": "textures/blocks/ochre_froglight_top"
-    },
-    "aln_cd_t182": {
-      "textures": "textures/blocks/concrete_orange"
-    },
-    "aln_cd_t183": {
-      "textures": "textures/blocks/concrete_powder_orange"
-    },
-    "aln_cd_t184": {
-      "textures": "textures/blocks/glazed_terracotta_orange"
-    },
-    "aln_cd_t185": {
-      "textures": "textures/blocks/hardened_clay_stained_orange"
-    },
-    "aln_cd_t186": {
-      "textures": "textures/blocks/wool_colored_orange"
-    },
-    "aln_cd_t187": {
-      "textures": "textures/blocks/oxidized_chiseled_copper"
-    },
-    "aln_cd_t188": {
-      "textures": "textures/blocks/oxidized_copper"
-    },
-    "aln_cd_t189": {
-      "textures": "textures/blocks/oxidized_copper_bulb"
-    },
-    "aln_cd_t190": {
-      "textures": "textures/blocks/oxidized_copper_grate"
-    },
-    "aln_cd_t191": {
-      "textures": "textures/blocks/oxidized_cut_copper"
-    },
-    "aln_cd_t192": {
-      "textures": "textures/blocks/packed_mud"
-    },
-    "aln_cd_t193": {
-      "textures": "textures/blocks/pale_oak_log_top"
-    },
-    "aln_cd_t194": {
-      "textures": "textures/blocks/pale_oak_planks"
-    },
-    "aln_cd_t195": {
-      "textures": "textures/blocks/pale_oak_log_side"
-    },
-    "aln_cd_t196": {
-      "textures": "textures/blocks/pearlescent_froglight_top"
-    },
-    "aln_cd_t197": {
-      "textures": "textures/blocks/concrete_pink"
-    },
-    "aln_cd_t198": {
-      "textures": "textures/blocks/concrete_powder_pink"
-    },
-    "aln_cd_t199": {
-      "textures": "textures/blocks/glazed_terracotta_pink"
-    },
-    "aln_cd_t200": {
-      "textures": "textures/blocks/hardened_clay_stained_pink"
-    },
-    "aln_cd_t201": {
-      "textures": "textures/blocks/wool_colored_pink"
-    },
-    "aln_cd_t202": {
-      "textures": "textures/blocks/stone_andesite_smooth"
-    },
-    "aln_cd_t203": {
-      "textures": "textures/blocks/polished_basalt_top"
-    },
-    "aln_cd_t204": {
-      "textures": "textures/blocks/polished_blackstone"
-    },
-    "aln_cd_t205": {
-      "textures": "textures/blocks/polished_blackstone_bricks"
-    },
-    "aln_cd_t206": {
-      "textures": "textures/blocks/polished_cinnabar"
-    },
-    "aln_cd_t207": {
-      "textures": "textures/blocks/deepslate/polished_deepslate"
-    },
-    "aln_cd_t208": {
-      "textures": "textures/blocks/stone_diorite_smooth"
-    },
-    "aln_cd_t209": {
-      "textures": "textures/blocks/stone_granite_smooth"
-    },
-    "aln_cd_t210": {
-      "textures": "textures/blocks/polished_sulfur"
-    },
-    "aln_cd_t211": {
-      "textures": "textures/blocks/polished_tuff"
-    },
-    "aln_cd_t212": {
-      "textures": "textures/blocks/poplar_log_top"
-    },
-    "aln_cd_t213": {
-      "textures": "textures/blocks/poplar_planks"
-    },
-    "aln_cd_t214": {
-      "textures": "textures/blocks/poplar_log_side"
-    },
-    "aln_cd_t215": {
-      "textures": "textures/blocks/potent_sulfur"
-    },
-    "aln_cd_t216": {
-      "textures": "textures/blocks/prismarine_bricks"
-    },
-    "aln_cd_t217": {
-      "textures": "textures/blocks/concrete_purple"
-    },
-    "aln_cd_t218": {
-      "textures": "textures/blocks/concrete_powder_purple"
-    },
-    "aln_cd_t219": {
-      "textures": "textures/blocks/glazed_terracotta_purple"
-    },
-    "aln_cd_t220": {
-      "textures": "textures/blocks/hardened_clay_stained_purple"
-    },
-    "aln_cd_t221": {
-      "textures": "textures/blocks/wool_colored_purple"
-    },
-    "aln_cd_t222": {
-      "textures": "textures/blocks/purpur_block"
-    },
-    "aln_cd_t223": {
-      "textures": "textures/blocks/purpur_pillar_top"
-    },
-    "aln_cd_t224": {
-      "textures": "textures/blocks/quartz_block_top"
-    },
-    "aln_cd_t225": {
-      "textures": "textures/blocks/quartz_bricks"
-    },
-    "aln_cd_t226": {
-      "textures": "textures/blocks/quartz_ore"
-    },
-    "aln_cd_t227": {
-      "textures": "textures/blocks/quartz_block_lines_top"
-    },
-    "aln_cd_t228": {
-      "textures": "textures/blocks/raw_copper_block"
-    },
-    "aln_cd_t229": {
-      "textures": "textures/blocks/raw_gold_block"
-    },
-    "aln_cd_t230": {
-      "textures": "textures/blocks/raw_iron_block"
-    },
-    "aln_cd_t231": {
-      "textures": "textures/blocks/concrete_red"
-    },
-    "aln_cd_t232": {
-      "textures": "textures/blocks/concrete_powder_red"
-    },
-    "aln_cd_t233": {
-      "textures": "textures/blocks/glazed_terracotta_red"
-    },
-    "aln_cd_t234": {
-      "textures": "textures/blocks/red_nether_brick"
-    },
-    "aln_cd_t235": {
-      "textures": "textures/blocks/red_sand"
-    },
-    "aln_cd_t236": {
-      "textures": "textures/blocks/hardened_clay_stained_red"
-    },
-    "aln_cd_t237": {
-      "textures": "textures/blocks/wool_colored_red"
-    },
-    "aln_cd_t238": {
-      "textures": "textures/blocks/redstone_block"
-    },
-    "aln_cd_t239": {
-      "textures": "textures/blocks/redstone_lamp_off"
-    },
-    "aln_cd_t240": {
-      "textures": "textures/blocks/redstone_ore"
-    },
-    "aln_cd_t241": {
-      "textures": "textures/blocks/resin_block"
-    },
-    "aln_cd_t242": {
-      "textures": "textures/blocks/resin_bricks"
-    },
-    "aln_cd_t243": {
-      "textures": "textures/blocks/sand"
-    },
-    "aln_cd_t244": {
-      "textures": "textures/blocks/shroomlight"
-    },
-    "aln_cd_t245": {
-      "textures": "textures/blocks/glazed_terracotta_silver"
-    },
-    "aln_cd_t246": {
-      "textures": "textures/blocks/slime"
-    },
-    "aln_cd_t247": {
-      "textures": "textures/blocks/smithing_table_top"
-    },
-    "aln_cd_t248": {
-      "textures": "textures/blocks/smooth_basalt"
-    },
-    "aln_cd_t249": {
-      "textures": "textures/blocks/quartz_block_bottom"
-    },
-    "aln_cd_t250": {
-      "textures": "textures/blocks/stone_slab_top"
-    },
-    "aln_cd_t251": {
-      "textures": "textures/blocks/snow"
-    },
-    "aln_cd_t252": {
-      "textures": "textures/blocks/soul_sand"
-    },
-    "aln_cd_t253": {
-      "textures": "textures/blocks/soul_soil"
-    },
-    "aln_cd_t254": {
-      "textures": "textures/blocks/sponge"
-    },
-    "aln_cd_t255": {
-      "textures": "textures/blocks/log_spruce_top"
-    },
-    "aln_cd_t256": {
-      "textures": "textures/blocks/planks_spruce"
-    },
-    "aln_cd_t257": {
-      "textures": "textures/blocks/log_spruce"
-    },
-    "aln_cd_t258": {
-      "textures": "textures/blocks/stripped_acacia_log_top"
-    },
-    "aln_cd_t259": {
-      "textures": "textures/blocks/stripped_acacia_log"
-    },
-    "aln_cd_t260": {
-      "textures": "textures/blocks/stripped_birch_log_top"
-    },
-    "aln_cd_t261": {
-      "textures": "textures/blocks/stripped_birch_log"
-    },
-    "aln_cd_t262": {
-      "textures": "textures/blocks/stripped_cherry_log_top"
-    },
-    "aln_cd_t263": {
-      "textures": "textures/blocks/stripped_cherry_log_side"
-    },
-    "aln_cd_t264": {
-      "textures": "textures/blocks/huge_fungus/stripped_crimson_stem_side"
-    },
-    "aln_cd_t265": {
-      "textures": "textures/blocks/stripped_dark_oak_log_top"
-    },
-    "aln_cd_t266": {
-      "textures": "textures/blocks/stripped_dark_oak_log"
-    },
-    "aln_cd_t267": {
-      "textures": "textures/blocks/stripped_jungle_log_top"
-    },
-    "aln_cd_t268": {
-      "textures": "textures/blocks/stripped_jungle_log"
-    },
-    "aln_cd_t269": {
-      "textures": "textures/blocks/stripped_mangrove_log_top"
-    },
-    "aln_cd_t270": {
-      "textures": "textures/blocks/stripped_mangrove_log_side"
-    },
-    "aln_cd_t271": {
-      "textures": "textures/blocks/stripped_oak_log_top"
-    },
-    "aln_cd_t272": {
-      "textures": "textures/blocks/stripped_oak_log"
-    },
-    "aln_cd_t273": {
-      "textures": "textures/blocks/stripped_pale_oak_log_top"
-    },
-    "aln_cd_t274": {
-      "textures": "textures/blocks/stripped_pale_oak_log_side"
-    },
-    "aln_cd_t275": {
-      "textures": "textures/blocks/stripped_poplar_log_top"
-    },
-    "aln_cd_t276": {
-      "textures": "textures/blocks/stripped_poplar_log_side"
-    },
-    "aln_cd_t277": {
-      "textures": "textures/blocks/stripped_spruce_log_top"
-    },
-    "aln_cd_t278": {
-      "textures": "textures/blocks/stripped_spruce_log"
-    },
-    "aln_cd_t279": {
-      "textures": "textures/blocks/huge_fungus/stripped_warped_stem_side"
-    },
-    "aln_cd_t280": {
-      "textures": "textures/blocks/sulfur"
-    },
-    "aln_cd_t281": {
-      "textures": "textures/blocks/sulfur_bricks"
-    },
-    "aln_cd_t282": {
-      "textures": "textures/blocks/suspicious_gravel_0"
-    },
-    "aln_cd_t283": {
-      "textures": "textures/blocks/suspicious_sand_0"
-    },
-    "aln_cd_t284": {
-      "textures": "textures/blocks/tuff"
-    },
-    "aln_cd_t285": {
-      "textures": "textures/blocks/tuff_bricks"
-    },
-    "aln_cd_t286": {
-      "textures": "textures/blocks/verdant_froglight_top"
-    },
-    "aln_cd_t287": {
-      "textures": "textures/blocks/warped_nylium_top"
-    },
-    "aln_cd_t288": {
-      "textures": "textures/blocks/huge_fungus/warped_planks"
-    },
-    "aln_cd_t289": {
-      "textures": "textures/blocks/warped_wart_block"
-    },
-    "aln_cd_t290": {
-      "textures": "textures/blocks/weathered_chiseled_copper"
-    },
-    "aln_cd_t291": {
-      "textures": "textures/blocks/weathered_copper"
-    },
-    "aln_cd_t292": {
-      "textures": "textures/blocks/weathered_copper_bulb"
-    },
-    "aln_cd_t293": {
-      "textures": "textures/blocks/weathered_copper_grate"
-    },
-    "aln_cd_t294": {
-      "textures": "textures/blocks/weathered_cut_copper"
-    },
-    "aln_cd_t295": {
-      "textures": "textures/blocks/sponge_wet"
-    },
-    "aln_cd_t296": {
-      "textures": "textures/blocks/concrete_white"
-    },
-    "aln_cd_t297": {
-      "textures": "textures/blocks/concrete_powder_white"
-    },
-    "aln_cd_t298": {
-      "textures": "textures/blocks/glazed_terracotta_white"
-    },
-    "aln_cd_t299": {
-      "textures": "textures/blocks/hardened_clay_stained_white"
-    },
-    "aln_cd_t300": {
+    "aln_cd_d120": {
       "textures": "textures/blocks/wool_colored_white"
     },
-    "aln_cd_t301": {
+    "aln_cd_d121": {
+      "textures": "textures/blocks/carrots_stage_0"
+    },
+    "aln_cd_d122": {
+      "textures": "textures/blocks/cartography_table_side3"
+    },
+    "aln_cd_d123": {
+      "textures": "textures/blocks/pumpkin_side"
+    },
+    "aln_cd_d124": {
+      "textures": "textures/blocks/cauldron_side"
+    },
+    "aln_cd_d125": {
+      "textures": "textures/blocks/cave_vines_body"
+    },
+    "aln_cd_d126": {
+      "textures": "textures/blocks/cave_vines_head"
+    },
+    "aln_cd_d127": {
+      "textures": "textures/blocks/chain2"
+    },
+    "aln_cd_d128": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "aln_cd_d129": {
+      "textures": "textures/blocks/cherry_door_top"
+    },
+    "aln_cd_d130": {
+      "textures": "textures/blocks/cherry_leaves"
+    },
+    "aln_cd_d131": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "aln_cd_d132": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "aln_cd_d133": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "aln_cd_d134": {
+      "textures": "textures/blocks/chiseled_bookshelf_empty"
+    },
+    "aln_cd_d135": {
+      "textures": "textures/blocks/chiseled_cinnabar"
+    },
+    "aln_cd_d136": {
+      "textures": "textures/blocks/chiseled_copper"
+    },
+    "aln_cd_d137": {
+      "textures": "textures/blocks/deepslate/chiseled_deepslate"
+    },
+    "aln_cd_d138": {
+      "textures": "textures/blocks/chiseled_nether_bricks"
+    },
+    "aln_cd_d139": {
+      "textures": "textures/blocks/chiseled_polished_blackstone"
+    },
+    "aln_cd_d140": {
+      "textures": "textures/blocks/quartz_block_chiseled"
+    },
+    "aln_cd_d141": {
+      "textures": "textures/blocks/red_sandstone_carved"
+    },
+    "aln_cd_d142": {
+      "textures": "textures/blocks/chiseled_resin_bricks"
+    },
+    "aln_cd_d143": {
+      "textures": "textures/blocks/sandstone_carved"
+    },
+    "aln_cd_d144": {
+      "textures": "textures/blocks/stonebrick_carved"
+    },
+    "aln_cd_d145": {
+      "textures": "textures/blocks/chiseled_sulfur"
+    },
+    "aln_cd_d146": {
+      "textures": "textures/blocks/chiseled_tuff"
+    },
+    "aln_cd_d147": {
+      "textures": "textures/blocks/chiseled_tuff_bricks"
+    },
+    "aln_cd_d148": {
+      "textures": "textures/blocks/chorus_flower"
+    },
+    "aln_cd_d149": {
+      "textures": "textures/blocks/chorus_plant"
+    },
+    "aln_cd_d150": {
+      "textures": "textures/blocks/cinnabar"
+    },
+    "aln_cd_d151": {
+      "textures": "textures/blocks/cinnabar_bricks"
+    },
+    "aln_cd_d152": {
+      "textures": "textures/blocks/clay"
+    },
+    "aln_cd_d153": {
+      "textures": "textures/blocks/eyeblossom_dormant"
+    },
+    "aln_cd_d154": {
+      "textures": "textures/blocks/coal_block"
+    },
+    "aln_cd_d155": {
+      "textures": "textures/blocks/coal_ore"
+    },
+    "aln_cd_d156": {
+      "textures": "textures/blocks/coarse_dirt"
+    },
+    "aln_cd_d157": {
+      "textures": "textures/blocks/deepslate/cobbled_deepslate"
+    },
+    "aln_cd_d158": {
+      "textures": "textures/blocks/cobblestone"
+    },
+    "aln_cd_d159": {
+      "textures": "textures/blocks/cocoa_stage_0"
+    },
+    "aln_cd_d160": {
+      "textures": "textures/blocks/composter_side"
+    },
+    "aln_cd_d161": {
+      "textures": "textures/blocks/copper_bars"
+    },
+    "aln_cd_d162": {
+      "textures": "textures/blocks/copper_block"
+    },
+    "aln_cd_d163": {
+      "textures": "textures/blocks/copper_bulb"
+    },
+    "aln_cd_d164": {
+      "textures": "textures/blocks/copper_chain2"
+    },
+    "aln_cd_d165": {
+      "textures": "textures/blocks/copper_door_top"
+    },
+    "aln_cd_d166": {
+      "textures": "textures/blocks/copper_grate"
+    },
+    "aln_cd_d167": {
+      "textures": "textures/blocks/copper_ore"
+    },
+    "aln_cd_d168": {
+      "textures": "textures/blocks/copper_torch"
+    },
+    "aln_cd_d169": {
+      "textures": "textures/blocks/copper_trapdoor"
+    },
+    "aln_cd_d170": {
+      "textures": "textures/blocks/coral_plant_blue"
+    },
+    "aln_cd_d171": {
+      "textures": "textures/blocks/coral_blue"
+    },
+    "aln_cd_d172": {
+      "textures": "textures/blocks/coral_fan_blue"
+    },
+    "aln_cd_d173": {
+      "textures": "textures/blocks/coral_fan_blue_dead"
+    },
+    "aln_cd_d174": {
+      "textures": "textures/blocks/coral_fan_yellow"
+    },
+    "aln_cd_d175": {
+      "textures": "textures/blocks/flower_cornflower"
+    },
+    "aln_cd_d176": {
+      "textures": "textures/blocks/deepslate/cracked_deepslate_bricks"
+    },
+    "aln_cd_d177": {
+      "textures": "textures/blocks/deepslate/cracked_deepslate_tiles"
+    },
+    "aln_cd_d178": {
+      "textures": "textures/blocks/cracked_nether_bricks"
+    },
+    "aln_cd_d179": {
+      "textures": "textures/blocks/cracked_polished_blackstone_bricks"
+    },
+    "aln_cd_d180": {
+      "textures": "textures/blocks/stonebrick_cracked"
+    },
+    "aln_cd_d181": {
+      "textures": "textures/blocks/crafter_north"
+    },
+    "aln_cd_d182": {
+      "textures": "textures/blocks/crafting_table_front"
+    },
+    "aln_cd_d183": {
+      "textures": "textures/blocks/creaking_heart_side_inactive"
+    },
+    "aln_cd_d184": {
+      "textures": "textures/blocks/huge_fungus/crimson_planks"
+    },
+    "aln_cd_d185": {
+      "textures": "textures/blocks/huge_fungus/crimson_door_top"
+    },
+    "aln_cd_d186": {
+      "textures": "textures/blocks/crimson_fungus"
+    },
+    "aln_cd_d187": {
+      "textures": "textures/blocks/crimson_nylium_side"
+    },
+    "aln_cd_d188": {
+      "textures": "textures/blocks/crimson_roots"
+    },
+    "aln_cd_d189": {
+      "textures": "textures/blocks/huge_fungus/crimson_trapdoor"
+    },
+    "aln_cd_d190": {
+      "textures": "textures/blocks/crying_obsidian"
+    },
+    "aln_cd_d191": {
+      "textures": "textures/blocks/cut_copper"
+    },
+    "aln_cd_d192": {
+      "textures": "textures/blocks/red_sandstone_smooth"
+    },
+    "aln_cd_d193": {
+      "textures": "textures/blocks/sandstone_smooth"
+    },
+    "aln_cd_d194": {
+      "textures": "textures/blocks/candles/cyan_candle"
+    },
+    "aln_cd_d195": {
+      "textures": "textures/blocks/wool_colored_cyan"
+    },
+    "aln_cd_d196": {
+      "textures": "textures/blocks/concrete_cyan"
+    },
+    "aln_cd_d197": {
+      "textures": "textures/blocks/concrete_powder_cyan"
+    },
+    "aln_cd_d198": {
+      "textures": "textures/blocks/glazed_terracotta_cyan"
+    },
+    "aln_cd_d199": {
+      "textures": "textures/blocks/glass_cyan"
+    },
+    "aln_cd_d200": {
+      "textures": "textures/blocks/hardened_clay_stained_cyan"
+    },
+    "aln_cd_d201": {
+      "textures": "textures/blocks/flower_dandelion"
+    },
+    "aln_cd_d202": {
+      "textures": "textures/blocks/planks_big_oak"
+    },
+    "aln_cd_d203": {
+      "textures": "textures/blocks/leaves_big_oak"
+    },
+    "aln_cd_d204": {
+      "textures": "textures/blocks/log_big_oak"
+    },
+    "aln_cd_d205": {
+      "textures": "textures/blocks/sapling_roofed_oak"
+    },
+    "aln_cd_d206": {
+      "textures": "textures/blocks/dark_oak_trapdoor"
+    },
+    "aln_cd_d207": {
+      "textures": "textures/blocks/prismarine_dark"
+    },
+    "aln_cd_d208": {
+      "textures": "textures/blocks/daylight_detector_side"
+    },
+    "aln_cd_d209": {
+      "textures": "textures/blocks/coral_plant_pink_dead"
+    },
+    "aln_cd_d210": {
+      "textures": "textures/blocks/coral_pink_dead"
+    },
+    "aln_cd_d211": {
+      "textures": "textures/blocks/coral_fan_pink_dead"
+    },
+    "aln_cd_d212": {
+      "textures": "textures/blocks/coral_plant_purple_dead"
+    },
+    "aln_cd_d213": {
+      "textures": "textures/blocks/coral_purple_dead"
+    },
+    "aln_cd_d214": {
+      "textures": "textures/blocks/coral_fan_purple_dead"
+    },
+    "aln_cd_d215": {
+      "textures": "textures/blocks/coral_plant_red_dead"
+    },
+    "aln_cd_d216": {
+      "textures": "textures/blocks/coral_red_dead"
+    },
+    "aln_cd_d217": {
+      "textures": "textures/blocks/coral_fan_red_dead"
+    },
+    "aln_cd_d218": {
+      "textures": "textures/blocks/coral_plant_yellow_dead"
+    },
+    "aln_cd_d219": {
+      "textures": "textures/blocks/coral_yellow_dead"
+    },
+    "aln_cd_d220": {
+      "textures": "textures/blocks/coral_fan_yellow_dead"
+    },
+    "aln_cd_d221": {
+      "textures": "textures/blocks/coral_plant_blue_dead"
+    },
+    "aln_cd_d222": {
+      "textures": "textures/blocks/coral_blue_dead"
+    },
+    "aln_cd_d223": {
+      "textures": "textures/blocks/deadbush"
+    },
+    "aln_cd_d224": {
+      "textures": "textures/blocks/deepslate/deepslate"
+    },
+    "aln_cd_d225": {
+      "textures": "textures/blocks/deepslate/deepslate_bricks"
+    },
+    "aln_cd_d226": {
+      "textures": "textures/blocks/deepslate/deepslate_coal_ore"
+    },
+    "aln_cd_d227": {
+      "textures": "textures/blocks/deepslate/deepslate_copper_ore"
+    },
+    "aln_cd_d228": {
+      "textures": "textures/blocks/deepslate/deepslate_diamond_ore"
+    },
+    "aln_cd_d229": {
+      "textures": "textures/blocks/deepslate/deepslate_emerald_ore"
+    },
+    "aln_cd_d230": {
+      "textures": "textures/blocks/deepslate/deepslate_gold_ore"
+    },
+    "aln_cd_d231": {
+      "textures": "textures/blocks/deepslate/deepslate_iron_ore"
+    },
+    "aln_cd_d232": {
+      "textures": "textures/blocks/deepslate/deepslate_lapis_ore"
+    },
+    "aln_cd_d233": {
+      "textures": "textures/blocks/deepslate/deepslate_redstone_ore"
+    },
+    "aln_cd_d234": {
+      "textures": "textures/blocks/deepslate/deepslate_tiles"
+    },
+    "aln_cd_d235": {
+      "textures": "textures/blocks/rail_detector"
+    },
+    "aln_cd_d236": {
+      "textures": "textures/blocks/diamond_block"
+    },
+    "aln_cd_d237": {
+      "textures": "textures/blocks/diamond_ore"
+    },
+    "aln_cd_d238": {
+      "textures": "textures/blocks/stone_diorite"
+    },
+    "aln_cd_d239": {
+      "textures": "textures/blocks/dirt"
+    },
+    "aln_cd_d240": {
+      "textures": "textures/blocks/dirt_with_roots"
+    },
+    "aln_cd_d241": {
+      "textures": "textures/blocks/furnace_side"
+    },
+    "aln_cd_d242": {
+      "textures": "textures/blocks/dragon_egg"
+    },
+    "aln_cd_d243": {
+      "textures": "textures/blocks/dried_kelp_side_a"
+    },
+    "aln_cd_d244": {
+      "textures": "textures/blocks/dripstone_block"
+    },
+    "aln_cd_d245": {
+      "textures": "textures/blocks/emerald_block"
+    },
+    "aln_cd_d246": {
+      "textures": "textures/blocks/emerald_ore"
+    },
+    "aln_cd_d247": {
+      "textures": "textures/blocks/enchanting_table_side"
+    },
+    "aln_cd_d248": {
+      "textures": "textures/blocks/end_bricks"
+    },
+    "aln_cd_d249": {
+      "textures": "textures/blocks/endframe_side"
+    },
+    "aln_cd_d250": {
+      "textures": "textures/blocks/end_rod"
+    },
+    "aln_cd_d251": {
+      "textures": "textures/blocks/end_stone"
+    },
+    "aln_cd_d252": {
+      "textures": "textures/blocks/exposed_chiseled_copper"
+    },
+    "aln_cd_d253": {
+      "textures": "textures/blocks/exposed_copper"
+    },
+    "aln_cd_d254": {
+      "textures": "textures/blocks/exposed_copper_bars"
+    },
+    "aln_cd_d255": {
+      "textures": "textures/blocks/exposed_copper_bulb"
+    },
+    "aln_cd_d256": {
+      "textures": "textures/blocks/exposed_copper_chain2"
+    },
+    "aln_cd_d257": {
+      "textures": "textures/blocks/exposed_copper_door_top"
+    },
+    "aln_cd_d258": {
+      "textures": "textures/blocks/exposed_copper_grate"
+    },
+    "aln_cd_d259": {
+      "textures": "textures/blocks/exposed_copper_trapdoor"
+    },
+    "aln_cd_d260": {
+      "textures": "textures/blocks/exposed_cut_copper"
+    },
+    "aln_cd_d261": {
+      "textures": "textures/blocks/exposed_lightning_rod"
+    },
+    "aln_cd_d262": {
+      "textures": "textures/blocks/planks_oak"
+    },
+    "aln_cd_d263": {
+      "textures": "textures/blocks/fern"
+    },
+    "aln_cd_d264": {
+      "textures": "textures/blocks/coral_plant_red"
+    },
+    "aln_cd_d265": {
+      "textures": "textures/blocks/coral_red"
+    },
+    "aln_cd_d266": {
+      "textures": "textures/blocks/coral_fan_red"
+    },
+    "aln_cd_d267": {
+      "textures": "textures/blocks/firefly_bush"
+    },
+    "aln_cd_d268": {
+      "textures": "textures/blocks/fletcher_table_side1"
+    },
+    "aln_cd_d269": {
+      "textures": "textures/blocks/flower_pot"
+    },
+    "aln_cd_d270": {
+      "textures": "textures/blocks/flowering_azalea_side"
+    },
+    "aln_cd_d271": {
+      "textures": "textures/blocks/itemframe_background"
+    },
+    "aln_cd_d272": {
+      "textures": "textures/blocks/frogspawn"
+    },
+    "aln_cd_d273": {
+      "textures": "textures/blocks/frosted_ice_0"
+    },
+    "aln_cd_d274": {
+      "textures": "textures/blocks/gilded_blackstone"
+    },
+    "aln_cd_d275": {
+      "textures": "textures/blocks/glow_item_frame"
+    },
+    "aln_cd_d276": {
+      "textures": "textures/blocks/glow_lichen"
+    },
+    "aln_cd_d277": {
+      "textures": "textures/blocks/glowstone"
+    },
+    "aln_cd_d278": {
+      "textures": "textures/blocks/gold_block"
+    },
+    "aln_cd_d279": {
+      "textures": "textures/blocks/gold_ore"
+    },
+    "aln_cd_d280": {
+      "textures": "textures/blocks/golden_dandelion"
+    },
+    "aln_cd_d281": {
+      "textures": "textures/blocks/rail_golden"
+    },
+    "aln_cd_d282": {
+      "textures": "textures/blocks/stone_granite"
+    },
+    "aln_cd_d283": {
+      "textures": "textures/blocks/grass_side"
+    },
+    "aln_cd_d284": {
+      "textures": "textures/blocks/grass_path_side"
+    },
+    "aln_cd_d285": {
+      "textures": "textures/blocks/gravel"
+    },
+    "aln_cd_d286": {
+      "textures": "textures/blocks/candles/gray_candle"
+    },
+    "aln_cd_d287": {
+      "textures": "textures/blocks/wool_colored_gray"
+    },
+    "aln_cd_d288": {
+      "textures": "textures/blocks/concrete_gray"
+    },
+    "aln_cd_d289": {
+      "textures": "textures/blocks/concrete_powder_gray"
+    },
+    "aln_cd_d290": {
+      "textures": "textures/blocks/glazed_terracotta_gray"
+    },
+    "aln_cd_d291": {
+      "textures": "textures/blocks/glass_gray"
+    },
+    "aln_cd_d292": {
+      "textures": "textures/blocks/hardened_clay_stained_gray"
+    },
+    "aln_cd_d293": {
+      "textures": "textures/blocks/candles/green_candle"
+    },
+    "aln_cd_d294": {
+      "textures": "textures/blocks/wool_colored_green"
+    },
+    "aln_cd_d295": {
+      "textures": "textures/blocks/concrete_green"
+    },
+    "aln_cd_d296": {
+      "textures": "textures/blocks/concrete_powder_green"
+    },
+    "aln_cd_d297": {
+      "textures": "textures/blocks/glazed_terracotta_green"
+    },
+    "aln_cd_d298": {
+      "textures": "textures/blocks/glass_green"
+    },
+    "aln_cd_d299": {
+      "textures": "textures/blocks/hardened_clay_stained_green"
+    },
+    "aln_cd_d300": {
+      "textures": "textures/blocks/grindstone_pivot"
+    },
+    "aln_cd_d301": {
+      "textures": "textures/blocks/hanging_roots"
+    },
+    "aln_cd_d302": {
+      "textures": "textures/blocks/hay_block_side"
+    },
+    "aln_cd_d303": {
+      "textures": "textures/blocks/heavy_core"
+    },
+    "aln_cd_d304": {
+      "textures": "textures/blocks/iron_block"
+    },
+    "aln_cd_d305": {
+      "textures": "textures/blocks/honey_side"
+    },
+    "aln_cd_d306": {
+      "textures": "textures/blocks/honeycomb"
+    },
+    "aln_cd_d307": {
+      "textures": "textures/blocks/hopper_outside"
+    },
+    "aln_cd_d308": {
+      "textures": "textures/blocks/coral_plant_yellow"
+    },
+    "aln_cd_d309": {
+      "textures": "textures/blocks/coral_yellow"
+    },
+    "aln_cd_d310": {
+      "textures": "textures/blocks/ice"
+    },
+    "aln_cd_d311": {
+      "textures": "textures/blocks/stonebrick_mossy"
+    },
+    "aln_cd_d312": {
+      "textures": "textures/blocks/stone"
+    },
+    "aln_cd_d313": {
+      "textures": "textures/blocks/stonebrick"
+    },
+    "aln_cd_d314": {
+      "textures": "textures/blocks/iron_bars"
+    },
+    "aln_cd_d315": {
+      "textures": "textures/blocks/iron_ore"
+    },
+    "aln_cd_d316": {
+      "textures": "textures/blocks/iron_trapdoor"
+    },
+    "aln_cd_d317": {
+      "textures": "textures/blocks/jukebox_side"
+    },
+    "aln_cd_d318": {
+      "textures": "textures/blocks/planks_jungle"
+    },
+    "aln_cd_d319": {
+      "textures": "textures/blocks/leaves_jungle"
+    },
+    "aln_cd_d320": {
+      "textures": "textures/blocks/log_jungle"
+    },
+    "aln_cd_d321": {
+      "textures": "textures/blocks/sapling_jungle"
+    },
+    "aln_cd_d322": {
+      "textures": "textures/blocks/jungle_trapdoor"
+    },
+    "aln_cd_d323": {
+      "textures": "textures/blocks/ladder"
+    },
+    "aln_cd_d324": {
+      "textures": "textures/blocks/lapis_block"
+    },
+    "aln_cd_d325": {
+      "textures": "textures/blocks/lapis_ore"
+    },
+    "aln_cd_d326": {
+      "textures": "textures/blocks/large_amethyst_bud"
+    },
+    "aln_cd_d327": {
+      "textures": "textures/blocks/double_plant_sunflower_front"
+    },
+    "aln_cd_d328": {
+      "textures": "textures/blocks/leaf_litter"
+    },
+    "aln_cd_d329": {
+      "textures": "textures/blocks/leaves_oak"
+    },
+    "aln_cd_d330": {
+      "textures": "textures/blocks/lectern_front"
+    },
+    "aln_cd_d331": {
+      "textures": "textures/blocks/lever"
+    },
+    "aln_cd_d332": {
+      "textures": "textures/blocks/candles/light_blue_candle"
+    },
+    "aln_cd_d333": {
+      "textures": "textures/blocks/wool_colored_light_blue"
+    },
+    "aln_cd_d334": {
+      "textures": "textures/blocks/concrete_light_blue"
+    },
+    "aln_cd_d335": {
+      "textures": "textures/blocks/concrete_powder_light_blue"
+    },
+    "aln_cd_d336": {
+      "textures": "textures/blocks/glazed_terracotta_light_blue"
+    },
+    "aln_cd_d337": {
+      "textures": "textures/blocks/glass_light_blue"
+    },
+    "aln_cd_d338": {
+      "textures": "textures/blocks/hardened_clay_stained_light_blue"
+    },
+    "aln_cd_d339": {
+      "textures": "textures/blocks/candles/light_gray_candle"
+    },
+    "aln_cd_d340": {
+      "textures": "textures/blocks/wool_colored_silver"
+    },
+    "aln_cd_d341": {
+      "textures": "textures/blocks/concrete_silver"
+    },
+    "aln_cd_d342": {
+      "textures": "textures/blocks/concrete_powder_silver"
+    },
+    "aln_cd_d343": {
+      "textures": "textures/blocks/glass_silver"
+    },
+    "aln_cd_d344": {
+      "textures": "textures/blocks/hardened_clay_stained_silver"
+    },
+    "aln_cd_d345": {
+      "textures": "textures/blocks/lightning_rod"
+    },
+    "aln_cd_d346": {
+      "textures": "textures/blocks/double_plant_sunflower_back"
+    },
+    "aln_cd_d347": {
+      "textures": "textures/blocks/flower_lily_of_the_valley"
+    },
+    "aln_cd_d348": {
+      "textures": "textures/blocks/candles/lime_candle"
+    },
+    "aln_cd_d349": {
+      "textures": "textures/blocks/wool_colored_lime"
+    },
+    "aln_cd_d350": {
+      "textures": "textures/blocks/concrete_lime"
+    },
+    "aln_cd_d351": {
+      "textures": "textures/blocks/concrete_powder_lime"
+    },
+    "aln_cd_d352": {
+      "textures": "textures/blocks/glazed_terracotta_lime"
+    },
+    "aln_cd_d353": {
+      "textures": "textures/blocks/glass_lime"
+    },
+    "aln_cd_d354": {
+      "textures": "textures/blocks/hardened_clay_stained_lime"
+    },
+    "aln_cd_d355": {
+      "textures": "textures/blocks/lodestone_side"
+    },
+    "aln_cd_d356": {
+      "textures": "textures/blocks/loom_front"
+    },
+    "aln_cd_d357": {
+      "textures": "textures/blocks/candles/magenta_candle"
+    },
+    "aln_cd_d358": {
+      "textures": "textures/blocks/wool_colored_magenta"
+    },
+    "aln_cd_d359": {
+      "textures": "textures/blocks/concrete_magenta"
+    },
+    "aln_cd_d360": {
+      "textures": "textures/blocks/concrete_powder_magenta"
+    },
+    "aln_cd_d361": {
+      "textures": "textures/blocks/glazed_terracotta_magenta"
+    },
+    "aln_cd_d362": {
+      "textures": "textures/blocks/glass_magenta"
+    },
+    "aln_cd_d363": {
+      "textures": "textures/blocks/hardened_clay_stained_magenta"
+    },
+    "aln_cd_d364": {
+      "textures": "textures/blocks/mangrove_planks"
+    },
+    "aln_cd_d365": {
+      "textures": "textures/blocks/mangrove_door_top"
+    },
+    "aln_cd_d366": {
+      "textures": "textures/blocks/mangrove_leaves"
+    },
+    "aln_cd_d367": {
+      "textures": "textures/blocks/mangrove_log_side"
+    },
+    "aln_cd_d368": {
+      "textures": "textures/blocks/mangrove_propagule"
+    },
+    "aln_cd_d369": {
+      "textures": "textures/blocks/mangrove_roots_side"
+    },
+    "aln_cd_d370": {
+      "textures": "textures/blocks/mangrove_trapdoor"
+    },
+    "aln_cd_d371": {
+      "textures": "textures/blocks/medium_amethyst_bud"
+    },
+    "aln_cd_d372": {
+      "textures": "textures/blocks/melon_side"
+    },
+    "aln_cd_d373": {
+      "textures": "textures/blocks/melon_stem_disconnected"
+    },
+    "aln_cd_d374": {
+      "textures": "textures/blocks/moss_block"
+    },
+    "aln_cd_d375": {
+      "textures": "textures/blocks/cobblestone_mossy"
+    },
+    "aln_cd_d376": {
+      "textures": "textures/blocks/missing_tile"
+    },
+    "aln_cd_d377": {
+      "textures": "textures/blocks/mud"
+    },
+    "aln_cd_d378": {
+      "textures": "textures/blocks/mud_bricks"
+    },
+    "aln_cd_d379": {
+      "textures": "textures/blocks/muddy_mangrove_roots_side"
+    },
+    "aln_cd_d380": {
+      "textures": "textures/blocks/mushroom_block_skin_stem"
+    },
+    "aln_cd_d381": {
+      "textures": "textures/blocks/mycelium_side"
+    },
+    "aln_cd_d382": {
+      "textures": "textures/blocks/nether_brick"
+    },
+    "aln_cd_d383": {
+      "textures": "textures/blocks/nether_gold_ore"
+    },
+    "aln_cd_d384": {
+      "textures": "textures/blocks/nether_sprouts"
+    },
+    "aln_cd_d385": {
+      "textures": "textures/blocks/nether_wart_stage_0"
+    },
+    "aln_cd_d386": {
+      "textures": "textures/blocks/nether_wart_block"
+    },
+    "aln_cd_d387": {
+      "textures": "textures/blocks/netherite_block"
+    },
+    "aln_cd_d388": {
+      "textures": "textures/blocks/netherrack"
+    },
+    "aln_cd_d389": {
+      "textures": "textures/blocks/noteblock"
+    },
+    "aln_cd_d390": {
+      "textures": "textures/blocks/log_oak"
+    },
+    "aln_cd_d391": {
+      "textures": "textures/blocks/sapling_oak"
+    },
+    "aln_cd_d392": {
+      "textures": "textures/blocks/observer_front"
+    },
+    "aln_cd_d393": {
+      "textures": "textures/blocks/obsidian"
+    },
+    "aln_cd_d394": {
+      "textures": "textures/blocks/ochre_froglight_side"
+    },
+    "aln_cd_d395": {
+      "textures": "textures/blocks/eyeblossom_stem_blooming"
+    },
+    "aln_cd_d396": {
+      "textures": "textures/blocks/candles/orange_candle"
+    },
+    "aln_cd_d397": {
+      "textures": "textures/blocks/wool_colored_orange"
+    },
+    "aln_cd_d398": {
+      "textures": "textures/blocks/concrete_orange"
+    },
+    "aln_cd_d399": {
+      "textures": "textures/blocks/concrete_powder_orange"
+    },
+    "aln_cd_d400": {
+      "textures": "textures/blocks/glazed_terracotta_orange"
+    },
+    "aln_cd_d401": {
+      "textures": "textures/blocks/orange_poplar_leaves"
+    },
+    "aln_cd_d402": {
+      "textures": "textures/blocks/glass_orange"
+    },
+    "aln_cd_d403": {
+      "textures": "textures/blocks/hardened_clay_stained_orange"
+    },
+    "aln_cd_d404": {
+      "textures": "textures/blocks/flower_tulip_orange"
+    },
+    "aln_cd_d405": {
+      "textures": "textures/blocks/flower_oxeye_daisy"
+    },
+    "aln_cd_d406": {
+      "textures": "textures/blocks/oxidized_chiseled_copper"
+    },
+    "aln_cd_d407": {
+      "textures": "textures/blocks/oxidized_copper"
+    },
+    "aln_cd_d408": {
+      "textures": "textures/blocks/oxidized_copper_bars"
+    },
+    "aln_cd_d409": {
+      "textures": "textures/blocks/oxidized_copper_bulb"
+    },
+    "aln_cd_d410": {
+      "textures": "textures/blocks/oxidized_copper_chain2"
+    },
+    "aln_cd_d411": {
+      "textures": "textures/blocks/oxidized_copper_door_top"
+    },
+    "aln_cd_d412": {
+      "textures": "textures/blocks/oxidized_copper_grate"
+    },
+    "aln_cd_d413": {
+      "textures": "textures/blocks/oxidized_copper_trapdoor"
+    },
+    "aln_cd_d414": {
+      "textures": "textures/blocks/oxidized_cut_copper"
+    },
+    "aln_cd_d415": {
+      "textures": "textures/blocks/oxidized_lightning_rod"
+    },
+    "aln_cd_d416": {
+      "textures": "textures/blocks/ice_packed"
+    },
+    "aln_cd_d417": {
+      "textures": "textures/blocks/packed_mud"
+    },
+    "aln_cd_d418": {
+      "textures": "textures/blocks/pale_hanging_moss_middle"
+    },
+    "aln_cd_d419": {
+      "textures": "textures/blocks/pale_moss_block"
+    },
+    "aln_cd_d420": {
+      "textures": "textures/blocks/pale_oak_planks"
+    },
+    "aln_cd_d421": {
+      "textures": "textures/blocks/pale_oak_door_top"
+    },
+    "aln_cd_d422": {
+      "textures": "textures/blocks/pale_oak_leaves"
+    },
+    "aln_cd_d423": {
+      "textures": "textures/blocks/pale_oak_log_side"
+    },
+    "aln_cd_d424": {
+      "textures": "textures/blocks/pale_oak_sapling"
+    },
+    "aln_cd_d425": {
+      "textures": "textures/blocks/pale_oak_trapdoor"
+    },
+    "aln_cd_d426": {
+      "textures": "textures/blocks/pearlescent_froglight_side"
+    },
+    "aln_cd_d427": {
+      "textures": "textures/blocks/candles/pink_candle"
+    },
+    "aln_cd_d428": {
+      "textures": "textures/blocks/wool_colored_pink"
+    },
+    "aln_cd_d429": {
+      "textures": "textures/blocks/concrete_pink"
+    },
+    "aln_cd_d430": {
+      "textures": "textures/blocks/concrete_powder_pink"
+    },
+    "aln_cd_d431": {
+      "textures": "textures/blocks/glazed_terracotta_pink"
+    },
+    "aln_cd_d432": {
+      "textures": "textures/blocks/pink_petals"
+    },
+    "aln_cd_d433": {
+      "textures": "textures/blocks/glass_pink"
+    },
+    "aln_cd_d434": {
+      "textures": "textures/blocks/hardened_clay_stained_pink"
+    },
+    "aln_cd_d435": {
+      "textures": "textures/blocks/flower_tulip_pink"
+    },
+    "aln_cd_d436": {
+      "textures": "textures/blocks/piston_side"
+    },
+    "aln_cd_d437": {
+      "textures": "textures/blocks/piston_inner"
+    },
+    "aln_cd_d438": {
+      "textures": "textures/blocks/pitcher_crop_side"
+    },
+    "aln_cd_d439": {
+      "textures": "textures/blocks/pitcher_crop_bottom_stage_4"
+    },
+    "aln_cd_d440": {
+      "textures": "textures/blocks/dirt_podzol_side"
+    },
+    "aln_cd_d441": {
+      "textures": "textures/blocks/pointed_dripstone_down_tip"
+    },
+    "aln_cd_d442": {
+      "textures": "textures/blocks/stone_andesite_smooth"
+    },
+    "aln_cd_d443": {
+      "textures": "textures/blocks/polished_basalt_side"
+    },
+    "aln_cd_d444": {
+      "textures": "textures/blocks/polished_blackstone"
+    },
+    "aln_cd_d445": {
+      "textures": "textures/blocks/polished_blackstone_bricks"
+    },
+    "aln_cd_d446": {
+      "textures": "textures/blocks/polished_cinnabar"
+    },
+    "aln_cd_d447": {
+      "textures": "textures/blocks/deepslate/polished_deepslate"
+    },
+    "aln_cd_d448": {
+      "textures": "textures/blocks/stone_diorite_smooth"
+    },
+    "aln_cd_d449": {
+      "textures": "textures/blocks/stone_granite_smooth"
+    },
+    "aln_cd_d450": {
+      "textures": "textures/blocks/polished_sulfur"
+    },
+    "aln_cd_d451": {
+      "textures": "textures/blocks/polished_tuff"
+    },
+    "aln_cd_d452": {
+      "textures": "textures/blocks/poplar_planks"
+    },
+    "aln_cd_d453": {
+      "textures": "textures/blocks/poplar_door_top"
+    },
+    "aln_cd_d454": {
+      "textures": "textures/blocks/poplar_log_side"
+    },
+    "aln_cd_d455": {
+      "textures": "textures/blocks/poplar_sapling"
+    },
+    "aln_cd_d456": {
+      "textures": "textures/blocks/poplar_trapdoor"
+    },
+    "aln_cd_d457": {
+      "textures": "textures/blocks/flower_rose"
+    },
+    "aln_cd_d458": {
+      "textures": "textures/blocks/potatoes_stage_0"
+    },
+    "aln_cd_d459": {
+      "textures": "textures/blocks/potent_sulfur"
+    },
+    "aln_cd_d460": {
+      "textures": "textures/blocks/powder_snow"
+    },
+    "aln_cd_d461": {
+      "textures": "textures/blocks/prismarine_bricks"
+    },
+    "aln_cd_d462": {
+      "textures": "textures/blocks/pumpkin_stem_disconnected"
+    },
+    "aln_cd_d463": {
+      "textures": "textures/blocks/candles/purple_candle"
+    },
+    "aln_cd_d464": {
+      "textures": "textures/blocks/wool_colored_purple"
+    },
+    "aln_cd_d465": {
+      "textures": "textures/blocks/concrete_purple"
+    },
+    "aln_cd_d466": {
+      "textures": "textures/blocks/concrete_powder_purple"
+    },
+    "aln_cd_d467": {
+      "textures": "textures/blocks/glazed_terracotta_purple"
+    },
+    "aln_cd_d468": {
+      "textures": "textures/blocks/glass_purple"
+    },
+    "aln_cd_d469": {
+      "textures": "textures/blocks/hardened_clay_stained_purple"
+    },
+    "aln_cd_d470": {
+      "textures": "textures/blocks/purpur_block"
+    },
+    "aln_cd_d471": {
+      "textures": "textures/blocks/purpur_pillar"
+    },
+    "aln_cd_d472": {
+      "textures": "textures/blocks/quartz_block_side"
+    },
+    "aln_cd_d473": {
+      "textures": "textures/blocks/quartz_bricks"
+    },
+    "aln_cd_d474": {
+      "textures": "textures/blocks/quartz_ore"
+    },
+    "aln_cd_d475": {
+      "textures": "textures/blocks/quartz_block_lines"
+    },
+    "aln_cd_d476": {
+      "textures": "textures/blocks/rail_normal"
+    },
+    "aln_cd_d477": {
+      "textures": "textures/blocks/raw_copper_block"
+    },
+    "aln_cd_d478": {
+      "textures": "textures/blocks/raw_gold_block"
+    },
+    "aln_cd_d479": {
+      "textures": "textures/blocks/raw_iron_block"
+    },
+    "aln_cd_d480": {
+      "textures": "textures/blocks/candles/red_candle"
+    },
+    "aln_cd_d481": {
+      "textures": "textures/blocks/wool_colored_red"
+    },
+    "aln_cd_d482": {
+      "textures": "textures/blocks/concrete_red"
+    },
+    "aln_cd_d483": {
+      "textures": "textures/blocks/concrete_powder_red"
+    },
+    "aln_cd_d484": {
+      "textures": "textures/blocks/glazed_terracotta_red"
+    },
+    "aln_cd_d485": {
+      "textures": "textures/blocks/mushroom_red"
+    },
+    "aln_cd_d486": {
+      "textures": "textures/blocks/red_nether_brick"
+    },
+    "aln_cd_d487": {
+      "textures": "textures/blocks/red_poplar_leaves"
+    },
+    "aln_cd_d488": {
+      "textures": "textures/blocks/red_sand"
+    },
+    "aln_cd_d489": {
+      "textures": "textures/blocks/red_sandstone_normal"
+    },
+    "aln_cd_d490": {
+      "textures": "textures/blocks/glass_red"
+    },
+    "aln_cd_d491": {
+      "textures": "textures/blocks/hardened_clay_stained_red"
+    },
+    "aln_cd_d492": {
+      "textures": "textures/blocks/flower_tulip_red"
+    },
+    "aln_cd_d493": {
+      "textures": "textures/blocks/redstone_block"
+    },
+    "aln_cd_d494": {
+      "textures": "textures/blocks/redstone_lamp_off"
+    },
+    "aln_cd_d495": {
+      "textures": "textures/blocks/redstone_ore"
+    },
+    "aln_cd_d496": {
+      "textures": "textures/blocks/redstone_torch_on"
+    },
+    "aln_cd_d497": {
+      "textures": "textures/blocks/redstone_dust_line"
+    },
+    "aln_cd_d498": {
+      "textures": "textures/blocks/reinforced_deepslate_side"
+    },
+    "aln_cd_d499": {
+      "textures": "textures/blocks/resin_block"
+    },
+    "aln_cd_d500": {
+      "textures": "textures/blocks/resin_bricks"
+    },
+    "aln_cd_d501": {
+      "textures": "textures/blocks/resin_clump"
+    },
+    "aln_cd_d502": {
+      "textures": "textures/blocks/sand"
+    },
+    "aln_cd_d503": {
+      "textures": "textures/blocks/sandstone_normal"
+    },
+    "aln_cd_d504": {
+      "textures": "textures/blocks/scaffolding_side"
+    },
+    "aln_cd_d505": {
+      "textures": "textures/blocks/sculk_catalyst_side"
+    },
+    "aln_cd_d506": {
+      "textures": "textures/blocks/sculk_shrieker_side"
+    },
+    "aln_cd_d507": {
+      "textures": "textures/blocks/sea_pickle"
+    },
+    "aln_cd_d508": {
+      "textures": "textures/blocks/short_dry_grass"
+    },
+    "aln_cd_d509": {
+      "textures": "textures/blocks/tallgrass"
+    },
+    "aln_cd_d510": {
+      "textures": "textures/blocks/shroomlight"
+    },
+    "aln_cd_d511": {
+      "textures": "textures/blocks/glazed_terracotta_silver"
+    },
+    "aln_cd_d512": {
+      "textures": "textures/blocks/slime"
+    },
+    "aln_cd_d513": {
+      "textures": "textures/blocks/small_amethyst_bud"
+    },
+    "aln_cd_d514": {
+      "textures": "textures/blocks/small_dripleaf_stem_top"
+    },
+    "aln_cd_d515": {
+      "textures": "textures/blocks/smithing_table_front"
+    },
+    "aln_cd_d516": {
+      "textures": "textures/blocks/smoker_side"
+    },
+    "aln_cd_d517": {
+      "textures": "textures/blocks/smooth_basalt"
+    },
+    "aln_cd_d518": {
+      "textures": "textures/blocks/quartz_block_bottom"
+    },
+    "aln_cd_d519": {
+      "textures": "textures/blocks/red_sandstone_top"
+    },
+    "aln_cd_d520": {
+      "textures": "textures/blocks/sandstone_top"
+    },
+    "aln_cd_d521": {
+      "textures": "textures/blocks/stone_slab_top"
+    },
+    "aln_cd_d522": {
+      "textures": "textures/blocks/stone_slab_side"
+    },
+    "aln_cd_d523": {
+      "textures": "textures/blocks/sniffer_egg_not_cracked_north"
+    },
+    "aln_cd_d524": {
+      "textures": "textures/blocks/snow"
+    },
+    "aln_cd_d525": {
+      "textures": "textures/blocks/soul_sand"
+    },
+    "aln_cd_d526": {
+      "textures": "textures/blocks/soul_soil"
+    },
+    "aln_cd_d527": {
+      "textures": "textures/blocks/soul_torch"
+    },
+    "aln_cd_d528": {
+      "textures": "textures/blocks/sponge"
+    },
+    "aln_cd_d529": {
+      "textures": "textures/blocks/spore_blossom_base"
+    },
+    "aln_cd_d530": {
+      "textures": "textures/blocks/planks_spruce"
+    },
+    "aln_cd_d531": {
+      "textures": "textures/blocks/leaves_spruce"
+    },
+    "aln_cd_d532": {
+      "textures": "textures/blocks/log_spruce"
+    },
+    "aln_cd_d533": {
+      "textures": "textures/blocks/sapling_spruce"
+    },
+    "aln_cd_d534": {
+      "textures": "textures/blocks/spruce_trapdoor"
+    },
+    "aln_cd_d535": {
+      "textures": "textures/blocks/glass_white"
+    },
+    "aln_cd_d536": {
+      "textures": "textures/blocks/stonecutter_side"
+    },
+    "aln_cd_d537": {
+      "textures": "textures/blocks/stonecutter2_side"
+    },
+    "aln_cd_d538": {
+      "textures": "textures/blocks/stripped_acacia_log"
+    },
+    "aln_cd_d539": {
+      "textures": "textures/blocks/stripped_bamboo_block"
+    },
+    "aln_cd_d540": {
+      "textures": "textures/blocks/stripped_birch_log"
+    },
+    "aln_cd_d541": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "aln_cd_d542": {
+      "textures": "textures/blocks/huge_fungus/stripped_crimson_stem_side"
+    },
+    "aln_cd_d543": {
+      "textures": "textures/blocks/stripped_dark_oak_log"
+    },
+    "aln_cd_d544": {
+      "textures": "textures/blocks/stripped_jungle_log"
+    },
+    "aln_cd_d545": {
+      "textures": "textures/blocks/stripped_mangrove_log_side"
+    },
+    "aln_cd_d546": {
+      "textures": "textures/blocks/stripped_oak_log"
+    },
+    "aln_cd_d547": {
+      "textures": "textures/blocks/stripped_pale_oak_log_side"
+    },
+    "aln_cd_d548": {
+      "textures": "textures/blocks/stripped_poplar_log_side"
+    },
+    "aln_cd_d549": {
+      "textures": "textures/blocks/stripped_spruce_log"
+    },
+    "aln_cd_d550": {
+      "textures": "textures/blocks/huge_fungus/stripped_warped_stem_side"
+    },
+    "aln_cd_d551": {
+      "textures": "textures/blocks/sulfur"
+    },
+    "aln_cd_d552": {
+      "textures": "textures/blocks/sulfur_bricks"
+    },
+    "aln_cd_d553": {
+      "textures": "textures/blocks/sulfur_spike_down_tip"
+    },
+    "aln_cd_d554": {
+      "textures": "textures/blocks/suspicious_gravel_0"
+    },
+    "aln_cd_d555": {
+      "textures": "textures/blocks/suspicious_sand_0"
+    },
+    "aln_cd_d556": {
+      "textures": "textures/blocks/sweet_berry_bush_stage2"
+    },
+    "aln_cd_d557": {
+      "textures": "textures/blocks/tall_dry_grass"
+    },
+    "aln_cd_d558": {
+      "textures": "textures/blocks/target_side"
+    },
+    "aln_cd_d559": {
+      "textures": "textures/blocks/tinted_glass"
+    },
+    "aln_cd_d560": {
+      "textures": "textures/blocks/tnt_side"
+    },
+    "aln_cd_d561": {
+      "textures": "textures/blocks/torch_on"
+    },
+    "aln_cd_d562": {
+      "textures": "textures/blocks/torchflower"
+    },
+    "aln_cd_d563": {
+      "textures": "textures/blocks/torchflower_crop_stage_0"
+    },
+    "aln_cd_d564": {
+      "textures": "textures/blocks/trapdoor"
+    },
+    "aln_cd_d565": {
+      "textures": "textures/blocks/trial_spawner_side_inactive"
+    },
+    "aln_cd_d566": {
+      "textures": "textures/blocks/trip_wire_source"
+    },
+    "aln_cd_d567": {
+      "textures": "textures/blocks/tuff"
+    },
+    "aln_cd_d568": {
+      "textures": "textures/blocks/tuff_bricks"
+    },
+    "aln_cd_d569": {
+      "textures": "textures/blocks/turtle_egg_not_cracked"
+    },
+    "aln_cd_d570": {
+      "textures": "textures/blocks/twisting_vines_base"
+    },
+    "aln_cd_d571": {
+      "textures": "textures/blocks/vault_front_off"
+    },
+    "aln_cd_d572": {
+      "textures": "textures/blocks/verdant_froglight_side"
+    },
+    "aln_cd_d573": {
+      "textures": "textures/blocks/vine"
+    },
+    "aln_cd_d574": {
+      "textures": "textures/blocks/huge_fungus/warped_planks"
+    },
+    "aln_cd_d575": {
+      "textures": "textures/blocks/huge_fungus/warped_door_top"
+    },
+    "aln_cd_d576": {
+      "textures": "textures/blocks/warped_fungus"
+    },
+    "aln_cd_d577": {
+      "textures": "textures/blocks/warped_nylium_side"
+    },
+    "aln_cd_d578": {
+      "textures": "textures/blocks/warped_roots"
+    },
+    "aln_cd_d579": {
+      "textures": "textures/blocks/huge_fungus/warped_trapdoor"
+    },
+    "aln_cd_d580": {
+      "textures": "textures/blocks/warped_wart_block"
+    },
+    "aln_cd_d581": {
+      "textures": "textures/blocks/waterlily"
+    },
+    "aln_cd_d582": {
+      "textures": "textures/blocks/weathered_chiseled_copper"
+    },
+    "aln_cd_d583": {
+      "textures": "textures/blocks/weathered_copper"
+    },
+    "aln_cd_d584": {
+      "textures": "textures/blocks/weathered_copper_bars"
+    },
+    "aln_cd_d585": {
+      "textures": "textures/blocks/weathered_copper_bulb"
+    },
+    "aln_cd_d586": {
+      "textures": "textures/blocks/weathered_copper_chain2"
+    },
+    "aln_cd_d587": {
+      "textures": "textures/blocks/weathered_copper_door_top"
+    },
+    "aln_cd_d588": {
+      "textures": "textures/blocks/weathered_copper_grate"
+    },
+    "aln_cd_d589": {
+      "textures": "textures/blocks/weathered_copper_trapdoor"
+    },
+    "aln_cd_d590": {
+      "textures": "textures/blocks/weathered_cut_copper"
+    },
+    "aln_cd_d591": {
+      "textures": "textures/blocks/weathered_lightning_rod"
+    },
+    "aln_cd_d592": {
+      "textures": "textures/blocks/web"
+    },
+    "aln_cd_d593": {
+      "textures": "textures/blocks/weeping_vines_base"
+    },
+    "aln_cd_d594": {
+      "textures": "textures/blocks/sponge_wet"
+    },
+    "aln_cd_d595": {
+      "textures": "textures/blocks/wheat_stage_0"
+    },
+    "aln_cd_d596": {
+      "textures": "textures/blocks/candles/white_candle"
+    },
+    "aln_cd_d597": {
+      "textures": "textures/blocks/concrete_white"
+    },
+    "aln_cd_d598": {
+      "textures": "textures/blocks/concrete_powder_white"
+    },
+    "aln_cd_d599": {
+      "textures": "textures/blocks/glazed_terracotta_white"
+    },
+    "aln_cd_d600": {
+      "textures": "textures/blocks/hardened_clay_stained_white"
+    },
+    "aln_cd_d601": {
+      "textures": "textures/blocks/flower_tulip_white"
+    },
+    "aln_cd_d602": {
+      "textures": "textures/blocks/wildflowers"
+    },
+    "aln_cd_d603": {
+      "textures": "textures/blocks/flower_wither_rose"
+    },
+    "aln_cd_d604": {
+      "textures": "textures/blocks/candles/yellow_candle"
+    },
+    "aln_cd_d605": {
+      "textures": "textures/blocks/wool_colored_yellow"
+    },
+    "aln_cd_d606": {
       "textures": "textures/blocks/concrete_yellow"
     },
-    "aln_cd_t302": {
+    "aln_cd_d607": {
       "textures": "textures/blocks/concrete_powder_yellow"
     },
-    "aln_cd_t303": {
+    "aln_cd_d608": {
       "textures": "textures/blocks/glazed_terracotta_yellow"
     },
-    "aln_cd_t304": {
+    "aln_cd_d609": {
+      "textures": "textures/blocks/yellow_poplar_leaves"
+    },
+    "aln_cd_d610": {
+      "textures": "textures/blocks/glass_yellow"
+    },
+    "aln_cd_d611": {
       "textures": "textures/blocks/hardened_clay_stained_yellow"
     },
+    "aln_cd_t0": {
+      "textures": "textures/blocks/acacia_trapdoor"
+    },
+    "aln_cd_t1": {
+      "textures": "textures/blocks/bamboo_trapdoor"
+    },
+    "aln_cd_t2": {
+      "textures": "textures/blocks/birch_trapdoor"
+    },
+    "aln_cd_t3": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "aln_cd_t4": {
+      "textures": "textures/blocks/copper_trapdoor"
+    },
+    "aln_cd_t5": {
+      "textures": "textures/blocks/huge_fungus/crimson_trapdoor"
+    },
+    "aln_cd_t6": {
+      "textures": "textures/blocks/dark_oak_trapdoor"
+    },
+    "aln_cd_t7": {
+      "textures": "textures/blocks/exposed_copper_trapdoor"
+    },
+    "aln_cd_t8": {
+      "textures": "textures/blocks/iron_trapdoor"
+    },
+    "aln_cd_t9": {
+      "textures": "textures/blocks/jungle_trapdoor"
+    },
+    "aln_cd_t10": {
+      "textures": "textures/blocks/mangrove_trapdoor"
+    },
+    "aln_cd_t11": {
+      "textures": "textures/blocks/trapdoor"
+    },
+    "aln_cd_t12": {
+      "textures": "textures/blocks/oxidized_copper_trapdoor"
+    },
+    "aln_cd_t13": {
+      "textures": "textures/blocks/pale_oak_trapdoor"
+    },
+    "aln_cd_t14": {
+      "textures": "textures/blocks/poplar_trapdoor"
+    },
+    "aln_cd_t15": {
+      "textures": "textures/blocks/spruce_trapdoor"
+    },
+    "aln_cd_t16": {
+      "textures": "textures/blocks/huge_fungus/warped_trapdoor"
+    },
+    "aln_cd_t17": {
+      "textures": "textures/blocks/weathered_copper_trapdoor"
+    },
+    "aln_cd_t18": {
+      "textures": "textures/blocks/planks_acacia"
+    },
+    "aln_cd_t19": {
+      "textures": "textures/blocks/door_wood_lower"
+    },
+    "aln_cd_t20": {
+      "textures": "textures/blocks/leaves_acacia"
+    },
+    "aln_cd_t21": {
+      "textures": "textures/blocks/log_acacia_top"
+    },
+    "aln_cd_t22": {
+      "textures": "textures/blocks/sapling_acacia"
+    },
+    "aln_cd_t23": {
+      "textures": "textures/blocks/acacia_trapdoor"
+    },
+    "aln_cd_t24": {
+      "textures": "textures/blocks/log_acacia"
+    },
+    "aln_cd_t25": {
+      "textures": "textures/blocks/rail_activator_powered"
+    },
+    "aln_cd_t26": {
+      "textures": "textures/blocks/flower_allium"
+    },
+    "aln_cd_t27": {
+      "textures": "textures/blocks/amethyst_block"
+    },
+    "aln_cd_t28": {
+      "textures": "textures/blocks/amethyst_cluster"
+    },
+    "aln_cd_t29": {
+      "textures": "textures/blocks/ancient_debris_top"
+    },
+    "aln_cd_t30": {
+      "textures": "textures/blocks/stone_andesite"
+    },
+    "aln_cd_t31": {
+      "textures": "textures/blocks/anvil_top_damaged_0"
+    },
+    "aln_cd_t32": {
+      "textures": "textures/blocks/azalea_top"
+    },
+    "aln_cd_t33": {
+      "textures": "textures/blocks/azalea_leaves"
+    },
+    "aln_cd_t34": {
+      "textures": "textures/blocks/azalea_leaves_flowers"
+    },
+    "aln_cd_t35": {
+      "textures": "textures/blocks/flower_houstonia"
+    },
+    "aln_cd_t36": {
+      "textures": "textures/blocks/bamboo_leaf"
+    },
+    "aln_cd_t37": {
+      "textures": "textures/blocks/bamboo_block_top"
+    },
+    "aln_cd_t38": {
+      "textures": "textures/blocks/bamboo_planks"
+    },
+    "aln_cd_t39": {
+      "textures": "textures/blocks/bamboo_door_bottom"
+    },
+    "aln_cd_t40": {
+      "textures": "textures/blocks/bamboo_fence"
+    },
+    "aln_cd_t41": {
+      "textures": "textures/blocks/bamboo_fence_gate"
+    },
+    "aln_cd_t42": {
+      "textures": "textures/blocks/bamboo_mosaic"
+    },
+    "aln_cd_t43": {
+      "textures": "textures/blocks/bamboo_sapling"
+    },
+    "aln_cd_t44": {
+      "textures": "textures/blocks/bamboo_trapdoor"
+    },
+    "aln_cd_t45": {
+      "textures": "textures/blocks/barrel_side"
+    },
+    "aln_cd_t46": {
+      "textures": "textures/blocks/basalt_top"
+    },
+    "aln_cd_t47": {
+      "textures": "textures/blocks/beacon"
+    },
+    "aln_cd_t48": {
+      "textures": "textures/blocks/bedrock"
+    },
+    "aln_cd_t49": {
+      "textures": "textures/blocks/bee_nest_top"
+    },
+    "aln_cd_t50": {
+      "textures": "textures/blocks/beehive_top"
+    },
+    "aln_cd_t51": {
+      "textures": "textures/blocks/beetroots_stage_0"
+    },
+    "aln_cd_t52": {
+      "textures": "textures/blocks/big_dripleaf_side2"
+    },
+    "aln_cd_t53": {
+      "textures": "textures/blocks/planks_birch"
+    },
+    "aln_cd_t54": {
+      "textures": "textures/blocks/leaves_birch"
+    },
+    "aln_cd_t55": {
+      "textures": "textures/blocks/log_birch_top"
+    },
+    "aln_cd_t56": {
+      "textures": "textures/blocks/sapling_birch"
+    },
+    "aln_cd_t57": {
+      "textures": "textures/blocks/birch_trapdoor"
+    },
+    "aln_cd_t58": {
+      "textures": "textures/blocks/log_birch"
+    },
+    "aln_cd_t59": {
+      "textures": "textures/blocks/candles/black_candle"
+    },
+    "aln_cd_t60": {
+      "textures": "textures/blocks/cake_top"
+    },
+    "aln_cd_t61": {
+      "textures": "textures/blocks/wool_colored_black"
+    },
+    "aln_cd_t62": {
+      "textures": "textures/blocks/concrete_black"
+    },
+    "aln_cd_t63": {
+      "textures": "textures/blocks/concrete_powder_black"
+    },
+    "aln_cd_t64": {
+      "textures": "textures/blocks/glazed_terracotta_black"
+    },
+    "aln_cd_t65": {
+      "textures": "textures/blocks/glass_black"
+    },
+    "aln_cd_t66": {
+      "textures": "textures/blocks/hardened_clay_stained_black"
+    },
+    "aln_cd_t67": {
+      "textures": "textures/blocks/blackstone_top"
+    },
+    "aln_cd_t68": {
+      "textures": "textures/blocks/blackstone"
+    },
+    "aln_cd_t69": {
+      "textures": "textures/blocks/blast_furnace_top"
+    },
+    "aln_cd_t70": {
+      "textures": "textures/blocks/candles/blue_candle"
+    },
+    "aln_cd_t71": {
+      "textures": "textures/blocks/wool_colored_blue"
+    },
+    "aln_cd_t72": {
+      "textures": "textures/blocks/concrete_blue"
+    },
+    "aln_cd_t73": {
+      "textures": "textures/blocks/concrete_powder_blue"
+    },
+    "aln_cd_t74": {
+      "textures": "textures/blocks/glazed_terracotta_blue"
+    },
+    "aln_cd_t75": {
+      "textures": "textures/blocks/blue_ice"
+    },
+    "aln_cd_t76": {
+      "textures": "textures/blocks/flower_blue_orchid"
+    },
+    "aln_cd_t77": {
+      "textures": "textures/blocks/glass_blue"
+    },
+    "aln_cd_t78": {
+      "textures": "textures/blocks/hardened_clay_stained_blue"
+    },
+    "aln_cd_t79": {
+      "textures": "textures/blocks/bone_block_top"
+    },
+    "aln_cd_t80": {
+      "textures": "textures/blocks/planks_oak"
+    },
+    "aln_cd_t81": {
+      "textures": "textures/blocks/coral_plant_pink"
+    },
+    "aln_cd_t82": {
+      "textures": "textures/blocks/coral_pink"
+    },
+    "aln_cd_t83": {
+      "textures": "textures/blocks/coral_fan_pink"
+    },
+    "aln_cd_t84": {
+      "textures": "textures/blocks/brewing_stand"
+    },
+    "aln_cd_t85": {
+      "textures": "textures/blocks/brick"
+    },
+    "aln_cd_t86": {
+      "textures": "textures/blocks/candles/brown_candle"
+    },
+    "aln_cd_t87": {
+      "textures": "textures/blocks/wool_colored_brown"
+    },
+    "aln_cd_t88": {
+      "textures": "textures/blocks/concrete_brown"
+    },
+    "aln_cd_t89": {
+      "textures": "textures/blocks/concrete_powder_brown"
+    },
+    "aln_cd_t90": {
+      "textures": "textures/blocks/glazed_terracotta_brown"
+    },
+    "aln_cd_t91": {
+      "textures": "textures/blocks/mushroom_brown"
+    },
+    "aln_cd_t92": {
+      "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "aln_cd_t93": {
+      "textures": "textures/blocks/glass_brown"
+    },
+    "aln_cd_t94": {
+      "textures": "textures/blocks/hardened_clay_stained_brown"
+    },
+    "aln_cd_t95": {
+      "textures": "textures/blocks/coral_plant_purple"
+    },
+    "aln_cd_t96": {
+      "textures": "textures/blocks/coral_purple"
+    },
+    "aln_cd_t97": {
+      "textures": "textures/blocks/coral_fan_purple"
+    },
+    "aln_cd_t98": {
+      "textures": "textures/blocks/budding_amethyst"
+    },
+    "aln_cd_t99": {
+      "textures": "textures/blocks/bush"
+    },
+    "aln_cd_t100": {
+      "textures": "textures/blocks/cactus_top"
+    },
+    "aln_cd_t101": {
+      "textures": "textures/blocks/cactus_flower"
+    },
+    "aln_cd_t102": {
+      "textures": "textures/blocks/calcite"
+    },
+    "aln_cd_t103": {
+      "textures": "textures/blocks/calibrated_sculk_sensor_top"
+    },
+    "aln_cd_t104": {
+      "textures": "textures/blocks/candles/candle"
+    },
+    "aln_cd_t105": {
+      "textures": "textures/blocks/wool_colored_white"
+    },
+    "aln_cd_t106": {
+      "textures": "textures/blocks/carrots_stage_0"
+    },
+    "aln_cd_t107": {
+      "textures": "textures/blocks/cartography_table_top"
+    },
+    "aln_cd_t108": {
+      "textures": "textures/blocks/pumpkin_top"
+    },
+    "aln_cd_t109": {
+      "textures": "textures/blocks/cauldron_top"
+    },
+    "aln_cd_t110": {
+      "textures": "textures/blocks/cave_vines_body"
+    },
+    "aln_cd_t111": {
+      "textures": "textures/blocks/cave_vines_head"
+    },
+    "aln_cd_t112": {
+      "textures": "textures/blocks/chain1"
+    },
+    "aln_cd_t113": {
+      "textures": "textures/blocks/cherry_planks"
+    },
+    "aln_cd_t114": {
+      "textures": "textures/blocks/cherry_door_bottom"
+    },
+    "aln_cd_t115": {
+      "textures": "textures/blocks/cherry_leaves"
+    },
+    "aln_cd_t116": {
+      "textures": "textures/blocks/cherry_log_top"
+    },
+    "aln_cd_t117": {
+      "textures": "textures/blocks/cherry_sapling"
+    },
+    "aln_cd_t118": {
+      "textures": "textures/blocks/cherry_trapdoor"
+    },
+    "aln_cd_t119": {
+      "textures": "textures/blocks/cherry_log_side"
+    },
+    "aln_cd_t120": {
+      "textures": "textures/blocks/anvil_top_damaged_1"
+    },
+    "aln_cd_t121": {
+      "textures": "textures/blocks/chiseled_bookshelf_top"
+    },
+    "aln_cd_t122": {
+      "textures": "textures/blocks/chiseled_cinnabar"
+    },
+    "aln_cd_t123": {
+      "textures": "textures/blocks/chiseled_copper"
+    },
+    "aln_cd_t124": {
+      "textures": "textures/blocks/deepslate/chiseled_deepslate"
+    },
+    "aln_cd_t125": {
+      "textures": "textures/blocks/chiseled_nether_bricks"
+    },
+    "aln_cd_t126": {
+      "textures": "textures/blocks/chiseled_polished_blackstone"
+    },
+    "aln_cd_t127": {
+      "textures": "textures/blocks/quartz_block_chiseled_top"
+    },
+    "aln_cd_t128": {
+      "textures": "textures/blocks/red_sandstone_top"
+    },
+    "aln_cd_t129": {
+      "textures": "textures/blocks/chiseled_resin_bricks"
+    },
+    "aln_cd_t130": {
+      "textures": "textures/blocks/sandstone_top"
+    },
+    "aln_cd_t131": {
+      "textures": "textures/blocks/stonebrick_carved"
+    },
+    "aln_cd_t132": {
+      "textures": "textures/blocks/chiseled_sulfur"
+    },
+    "aln_cd_t133": {
+      "textures": "textures/blocks/chiseled_tuff_top"
+    },
+    "aln_cd_t134": {
+      "textures": "textures/blocks/chiseled_tuff_bricks_top"
+    },
+    "aln_cd_t135": {
+      "textures": "textures/blocks/chorus_flower"
+    },
+    "aln_cd_t136": {
+      "textures": "textures/blocks/chorus_plant"
+    },
+    "aln_cd_t137": {
+      "textures": "textures/blocks/cinnabar"
+    },
+    "aln_cd_t138": {
+      "textures": "textures/blocks/cinnabar_bricks"
+    },
+    "aln_cd_t139": {
+      "textures": "textures/blocks/clay"
+    },
+    "aln_cd_t140": {
+      "textures": "textures/blocks/eyeblossom_dormant"
+    },
+    "aln_cd_t141": {
+      "textures": "textures/blocks/coal_block"
+    },
+    "aln_cd_t142": {
+      "textures": "textures/blocks/coal_ore"
+    },
+    "aln_cd_t143": {
+      "textures": "textures/blocks/coarse_dirt"
+    },
+    "aln_cd_t144": {
+      "textures": "textures/blocks/deepslate/cobbled_deepslate"
+    },
+    "aln_cd_t145": {
+      "textures": "textures/blocks/cobblestone"
+    },
+    "aln_cd_t146": {
+      "textures": "textures/blocks/cocoa_stage_0"
+    },
+    "aln_cd_t147": {
+      "textures": "textures/blocks/composter_top"
+    },
+    "aln_cd_t148": {
+      "textures": "textures/blocks/copper_bars"
+    },
+    "aln_cd_t149": {
+      "textures": "textures/blocks/copper_block"
+    },
+    "aln_cd_t150": {
+      "textures": "textures/blocks/copper_bulb"
+    },
+    "aln_cd_t151": {
+      "textures": "textures/blocks/copper_chain1"
+    },
+    "aln_cd_t152": {
+      "textures": "textures/blocks/copper_door_bottom"
+    },
+    "aln_cd_t153": {
+      "textures": "textures/blocks/copper_grate"
+    },
+    "aln_cd_t154": {
+      "textures": "textures/blocks/copper_ore"
+    },
+    "aln_cd_t155": {
+      "textures": "textures/blocks/copper_torch"
+    },
+    "aln_cd_t156": {
+      "textures": "textures/blocks/copper_trapdoor"
+    },
+    "aln_cd_t157": {
+      "textures": "textures/blocks/coral_plant_blue"
+    },
+    "aln_cd_t158": {
+      "textures": "textures/blocks/coral_blue"
+    },
+    "aln_cd_t159": {
+      "textures": "textures/blocks/coral_fan_blue"
+    },
+    "aln_cd_t160": {
+      "textures": "textures/blocks/coral_fan_blue_dead"
+    },
+    "aln_cd_t161": {
+      "textures": "textures/blocks/coral_fan_yellow"
+    },
+    "aln_cd_t162": {
+      "textures": "textures/blocks/flower_cornflower"
+    },
+    "aln_cd_t163": {
+      "textures": "textures/blocks/deepslate/cracked_deepslate_bricks"
+    },
+    "aln_cd_t164": {
+      "textures": "textures/blocks/deepslate/cracked_deepslate_tiles"
+    },
+    "aln_cd_t165": {
+      "textures": "textures/blocks/cracked_nether_bricks"
+    },
+    "aln_cd_t166": {
+      "textures": "textures/blocks/cracked_polished_blackstone_bricks"
+    },
+    "aln_cd_t167": {
+      "textures": "textures/blocks/stonebrick_cracked"
+    },
+    "aln_cd_t168": {
+      "textures": "textures/blocks/crafter_top"
+    },
+    "aln_cd_t169": {
+      "textures": "textures/blocks/crafting_table_top"
+    },
+    "aln_cd_t170": {
+      "textures": "textures/blocks/creaking_heart_top_inactive"
+    },
+    "aln_cd_t171": {
+      "textures": "textures/blocks/huge_fungus/crimson_planks"
+    },
+    "aln_cd_t172": {
+      "textures": "textures/blocks/huge_fungus/crimson_door_lower"
+    },
+    "aln_cd_t173": {
+      "textures": "textures/blocks/crimson_fungus"
+    },
+    "aln_cd_t174": {
+      "textures": "textures/blocks/crimson_nylium_top"
+    },
+    "aln_cd_t175": {
+      "textures": "textures/blocks/crimson_roots"
+    },
+    "aln_cd_t176": {
+      "textures": "textures/blocks/huge_fungus/crimson_trapdoor"
+    },
+    "aln_cd_t177": {
+      "textures": "textures/blocks/crying_obsidian"
+    },
+    "aln_cd_t178": {
+      "textures": "textures/blocks/cut_copper"
+    },
+    "aln_cd_t179": {
+      "textures": "textures/blocks/candles/cyan_candle"
+    },
+    "aln_cd_t180": {
+      "textures": "textures/blocks/wool_colored_cyan"
+    },
+    "aln_cd_t181": {
+      "textures": "textures/blocks/concrete_cyan"
+    },
+    "aln_cd_t182": {
+      "textures": "textures/blocks/concrete_powder_cyan"
+    },
+    "aln_cd_t183": {
+      "textures": "textures/blocks/glazed_terracotta_cyan"
+    },
+    "aln_cd_t184": {
+      "textures": "textures/blocks/glass_cyan"
+    },
+    "aln_cd_t185": {
+      "textures": "textures/blocks/hardened_clay_stained_cyan"
+    },
+    "aln_cd_t186": {
+      "textures": "textures/blocks/anvil_top_damaged_2"
+    },
+    "aln_cd_t187": {
+      "textures": "textures/blocks/flower_dandelion"
+    },
+    "aln_cd_t188": {
+      "textures": "textures/blocks/planks_big_oak"
+    },
+    "aln_cd_t189": {
+      "textures": "textures/blocks/leaves_big_oak"
+    },
+    "aln_cd_t190": {
+      "textures": "textures/blocks/log_big_oak_top"
+    },
+    "aln_cd_t191": {
+      "textures": "textures/blocks/sapling_roofed_oak"
+    },
+    "aln_cd_t192": {
+      "textures": "textures/blocks/dark_oak_trapdoor"
+    },
+    "aln_cd_t193": {
+      "textures": "textures/blocks/log_big_oak"
+    },
+    "aln_cd_t194": {
+      "textures": "textures/blocks/prismarine_dark"
+    },
+    "aln_cd_t195": {
+      "textures": "textures/blocks/daylight_detector_top"
+    },
+    "aln_cd_t196": {
+      "textures": "textures/blocks/coral_plant_pink_dead"
+    },
+    "aln_cd_t197": {
+      "textures": "textures/blocks/coral_pink_dead"
+    },
+    "aln_cd_t198": {
+      "textures": "textures/blocks/coral_fan_pink_dead"
+    },
+    "aln_cd_t199": {
+      "textures": "textures/blocks/coral_plant_purple_dead"
+    },
+    "aln_cd_t200": {
+      "textures": "textures/blocks/coral_purple_dead"
+    },
+    "aln_cd_t201": {
+      "textures": "textures/blocks/coral_fan_purple_dead"
+    },
+    "aln_cd_t202": {
+      "textures": "textures/blocks/coral_plant_red_dead"
+    },
+    "aln_cd_t203": {
+      "textures": "textures/blocks/coral_red_dead"
+    },
+    "aln_cd_t204": {
+      "textures": "textures/blocks/coral_fan_red_dead"
+    },
+    "aln_cd_t205": {
+      "textures": "textures/blocks/coral_plant_yellow_dead"
+    },
+    "aln_cd_t206": {
+      "textures": "textures/blocks/coral_yellow_dead"
+    },
+    "aln_cd_t207": {
+      "textures": "textures/blocks/coral_fan_yellow_dead"
+    },
+    "aln_cd_t208": {
+      "textures": "textures/blocks/coral_plant_blue_dead"
+    },
+    "aln_cd_t209": {
+      "textures": "textures/blocks/coral_blue_dead"
+    },
+    "aln_cd_t210": {
+      "textures": "textures/blocks/deadbush"
+    },
+    "aln_cd_t211": {
+      "textures": "textures/blocks/deepslate/deepslate_top"
+    },
+    "aln_cd_t212": {
+      "textures": "textures/blocks/deepslate/deepslate_bricks"
+    },
+    "aln_cd_t213": {
+      "textures": "textures/blocks/deepslate/deepslate_coal_ore"
+    },
+    "aln_cd_t214": {
+      "textures": "textures/blocks/deepslate/deepslate_copper_ore"
+    },
+    "aln_cd_t215": {
+      "textures": "textures/blocks/deepslate/deepslate_diamond_ore"
+    },
+    "aln_cd_t216": {
+      "textures": "textures/blocks/deepslate/deepslate_emerald_ore"
+    },
+    "aln_cd_t217": {
+      "textures": "textures/blocks/deepslate/deepslate_gold_ore"
+    },
+    "aln_cd_t218": {
+      "textures": "textures/blocks/deepslate/deepslate_iron_ore"
+    },
+    "aln_cd_t219": {
+      "textures": "textures/blocks/deepslate/deepslate_lapis_ore"
+    },
+    "aln_cd_t220": {
+      "textures": "textures/blocks/deepslate/deepslate_redstone_ore"
+    },
+    "aln_cd_t221": {
+      "textures": "textures/blocks/deepslate/deepslate_tiles"
+    },
+    "aln_cd_t222": {
+      "textures": "textures/blocks/rail_detector_powered"
+    },
+    "aln_cd_t223": {
+      "textures": "textures/blocks/diamond_block"
+    },
+    "aln_cd_t224": {
+      "textures": "textures/blocks/diamond_ore"
+    },
+    "aln_cd_t225": {
+      "textures": "textures/blocks/stone_diorite"
+    },
+    "aln_cd_t226": {
+      "textures": "textures/blocks/dirt"
+    },
+    "aln_cd_t227": {
+      "textures": "textures/blocks/dirt_with_roots"
+    },
+    "aln_cd_t228": {
+      "textures": "textures/blocks/furnace_top"
+    },
+    "aln_cd_t229": {
+      "textures": "textures/blocks/dragon_egg"
+    },
+    "aln_cd_t230": {
+      "textures": "textures/blocks/dried_kelp_top"
+    },
+    "aln_cd_t231": {
+      "textures": "textures/blocks/dripstone_block"
+    },
+    "aln_cd_t232": {
+      "textures": "textures/blocks/emerald_block"
+    },
+    "aln_cd_t233": {
+      "textures": "textures/blocks/emerald_ore"
+    },
+    "aln_cd_t234": {
+      "textures": "textures/blocks/enchanting_table_top"
+    },
+    "aln_cd_t235": {
+      "textures": "textures/blocks/end_bricks"
+    },
+    "aln_cd_t236": {
+      "textures": "textures/blocks/endframe_top"
+    },
+    "aln_cd_t237": {
+      "textures": "textures/blocks/end_rod"
+    },
+    "aln_cd_t238": {
+      "textures": "textures/blocks/end_stone"
+    },
+    "aln_cd_t239": {
+      "textures": "textures/blocks/exposed_chiseled_copper"
+    },
+    "aln_cd_t240": {
+      "textures": "textures/blocks/exposed_copper"
+    },
+    "aln_cd_t241": {
+      "textures": "textures/blocks/exposed_copper_bars"
+    },
+    "aln_cd_t242": {
+      "textures": "textures/blocks/exposed_copper_bulb"
+    },
+    "aln_cd_t243": {
+      "textures": "textures/blocks/exposed_copper_chain1"
+    },
+    "aln_cd_t244": {
+      "textures": "textures/blocks/exposed_copper_door_bottom"
+    },
+    "aln_cd_t245": {
+      "textures": "textures/blocks/exposed_copper_grate"
+    },
+    "aln_cd_t246": {
+      "textures": "textures/blocks/exposed_copper_trapdoor"
+    },
+    "aln_cd_t247": {
+      "textures": "textures/blocks/exposed_cut_copper"
+    },
+    "aln_cd_t248": {
+      "textures": "textures/blocks/exposed_lightning_rod"
+    },
+    "aln_cd_t249": {
+      "textures": "textures/blocks/farmland_wet"
+    },
+    "aln_cd_t250": {
+      "textures": "textures/blocks/fern"
+    },
+    "aln_cd_t251": {
+      "textures": "textures/blocks/coral_plant_red"
+    },
+    "aln_cd_t252": {
+      "textures": "textures/blocks/coral_red"
+    },
+    "aln_cd_t253": {
+      "textures": "textures/blocks/coral_fan_red"
+    },
+    "aln_cd_t254": {
+      "textures": "textures/blocks/firefly_bush"
+    },
+    "aln_cd_t255": {
+      "textures": "textures/blocks/fletcher_table_top"
+    },
+    "aln_cd_t256": {
+      "textures": "textures/blocks/flower_pot"
+    },
+    "aln_cd_t257": {
+      "textures": "textures/blocks/flowering_azalea_top"
+    },
+    "aln_cd_t258": {
+      "textures": "textures/blocks/itemframe_background"
+    },
+    "aln_cd_t259": {
+      "textures": "textures/blocks/frogspawn"
+    },
+    "aln_cd_t260": {
+      "textures": "textures/blocks/frosted_ice_0"
+    },
+    "aln_cd_t261": {
+      "textures": "textures/blocks/gilded_blackstone"
+    },
+    "aln_cd_t262": {
+      "textures": "textures/blocks/glass"
+    },
+    "aln_cd_t263": {
+      "textures": "textures/blocks/glow_item_frame"
+    },
+    "aln_cd_t264": {
+      "textures": "textures/blocks/glow_lichen"
+    },
+    "aln_cd_t265": {
+      "textures": "textures/blocks/glowstone"
+    },
+    "aln_cd_t266": {
+      "textures": "textures/blocks/gold_block"
+    },
+    "aln_cd_t267": {
+      "textures": "textures/blocks/gold_ore"
+    },
+    "aln_cd_t268": {
+      "textures": "textures/blocks/golden_dandelion"
+    },
+    "aln_cd_t269": {
+      "textures": "textures/blocks/rail_golden_powered"
+    },
+    "aln_cd_t270": {
+      "textures": "textures/blocks/stone_granite"
+    },
+    "aln_cd_t271": {
+      "textures": "textures/blocks/grass_top"
+    },
+    "aln_cd_t272": {
+      "textures": "textures/blocks/grass_path_top"
+    },
+    "aln_cd_t273": {
+      "textures": "textures/blocks/gravel"
+    },
+    "aln_cd_t274": {
+      "textures": "textures/blocks/candles/gray_candle"
+    },
+    "aln_cd_t275": {
+      "textures": "textures/blocks/wool_colored_gray"
+    },
+    "aln_cd_t276": {
+      "textures": "textures/blocks/concrete_gray"
+    },
+    "aln_cd_t277": {
+      "textures": "textures/blocks/concrete_powder_gray"
+    },
+    "aln_cd_t278": {
+      "textures": "textures/blocks/glazed_terracotta_gray"
+    },
+    "aln_cd_t279": {
+      "textures": "textures/blocks/glass_gray"
+    },
+    "aln_cd_t280": {
+      "textures": "textures/blocks/hardened_clay_stained_gray"
+    },
+    "aln_cd_t281": {
+      "textures": "textures/blocks/candles/green_candle"
+    },
+    "aln_cd_t282": {
+      "textures": "textures/blocks/wool_colored_green"
+    },
+    "aln_cd_t283": {
+      "textures": "textures/blocks/concrete_green"
+    },
+    "aln_cd_t284": {
+      "textures": "textures/blocks/concrete_powder_green"
+    },
+    "aln_cd_t285": {
+      "textures": "textures/blocks/glazed_terracotta_green"
+    },
+    "aln_cd_t286": {
+      "textures": "textures/blocks/glass_green"
+    },
+    "aln_cd_t287": {
+      "textures": "textures/blocks/hardened_clay_stained_green"
+    },
+    "aln_cd_t288": {
+      "textures": "textures/blocks/grindstone_round"
+    },
+    "aln_cd_t289": {
+      "textures": "textures/blocks/hanging_roots"
+    },
+    "aln_cd_t290": {
+      "textures": "textures/blocks/hay_block_top"
+    },
+    "aln_cd_t291": {
+      "textures": "textures/blocks/heavy_core"
+    },
+    "aln_cd_t292": {
+      "textures": "textures/blocks/iron_block"
+    },
+    "aln_cd_t293": {
+      "textures": "textures/blocks/honey_top"
+    },
+    "aln_cd_t294": {
+      "textures": "textures/blocks/honeycomb"
+    },
+    "aln_cd_t295": {
+      "textures": "textures/blocks/hopper_top"
+    },
+    "aln_cd_t296": {
+      "textures": "textures/blocks/coral_plant_yellow"
+    },
+    "aln_cd_t297": {
+      "textures": "textures/blocks/coral_yellow"
+    },
+    "aln_cd_t298": {
+      "textures": "textures/blocks/ice"
+    },
+    "aln_cd_t299": {
+      "textures": "textures/blocks/stonebrick_mossy"
+    },
+    "aln_cd_t300": {
+      "textures": "textures/blocks/stone"
+    },
+    "aln_cd_t301": {
+      "textures": "textures/blocks/stonebrick"
+    },
+    "aln_cd_t302": {
+      "textures": "textures/blocks/iron_bars"
+    },
+    "aln_cd_t303": {
+      "textures": "textures/blocks/iron_ore"
+    },
+    "aln_cd_t304": {
+      "textures": "textures/blocks/iron_trapdoor"
+    },
     "aln_cd_t305": {
+      "textures": "textures/blocks/jukebox_top"
+    },
+    "aln_cd_t306": {
+      "textures": "textures/blocks/planks_jungle"
+    },
+    "aln_cd_t307": {
+      "textures": "textures/blocks/leaves_jungle"
+    },
+    "aln_cd_t308": {
+      "textures": "textures/blocks/log_jungle_top"
+    },
+    "aln_cd_t309": {
+      "textures": "textures/blocks/sapling_jungle"
+    },
+    "aln_cd_t310": {
+      "textures": "textures/blocks/jungle_trapdoor"
+    },
+    "aln_cd_t311": {
+      "textures": "textures/blocks/log_jungle"
+    },
+    "aln_cd_t312": {
+      "textures": "textures/blocks/ladder"
+    },
+    "aln_cd_t313": {
+      "textures": "textures/blocks/lapis_block"
+    },
+    "aln_cd_t314": {
+      "textures": "textures/blocks/lapis_ore"
+    },
+    "aln_cd_t315": {
+      "textures": "textures/blocks/large_amethyst_bud"
+    },
+    "aln_cd_t316": {
+      "textures": "textures/blocks/double_plant_fern_top"
+    },
+    "aln_cd_t317": {
+      "textures": "textures/blocks/leaf_litter"
+    },
+    "aln_cd_t318": {
+      "textures": "textures/blocks/leaves_oak"
+    },
+    "aln_cd_t319": {
+      "textures": "textures/blocks/lectern_top"
+    },
+    "aln_cd_t320": {
+      "textures": "textures/blocks/lever"
+    },
+    "aln_cd_t321": {
+      "textures": "textures/blocks/candles/light_blue_candle"
+    },
+    "aln_cd_t322": {
+      "textures": "textures/blocks/wool_colored_light_blue"
+    },
+    "aln_cd_t323": {
+      "textures": "textures/blocks/concrete_light_blue"
+    },
+    "aln_cd_t324": {
+      "textures": "textures/blocks/concrete_powder_light_blue"
+    },
+    "aln_cd_t325": {
+      "textures": "textures/blocks/glazed_terracotta_light_blue"
+    },
+    "aln_cd_t326": {
+      "textures": "textures/blocks/glass_light_blue"
+    },
+    "aln_cd_t327": {
+      "textures": "textures/blocks/hardened_clay_stained_light_blue"
+    },
+    "aln_cd_t328": {
+      "textures": "textures/blocks/candles/light_gray_candle"
+    },
+    "aln_cd_t329": {
+      "textures": "textures/blocks/wool_colored_silver"
+    },
+    "aln_cd_t330": {
+      "textures": "textures/blocks/concrete_silver"
+    },
+    "aln_cd_t331": {
+      "textures": "textures/blocks/concrete_powder_silver"
+    },
+    "aln_cd_t332": {
+      "textures": "textures/blocks/glass_silver"
+    },
+    "aln_cd_t333": {
+      "textures": "textures/blocks/hardened_clay_stained_silver"
+    },
+    "aln_cd_t334": {
+      "textures": "textures/blocks/lightning_rod"
+    },
+    "aln_cd_t335": {
+      "textures": "textures/blocks/double_plant_syringa_top"
+    },
+    "aln_cd_t336": {
+      "textures": "textures/blocks/flower_lily_of_the_valley"
+    },
+    "aln_cd_t337": {
+      "textures": "textures/blocks/candles/lime_candle"
+    },
+    "aln_cd_t338": {
+      "textures": "textures/blocks/wool_colored_lime"
+    },
+    "aln_cd_t339": {
+      "textures": "textures/blocks/concrete_lime"
+    },
+    "aln_cd_t340": {
+      "textures": "textures/blocks/concrete_powder_lime"
+    },
+    "aln_cd_t341": {
+      "textures": "textures/blocks/glazed_terracotta_lime"
+    },
+    "aln_cd_t342": {
+      "textures": "textures/blocks/glass_lime"
+    },
+    "aln_cd_t343": {
+      "textures": "textures/blocks/hardened_clay_stained_lime"
+    },
+    "aln_cd_t344": {
+      "textures": "textures/blocks/lodestone_top"
+    },
+    "aln_cd_t345": {
+      "textures": "textures/blocks/loom_top"
+    },
+    "aln_cd_t346": {
+      "textures": "textures/blocks/candles/magenta_candle"
+    },
+    "aln_cd_t347": {
+      "textures": "textures/blocks/wool_colored_magenta"
+    },
+    "aln_cd_t348": {
+      "textures": "textures/blocks/concrete_magenta"
+    },
+    "aln_cd_t349": {
+      "textures": "textures/blocks/concrete_powder_magenta"
+    },
+    "aln_cd_t350": {
+      "textures": "textures/blocks/glazed_terracotta_magenta"
+    },
+    "aln_cd_t351": {
+      "textures": "textures/blocks/glass_magenta"
+    },
+    "aln_cd_t352": {
+      "textures": "textures/blocks/hardened_clay_stained_magenta"
+    },
+    "aln_cd_t353": {
+      "textures": "textures/blocks/mangrove_planks"
+    },
+    "aln_cd_t354": {
+      "textures": "textures/blocks/mangrove_door_bottom"
+    },
+    "aln_cd_t355": {
+      "textures": "textures/blocks/mangrove_leaves"
+    },
+    "aln_cd_t356": {
+      "textures": "textures/blocks/mangrove_log_top"
+    },
+    "aln_cd_t357": {
+      "textures": "textures/blocks/mangrove_propagule"
+    },
+    "aln_cd_t358": {
+      "textures": "textures/blocks/mangrove_roots_top"
+    },
+    "aln_cd_t359": {
+      "textures": "textures/blocks/mangrove_trapdoor"
+    },
+    "aln_cd_t360": {
+      "textures": "textures/blocks/mangrove_log_side"
+    },
+    "aln_cd_t361": {
+      "textures": "textures/blocks/medium_amethyst_bud"
+    },
+    "aln_cd_t362": {
+      "textures": "textures/blocks/melon_top"
+    },
+    "aln_cd_t363": {
+      "textures": "textures/blocks/melon_stem_disconnected"
+    },
+    "aln_cd_t364": {
+      "textures": "textures/blocks/moss_block"
+    },
+    "aln_cd_t365": {
+      "textures": "textures/blocks/cobblestone_mossy"
+    },
+    "aln_cd_t366": {
+      "textures": "textures/blocks/missing_tile"
+    },
+    "aln_cd_t367": {
+      "textures": "textures/blocks/mud"
+    },
+    "aln_cd_t368": {
+      "textures": "textures/blocks/mud_bricks"
+    },
+    "aln_cd_t369": {
+      "textures": "textures/blocks/muddy_mangrove_roots_top"
+    },
+    "aln_cd_t370": {
+      "textures": "textures/blocks/mushroom_block_skin_stem"
+    },
+    "aln_cd_t371": {
+      "textures": "textures/blocks/mycelium_top"
+    },
+    "aln_cd_t372": {
+      "textures": "textures/blocks/nether_brick"
+    },
+    "aln_cd_t373": {
+      "textures": "textures/blocks/nether_gold_ore"
+    },
+    "aln_cd_t374": {
+      "textures": "textures/blocks/nether_sprouts"
+    },
+    "aln_cd_t375": {
+      "textures": "textures/blocks/nether_wart_stage_0"
+    },
+    "aln_cd_t376": {
+      "textures": "textures/blocks/nether_wart_block"
+    },
+    "aln_cd_t377": {
+      "textures": "textures/blocks/netherite_block"
+    },
+    "aln_cd_t378": {
+      "textures": "textures/blocks/netherrack"
+    },
+    "aln_cd_t379": {
+      "textures": "textures/blocks/noteblock"
+    },
+    "aln_cd_t380": {
+      "textures": "textures/blocks/log_oak_top"
+    },
+    "aln_cd_t381": {
+      "textures": "textures/blocks/sapling_oak"
+    },
+    "aln_cd_t382": {
+      "textures": "textures/blocks/log_oak"
+    },
+    "aln_cd_t383": {
+      "textures": "textures/blocks/observer_top"
+    },
+    "aln_cd_t384": {
+      "textures": "textures/blocks/obsidian"
+    },
+    "aln_cd_t385": {
+      "textures": "textures/blocks/ochre_froglight_top"
+    },
+    "aln_cd_t386": {
+      "textures": "textures/blocks/eyeblossom_stem_blooming"
+    },
+    "aln_cd_t387": {
+      "textures": "textures/blocks/candles/orange_candle"
+    },
+    "aln_cd_t388": {
+      "textures": "textures/blocks/wool_colored_orange"
+    },
+    "aln_cd_t389": {
+      "textures": "textures/blocks/concrete_orange"
+    },
+    "aln_cd_t390": {
+      "textures": "textures/blocks/concrete_powder_orange"
+    },
+    "aln_cd_t391": {
+      "textures": "textures/blocks/glazed_terracotta_orange"
+    },
+    "aln_cd_t392": {
+      "textures": "textures/blocks/orange_poplar_leaves"
+    },
+    "aln_cd_t393": {
+      "textures": "textures/blocks/glass_orange"
+    },
+    "aln_cd_t394": {
+      "textures": "textures/blocks/hardened_clay_stained_orange"
+    },
+    "aln_cd_t395": {
+      "textures": "textures/blocks/flower_tulip_orange"
+    },
+    "aln_cd_t396": {
+      "textures": "textures/blocks/flower_oxeye_daisy"
+    },
+    "aln_cd_t397": {
+      "textures": "textures/blocks/oxidized_chiseled_copper"
+    },
+    "aln_cd_t398": {
+      "textures": "textures/blocks/oxidized_copper"
+    },
+    "aln_cd_t399": {
+      "textures": "textures/blocks/oxidized_copper_bars"
+    },
+    "aln_cd_t400": {
+      "textures": "textures/blocks/oxidized_copper_bulb"
+    },
+    "aln_cd_t401": {
+      "textures": "textures/blocks/oxidized_copper_chain1"
+    },
+    "aln_cd_t402": {
+      "textures": "textures/blocks/oxidized_copper_door_bottom"
+    },
+    "aln_cd_t403": {
+      "textures": "textures/blocks/oxidized_copper_grate"
+    },
+    "aln_cd_t404": {
+      "textures": "textures/blocks/oxidized_copper_trapdoor"
+    },
+    "aln_cd_t405": {
+      "textures": "textures/blocks/oxidized_cut_copper"
+    },
+    "aln_cd_t406": {
+      "textures": "textures/blocks/oxidized_lightning_rod"
+    },
+    "aln_cd_t407": {
+      "textures": "textures/blocks/ice_packed"
+    },
+    "aln_cd_t408": {
+      "textures": "textures/blocks/packed_mud"
+    },
+    "aln_cd_t409": {
+      "textures": "textures/blocks/pale_hanging_moss_middle"
+    },
+    "aln_cd_t410": {
+      "textures": "textures/blocks/pale_moss_block"
+    },
+    "aln_cd_t411": {
+      "textures": "textures/blocks/pale_oak_planks"
+    },
+    "aln_cd_t412": {
+      "textures": "textures/blocks/pale_oak_door_bottom"
+    },
+    "aln_cd_t413": {
+      "textures": "textures/blocks/pale_oak_leaves"
+    },
+    "aln_cd_t414": {
+      "textures": "textures/blocks/pale_oak_log_top"
+    },
+    "aln_cd_t415": {
+      "textures": "textures/blocks/pale_oak_sapling"
+    },
+    "aln_cd_t416": {
+      "textures": "textures/blocks/pale_oak_trapdoor"
+    },
+    "aln_cd_t417": {
+      "textures": "textures/blocks/pale_oak_log_side"
+    },
+    "aln_cd_t418": {
+      "textures": "textures/blocks/pearlescent_froglight_top"
+    },
+    "aln_cd_t419": {
+      "textures": "textures/blocks/double_plant_paeonia_top"
+    },
+    "aln_cd_t420": {
+      "textures": "textures/blocks/candles/pink_candle"
+    },
+    "aln_cd_t421": {
+      "textures": "textures/blocks/wool_colored_pink"
+    },
+    "aln_cd_t422": {
+      "textures": "textures/blocks/concrete_pink"
+    },
+    "aln_cd_t423": {
+      "textures": "textures/blocks/concrete_powder_pink"
+    },
+    "aln_cd_t424": {
+      "textures": "textures/blocks/glazed_terracotta_pink"
+    },
+    "aln_cd_t425": {
+      "textures": "textures/blocks/pink_petals"
+    },
+    "aln_cd_t426": {
+      "textures": "textures/blocks/glass_pink"
+    },
+    "aln_cd_t427": {
+      "textures": "textures/blocks/hardened_clay_stained_pink"
+    },
+    "aln_cd_t428": {
+      "textures": "textures/blocks/flower_tulip_pink"
+    },
+    "aln_cd_t429": {
+      "textures": "textures/blocks/piston_inner"
+    },
+    "aln_cd_t430": {
+      "textures": "textures/blocks/pitcher_crop_top"
+    },
+    "aln_cd_t431": {
+      "textures": "textures/blocks/pitcher_crop_top_stage_4"
+    },
+    "aln_cd_t432": {
+      "textures": "textures/blocks/dirt_podzol_top"
+    },
+    "aln_cd_t433": {
+      "textures": "textures/blocks/pointed_dripstone_down_base"
+    },
+    "aln_cd_t434": {
+      "textures": "textures/blocks/stone_andesite_smooth"
+    },
+    "aln_cd_t435": {
+      "textures": "textures/blocks/polished_basalt_top"
+    },
+    "aln_cd_t436": {
+      "textures": "textures/blocks/polished_blackstone"
+    },
+    "aln_cd_t437": {
+      "textures": "textures/blocks/polished_blackstone_bricks"
+    },
+    "aln_cd_t438": {
+      "textures": "textures/blocks/polished_cinnabar"
+    },
+    "aln_cd_t439": {
+      "textures": "textures/blocks/deepslate/polished_deepslate"
+    },
+    "aln_cd_t440": {
+      "textures": "textures/blocks/stone_diorite_smooth"
+    },
+    "aln_cd_t441": {
+      "textures": "textures/blocks/stone_granite_smooth"
+    },
+    "aln_cd_t442": {
+      "textures": "textures/blocks/polished_sulfur"
+    },
+    "aln_cd_t443": {
+      "textures": "textures/blocks/polished_tuff"
+    },
+    "aln_cd_t444": {
+      "textures": "textures/blocks/poplar_planks"
+    },
+    "aln_cd_t445": {
+      "textures": "textures/blocks/poplar_door_bottom"
+    },
+    "aln_cd_t446": {
+      "textures": "textures/blocks/poplar_log_top"
+    },
+    "aln_cd_t447": {
+      "textures": "textures/blocks/poplar_sapling"
+    },
+    "aln_cd_t448": {
+      "textures": "textures/blocks/poplar_trapdoor"
+    },
+    "aln_cd_t449": {
+      "textures": "textures/blocks/poplar_log_side"
+    },
+    "aln_cd_t450": {
+      "textures": "textures/blocks/flower_rose"
+    },
+    "aln_cd_t451": {
+      "textures": "textures/blocks/potatoes_stage_0"
+    },
+    "aln_cd_t452": {
+      "textures": "textures/blocks/potent_sulfur"
+    },
+    "aln_cd_t453": {
+      "textures": "textures/blocks/powder_snow"
+    },
+    "aln_cd_t454": {
+      "textures": "textures/blocks/prismarine_bricks"
+    },
+    "aln_cd_t455": {
+      "textures": "textures/blocks/pumpkin_stem_disconnected"
+    },
+    "aln_cd_t456": {
+      "textures": "textures/blocks/candles/purple_candle"
+    },
+    "aln_cd_t457": {
+      "textures": "textures/blocks/wool_colored_purple"
+    },
+    "aln_cd_t458": {
+      "textures": "textures/blocks/concrete_purple"
+    },
+    "aln_cd_t459": {
+      "textures": "textures/blocks/concrete_powder_purple"
+    },
+    "aln_cd_t460": {
+      "textures": "textures/blocks/glazed_terracotta_purple"
+    },
+    "aln_cd_t461": {
+      "textures": "textures/blocks/glass_purple"
+    },
+    "aln_cd_t462": {
+      "textures": "textures/blocks/hardened_clay_stained_purple"
+    },
+    "aln_cd_t463": {
+      "textures": "textures/blocks/purpur_block"
+    },
+    "aln_cd_t464": {
+      "textures": "textures/blocks/purpur_pillar_top"
+    },
+    "aln_cd_t465": {
+      "textures": "textures/blocks/quartz_block_top"
+    },
+    "aln_cd_t466": {
+      "textures": "textures/blocks/quartz_bricks"
+    },
+    "aln_cd_t467": {
+      "textures": "textures/blocks/quartz_ore"
+    },
+    "aln_cd_t468": {
+      "textures": "textures/blocks/quartz_block_lines_top"
+    },
+    "aln_cd_t469": {
+      "textures": "textures/blocks/rail_normal_turned"
+    },
+    "aln_cd_t470": {
+      "textures": "textures/blocks/raw_copper_block"
+    },
+    "aln_cd_t471": {
+      "textures": "textures/blocks/raw_gold_block"
+    },
+    "aln_cd_t472": {
+      "textures": "textures/blocks/raw_iron_block"
+    },
+    "aln_cd_t473": {
+      "textures": "textures/blocks/candles/red_candle"
+    },
+    "aln_cd_t474": {
+      "textures": "textures/blocks/wool_colored_red"
+    },
+    "aln_cd_t475": {
+      "textures": "textures/blocks/concrete_red"
+    },
+    "aln_cd_t476": {
+      "textures": "textures/blocks/concrete_powder_red"
+    },
+    "aln_cd_t477": {
+      "textures": "textures/blocks/glazed_terracotta_red"
+    },
+    "aln_cd_t478": {
+      "textures": "textures/blocks/mushroom_red"
+    },
+    "aln_cd_t479": {
+      "textures": "textures/blocks/red_nether_brick"
+    },
+    "aln_cd_t480": {
+      "textures": "textures/blocks/red_poplar_leaves"
+    },
+    "aln_cd_t481": {
+      "textures": "textures/blocks/red_sand"
+    },
+    "aln_cd_t482": {
+      "textures": "textures/blocks/red_sandstone_normal"
+    },
+    "aln_cd_t483": {
+      "textures": "textures/blocks/glass_red"
+    },
+    "aln_cd_t484": {
+      "textures": "textures/blocks/hardened_clay_stained_red"
+    },
+    "aln_cd_t485": {
+      "textures": "textures/blocks/flower_tulip_red"
+    },
+    "aln_cd_t486": {
+      "textures": "textures/blocks/redstone_block"
+    },
+    "aln_cd_t487": {
+      "textures": "textures/blocks/redstone_lamp_off"
+    },
+    "aln_cd_t488": {
+      "textures": "textures/blocks/redstone_ore"
+    },
+    "aln_cd_t489": {
+      "textures": "textures/blocks/redstone_torch_on"
+    },
+    "aln_cd_t490": {
+      "textures": "textures/blocks/redstone_dust_cross"
+    },
+    "aln_cd_t491": {
+      "textures": "textures/blocks/reinforced_deepslate_top"
+    },
+    "aln_cd_t492": {
+      "textures": "textures/blocks/resin_block"
+    },
+    "aln_cd_t493": {
+      "textures": "textures/blocks/resin_bricks"
+    },
+    "aln_cd_t494": {
+      "textures": "textures/blocks/resin_clump"
+    },
+    "aln_cd_t495": {
+      "textures": "textures/blocks/double_plant_rose_top"
+    },
+    "aln_cd_t496": {
+      "textures": "textures/blocks/sand"
+    },
+    "aln_cd_t497": {
+      "textures": "textures/blocks/sandstone_normal"
+    },
+    "aln_cd_t498": {
+      "textures": "textures/blocks/scaffolding_top"
+    },
+    "aln_cd_t499": {
+      "textures": "textures/blocks/sculk_catalyst_top"
+    },
+    "aln_cd_t500": {
+      "textures": "textures/blocks/sculk_sensor_top"
+    },
+    "aln_cd_t501": {
+      "textures": "textures/blocks/sculk_shrieker_top"
+    },
+    "aln_cd_t502": {
+      "textures": "textures/blocks/sea_pickle"
+    },
+    "aln_cd_t503": {
+      "textures": "textures/blocks/short_dry_grass"
+    },
+    "aln_cd_t504": {
+      "textures": "textures/blocks/tallgrass"
+    },
+    "aln_cd_t505": {
+      "textures": "textures/blocks/shroomlight"
+    },
+    "aln_cd_t506": {
+      "textures": "textures/blocks/glazed_terracotta_silver"
+    },
+    "aln_cd_t507": {
+      "textures": "textures/blocks/slime"
+    },
+    "aln_cd_t508": {
+      "textures": "textures/blocks/small_amethyst_bud"
+    },
+    "aln_cd_t509": {
+      "textures": "textures/blocks/small_dripleaf_top"
+    },
+    "aln_cd_t510": {
+      "textures": "textures/blocks/smithing_table_top"
+    },
+    "aln_cd_t511": {
+      "textures": "textures/blocks/smoker_top"
+    },
+    "aln_cd_t512": {
+      "textures": "textures/blocks/smooth_basalt"
+    },
+    "aln_cd_t513": {
+      "textures": "textures/blocks/quartz_block_bottom"
+    },
+    "aln_cd_t514": {
+      "textures": "textures/blocks/stone_slab_top"
+    },
+    "aln_cd_t515": {
+      "textures": "textures/blocks/sniffer_egg_not_cracked_top"
+    },
+    "aln_cd_t516": {
+      "textures": "textures/blocks/snow"
+    },
+    "aln_cd_t517": {
+      "textures": "textures/blocks/soul_sand"
+    },
+    "aln_cd_t518": {
+      "textures": "textures/blocks/soul_soil"
+    },
+    "aln_cd_t519": {
+      "textures": "textures/blocks/soul_torch"
+    },
+    "aln_cd_t520": {
+      "textures": "textures/blocks/sponge"
+    },
+    "aln_cd_t521": {
+      "textures": "textures/blocks/spore_blossom_base"
+    },
+    "aln_cd_t522": {
+      "textures": "textures/blocks/planks_spruce"
+    },
+    "aln_cd_t523": {
+      "textures": "textures/blocks/leaves_spruce"
+    },
+    "aln_cd_t524": {
+      "textures": "textures/blocks/log_spruce_top"
+    },
+    "aln_cd_t525": {
+      "textures": "textures/blocks/sapling_spruce"
+    },
+    "aln_cd_t526": {
+      "textures": "textures/blocks/spruce_trapdoor"
+    },
+    "aln_cd_t527": {
+      "textures": "textures/blocks/log_spruce"
+    },
+    "aln_cd_t528": {
+      "textures": "textures/blocks/glass_white"
+    },
+    "aln_cd_t529": {
+      "textures": "textures/blocks/stonecutter_top"
+    },
+    "aln_cd_t530": {
+      "textures": "textures/blocks/stonecutter2_top"
+    },
+    "aln_cd_t531": {
+      "textures": "textures/blocks/stripped_acacia_log_top"
+    },
+    "aln_cd_t532": {
+      "textures": "textures/blocks/stripped_acacia_log"
+    },
+    "aln_cd_t533": {
+      "textures": "textures/blocks/stripped_bamboo_block_top"
+    },
+    "aln_cd_t534": {
+      "textures": "textures/blocks/stripped_birch_log_top"
+    },
+    "aln_cd_t535": {
+      "textures": "textures/blocks/stripped_birch_log"
+    },
+    "aln_cd_t536": {
+      "textures": "textures/blocks/stripped_cherry_log_top"
+    },
+    "aln_cd_t537": {
+      "textures": "textures/blocks/stripped_cherry_log_side"
+    },
+    "aln_cd_t538": {
+      "textures": "textures/blocks/huge_fungus/stripped_crimson_stem_side"
+    },
+    "aln_cd_t539": {
+      "textures": "textures/blocks/huge_fungus/stripped_crimson_stem_top"
+    },
+    "aln_cd_t540": {
+      "textures": "textures/blocks/stripped_dark_oak_log_top"
+    },
+    "aln_cd_t541": {
+      "textures": "textures/blocks/stripped_dark_oak_log"
+    },
+    "aln_cd_t542": {
+      "textures": "textures/blocks/stripped_jungle_log_top"
+    },
+    "aln_cd_t543": {
+      "textures": "textures/blocks/stripped_jungle_log"
+    },
+    "aln_cd_t544": {
+      "textures": "textures/blocks/stripped_mangrove_log_top"
+    },
+    "aln_cd_t545": {
+      "textures": "textures/blocks/stripped_mangrove_log_side"
+    },
+    "aln_cd_t546": {
+      "textures": "textures/blocks/stripped_oak_log_top"
+    },
+    "aln_cd_t547": {
+      "textures": "textures/blocks/stripped_oak_log"
+    },
+    "aln_cd_t548": {
+      "textures": "textures/blocks/stripped_pale_oak_log_top"
+    },
+    "aln_cd_t549": {
+      "textures": "textures/blocks/stripped_pale_oak_log_side"
+    },
+    "aln_cd_t550": {
+      "textures": "textures/blocks/stripped_poplar_log_top"
+    },
+    "aln_cd_t551": {
+      "textures": "textures/blocks/stripped_poplar_log_side"
+    },
+    "aln_cd_t552": {
+      "textures": "textures/blocks/stripped_spruce_log_top"
+    },
+    "aln_cd_t553": {
+      "textures": "textures/blocks/stripped_spruce_log"
+    },
+    "aln_cd_t554": {
+      "textures": "textures/blocks/huge_fungus/stripped_warped_stem_side"
+    },
+    "aln_cd_t555": {
+      "textures": "textures/blocks/huge_fungus/stripped_warped_stem_top"
+    },
+    "aln_cd_t556": {
+      "textures": "textures/blocks/sulfur"
+    },
+    "aln_cd_t557": {
+      "textures": "textures/blocks/sulfur_bricks"
+    },
+    "aln_cd_t558": {
+      "textures": "textures/blocks/sulfur_spike_down_base"
+    },
+    "aln_cd_t559": {
+      "textures": "textures/blocks/double_plant_sunflower_top"
+    },
+    "aln_cd_t560": {
+      "textures": "textures/blocks/suspicious_gravel_0"
+    },
+    "aln_cd_t561": {
+      "textures": "textures/blocks/suspicious_sand_0"
+    },
+    "aln_cd_t562": {
+      "textures": "textures/blocks/sweet_berry_bush_stage1"
+    },
+    "aln_cd_t563": {
+      "textures": "textures/blocks/tall_dry_grass"
+    },
+    "aln_cd_t564": {
+      "textures": "textures/blocks/double_plant_grass_top"
+    },
+    "aln_cd_t565": {
+      "textures": "textures/blocks/target_top"
+    },
+    "aln_cd_t566": {
+      "textures": "textures/blocks/tinted_glass"
+    },
+    "aln_cd_t567": {
+      "textures": "textures/blocks/tnt_top"
+    },
+    "aln_cd_t568": {
+      "textures": "textures/blocks/torch_on"
+    },
+    "aln_cd_t569": {
+      "textures": "textures/blocks/torchflower"
+    },
+    "aln_cd_t570": {
+      "textures": "textures/blocks/torchflower_crop_stage_0"
+    },
+    "aln_cd_t571": {
+      "textures": "textures/blocks/trapdoor"
+    },
+    "aln_cd_t572": {
+      "textures": "textures/blocks/trial_spawner_top_inactive"
+    },
+    "aln_cd_t573": {
+      "textures": "textures/blocks/trip_wire_source"
+    },
+    "aln_cd_t574": {
+      "textures": "textures/blocks/tuff"
+    },
+    "aln_cd_t575": {
+      "textures": "textures/blocks/tuff_bricks"
+    },
+    "aln_cd_t576": {
+      "textures": "textures/blocks/turtle_egg_not_cracked"
+    },
+    "aln_cd_t577": {
+      "textures": "textures/blocks/twisting_vines_base"
+    },
+    "aln_cd_t578": {
+      "textures": "textures/blocks/vault_top"
+    },
+    "aln_cd_t579": {
+      "textures": "textures/blocks/verdant_froglight_top"
+    },
+    "aln_cd_t580": {
+      "textures": "textures/blocks/vine"
+    },
+    "aln_cd_t581": {
+      "textures": "textures/blocks/huge_fungus/warped_planks"
+    },
+    "aln_cd_t582": {
+      "textures": "textures/blocks/huge_fungus/warped_door_lower"
+    },
+    "aln_cd_t583": {
+      "textures": "textures/blocks/warped_fungus"
+    },
+    "aln_cd_t584": {
+      "textures": "textures/blocks/warped_nylium_top"
+    },
+    "aln_cd_t585": {
+      "textures": "textures/blocks/warped_roots"
+    },
+    "aln_cd_t586": {
+      "textures": "textures/blocks/huge_fungus/warped_trapdoor"
+    },
+    "aln_cd_t587": {
+      "textures": "textures/blocks/warped_wart_block"
+    },
+    "aln_cd_t588": {
+      "textures": "textures/blocks/waterlily"
+    },
+    "aln_cd_t589": {
+      "textures": "textures/blocks/weathered_chiseled_copper"
+    },
+    "aln_cd_t590": {
+      "textures": "textures/blocks/weathered_copper"
+    },
+    "aln_cd_t591": {
+      "textures": "textures/blocks/weathered_copper_bars"
+    },
+    "aln_cd_t592": {
+      "textures": "textures/blocks/weathered_copper_bulb"
+    },
+    "aln_cd_t593": {
+      "textures": "textures/blocks/weathered_copper_chain1"
+    },
+    "aln_cd_t594": {
+      "textures": "textures/blocks/weathered_copper_door_bottom"
+    },
+    "aln_cd_t595": {
+      "textures": "textures/blocks/weathered_copper_grate"
+    },
+    "aln_cd_t596": {
+      "textures": "textures/blocks/weathered_copper_trapdoor"
+    },
+    "aln_cd_t597": {
+      "textures": "textures/blocks/weathered_cut_copper"
+    },
+    "aln_cd_t598": {
+      "textures": "textures/blocks/weathered_lightning_rod"
+    },
+    "aln_cd_t599": {
+      "textures": "textures/blocks/web"
+    },
+    "aln_cd_t600": {
+      "textures": "textures/blocks/weeping_vines_base"
+    },
+    "aln_cd_t601": {
+      "textures": "textures/blocks/sponge_wet"
+    },
+    "aln_cd_t602": {
+      "textures": "textures/blocks/wheat_stage_0"
+    },
+    "aln_cd_t603": {
+      "textures": "textures/blocks/candles/white_candle"
+    },
+    "aln_cd_t604": {
+      "textures": "textures/blocks/concrete_white"
+    },
+    "aln_cd_t605": {
+      "textures": "textures/blocks/concrete_powder_white"
+    },
+    "aln_cd_t606": {
+      "textures": "textures/blocks/glazed_terracotta_white"
+    },
+    "aln_cd_t607": {
+      "textures": "textures/blocks/hardened_clay_stained_white"
+    },
+    "aln_cd_t608": {
+      "textures": "textures/blocks/flower_tulip_white"
+    },
+    "aln_cd_t609": {
+      "textures": "textures/blocks/wildflowers"
+    },
+    "aln_cd_t610": {
+      "textures": "textures/blocks/flower_wither_rose"
+    },
+    "aln_cd_t611": {
+      "textures": "textures/blocks/candles/yellow_candle"
+    },
+    "aln_cd_t612": {
       "textures": "textures/blocks/wool_colored_yellow"
+    },
+    "aln_cd_t613": {
+      "textures": "textures/blocks/concrete_yellow"
+    },
+    "aln_cd_t614": {
+      "textures": "textures/blocks/concrete_powder_yellow"
+    },
+    "aln_cd_t615": {
+      "textures": "textures/blocks/glazed_terracotta_yellow"
+    },
+    "aln_cd_t616": {
+      "textures": "textures/blocks/yellow_poplar_leaves"
+    },
+    "aln_cd_t617": {
+      "textures": "textures/blocks/glass_yellow"
+    },
+    "aln_cd_t618": {
+      "textures": "textures/blocks/hardened_clay_stained_yellow"
     }
   }
 }

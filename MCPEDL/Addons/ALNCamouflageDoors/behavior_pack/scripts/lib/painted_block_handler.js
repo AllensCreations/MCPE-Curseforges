@@ -1,5 +1,6 @@
-import { world, BlockPermutation, ItemStack } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, EntityComponentTypes } from "@minecraft/server";
 import { DOOR_BLOCK_IDS, TRAPDOOR_BLOCK_IDS, splitIndex, joinIndex, vanillaDoorIndex, metalKind, isDoorItem, isTrapdoorItem, } from "./itemCatalog.js";
+const BRUSH_ID = "aln:paintbrush";
 const OPPOSITE = { north: "south", south: "north", east: "west", west: "east" };
 const TRAP_DIRECTION_EDGE = ["east", "west", "south", "north"];
 function stateOf(permutation, name) {
@@ -56,12 +57,34 @@ export function isPaintableDoorBlock(typeId) {
 export function isPaintableTrapdoorBlock(typeId) {
     return isPaintedTrapdoor(typeId) || isTrapdoorItem(typeId);
 }
-function repaintDoor(block, index) {
+export function currentOpen(block) {
     const permutation = block.permutation;
-    block.setPermutation(doorPermutation(index, String(stateOf(permutation, "aln:half")), kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), stateOf(permutation, "aln:open") === true, stateOf(permutation, "aln:hinge") === true));
+    const id = block.typeId;
+    if (isPaintedDoor(id) || isPaintedTrapdoor(id)) {
+        return stateOf(permutation, "aln:open") === true;
+    }
+    if (isDoorItem(id)) {
+        const isUpper = stateOf(permutation, "upper_block_bit") === true;
+        const lower = isUpper ? block.below() : block;
+        return lower ? stateOf(lower.permutation, "open_bit") === true : undefined;
+    }
+    if (isTrapdoorItem(id)) {
+        return stateOf(permutation, "open_bit") === true;
+    }
+    return undefined;
+}
+function repaintDoor(block, index, forceOpen) {
+    const permutation = block.permutation;
+    const open = forceOpen !== undefined ? forceOpen : stateOf(permutation, "aln:open") === true;
+    const half = String(stateOf(permutation, "aln:half"));
+    block.setPermutation(doorPermutation(index, half, kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), open, stateOf(permutation, "aln:hinge") === true));
+    const other = half === "lower" ? block.above() : block.below();
+    if (other && isPaintedDoor(other.typeId)) {
+        other.setPermutation(withStateOf(other.permutation, "aln:open", open));
+    }
     return true;
 }
-function convertDoor(block, index) {
+function convertDoor(block, index, forceOpen) {
     const isUpper = stateOf(block.permutation, "upper_block_bit") === true;
     const lower = isUpper ? block.below() : block;
     const upper = isUpper ? block : block.above();
@@ -70,45 +93,46 @@ function convertDoor(block, index) {
     }
     const kind = metalKind(block.typeId);
     const edge = OPPOSITE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
-    const open = stateOf(lower.permutation, "open_bit") === true;
+    const open = forceOpen !== undefined ? forceOpen : stateOf(lower.permutation, "open_bit") === true;
     const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
     world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);
-    const lowerIndex = isUpper ? vanillaDoorIndex(kind, "lower") : index;
-    const upperIndex = isUpper ? index : vanillaDoorIndex(kind, "upper");
+    const lowerIndex = isUpper ? vanillaDoorIndex(block.typeId, "lower") : index;
+    const upperIndex = isUpper ? index : vanillaDoorIndex(block.typeId, "upper");
     lower.setPermutation(doorPermutation(lowerIndex, "lower", kind, edge, open, hinge));
     upper.setPermutation(doorPermutation(upperIndex, "upper", kind, edge, open, hinge));
     return true;
 }
-export function paintDoor(block, index) {
+export function paintDoor(block, index, forceOpen) {
     if (isPaintedDoor(block.typeId)) {
-        return repaintDoor(block, index);
+        return repaintDoor(block, index, forceOpen);
     }
     if (isDoorItem(block.typeId)) {
-        return convertDoor(block, index);
+        return convertDoor(block, index, forceOpen);
     }
     return false;
 }
-function repaintTrapdoor(block, index) {
+function repaintTrapdoor(block, index, forceOpen) {
     const permutation = block.permutation;
-    block.setPermutation(trapPermutation(index, String(stateOf(permutation, "aln:half")), kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), stateOf(permutation, "aln:open") === true));
+    const open = forceOpen !== undefined ? forceOpen : stateOf(permutation, "aln:open") === true;
+    block.setPermutation(trapPermutation(index, String(stateOf(permutation, "aln:half")), kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), open));
     return true;
 }
-function convertTrapdoor(block, index) {
+function convertTrapdoor(block, index, forceOpen) {
     const permutation = block.permutation;
     const kind = metalKind(block.typeId);
     const edge = TRAP_DIRECTION_EDGE[Number(stateOf(permutation, "direction"))] ?? "north";
     const half = stateOf(permutation, "upside_down_bit") === true ? "top" : "bottom";
-    const open = stateOf(permutation, "open_bit") === true;
+    const open = forceOpen !== undefined ? forceOpen : stateOf(permutation, "open_bit") === true;
     world.setDynamicProperty(originKey(block.dimension.id, block.x, block.y, block.z), block.typeId);
     block.setPermutation(trapPermutation(index, half, kind, edge, open));
     return true;
 }
-export function paintTrapdoor(block, index) {
+export function paintTrapdoor(block, index, forceOpen) {
     if (isPaintedTrapdoor(block.typeId)) {
-        return repaintTrapdoor(block, index);
+        return repaintTrapdoor(block, index, forceOpen);
     }
     if (isTrapdoorItem(block.typeId)) {
-        return convertTrapdoor(block, index);
+        return convertTrapdoor(block, index, forceOpen);
     }
     return false;
 }
@@ -140,6 +164,15 @@ function onBroken(event) {
     const item = dropOrigin(event.dimension.id, block.x, lowerY, block.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
     event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
 }
+function holdingBrushSneaking(player) {
+    if (!player || !player.isSneaking) {
+        return false;
+    }
+    const inventory = player.getComponent(EntityComponentTypes.Inventory);
+    const container = inventory ? inventory.container : undefined;
+    const item = container ? container.getItem(player.selectedSlotIndex) : undefined;
+    return item !== undefined && item.typeId === BRUSH_ID;
+}
 function toggleDoor(block) {
     const permutation = block.permutation;
     const open = stateOf(permutation, "aln:open") === true;
@@ -158,12 +191,16 @@ function toggleTrapdoor(block) {
 export function registerPaintedBlocks(registry) {
     registry.registerCustomComponent("aln:painted_door_use", {
         onPlayerInteract(event) {
-            toggleDoor(event.block);
+            if (!holdingBrushSneaking(event.player)) {
+                toggleDoor(event.block);
+            }
         },
     });
     registry.registerCustomComponent("aln:painted_trapdoor_use", {
         onPlayerInteract(event) {
-            toggleTrapdoor(event.block);
+            if (!holdingBrushSneaking(event.player)) {
+                toggleTrapdoor(event.block);
+            }
         },
     });
 }

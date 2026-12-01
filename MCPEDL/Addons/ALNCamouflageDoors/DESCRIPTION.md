@@ -5,23 +5,23 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Craft the Paintbrush, click one of 340 vanilla blocks for its color, then sneak-click a door to paint it.**
+**Craft the Paintbrush, put any of over 1,000 vanilla blocks beside it in your hotbar, then sneak-click a door to paint it.**
 
 > Adds the Paintbrush, which copies a block's texture onto doors and trapdoors. Suits builders who want secret entrances that sit flush in a wall.
 
 ## Overview
 
-Craft a Paintbrush and hold it. Right-click any block to copy it as your paint color. Then sneak and right-click a door or trapdoor to paint it. Click the lower half of a door to paint its bottom half, and the upper half to paint its top half, so each half can have a different color.
+Craft a Paintbrush and hold it. Put a block in the hotbar slot to the right of the brush, and that block is your paint color. Then sneak and right-click a door or trapdoor to paint it. Click the lower half of a door to paint its bottom half, and the upper half to paint its top half, so each half can have a different color.
 
 ## Key Features
 
 ### Paintbrush
-- **What Happens**: Right-click a block with it to copy that block as the paint color. The color shows in the brush's description.
+- **What Happens**: The block in the hotbar slot to the right of the brush is the paint color. Change the block in that slot to change the color.
 - **How It Works**: Craft it from 1 White Wool above 2 Sticks.
 
 ### Painting Doors
 - **What Happens**: Sneak and right-click a door with the brush. The half you click takes the color.
-- **Good To Know**: Any full vanilla block can be used, and the door shows that block's side view. Painted doors still open and close with a right-click and can be painted again.
+- **Good To Know**: Almost any vanilla block can be used, and the door shows that block's side view. The half you don't paint keeps the look of its own door type. Sneaking with the brush never opens the door.
 
 ### Painting Trapdoors
 - **What Happens**: Sneak and right-click a trapdoor with the brush to paint it with a block's top view.
@@ -34,13 +34,13 @@ Craft a Paintbrush and hold it. Right-click any block to copy it as your paint c
 ## How to Use
 
 1. Craft a Paintbrush and hold it.
-2. Right-click a block to copy it as your paint color.
+2. Put a block in the hotbar slot to the right of the brush.
 3. Sneak and right-click a door or trapdoor to paint it, then right-click it normally to open it.
 
 ## Common Questions
 
 - **Can I paint only one half?**: Yes. A click paints only the half you click, and the other half keeps its look.
-- **Do I need to sneak to pick a color?**: No. A normal right-click on a block picks the color. Only painting needs sneaking.
+- **What if the brush is in the last hotbar slot?**: It needs a slot to its right, so move the brush left to use it.
 
 ## Compatibility
 
