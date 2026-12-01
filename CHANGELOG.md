@@ -4,6 +4,18 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v352] - 2026-12-01 - Paintbrush
+
+**Spec**: spec_v352.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 15
+
+### Added
+- **Paintbrush**: Right-click a block to copy it as the paint color, then sneak and right-click a door or trapdoor to paint it.
+- **Vanilla drops**: Breaking a painted door or trapdoor drops the original vanilla item.
+
+### Improved & Balanced
+- **Door Painter replaced**: The Door Painter block and its screen are gone. Use the Paintbrush instead.
+- **Painted doors**: Painted doors keep the direction, open state and hinge side of the door they replace.
+
 ## [v351] - 2026-11-30 - Box Bar and Sneak Refill
 
 **Spec**: spec_v351.txt | **Target**: MCPEDL/Addons/ALNDoubleJump | **Files edited**: 4

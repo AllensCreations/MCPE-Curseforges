@@ -1,5 +1,5 @@
-tile.aln:door_painter.name=Door Painter
 tile.aln:painted_door.name=Painted Door
 tile.aln:painted_door_1.name=Painted Door
 tile.aln:painted_trapdoor.name=Painted Trapdoor
 tile.aln:painted_trapdoor_1.name=Painted Trapdoor
+item.aln:paintbrush.name=Paintbrush

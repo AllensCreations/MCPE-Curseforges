@@ -60,6 +60,10 @@
         "aln:half": [
           "lower",
           "upper"
+        ],
+        "aln:hinge": [
+          false,
+          true
         ]
       }
     },
@@ -136,7 +140,7 @@
         }
       },
       {
-        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true",
+        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
         "components": {
           "minecraft:geometry": "geometry.aln_painted_door_open_north",
           "minecraft:collision_box": {
@@ -154,6 +158,36 @@
           "minecraft:selection_box": {
             "origin": [
               -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('aln:dir') == 'north' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
+        "components": {
+          "minecraft:geometry": "geometry.aln_painted_door_openr_north",
+          "minecraft:collision_box": {
+            "origin": [
+              5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              5,
               0,
               -8
             ],
@@ -196,7 +230,7 @@
         }
       },
       {
-        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true",
+        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
         "components": {
           "minecraft:geometry": "geometry.aln_painted_door_open_south",
           "minecraft:collision_box": {
@@ -214,6 +248,36 @@
           "minecraft:selection_box": {
             "origin": [
               5,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('aln:dir') == 'south' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
+        "components": {
+          "minecraft:geometry": "geometry.aln_painted_door_openr_south",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              3,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
               0,
               -8
             ],
@@ -256,7 +320,7 @@
         }
       },
       {
-        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true",
+        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
         "components": {
           "minecraft:geometry": "geometry.aln_painted_door_open_east",
           "minecraft:collision_box": {
@@ -276,6 +340,36 @@
               -8,
               0,
               -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('aln:dir') == 'east' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
+        "components": {
+          "minecraft:geometry": "geometry.aln_painted_door_openr_east",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              5
             ],
             "size": [
               16,
@@ -316,7 +410,7 @@
         }
       },
       {
-        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true",
+        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == false",
         "components": {
           "minecraft:geometry": "geometry.aln_painted_door_open_west",
           "minecraft:collision_box": {
@@ -336,6 +430,36 @@
               -8,
               0,
               5
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('aln:dir') == 'west' && q.block_state('aln:open') == true && q.block_state('aln:hinge') == true",
+        "components": {
+          "minecraft:geometry": "geometry.aln_painted_door_openr_west",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              3
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
             ],
             "size": [
               16,

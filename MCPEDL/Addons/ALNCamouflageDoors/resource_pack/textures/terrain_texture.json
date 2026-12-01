@@ -4,9 +4,6 @@
   "padding": 8,
   "num_mip_levels": 4,
   "texture_data": {
-    "aln_door_painter": {
-      "textures": "textures/blocks/aln_door_painter"
-    },
     "aln_cd_d0": {
       "textures": "textures/blocks/door_wood_lower"
     },
