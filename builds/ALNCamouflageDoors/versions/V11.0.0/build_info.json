@@ -1,0 +1,8 @@
+{
+  "changelog_version": "11.0.0",
+  "manifest_version": "11.0.0",
+  "packages": {
+    "ALNCamouflageDoors V11.mcaddon": "faa9d139e189962050ba8d2f8981c9d4720426c34242baa2fd463f0702ea6d55"
+  },
+  "source_sha256": "617c8ff902e4c6f6c198b0b9903e1507e7f7ca9356c39679f16cd3fb460b43d1"
+}

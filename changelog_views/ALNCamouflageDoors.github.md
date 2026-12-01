@@ -1,16 +1,32 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v10] - 2026-12-01 - Clean Glass
+## [v11] - 2026-12-01 - Safe Blocks
 
 ### Added
-- **Clear a side**: Paint a Glass side with Glass to remove its paint.
+- **Explosion drops**: Painted doors, trapdoors and glass now drop their item when blown up.
 
 ### Improved & Balanced
-- **One painted glass block**: Glass painted with different blocks now joins together. Replace glass painted before this update.
+- **Pack text**: The pack description no longer mentions the Door Painter.
 
 ### Fixed
+- **Pistons**: Pistons can no longer move or destroy painted blocks.
+
+<details>
+<summary><b>10.0.x</b> (1 release)</summary>
+
+### [v10] - 2026-12-01 - Clean Glass
+
+#### Added
+- **Clear a side**: Paint a Glass side with Glass to remove its paint.
+
+#### Improved & Balanced
+- **One painted glass block**: Glass painted with different blocks now joins together. Replace glass painted before this update.
+
+#### Fixed
 - **Inner frames**: Faces between painted glass blocks and against solid blocks are hidden.
 - **Doors and trapdoors**: The back side no longer shows through see-through paint.
+
+</details>
 
 <details>
 <summary><b>9.0.x</b> (1 release)</summary>
