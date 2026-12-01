@@ -7,7 +7,7 @@
 - **CURRENT VERSION: v11 / NEXT UPDATE: v12**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 31
-- **Skipped binary:** 10
+- **Skipped binary:** 13
 - **Paths not found:** 0
 
 ### Files in this export
@@ -47,7 +47,7 @@
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/models/blocks/painted_glass.geo.json` (38313 bytes)
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/terrain_texture.json` (100471 bytes)
 
-### Skipped (binary): 10 file(s)
+### Skipped (binary): 13 file(s)
 
 - `MCPEDL/Addons/ALNCamouflageDoors/assets/banner.png`
 - `MCPEDL/Addons/ALNCamouflageDoors/assets/items/aln_paintbrush.png`
@@ -58,6 +58,9 @@
 - `MCPEDL/Addons/ALNCamouflageDoors/assets/recipes/door_painter_recipe_label.png`
 - `MCPEDL/Addons/ALNCamouflageDoors/assets/recipes/paintbrush_recipe.png`
 - `MCPEDL/Addons/ALNCamouflageDoors/assets/recipes/paintbrush_recipe_label.png`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/snapshots/lv_0_20261201160024.gif`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/snapshots/lv_0_20261201160118.gif`
+- `MCPEDL/Addons/ALNCamouflageDoors/assets/snapshots/lv_0_20261201160231.gif`
 - `MCPEDL/Addons/ALNCamouflageDoors/resource_pack/textures/items/aln_paintbrush.png`
 
 ---
