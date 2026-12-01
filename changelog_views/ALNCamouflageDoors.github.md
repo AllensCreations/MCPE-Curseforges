@@ -1,15 +1,32 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v9] - 2026-12-01 - One-Way Glass
+## [v10] - 2026-12-01 - Clean Glass
 
 ### Added
-- **One-way glass**: Paint any side of a Glass block, one side or several.
+- **Clear a side**: Paint a Glass side with Glass to remove its paint.
 
 ### Improved & Balanced
-- **Brush message**: The failure message now says block instead of door.
+- **One painted glass block**: Glass painted with different blocks now joins together. Replace glass painted before this update.
 
 ### Fixed
+- **Inner frames**: Faces between painted glass blocks and against solid blocks are hidden.
+- **Doors and trapdoors**: The back side no longer shows through see-through paint.
+
+<details>
+<summary><b>9.0.x</b> (1 release)</summary>
+
+### [v9] - 2026-12-01 - One-Way Glass
+
+#### Added
+- **One-way glass**: Paint any side of a Glass block, one side or several.
+
+#### Improved & Balanced
+- **Brush message**: The failure message now says block instead of door.
+
+#### Fixed
 - **Door position**: A painted door now stays on the same side of its space instead of turning. Replace doors painted before this update.
+
+</details>
 
 <details>
 <summary><b>8.0.x</b> (1 release)</summary>
