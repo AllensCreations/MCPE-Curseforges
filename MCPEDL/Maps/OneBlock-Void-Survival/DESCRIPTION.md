@@ -26,7 +26,7 @@ The central block provides resources as you progress through increasingly advanc
 - **What Happens:** From Phase 5 of the Overworld (and in the Nether and End), mining in the middle of a phase can trigger mystery supply chests, mob spawns, a Lucky Rush (10 seconds of ore spawns), a Void Surge (a short wave of hostile mobs), or a rare Jackpot chest.
 
 ### Dimension Shifter Merchant
-- **Trading:** The Dimension Shifter visits each dimension for 3 minutes every 8 to 20 minutes (in the Overworld from Phase 5). Each visit offers 5 randomly rolled items by rarity tier, paid in iron, gold, diamonds, or netherite. Stock is shared between players and he leaves if attacked.
+- **Trading:** The Dimension Shifter visits each dimension for 3 minutes every 8 to 20 minutes (in the Overworld from Phase 5). Each visit offers 5 different items rolled by rarity tier, paid in iron, gold, diamonds, or netherite. Stock is shared between players and he leaves if attacked.
 
 ### Two Worlds
 - **Creative:** Every player starts in Creative mode and nothing is locked.

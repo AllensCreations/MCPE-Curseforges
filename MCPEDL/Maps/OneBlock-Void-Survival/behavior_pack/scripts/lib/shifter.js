@@ -21,8 +21,14 @@ function generateRandomTrades(dimKey) {
   const trades = [];
   let hasMythicOrFabled = false;
 
+  const usedItems = new Set();
+
   for (let slot = 0; slot < 5; slot++) {
-    const tierIdx = rollRarityTier();
+    let tierIdx = rollRarityTier();
+    for (let tries = 0; tries < 100 && usedItems.has(pool[tierIdx].id); tries++) {
+      tierIdx = rollRarityTier();
+    }
+    usedItems.add(pool[tierIdx].id);
     const tier = RARITY_TIERS[tierIdx];
     const itemData = pool[tierIdx];
 

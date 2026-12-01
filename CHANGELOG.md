@@ -4,6 +4,15 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v357] - 2026-12-01 - Shifter Variety
+
+**Spec**: spec_v357.txt | **Target**: MCPEDL/Maps/OneBlock-Void-Survival | **Files edited**: 8
+
+### Improved & Balanced
+
+- **Five Different Offers Per Visit**: The Dimension Shifter no longer offers the same item twice in one visit. Each of the 5 offers is now a different item.
+- **End Legendary Offer**: In the End, the Legendary tier now sells a Netherite Ingot instead of a second Elytra, which is already offered at the Fabled tier.
+
 ## [v356] - 2026-12-01 - Safe Blocks
 
 **Spec**: spec_v356.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 14

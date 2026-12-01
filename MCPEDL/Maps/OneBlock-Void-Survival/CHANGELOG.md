@@ -2,6 +2,13 @@
 
 ---
 
+## [v11] - 2026-12-01 - Shifter Variety
+
+### Improved & Balanced
+
+- **Five Different Offers Per Visit**: The Dimension Shifter no longer offers the same item twice in one visit. Each of the 5 offers is now a different item.
+- **End Legendary Offer**: In the End, the Legendary tier now sells a Netherite Ingot instead of a second Elytra, which is already offered at the Fabled tier.
+
 ## [v10] - 2026-11-23 - Latest Minecraft Update Support
 
 ### Improved & Balanced

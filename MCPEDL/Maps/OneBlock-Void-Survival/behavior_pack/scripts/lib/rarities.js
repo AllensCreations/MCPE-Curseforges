@@ -86,7 +86,7 @@ export const DIMENSION_TRADE_POOLS = {
     { id: "minecraft:nether_star", count: 1 },                 // 14: Exotic
     { id: "minecraft:dragon_head", count: 1 },                 // 15: Heroic
     { id: "minecraft:enchanted_golden_apple", count: 2 },      // 16: Epic
-    { id: "minecraft:elytra", count: 1 },                      // 17: Legendary
+    { id: "minecraft:netherite_ingot", count: 1 },             // 17: Legendary
     { id: "minecraft:elytra", count: 2 },                      // 18: Fabled
     { id: "minecraft:dragon_egg", count: 1 }                   // 19: Mythic
   ]

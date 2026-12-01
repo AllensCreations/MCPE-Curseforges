@@ -25,7 +25,7 @@ Extracted from the script files; nothing here was run in game.
 | `scripts/lib/phase-events.js` | 357 | Phase transitions, mini bosses, lucky rush, void surge, jackpot and block counting |
 | `scripts/lib/phases.js` | 449 | 15 Comprehensive Overworld Phases including all classic biomes & modern 1.20 - 1.26+ updates |
 | `scripts/lib/rarities.js` | 93 | 20 Rarity Tiers and their exact percentage distribution (totaling 100%) |
-| `scripts/lib/shifter.js` | 251 | Dimension Shifter merchant: visits, random trades and trade menu |
+| `scripts/lib/shifter.js` | 257 | Dimension Shifter merchant: visits, random trades and trade menu |
 
 `scripts/main.js` is the only file directly in `scripts/`. Everything else lives in `scripts/lib/` and is imported with relative `./lib/...` paths from `main.js` and `./...` paths between lib files. `build_worlds.py` rewrites `scripts/lib/mode.js` for each world build.
 
