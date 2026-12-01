@@ -55,7 +55,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 
 ## CurseForge Live Status
 <!-- CURSEFORGE-STATUS:START -->
-### Published Packs on CurseForge (43)
+### Published Packs on CurseForge (44)
 
 | Pack | Category | CurseForge Project | Version | Status |
 | :--- | :--- | :---: | :---: | :---: |
@@ -65,6 +65,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**ALN MoreDiscs**](MCPEDL/Addons/ALN-MoreDiscs/README.md) | Add-ons | [1821812](https://www.curseforge.com/projects/1821812) | `v7` | 🟢 Published |
 | [**ALN Wireless Hopper**](MCPEDL/Addons/ALN-Wireless-Hopper/README.md) | Add-ons | [1841743](https://www.curseforge.com/projects/1841743) | `v2.0.5` | 🟢 Published |
 | [**ALN-GlobalMarket**](MCPEDL/Addons/ALN-GlobalMarket/README.md) | Add-ons | [1826201](https://www.curseforge.com/projects/1826201) | `v1.0.2` | 🟢 Published |
+| [**ALN:CamouflageDoors**](MCPEDL/Addons/ALNCamouflageDoors/README.md) | Add-ons | [1844112](https://www.curseforge.com/projects/1844112) | `v11` | 🟢 Published |
 | [**ALN:DoubleJump**](MCPEDL/Addons/ALNDoubleJump/README.md) | Add-ons | [1841674](https://www.curseforge.com/projects/1841674) | `v4` | 🟢 Published |
 | [**ALN:OneClickSort**](MCPEDL/Addons/ALNOneClickSort/README.md) | Add-ons | [1818338](https://www.curseforge.com/projects/1818338) | `v12` | 🟢 Published |
 | [**ALN:OpCodex**](MCPEDL/Addons/ALNOpCodex/README.md) | Add-ons | [1834372](https://www.curseforge.com/projects/1834372) | `v8` | 🟢 Published |
