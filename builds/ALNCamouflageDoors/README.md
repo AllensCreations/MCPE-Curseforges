@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNCamouflageDoors** by ALN
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNCamouflageDoors V11.mcaddon`** | `.mcaddon` | ~73 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V11.mcaddon) |
+| **`ALNCamouflageDoors V11.mcaddon`** | `.mcaddon` | ~347 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V11.mcaddon) |
 
 ---
 
