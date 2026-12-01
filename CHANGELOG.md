@@ -4,6 +4,19 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v354] - 2026-12-01 - One-Way Glass
+
+**Spec**: spec_v354.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 12
+
+### Added
+- **One-way glass**: Paint any side of a Glass block, one side or several.
+
+### Improved & Balanced
+- **Brush message**: The failure message now says block instead of door.
+
+### Fixed
+- **Door position**: A painted door now stays on the same side of its space instead of turning. Replace doors painted before this update.
+
 ## [v353] - 2026-12-01 - Hotbar Paint
 
 **Spec**: spec_v353.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 15

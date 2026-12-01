@@ -1,4 +1,5 @@
 import { world, system, EntityComponentTypes } from "@minecraft/server";
+import { isPaintableGlassBlock, paintGlass } from "./glass_paint.js";
 import { PAINTABLE, colorName } from "./itemCatalog.js";
 import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor, currentOpen } from "./painted_block_handler.js";
 const BRUSH_ID = "aln:paintbrush";
@@ -16,7 +17,7 @@ function hotbarColor(player) {
     const item = container ? container.getItem(slot) : undefined;
     return item ? item.typeId : undefined;
 }
-function paintTarget(player, dimension, location, color, wasOpen) {
+function paintTarget(player, dimension, location, color, wasOpen, face) {
     if (!color) {
         say(player, "§ePut a block in the hotbar slot to the right of the brush");
         return;
@@ -37,7 +38,10 @@ function paintTarget(player, dimension, location, color, wasOpen) {
     else if (isPaintableTrapdoorBlock(block.typeId)) {
         painted = paintTrapdoor(block, entry.trap, wasOpen);
     }
-    say(player, painted ? "§aPainted with §f" + colorName(color) : "§cThat door could not be painted");
+    else if (isPaintableGlassBlock(block.typeId)) {
+        painted = paintGlass(block, entry.door, face);
+    }
+    say(player, painted ? "§aPainted with §f" + colorName(color) : "§cThat block could not be painted");
 }
 function onUse(event) {
     const item = event.itemStack;
@@ -49,7 +53,7 @@ function onUse(event) {
     if (!player.isSneaking) {
         return;
     }
-    if (!isPaintableDoorBlock(block.typeId) && !isPaintableTrapdoorBlock(block.typeId)) {
+    if (!isPaintableDoorBlock(block.typeId) && !isPaintableTrapdoorBlock(block.typeId) && !isPaintableGlassBlock(block.typeId)) {
         return;
     }
     event.cancel = true;
@@ -60,7 +64,8 @@ function onUse(event) {
     const wasOpen = currentOpen(block);
     const dimension = block.dimension;
     const location = block.location;
-    system.run(() => paintTarget(player, dimension, location, color, wasOpen));
+    const face = event.blockFace;
+    system.run(() => paintTarget(player, dimension, location, color, wasOpen, face));
 }
 export function initPaintbrush() {
     world.beforeEvents.playerInteractWithBlock.subscribe(onUse);

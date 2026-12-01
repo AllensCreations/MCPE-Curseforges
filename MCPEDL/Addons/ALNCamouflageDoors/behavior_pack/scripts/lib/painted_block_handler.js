@@ -1,7 +1,7 @@
 import { world, BlockPermutation, ItemStack, EntityComponentTypes } from "@minecraft/server";
 import { DOOR_BLOCK_IDS, TRAPDOOR_BLOCK_IDS, splitIndex, joinIndex, vanillaDoorIndex, metalKind, isDoorItem, isTrapdoorItem, } from "./itemCatalog.js";
 const BRUSH_ID = "aln:paintbrush";
-const OPPOSITE = { north: "south", south: "north", east: "west", west: "east" };
+const CLOCKWISE = { north: "east", east: "south", south: "west", west: "north" };
 const TRAP_DIRECTION_EDGE = ["east", "west", "south", "north"];
 function stateOf(permutation, name) {
     return permutation.getState(name);
@@ -92,7 +92,7 @@ function convertDoor(block, index, forceOpen) {
         return false;
     }
     const kind = metalKind(block.typeId);
-    const edge = OPPOSITE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
+    const edge = CLOCKWISE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
     const open = forceOpen !== undefined ? forceOpen : stateOf(lower.permutation, "open_bit") === true;
     const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
     world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);

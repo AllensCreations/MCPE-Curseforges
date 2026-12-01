@@ -27,6 +27,10 @@ Craft a Paintbrush and hold it. Put a block in the hotbar slot to the right of t
 - **What Happens**: Sneak and right-click a trapdoor with the brush to paint it with a block's top view.
 - **Good To Know**: A painted trapdoor keeps its direction and its open or closed state.
 
+### Painting Glass
+- **What Happens**: Sneak and right-click a side of a Glass block to paint only that side. The painted side looks solid from outside and you can see out through it from the other side.
+- **Good To Know**: You can paint several sides of one block. All painted sides of a block share one paint, so a new paint updates them all. Breaking it drops Glass.
+
 ### Vanilla Drops
 - **What Happens**: Breaking a painted door or trapdoor drops the original vanilla item.
 - **Good To Know**: Painting is free and the brush is never used up.
