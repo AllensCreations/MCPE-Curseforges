@@ -1,10 +1,24 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v15] - 2026-12-02 - Doors Load
+## [v16] - 2026-12-02 - Brush And Grass
+
+### Improved & Balanced
+- **Paintbrush icon**: The Paintbrush icon is redrawn as a diagonal brush with a wooden handle, a metal band with rivets and a paint-dipped tip.
 
 ### Fixed
+- **Brush messages**: Sneak-clicking a block the brush cannot paint no longer causes script errors. The message shows on the action bar again.
+- **Grass Block paint**: Paint made with Grass Block now uses the same green textures the game shows for the Grass Block in your inventory. Blocks already painted with it update by themselves.
+
+<details>
+<summary><b>15.0.x</b> (1 release)</summary>
+
+### [v15] - 2026-12-02 - Doors Load
+
+#### Fixed
 - **Doors and trapdoors**: Painted doors and trapdoors load again, so the Paintbrush can paint them. Their collision shape used the old format.
 - **Redstone**: Painted doors and trapdoors now load with the redstone component, so they can follow redstone power.
+
+</details>
 
 <details>
 <summary><b>14.0.x</b> (1 release)</summary>

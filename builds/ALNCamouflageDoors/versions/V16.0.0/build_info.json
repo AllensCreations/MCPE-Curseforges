@@ -1,0 +1,8 @@
+{
+  "changelog_version": "16.0.0",
+  "manifest_version": "16.0.0",
+  "packages": {
+    "ALNCamouflageDoors V16.mcaddon": "cfc9f4d9259feccf72bab49f1249e022345805bcd98b2bd98adcb62ae6fd326d"
+  },
+  "source_sha256": "e8f39c8a12173b21894b71c51af6e2c0925f5130d640267523c52c6f0232d7f0"
+}
