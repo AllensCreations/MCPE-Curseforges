@@ -1,8 +1,16 @@
 # Changelog — Living SMP Chat
 
-## [v2] - 2026-11-16
+## [v3] - 2026-12-02
 
-### Added
+### Fixed
+- **Chat Line Fix**: Fixed an issue with missing phrases in the simulated chat generator.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [v2] - 2026-11-16
+
+#### Added
 - **Shoutout Mini Chats**: about half of the ALNStudios shoutouts are now short back-and-forth chats between two or three players, like asking who made the add-on and suggesting a follow. The other half stay the single plug with a reply.
 - **Replies to Your Chat**: virtual players answer when you say hello, thank them, ask a question, laugh, say goodnight, or type one of their names.
 - **Catchphrases**: each virtual player now has a catchphrase they use now and then.
@@ -10,11 +18,13 @@
 - **Quiet Options**: each option now also comes in a Quiet version where the virtual players chat about half as often.
 - **Shoutouts**: now and then a virtual player asks if you know ALNStudios and suggests following him, at most once every 20 minutes.
 
-### Changed
+#### Changed
 - **Smoother Sentences**: openers and endings that read oddly with some lines were removed, so chat messages sound more natural.
 - **Questions Stay Questions**: lines that ask something no longer get a statement ending tacked on.
 - **Fitting Side Remarks**: the extra personality remark is now only added to casual chat, never to reactions to deaths, ores, sleeping or fights.
 - **Better Amounts**: the counts used in lines (like a dozen or a couple of) read more naturally.
+
+</details>
 
 <details>
 <summary><b>1.0.x</b> (4 releases)</summary>

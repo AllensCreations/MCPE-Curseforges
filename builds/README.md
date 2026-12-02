@@ -60,7 +60,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **Light Hostile Overlay** | Add-on (.mcaddon) | [Download (.mcaddon)](Light-Hostile-Overlay/LightHostileOverlay%20V3.mcaddon) | [`Light-Hostile-Overlay/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Light-Hostile-Overlay/) |
 | **ALNTriviaBot** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNTriviaBot/ALNTriviaBot%20V6.mcaddon) | [`ALNTriviaBot/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNTriviaBot/) |
 | **ALNDoubleJump** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNDoubleJump/ALNDoubleJump%20V5.mcaddon) | [`ALNDoubleJump/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNDoubleJump/) |
-| **ALNOreGeode** | Complete Pack (`.mcaddon`) | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V1.mcaddon) | [`ALNOreGeode/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNOreGeode/) |
+| **ALNOreGeode** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNOreGeode/ALNOreGeode%20V1.mcaddon) | [`ALNOreGeode/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNOreGeode/) |
 
 ### Worlds and Maps
 
