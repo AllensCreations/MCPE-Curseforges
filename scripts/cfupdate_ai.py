@@ -91,7 +91,10 @@ def call_gemini(keys: list[str], models: list[str], prompt: str) -> dict:
             url = f"{API_BASE}/models/{model}:generateContent?key={key}"
             try:
                 res = http_json(url, payload=payload, timeout=120)
-                text = res["candidates"][0]["content"]["parts"][0]["text"]
+                cand = res["candidates"][0]
+                if cand.get("finishReason") not in (None, "STOP"):
+                    raise RuntimeError(f"Incomplete response: finishReason={cand.get('finishReason')}")
+                text = cand["content"]["parts"][0]["text"]
                 return json.loads(text)
             except urllib.error.HTTPError as exc:
                 last_err = exc
@@ -244,11 +247,15 @@ def apply_and_verify(pack_dir: Path, plan: dict, dry_run: bool) -> bool:
     if not edits:
         return False
 
+    pack_rel = pack_dir.relative_to(ROOT).as_posix().rstrip("/")
     touched_ts = False
     for edit in edits:
-        rel_path = Path(edit["path"])
-        if rel_path.is_absolute() or ".." in rel_path.parts:
-            print(f"[reject] unsafe path: {rel_path}", file=sys.stderr)
+        raw_path = str(edit["path"]).replace("\\", "/").lstrip("/")
+        if raw_path.startswith(pack_rel + "/"):
+            raw_path = raw_path[len(pack_rel) + 1 :]
+        rel_path = Path(raw_path)
+        if rel_path.is_absolute() or ".." in rel_path.parts or (rel_path.parts and rel_path.parts[0].upper() == "MCPEDL"):
+            print(f"[reject] unsafe or nested path: {edit['path']}", file=sys.stderr)
             return False
         if rel_path.name.upper() == "CHANGELOG.MD":
             continue
