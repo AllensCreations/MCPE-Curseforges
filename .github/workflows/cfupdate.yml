@@ -69,4 +69,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh workflow run publish-curseforge.yml -f publish_project="${{ steps.cfupdate.outputs.pack_rel }}"
+          TARGET="${{ steps.cfupdate.outputs.pack_rel }}"
+          if ! grep -qF "\"$TARGET\"" .github/workflows/publish-curseforge.yml; then
+            TARGET="ALL"
+          fi
+          gh workflow run publish-curseforge.yml -f publish_project="$TARGET"
