@@ -1,4 +1,4 @@
-import { world, BlockPermutation, ItemStack, Direction } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Direction, GameMode } from "@minecraft/server";
 import { splitIndex, PAINTABLE } from "./itemCatalog.js";
 const GLASS_ID = "minecraft:glass";
 const PAINTED_IDS = ["aln:painted_glass", "aln:painted_glass_1", "aln:painted_glass_2"];
@@ -49,6 +49,13 @@ export function paintGlass(block, index, face) {
 function onBroken(event) {
     if (PAINTED_IDS.indexOf(event.brokenBlockPermutation.type.id) < 0) {
         return;
+    }
+    try {
+        if (event.player.getGameMode() === GameMode.Creative) {
+            return;
+        }
+    }
+    catch {
     }
     const block = event.block;
     event.dimension.spawnItem(new ItemStack(GLASS_ID, 1), { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });

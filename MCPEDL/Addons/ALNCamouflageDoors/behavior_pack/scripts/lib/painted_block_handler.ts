@@ -1,4 +1,4 @@
-import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, BlockCustomComponent, BlockComponentRedstoneUpdateEvent, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Block, Player, GameMode, EntityComponentTypes, BlockComponentRegistry, BlockCustomComponent, BlockComponentRedstoneUpdateEvent, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
 import {
   DOOR_BLOCK_IDS,
   TRAPDOOR_BLOCK_IDS,
@@ -14,8 +14,8 @@ type Kind = "wood" | "iron";
 type Edge = "north" | "south" | "east" | "west";
 
 const BRUSH_ID = "aln:paintbrush";
-const CLOCKWISE: Record<Edge, Edge> = { north: "east", east: "south", south: "west", west: "north" };
-const TRAP_DIRECTION_EDGE: Edge[] = ["east", "west", "south", "north"];
+const DOOR_DIRECTION_EDGE: Record<Edge, Edge> = { north: "west", south: "east", east: "south", west: "north" };
+const TRAP_DIRECTION_EDGE: Edge[] = ["east", "west", "north", "south"];
 
 function stateOf(permutation: BlockPermutation, name: string): string | number | boolean | undefined {
   return permutation.getState(name as never);
@@ -122,9 +122,10 @@ function convertDoor(block: Block, index: number, forceOpen: boolean | undefined
     return false;
   }
   const kind = metalKind(block.typeId);
-  const edge = CLOCKWISE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
+  const edge = DOOR_DIRECTION_EDGE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
   const open = forceOpen !== undefined ? forceOpen : stateOf(lower.permutation, "open_bit") === true;
-  const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
+  const rawHinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
+  const hinge = edge === "east" || edge === "west" ? !rawHinge : rawHinge;
   world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);
   const lowerIndex = isUpper ? vanillaDoorIndex(block.typeId, "lower") : index;
   const upperIndex = isUpper ? index : vanillaDoorIndex(block.typeId, "upper");
@@ -180,27 +181,58 @@ function dropOrigin(dimensionId: string, x: number, y: number, z: number, fallba
   return new ItemStack(typeof stored === "string" ? stored : fallback, 1);
 }
 
+function isCreative(player: Player | undefined): boolean {
+  try {
+    return player !== undefined && player.getGameMode() === GameMode.Creative;
+  } catch {
+    return false;
+  }
+}
+
+function breakDoorAt(lower: Block, upper: Block | undefined, kind: Kind, creative: boolean): void {
+  const air = BlockPermutation.resolve("minecraft:air");
+  if (isPaintedDoor(lower.typeId)) {
+    lower.setPermutation(air);
+  }
+  if (upper && isPaintedDoor(upper.typeId)) {
+    upper.setPermutation(air);
+  }
+  const item = dropOrigin(lower.dimension.id, lower.x, lower.y, lower.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
+  if (!creative) {
+    lower.dimension.spawnItem(item, { x: lower.x + 0.5, y: lower.y + 0.5, z: lower.z + 0.5 });
+  }
+}
+
 function onBroken(event: PlayerBreakBlockAfterEvent): void {
   const permutation = event.brokenBlockPermutation;
   const id = permutation.type.id;
   const block = event.block;
+  const creative = isCreative(event.player);
   const kind = kindOf(permutation);
   if (isPaintedTrapdoor(id)) {
     const item = dropOrigin(event.dimension.id, block.x, block.y, block.z, kind === "iron" ? "minecraft:iron_trapdoor" : "minecraft:trapdoor");
-    event.dimension.spawnItem(item, { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
+    if (!creative) {
+      event.dimension.spawnItem(item, { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
+    }
     return;
   }
-  if (!isPaintedDoor(id)) {
+  if (isPaintedDoor(id)) {
+    const isLower = stateOf(permutation, "aln:half") === "lower";
+    const other = isLower ? block.above() : block.below();
+    if (other && isPaintedDoor(other.typeId)) {
+      other.setPermutation(BlockPermutation.resolve("minecraft:air"));
+    }
+    const lowerY = isLower ? block.y : block.y - 1;
+    const item = dropOrigin(event.dimension.id, block.x, lowerY, block.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
+    if (!creative) {
+      event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
+    }
     return;
   }
-  const isLower = stateOf(permutation, "aln:half") === "lower";
-  const other = isLower ? block.above() : block.below();
-  if (other && isPaintedDoor(other.typeId)) {
-    other.setPermutation(BlockPermutation.resolve("minecraft:air"));
+  const above = block.above();
+  if (above && isPaintedDoor(above.typeId) && stateOf(above.permutation, "aln:half") === "lower") {
+    breakDoorAt(above, above.above(), kindOf(above.permutation), creative);
   }
-  const lowerY = isLower ? block.y : block.y - 1;
-  const item = dropOrigin(event.dimension.id, block.x, lowerY, block.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
-  event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
 }
 
 function onExploded(event: BlockExplodeAfterEvent): void {
@@ -310,7 +342,7 @@ export function registerPaintedBlocks(registry: BlockComponentRegistry): void {
     "aln:painted_door_use",
     {
       onPlayerInteract(event) {
-        if (!holdingBrushSneaking(event.player)) {
+        if (!holdingBrushSneaking(event.player) && kindOf(event.block.permutation) !== "iron") {
           toggleDoor(event.block);
         }
       },
@@ -322,7 +354,7 @@ export function registerPaintedBlocks(registry: BlockComponentRegistry): void {
     "aln:painted_trapdoor_use",
     {
       onPlayerInteract(event) {
-        if (!holdingBrushSneaking(event.player)) {
+        if (!holdingBrushSneaking(event.player) && kindOf(event.block.permutation) !== "iron") {
           toggleTrapdoor(event.block);
         }
       },
