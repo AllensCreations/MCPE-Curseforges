@@ -4,6 +4,16 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v359] - 2026-12-02 - Redstone
+
+**Spec**: spec_v359.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 16
+
+### Added
+- **Redstone**: Painted doors and trapdoors open and close with redstone power.
+
+### Fixed
+- **Painted glass vanishing**: Painted glass shows again. Replace glass painted in v10 and v11.
+
 ## [v358] - 2026-12-02 - Shifter Names And Sound Fix
 
 **Spec**: spec_v358.txt | **Target**: MCPEDL/Maps/OneBlock-Void-Survival | **Files edited**: 11

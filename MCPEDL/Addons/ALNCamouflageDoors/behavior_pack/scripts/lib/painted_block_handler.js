@@ -197,20 +197,53 @@ function holdingBrushSneaking(player) {
     const item = container ? container.getItem(player.selectedSlotIndex) : undefined;
     return item !== undefined && item.typeId === BRUSH_ID;
 }
-function toggleDoor(block) {
-    const permutation = block.permutation;
-    const open = stateOf(permutation, "aln:open") === true;
-    const isLower = stateOf(permutation, "aln:half") === "lower";
+function setDoorOpen(block, open) {
+    const isLower = stateOf(block.permutation, "aln:half") === "lower";
     const other = isLower ? block.above() : block.below();
-    block.setPermutation(withStateOf(permutation, "aln:open", !open));
+    block.setPermutation(withStateOf(block.permutation, "aln:open", open));
     if (other && isPaintedDoor(other.typeId)) {
-        other.setPermutation(withStateOf(other.permutation, "aln:open", !open));
+        other.setPermutation(withStateOf(other.permutation, "aln:open", open));
     }
+}
+function toggleDoor(block) {
+    setDoorOpen(block, stateOf(block.permutation, "aln:open") !== true);
 }
 function toggleTrapdoor(block) {
     const permutation = block.permutation;
-    const open = stateOf(permutation, "aln:open") === true;
-    block.setPermutation(withStateOf(permutation, "aln:open", !open));
+    block.setPermutation(withStateOf(permutation, "aln:open", stateOf(permutation, "aln:open") !== true));
+}
+function powerKey(block, y) {
+    return "aln_pow:" + block.dimension.id + ":" + block.x + ":" + y + ":" + block.z;
+}
+function powerOf(block) {
+    if (!block || !isPaintedDoor(block.typeId)) {
+        return 0;
+    }
+    try {
+        return block.getRedstonePower() ?? 0;
+    }
+    catch {
+        return 0;
+    }
+}
+function applyPower(block, level, isDoor) {
+    const isLower = stateOf(block.permutation, "aln:half") === "lower";
+    const other = isDoor ? (isLower ? block.above() : block.below()) : undefined;
+    const powered = Math.max(level, powerOf(other)) > 0;
+    const key = powerKey(block, isDoor && !isLower ? block.y - 1 : block.y);
+    if ((world.getDynamicProperty(key) === true) === powered) {
+        return;
+    }
+    world.setDynamicProperty(key, powered ? true : undefined);
+    if ((stateOf(block.permutation, "aln:open") === true) === powered) {
+        return;
+    }
+    if (isDoor) {
+        setDoorOpen(block, powered);
+    }
+    else {
+        block.setPermutation(withStateOf(block.permutation, "aln:open", powered));
+    }
 }
 export function registerPaintedBlocks(registry) {
     registry.registerCustomComponent("aln:painted_door_use", {
@@ -219,12 +252,18 @@ export function registerPaintedBlocks(registry) {
                 toggleDoor(event.block);
             }
         },
+        onRedstoneUpdate(event) {
+            applyPower(event.block, event.powerLevel, true);
+        },
     });
     registry.registerCustomComponent("aln:painted_trapdoor_use", {
         onPlayerInteract(event) {
             if (!holdingBrushSneaking(event.player)) {
                 toggleTrapdoor(event.block);
             }
+        },
+        onRedstoneUpdate(event) {
+            applyPower(event.block, event.powerLevel, false);
         },
     });
 }

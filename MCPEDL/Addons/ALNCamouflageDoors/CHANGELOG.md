@@ -2,6 +2,14 @@
 
 ---
 
+## [v12] - 2026-12-02 - Redstone
+
+### Added
+- **Redstone**: Painted doors and trapdoors open and close with redstone power.
+
+### Fixed
+- **Painted glass vanishing**: Painted glass shows again. Replace glass painted in v10 and v11.
+
 ## [v11] - 2026-12-01 - Safe Blocks
 
 ### Added

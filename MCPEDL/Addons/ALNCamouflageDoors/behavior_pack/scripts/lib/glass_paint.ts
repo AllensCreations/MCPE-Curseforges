@@ -2,7 +2,7 @@ import { world, BlockPermutation, ItemStack, Block, Direction, PlayerBreakBlockA
 import { splitIndex, PAINTABLE } from "./itemCatalog.js";
 
 const GLASS_ID = "minecraft:glass";
-const PAINTED_ID = "aln:painted_glass";
+const PAINTED_IDS = ["aln:painted_glass", "aln:painted_glass_1", "aln:painted_glass_2"];
 
 function faceBit(face: Direction): number {
   switch (face) {
@@ -22,14 +22,14 @@ function faceBit(face: Direction): number {
 }
 
 function paintedFaces(permutation: BlockPermutation): number {
-  if (permutation.type.id !== PAINTED_ID) {
+  if (PAINTED_IDS.indexOf(permutation.type.id) < 0) {
     return 0;
   }
   return Number(permutation.getState("aln:f1" as never)) | (Number(permutation.getState("aln:f2" as never)) << 3);
 }
 
 export function isPaintableGlassBlock(typeId: string): boolean {
-  return typeId === GLASS_ID || typeId === PAINTED_ID;
+  return typeId === GLASS_ID || PAINTED_IDS.indexOf(typeId) >= 0;
 }
 
 export function paintGlass(block: Block, index: number, face: Direction): boolean {
@@ -40,11 +40,11 @@ export function paintGlass(block: Block, index: number, face: Direction): boolea
   const permutation = block.permutation;
   const erase = index === glassIndex;
   const faces = erase ? paintedFaces(permutation) & ~faceBit(face) : paintedFaces(permutation) | faceBit(face);
-  const keep = erase && permutation.type.id === PAINTED_ID;
+  const keep = erase && PAINTED_IDS.indexOf(permutation.type.id) >= 0;
   const parts = splitIndex(index);
+  const blockIndex = keep ? PAINTED_IDS.indexOf(permutation.type.id) : parts.block;
   block.setPermutation(
-    BlockPermutation.resolve(PAINTED_ID, {
-      "aln:page": keep ? Number(permutation.getState("aln:page" as never)) : parts.block,
+    BlockPermutation.resolve(PAINTED_IDS[blockIndex], {
       "aln:a": keep ? Number(permutation.getState("aln:a" as never)) : parts.a,
       "aln:b": keep ? Number(permutation.getState("aln:b" as never)) : parts.b,
       "aln:f1": faces & 7,
@@ -55,7 +55,7 @@ export function paintGlass(block: Block, index: number, face: Direction): boolea
 }
 
 function onBroken(event: PlayerBreakBlockAfterEvent): void {
-  if (event.brokenBlockPermutation.type.id !== PAINTED_ID) {
+  if (PAINTED_IDS.indexOf(event.brokenBlockPermutation.type.id) < 0) {
     return;
   }
   const block = event.block;
@@ -63,7 +63,7 @@ function onBroken(event: PlayerBreakBlockAfterEvent): void {
 }
 
 function onExploded(event: BlockExplodeAfterEvent): void {
-  if (event.explodedBlockPermutation.type.id !== PAINTED_ID) {
+  if (PAINTED_IDS.indexOf(event.explodedBlockPermutation.type.id) < 0) {
     return;
   }
   const block = event.block;

@@ -31,6 +31,10 @@ Craft a Paintbrush and hold it. Put a block in the hotbar slot to the right of t
 - **What Happens**: Sneak and right-click a side of a Glass block to paint only that side. The painted side looks solid from outside and you can see out through it from the other side.
 - **Good To Know**: You can paint several sides of one block. All painted sides of a block share one paint, so a new paint updates them all. Paint a side with Glass to clear it. Painted Glass blocks side by side join without inner frames, but normal Glass next to them does not join. Breaking it drops Glass.
 
+### Redstone
+- **What Happens**: Painted doors and trapdoors open when powered and close when the power stops, like vanilla ones.
+- **Good To Know**: A door opens from power on either half. A door or trapdoor you opened by hand stays open until the power changes.
+
 ### Vanilla Drops
 - **What Happens**: Breaking a painted door or trapdoor drops the original vanilla item.
 - **Good To Know**: Painting is free and the brush is never used up. Explosions also drop the original item, and pistons cannot move painted blocks.
