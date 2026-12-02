@@ -179,13 +179,55 @@ def collect_pack_context(pack_dir: Path, max_bytes: int = 45000) -> str:
     return "\n".join(chunks)
 
 
-def build_prompt(pack_dir: Path) -> str:
+def collect_api_reference(pack_dir: Path) -> str:
+    has_scripts = any(pack_dir.glob("behavior_pack/scripts/*.ts")) or any(pack_dir.glob("behavior_pack/scripts/*.js"))
+    if not has_scripts:
+        return ""
+    parts: list[str] = []
+    llms_path = ROOT / "llms.txt"
+    if llms_path.is_file():
+        parts.append("=== llms.txt ===\n" + llms_path.read_text(encoding="utf-8")[:4000])
+    for pkg in ("@minecraft/server", "@minecraft/server-ui"):
+        dts = ROOT / "node_modules" / pkg / "index.d.ts"
+        if dts.is_file():
+            sig_lines = [
+                line for line in dts.read_text(encoding="utf-8").splitlines()
+                if line.startswith(("export declare ", "export class ", "export interface ", "export enum ", "export type "))
+            ]
+            parts.append(f"=== {pkg}/index.d.ts (exports) ===\n" + "\n".join(sig_lines)[:4000])
+    return "\n\n".join(parts)
+
+
+def fetch_bedrock_search_notes(keys: list[str], models: list[str]) -> str:
+    payload = {
+        "contents": [{"parts": [{"text": "List the latest Minecraft Bedrock Edition stable version and any recent @minecraft/server / @minecraft/server-ui API breaking changes or deprecations. Be concise."}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 600},
+    }
+    for model in models[:2]:
+        for key in keys[:2]:
+            try:
+                res = http_json(f"{API_BASE}/models/{model}:generateContent?key={key}", payload=payload, timeout=30)
+                return res["candidates"][0]["content"]["parts"][0]["text"].strip()
+            except Exception:
+                continue
+    return ""
+
+
+def build_prompt(pack_dir: Path, search_notes: str = "") -> str:
     pkg_json = (ROOT / "package.json").read_text(encoding="utf-8")
     pack_rel = pack_dir.relative_to(ROOT).as_posix()
     context = collect_pack_context(pack_dir)
+    api_ref = collect_api_reference(pack_dir)
+    extra = ""
+    if search_notes:
+        extra += f"\nLatest Bedrock Web Notes:\n{search_notes}\n"
+    if api_ref:
+        extra += f"\nInstalled @minecraft API Reference:\n{api_ref}\n"
     return f"""You are maintaining the Minecraft Bedrock pack `{pack_rel}` in MCPE-Curseforges.
 Repo package.json (reference @minecraft/server versions):
 {pkg_json}
+{extra}
 
 Rules:
 1. Propose ONE small, safe, high-value improvement in priority order:
@@ -356,10 +398,14 @@ def main() -> int:
     models = discover_models(keys)
     print(f"[info] Discovered models (top 5): {models[:5]}")
 
+    search_notes = fetch_bedrock_search_notes(keys, models)
+    if search_notes:
+        print("[info] Fetched Bedrock web search notes.")
+
     candidates = select_candidates(args.project or None)[: max(1, args.max_candidates)]
     for pack_dir in candidates:
         print(f"[info] Inspecting {pack_dir.relative_to(ROOT)}")
-        prompt = build_prompt(pack_dir)
+        prompt = build_prompt(pack_dir, search_notes=search_notes)
         plan = call_gemini(keys, models, prompt)
         if plan.get("skip"):
             print(f"[skip] {pack_dir.name}: {plan.get('reason', 'no reason')}")
