@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-02
+
+### Fixed
+
+- **Chat Line Fix**: Fixed an issue with missing phrases in the simulated chat generator.
+
 ## [v2] - 2026-11-16
 
 **What's new in v1.0.11:** Packed with 3 updates, from v1.0.9 through v1.0.11. Includes: Shoutout Mini Chats; Replies and Personality; Better Writing.

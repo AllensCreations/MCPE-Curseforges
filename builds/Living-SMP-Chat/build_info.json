@@ -1,8 +1,8 @@
 {
-  "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "LivingSMPChat V2.mcpack": "f9c10608af84b69d1d69a1022bf847354517c6b8649270a290fd00f2d9c39cfb"
+    "LivingSMPChat V3.mcpack": "fdc835fce7f032625bd28a15b895aa35ae75f2dd72d5bf715e2002e985eae673"
   },
-  "source_sha256": "5310d295867cad05e9b8cd9887a96d4c8d8d407d4cffa42b065291a4f9509e8f"
+  "source_sha256": "ae672118023eaf35bcc19730743bd5f30da79941a59c1e634834c529c620a86d"
 }

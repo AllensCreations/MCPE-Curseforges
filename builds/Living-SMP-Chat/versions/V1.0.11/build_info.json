@@ -1,8 +1,0 @@
-{
-  "changelog_version": "1.0.11",
-  "manifest_version": "1.0.11",
-  "packages": {
-    "LivingSMPChat V1.0.11.mcpack": "d7f06944814fef3dcb276a44fa4112c9d39a87e4eb48442ec6d38e14e028af0c"
-  },
-  "source_sha256": "6aa24ca898b5d2f5b9235a366ae71eb2e74c279a6aabd53178ec220b7b39497a"
-}

@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Living SMP Chat (v2)",
+    "name": "Living SMP Chat (v3)",
     "description": "A friendly Hermitcraft-style SMP simulated in chat. by ALNStudios",
     "uuid": "28cb2073-113a-4f4f-b874-8fe3eec80f6b",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -21,7 +21,7 @@
       "language": "javascript",
       "uuid": "f3ef870d-3551-4d04-ad01-cf4912b593fa",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -60,7 +60,7 @@
     "authors": [
       "ALNStudios"
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "product_type": "addon"
   }
 }
