@@ -2,9 +2,11 @@
 
 ---
 
-## Latest Update
+## [v3] - 2026-12-01
 
-- Updated manifest dependency for @minecraft/server to 1.16.0 for API compatibility.
+### Improved & Balanced
+
+- **Bedrock Compatibility Update**: Updated add-on compatibility for newer Minecraft Bedrock versions.
 
 ## [v2] - 2026-10-29
 

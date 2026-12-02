@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import os
 import random
@@ -195,7 +196,10 @@ Rules:
 2. NEVER write comments in `.js`, `.mcfunction`, or `.json` files. TypeScript (`.ts`) is compiled automatically.
 3. NEVER invent features or fake compatibility. Only modify files inside `{pack_rel}`.
 4. Do NOT bump manifest `version` numbers (auto_bump_and_build.py handles version bumping).
-5. Do NOT include `CHANGELOG.md` in `edits`; instead provide a short player-first `changelog_entry` string (1-2 `- ` bullets).
+5. Do NOT include `CHANGELOG.md` in `edits`. Instead provide player-first changelog fields (no developer jargon like "manifest", "API", "null check", "script"):
+   - `changelog_section`: one of `"Added"`, `"Fixed"`, `"Improved & Balanced"`
+   - `changelog_title`: short 2-5 word title (e.g. `"Smoother Gameplay Compatibility"`)
+   - `changelog_body`: 1 concise player-friendly sentence describing the benefit.
 6. If no safe, meaningful improvement is needed, return {{"skip": true, "reason": "..."}}.
 
 Return ONLY valid JSON matching this schema:
@@ -204,7 +208,9 @@ Return ONLY valid JSON matching this schema:
   "reason": "optional if skip=true",
   "summary": "short 1-line commit summary",
   "commit_type": "fix",
-  "changelog_entry": "- Fixed ...",
+  "changelog_section": "Improved & Balanced",
+  "changelog_title": "Short Title",
+  "changelog_body": "One player-friendly sentence.",
   "edits": [
     {{"path": "relative/path/inside/pack", "content": "full new file content"}}
   ]
@@ -225,13 +231,36 @@ def revert_repo() -> None:
     subprocess.run(["git", "-C", str(ROOT), "clean", "-fd"], check=False)
 
 
-def prepend_changelog(pack_dir: Path, entry: str) -> None:
-    entry = entry.strip()
-    if not entry:
-        return
+def detect_next_major(pack_dir: Path, dry_run: bool) -> int:
+    for rel in ("behavior_pack/manifest.json", "resource_pack/manifest.json", "manifest.json"):
+        mpath = pack_dir / rel
+        if mpath.is_file():
+            try:
+                ver = json.loads(mpath.read_text(encoding="utf-8")).get("header", {}).get("version", [1, 0, 0])
+                major = int(ver[0]) if isinstance(ver, list) and ver else 1
+                return major if dry_run else major + 1
+            except Exception:
+                pass
+    return 1
+
+
+def prepend_changelog(pack_dir: Path, plan: dict, dry_run: bool) -> None:
+    title = str(plan.get("changelog_title", "")).strip()
+    body = str(plan.get("changelog_body", "")).strip()
+    if not title or not body:
+        fallback = str(plan.get("changelog_entry", "")).strip().lstrip("- ").strip()
+        if not fallback:
+            return
+        title = title or "General Update"
+        body = body or fallback
+    section_name = str(plan.get("changelog_section", "Improved & Balanced")).strip()
+    if section_name not in ("Added", "Fixed", "Improved & Balanced"):
+        section_name = "Improved & Balanced"
+    version_num = detect_next_major(pack_dir, dry_run=dry_run)
+    today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     changelog_path = pack_dir / "CHANGELOG.md"
-    existing = changelog_path.read_text(encoding="utf-8") if changelog_path.is_file() else "# Changelog\n"
-    section = f"## Latest Update\n\n{entry}\n\n"
+    existing = changelog_path.read_text(encoding="utf-8") if changelog_path.is_file() else f"# Changelog — {pack_dir.name}\n\n---\n"
+    section = f"## [v{version_num}] - {today}\n\n### {section_name}\n\n- **{title}**: {body}\n\n"
     lines = existing.splitlines(keepends=True)
     for idx, line in enumerate(lines):
         if line.startswith("## "):
@@ -240,6 +269,19 @@ def prepend_changelog(pack_dir: Path, entry: str) -> None:
             return
     sep = "\n\n" if existing and not existing.endswith("\n\n") else ""
     changelog_path.write_text(existing + sep + section, encoding="utf-8")
+
+
+def is_curseforge_registered(pack_rel: str) -> bool:
+    cf_path = ROOT / "builds" / "Curseforge_IDs.json"
+    if not cf_path.is_file():
+        return False
+    try:
+        data = json.loads(cf_path.read_text(encoding="utf-8"))
+        return pack_rel in data or any(
+            isinstance(v, dict) and v.get("path") == pack_rel for v in (data.values() if isinstance(data, dict) else [])
+        )
+    except Exception:
+        return False
 
 
 def apply_and_verify(pack_dir: Path, plan: dict, dry_run: bool) -> bool:
@@ -268,7 +310,7 @@ def apply_and_verify(pack_dir: Path, plan: dict, dry_run: bool) -> bool:
         if target.suffix == ".ts":
             touched_ts = True
 
-    prepend_changelog(pack_dir, str(plan.get("changelog_entry", "")))
+    prepend_changelog(pack_dir, plan, dry_run=dry_run)
 
     if touched_ts:
         code, out = run_cmd([sys.executable, "scripts/compile_typescript.py"])
@@ -330,10 +372,14 @@ def main() -> int:
             print(f"[ok] {msg}")
             gh_out = os.environ.get("GITHUB_OUTPUT")
             if gh_out:
+                pack_rel = pack_dir.relative_to(ROOT).as_posix()
+                registered = "true" if is_curseforge_registered(pack_rel) else "false"
                 with open(gh_out, "a", encoding="utf-8") as fh:
                     fh.write("updated=true\n")
                     fh.write(f"commit_message={msg}\n")
                     fh.write(f"pack={pack_dir.name}\n")
+                    fh.write(f"pack_rel={pack_rel}\n")
+                    fh.write(f"curseforge_registered={registered}\n")
             return 0
 
         print(f"[revert] Verification failed for {pack_dir.name}; reverting.")

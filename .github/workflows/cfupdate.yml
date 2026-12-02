@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -62,3 +63,10 @@ jobs:
             git pull --rebase
             git push
           fi
+
+      - name: Trigger CurseForge publish
+        if: steps.cfupdate.outputs.updated == 'true' && steps.cfupdate.outputs.curseforge_registered == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run publish-curseforge.yml -f publish_project="${{ steps.cfupdate.outputs.pack_rel }}"
