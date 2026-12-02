@@ -1,4 +1,4 @@
-import { world, system, EntityComponentTypes, Player, Dimension, Vector3, Direction, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
+import { world, system, EntityComponentTypes, BlockTypes, Player, Dimension, Vector3, Direction, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
 import { isPaintableGlassBlock, paintGlass } from "./glass_paint.js";
 import { PAINTABLE, colorName } from "./itemCatalog.js";
 import { isSupportedBlock } from "./supportedBlocks.js";
@@ -22,7 +22,20 @@ function hotbarColor(player: Player): string | undefined {
   return item ? item.typeId : undefined;
 }
 
+function loaded(id: string): boolean {
+  return BlockTypes.get(id) !== undefined;
+}
+
 function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined, face: Direction): void {
+  try {
+    paintChecked(player, dimension, location, color, wasOpen, face);
+  } catch (error) {
+    console.warn("ALN:CamouflageDoors paint error: " + String(error));
+    say(player, "§cPaint error: " + String(error));
+  }
+}
+
+function paintChecked(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined, face: Direction): void {
   if (!color) {
     say(player, "§ePut a block in the hotbar slot to the right of the brush");
     return;
@@ -38,13 +51,25 @@ function paintTarget(player: Player, dimension: Dimension, location: Vector3, co
   }
   let painted = false;
   if (isPaintableDoorBlock(block.typeId)) {
+    if (!loaded("aln:painted_door")) {
+      say(player, "§cPainted door blocks did not load. Check the pack version and the Content Log");
+      return;
+    }
     painted = paintDoor(block, entry.door, wasOpen);
   } else if (isPaintableTrapdoorBlock(block.typeId)) {
+    if (!loaded("aln:painted_trapdoor")) {
+      say(player, "§cPainted trapdoor blocks did not load. Check the pack version and the Content Log");
+      return;
+    }
     painted = paintTrapdoor(block, entry.trap, wasOpen);
   } else if (isPaintableGlassBlock(block.typeId)) {
+    if (!loaded("aln:painted_glass")) {
+      say(player, "§cPainted glass blocks did not load. Check the pack version and the Content Log");
+      return;
+    }
     painted = paintGlass(block, entry.door, face);
   }
-  say(player, painted ? "§aPainted with §f" + colorName(color) : "§cThat block could not be painted");
+  say(player, painted ? "§aPainted with §f" + colorName(color) : "§cCould not paint " + block.typeId);
 }
 
 function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
@@ -58,6 +83,7 @@ function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
     return;
   }
   if (!isPaintableDoorBlock(block.typeId) && !isPaintableTrapdoorBlock(block.typeId) && !isPaintableGlassBlock(block.typeId)) {
+    say(player, "§eNot paintable: " + block.typeId);
     return;
   }
   event.cancel = true;

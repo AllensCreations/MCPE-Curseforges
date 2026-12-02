@@ -4,6 +4,16 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v361] - 2026-12-02 - Brush Checks
+
+**Spec**: spec_v361.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 4
+
+### Improved & Balanced
+- **Brush messages**: The brush now shows a message when a block is not paintable, when painted blocks did not load, or when painting fails.
+
+### Fixed
+- **Redstone start**: If the redstone hook is not available, doors and trapdoors still register and can be painted.
+
 ## [v360] - 2026-12-02 - Full Blocks
 
 **Spec**: spec_v360.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 14

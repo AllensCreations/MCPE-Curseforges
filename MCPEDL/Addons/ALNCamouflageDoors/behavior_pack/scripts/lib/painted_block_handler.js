@@ -245,27 +245,30 @@ function applyPower(block, level, isDoor) {
         block.setPermutation(withStateOf(block.permutation, "aln:open", powered));
     }
 }
+function registerWithFallback(registry, name, component, redstone) {
+    try {
+        registry.registerCustomComponent(name, { ...component, onRedstoneUpdate: redstone });
+    }
+    catch (error) {
+        console.warn("ALN:CamouflageDoors: redstone hook unavailable for " + name + ": " + String(error));
+        registry.registerCustomComponent(name, component);
+    }
+}
 export function registerPaintedBlocks(registry) {
-    registry.registerCustomComponent("aln:painted_door_use", {
+    registerWithFallback(registry, "aln:painted_door_use", {
         onPlayerInteract(event) {
             if (!holdingBrushSneaking(event.player)) {
                 toggleDoor(event.block);
             }
         },
-        onRedstoneUpdate(event) {
-            applyPower(event.block, event.powerLevel, true);
-        },
-    });
-    registry.registerCustomComponent("aln:painted_trapdoor_use", {
+    }, (event) => applyPower(event.block, event.powerLevel, true));
+    registerWithFallback(registry, "aln:painted_trapdoor_use", {
         onPlayerInteract(event) {
             if (!holdingBrushSneaking(event.player)) {
                 toggleTrapdoor(event.block);
             }
         },
-        onRedstoneUpdate(event) {
-            applyPower(event.block, event.powerLevel, false);
-        },
-    });
+    }, (event) => applyPower(event.block, event.powerLevel, false));
 }
 export function initPaintedBlockEvents() {
     world.afterEvents.playerBreakBlock.subscribe(onBroken);

@@ -1,4 +1,4 @@
-import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, BlockCustomComponent, BlockComponentRedstoneUpdateEvent, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
 import {
   DOOR_BLOCK_IDS,
   TRAPDOOR_BLOCK_IDS,
@@ -290,27 +290,45 @@ function applyPower(block: Block, level: number, isDoor: boolean): void {
   }
 }
 
+function registerWithFallback(
+  registry: BlockComponentRegistry,
+  name: string,
+  component: BlockCustomComponent,
+  redstone: (event: BlockComponentRedstoneUpdateEvent) => void,
+): void {
+  try {
+    registry.registerCustomComponent(name, { ...component, onRedstoneUpdate: redstone });
+  } catch (error) {
+    console.warn("ALN:CamouflageDoors: redstone hook unavailable for " + name + ": " + String(error));
+    registry.registerCustomComponent(name, component);
+  }
+}
+
 export function registerPaintedBlocks(registry: BlockComponentRegistry): void {
-  registry.registerCustomComponent("aln:painted_door_use", {
-    onPlayerInteract(event) {
-      if (!holdingBrushSneaking(event.player)) {
-        toggleDoor(event.block);
-      }
+  registerWithFallback(
+    registry,
+    "aln:painted_door_use",
+    {
+      onPlayerInteract(event) {
+        if (!holdingBrushSneaking(event.player)) {
+          toggleDoor(event.block);
+        }
+      },
     },
-    onRedstoneUpdate(event) {
-      applyPower(event.block, event.powerLevel, true);
+    (event) => applyPower(event.block, event.powerLevel, true),
+  );
+  registerWithFallback(
+    registry,
+    "aln:painted_trapdoor_use",
+    {
+      onPlayerInteract(event) {
+        if (!holdingBrushSneaking(event.player)) {
+          toggleTrapdoor(event.block);
+        }
+      },
     },
-  });
-  registry.registerCustomComponent("aln:painted_trapdoor_use", {
-    onPlayerInteract(event) {
-      if (!holdingBrushSneaking(event.player)) {
-        toggleTrapdoor(event.block);
-      }
-    },
-    onRedstoneUpdate(event) {
-      applyPower(event.block, event.powerLevel, false);
-    },
-  });
+    (event) => applyPower(event.block, event.powerLevel, false),
+  );
 }
 
 export function initPaintedBlockEvents(): void {
