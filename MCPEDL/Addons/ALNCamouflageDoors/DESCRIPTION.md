@@ -5,7 +5,7 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Craft the Paintbrush, put any of over 1,000 vanilla blocks beside it in your hotbar, then sneak-click a door to paint it.**
+**Craft the Paintbrush, put any full vanilla block (Grass Block too) beside it in your hotbar, then sneak-click a door to paint it.**
 
 > Adds the Paintbrush, which copies a block's texture onto doors and trapdoors. Suits builders who want secret entrances that sit flush in a wall.
 
@@ -21,7 +21,7 @@ Craft a Paintbrush and hold it. Put a block in the hotbar slot to the right of t
 
 ### Painting Doors
 - **What Happens**: Sneak and right-click a door with the brush. The half you click takes the color.
-- **Good To Know**: Almost any vanilla block can be used, and the door shows that block's side view. The half you don't paint keeps the look of its own door type. Sneaking with the brush never opens the door.
+- **Good To Know**: Only full blocks can be used as paint, like stone, planks, wool, glass or grass. Slabs, stairs, fences, plants and other partial blocks are not accepted. The door shows the block's side view. The half you don't paint keeps the look of its own door type. Sneaking with the brush never opens the door.
 
 ### Painting Trapdoors
 - **What Happens**: Sneak and right-click a trapdoor with the brush to paint it with a block's top view.
@@ -52,7 +52,7 @@ Craft a Paintbrush and hold it. Put a block in the hotbar slot to the right of t
 
 ## Compatibility
 
-- Minecraft Bedrock Edition: Minimum version not verified.
+- Minecraft Bedrock Edition: 1.26.60 or newer.
 - Experimental features: No experiment requirement detected in the inspected files.
 - Achievements: Yes, achievement-friendly.
 - Verification: Source created, not tested in game.

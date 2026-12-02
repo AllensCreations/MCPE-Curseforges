@@ -1,6 +1,7 @@
 import { world, system, EntityComponentTypes, Player, Dimension, Vector3, Direction, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
 import { isPaintableGlassBlock, paintGlass } from "./glass_paint.js";
 import { PAINTABLE, colorName } from "./itemCatalog.js";
+import { isSupportedBlock } from "./supportedBlocks.js";
 import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor, currentOpen } from "./painted_block_handler.js";
 
 const BRUSH_ID = "aln:paintbrush";
@@ -27,8 +28,8 @@ function paintTarget(player: Player, dimension: Dimension, location: Vector3, co
     return;
   }
   const entry = PAINTABLE[color];
-  if (!entry) {
-    say(player, "§cThat item can't be used as paint");
+  if (!entry || !isSupportedBlock(color)) {
+    say(player, "§cOnly full blocks can be used as paint");
     return;
   }
   const block = dimension.getBlock(location);

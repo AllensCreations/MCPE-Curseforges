@@ -441,6 +441,7 @@ export const PAINTABLE: Record<string, { door: number; trap: number }> = {
   "minecraft:granite_stairs": { door: 282, trap: 270 },
   "minecraft:granite_wall": { door: 282, trap: 270 },
   "minecraft:grass": { door: 283, trap: 271 },
+  "minecraft:grass_block": { door: 283, trap: 271 },
   "minecraft:grass_path": { door: 284, trap: 272 },
   "minecraft:gravel": { door: 285, trap: 273 },
   "minecraft:gray_candle": { door: 286, trap: 274 },
@@ -1141,6 +1142,6 @@ export function vanillaTrapdoorIndex(typeId: string): number {
 }
 
 export function colorName(typeId: string): string {
-  const entry = PAINTABLE[typeId];
-  return entry ? DOOR_NAMES[entry.door] : typeId;
+  const name = typeId.replace("minecraft:", "").split("_").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+  return PAINTABLE[typeId] ? name : typeId;
 }

@@ -2,6 +2,19 @@
 
 ---
 
+## [v13] - 2026-12-02 - Full Blocks
+
+### Added
+- **Grass Block**: Grass Block can now be used as paint.
+- **Supported list**: All paint blocks are now listed in one file.
+
+### Improved & Balanced
+- **Full blocks only**: Slabs, stairs, fences, plants, buttons and other partial blocks can no longer be used as paint. Doors already painted with them keep their look.
+
+### Fixed
+- **Paintbrush**: The Paintbrush works again. The redstone update needed a newer pack format, so doors and trapdoors did not load. The pack now needs Minecraft 1.26.60 or newer.
+- **Paint name**: The brush message now shows the right block name.
+
 ## [v12] - 2026-12-02 - Redstone
 
 ### Added
