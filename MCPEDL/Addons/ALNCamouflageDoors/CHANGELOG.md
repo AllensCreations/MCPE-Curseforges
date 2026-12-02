@@ -2,6 +2,14 @@
 
 ---
 
+## [v17] - 2026-12-02 - Door Directions And Iron Doors
+
+### Fixed
+- **East and West doors**: Painting a door facing East or West now keeps it on the right side and swings open the same way as the door before it was painted.
+- **North and South trapdoors**: Painting a trapdoor facing North or South no longer flips it to the opposite side.
+- **Iron doors and iron trapdoors**: Painted iron doors and iron trapdoors now only open with redstone power, just like regular iron doors and trapdoors.
+- **Breaking and Creative mode**: Painted doors, trapdoors, and glass no longer drop items in Creative mode, and breaking the block underneath a painted door breaks the door too.
+
 ## [v16] - 2026-12-02 - Brush And Grass
 
 ### Improved & Balanced
