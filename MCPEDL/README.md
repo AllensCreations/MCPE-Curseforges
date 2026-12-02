@@ -8,8 +8,8 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 
 | Kit | Download |
 | :-- | :-- |
-| **New Pack Kit (zip: map and scripts)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/New-Pack-v357.zip) |
-| **Repo Maintenance Kit (zip: map and scripts)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Maintenance-v357.zip) |
+| **New Pack Kit (zip: map and scripts)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/New-Pack-v358.zip) |
+| **Repo Maintenance Kit (zip: map and scripts)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Maintenance-v358.zip) |
 | **Vanilla Bedrock Reference (JSON.gz)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/reference/bedrock-samples/bedrock-samples.min.json.gz) |
 | **Bedrock Reference Bundle (v1.26.60)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/reference/bedrock-samples/bedrock-reference-pack-1.26.60.zip) |
 | **Minecraft Script API TypeScript Definitions (.d.ts Zip)** | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/reference/typescript-definitions/minecraft-bedrock-types.zip) |
@@ -79,7 +79,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **One Block Skyblock Lucky Blocks** | 9.0.0 | 🟢 Published ([v9](https://www.curseforge.com/projects/1821677)) | [Source](Maps/One-Block-Skyblock-Lucky-Blocks) | [Package](../Package/One-Block-Skyblock-Lucky-Blocks.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/One-Block-Skyblock-Lucky-Blocks-9.0.0.zip) |
 | **OneBlock Natural Market** | 17.0.2 | 🟢 Published ([17.0.2](https://www.curseforge.com/projects/1819420)) | [Source](Maps/OneBlock-Natural-Market) | [Package](../Package/OneBlock-Natural-Market.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/OneBlock-Natural-Market-17.0.2.zip) |
 | **OneBlock Sovereign Market** | v2 | ⚪ Not Published | [Source](Maps/Oneblock-SM) | [Package](../Package/Oneblock-SM.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Oneblock-SM-v2.zip) |
-| **OneBlock Void Survival** | v11 | 🟢 Published ([v11](https://www.curseforge.com/projects/1740769)) | [Source](Maps/OneBlock-Void-Survival) | [Package](../Package/OneBlock-Void-Survival.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/OneBlock-Void-Survival-v11.zip) |
+| **OneBlock Void Survival** | v12 | 🟡 Update Ready ([v11](https://www.curseforge.com/projects/1740769) → v12) | [Source](Maps/OneBlock-Void-Survival) | [Package](../Package/OneBlock-Void-Survival.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/OneBlock-Void-Survival-v12.zip) |
 
 ## Scripts
 

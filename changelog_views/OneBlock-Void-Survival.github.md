@@ -1,10 +1,24 @@
 # Changelog — OneBlock Void Survival
 
-## [v11] - 2026-12-01 - Shifter Variety
+## [v12] - 2026-12-02 - Shifter Names And Sound Fix
 
 ### Improved & Balanced
+- **Readable Item Names In The Shifter Menu**: The Dimension Shifter trade menu now shows capitalized item and payment names, for example "Iron Ingot", "Golden Apple" and "Bottle o' Enchanting", instead of lowercase names.
+- **Clearer Pack Description**: The pack description shown in the game now lists the main features: the regenerating block, phases, 43 mystery islands and the Dimension Shifter.
+
+### Fixed
+- **Liquid Protection Sound**: The warning sound played when pouring liquid onto the OneBlock core now uses its intended volume and pitch.
+
+<details>
+<summary><b>11.0.x</b> (1 release)</summary>
+
+### [v11] - 2026-12-01 - Shifter Variety
+
+#### Improved & Balanced
 - **Five Different Offers Per Visit**: The Dimension Shifter no longer offers the same item twice in one visit. Each of the 5 offers is now a different item.
 - **End Legendary Offer**: In the End, the Legendary tier now sells a Netherite Ingot instead of a second Elytra, which is already offered at the Fabled tier.
+
+</details>
 
 <details>
 <summary><b>10.0.x</b> (1 release)</summary>

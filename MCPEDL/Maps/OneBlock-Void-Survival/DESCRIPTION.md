@@ -88,3 +88,4 @@ You begin on the central block with nothing else. Every block you mine renews an
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, OneBlock Void Survival Bedrock mod, Minecraft Bedrock OneBlock map, 43 mystery islands, progressive void survival, OneBlock phases, Dimension Shifter merchant, Overworld Nether End islands, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
