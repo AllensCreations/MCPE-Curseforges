@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Waypoint Helper (v2)",
+    "name": "Waypoint Helper (v3)",
     "description": "Save, name and teleport to waypoint slots from one menu. by ALNStudios",
     "uuid": "3864a060-003f-4e0c-92c0-c44fa5c99799",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -21,7 +21,7 @@
       "language": "javascript",
       "uuid": "3275d534-4f40-4bc7-9a05-d157d4f5bf94",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -32,7 +32,7 @@
     {
       "uuid": "da4e9100-513b-4456-b041-bbd208295ea1",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -51,6 +51,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }

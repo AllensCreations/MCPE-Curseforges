@@ -1,0 +1,8 @@
+{
+  "changelog_version": "2.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "WaypointHelper V3.mcaddon": "2e1c0d1f71f968c25a0d553f0263193fdf9328c67dba4cb58a0a60a37182e27f"
+  },
+  "source_sha256": "15d06895b0a8e8c772f7dfeddf30694d1c985e564102a336eae74dadae6eb631"
+}
