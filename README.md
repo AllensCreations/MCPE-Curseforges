@@ -75,7 +75,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**ALN:WarpScrolls**](MCPEDL/Addons/ALNWarpScrolls/README.md) | Add-ons | [1831750](https://www.curseforge.com/projects/1831750) | `v6` | 🟢 Published |
 | [**Cheat Stick**](MCPEDL/Addons/Cheat-Stick/README.md) | Add-ons | [1798250](https://www.curseforge.com/projects/1798250) | `v4` | 🟢 Published |
 | [**Combat Helper**](MCPEDL/Addons/ALN-Pointer/README.md) | Add-ons | [1816055](https://www.curseforge.com/projects/1816055) | `v21` | 🟢 Published |
-| [**Enchanter**](MCPEDL/Addons/Enchanter/README.md) | Add-ons | [1802037](https://www.curseforge.com/projects/1802037) | `v2` | 🟢 Published |
+| [**Enchanter**](MCPEDL/Addons/Enchanter/README.md) | Add-ons | [1802037](https://www.curseforge.com/projects/1802037) | `v3` | 🟢 Published |
 | [**Ghast Mob Head Transformers**](MCPEDL/Addons/Ghast-Mob-Head-Transformers/README.md) | Add-ons | [1744615](https://www.curseforge.com/projects/1744615) | `v2` | 🟢 Published |
 | [**Grimoire Relics V2**](MCPEDL/Addons/Grimoire-Relics-V2/README.md) | Add-ons | [1747867](https://www.curseforge.com/projects/1747867) | `v3` | 🟢 Published |
 | [**Immortal Pets**](MCPEDL/Addons/Immortal-Pets/README.md) | Add-ons | [1745909](https://www.curseforge.com/projects/1745909) | `v2` | 🟢 Published |
