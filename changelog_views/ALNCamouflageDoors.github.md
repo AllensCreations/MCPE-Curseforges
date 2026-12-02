@@ -1,15 +1,28 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v11] - 2026-12-01 - Safe Blocks
+## [v12] - 2026-12-02 - Redstone
 
 ### Added
-- **Explosion drops**: Painted doors, trapdoors and glass now drop their item when blown up.
-
-### Improved & Balanced
-- **Pack text**: The pack description no longer mentions the Door Painter.
+- **Redstone**: Painted doors and trapdoors open and close with redstone power.
 
 ### Fixed
+- **Painted glass vanishing**: Painted glass shows again. Replace glass painted in v10 and v11.
+
+<details>
+<summary><b>11.0.x</b> (1 release)</summary>
+
+### [v11] - 2026-12-01 - Safe Blocks
+
+#### Added
+- **Explosion drops**: Painted doors, trapdoors and glass now drop their item when blown up.
+
+#### Improved & Balanced
+- **Pack text**: The pack description no longer mentions the Door Painter.
+
+#### Fixed
 - **Pistons**: Pistons can no longer move or destroy painted blocks.
+
+</details>
 
 <details>
 <summary><b>10.0.x</b> (1 release)</summary>
