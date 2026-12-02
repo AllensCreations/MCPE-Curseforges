@@ -1,8 +1,0 @@
-{
-  "changelog_version": "1.0.2",
-  "manifest_version": "1.0.2",
-  "packages": {
-    "Enchanter V1.0.2.mcaddon": "8573053bb75b1ff07e7b96bfceab7b8024c7e430a919b440575916f93d8d2197"
-  },
-  "source_sha256": "65dba22d1a237d4165f4f21bbb802ceb3014f7f7119b0a48ce34909f80709ba8"
-}

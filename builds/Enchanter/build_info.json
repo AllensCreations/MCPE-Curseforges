@@ -1,8 +1,8 @@
 {
-  "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "Enchanter V2.mcaddon": "7fe25f86592379847bbc2681f3fba16ec32e03ef8a79e0f46885e9dc7ac498fa"
+    "Enchanter V3.mcaddon": "fac0f6720dc4df87542732d6474084c96a8c530682dd44a77e3289ab24e94e35"
   },
-  "source_sha256": "b4fe8b80fa9f1ac3dbe3902226f3c6494a28b0d56d6ce7be1db49c7cfa9cee25"
+  "source_sha256": "a6550ac7c5762e86b58c8bba64d70f82de107298732001c4e5fb970509f8b63d"
 }

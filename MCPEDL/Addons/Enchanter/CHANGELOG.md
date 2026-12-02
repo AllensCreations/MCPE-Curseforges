@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-02
+
+### Fixed
+
+- **Enchanting Menu Stability**: Fixed an issue where opening the slider configuration screen could fail unexpectedly on certain devices.
+
 ## [v2] - 2026-11-13
 
 **What's new in v1.0.2:** Packed with the v1.0.2 update. Includes: Spear Icons and Readable Menus.

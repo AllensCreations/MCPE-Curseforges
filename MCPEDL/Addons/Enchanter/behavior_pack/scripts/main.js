@@ -1,7 +1,7 @@
 import { world, system, EnchantmentTypes } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 
-const VERSION = "1.0.2";
+const VERSION = "1.0.3";
 const TITLE = "§l§6@ALNStudios §eEnchanter§r (v" + VERSION + ")";
 const BOOK_ID = "minecraft:book";
 const BOOK_NAME = "Enchanter";
@@ -24,7 +24,13 @@ function notify(player, text) {
 }
 
 function tryCall(target, method, ...args) {
-  if (typeof target[method] === "function") target[method](...args);
+  if (target && typeof target[method] === "function") {
+    try {
+      target[method](...args);
+    } catch (error) {
+      return;
+    }
+  }
 }
 
 function isEnchanterBook(item) {
