@@ -2,6 +2,12 @@
 
 ---
 
+## [v15] - 2026-12-02 - Doors Load
+
+### Fixed
+- **Doors and trapdoors**: Painted doors and trapdoors load again, so the Paintbrush can paint them. Their collision shape used the old format.
+- **Redstone**: Painted doors and trapdoors now load with the redstone component, so they can follow redstone power.
+
 ## [v14] - 2026-12-02 - Brush Checks
 
 ### Improved & Balanced
