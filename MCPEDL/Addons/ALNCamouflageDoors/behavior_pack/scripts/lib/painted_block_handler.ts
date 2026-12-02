@@ -124,8 +124,7 @@ function convertDoor(block: Block, index: number, forceOpen: boolean | undefined
   const kind = metalKind(block.typeId);
   const edge = DOOR_DIRECTION_EDGE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
   const open = forceOpen !== undefined ? forceOpen : stateOf(lower.permutation, "open_bit") === true;
-  const rawHinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
-  const hinge = edge === "east" || edge === "west" ? !rawHinge : rawHinge;
+  const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
   world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);
   const lowerIndex = isUpper ? vanillaDoorIndex(block.typeId, "lower") : index;
   const upperIndex = isUpper ? index : vanillaDoorIndex(block.typeId, "upper");
