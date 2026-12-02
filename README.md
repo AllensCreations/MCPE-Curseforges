@@ -96,7 +96,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**ALN:SpawnControl**](MCPEDL/Script/ALNSpawnControl/README.md) | Scripts | [1812574](https://www.curseforge.com/projects/1812574) | `v3.0.3` | 🟢 Published |
 | [**Always Critical**](MCPEDL/Script/Always-Critical/README.md) | Scripts | [1804718](https://www.curseforge.com/projects/1804718) | `v2` | 🟢 Published |
 | [**Command Vault**](MCPEDL/Script/Command-Vault/README.md) | Scripts | [1813175](https://www.curseforge.com/projects/1813175) | `v3` | 🟢 Published |
-| [**Living SMP Chat**](MCPEDL/Script/Living-SMP-Chat/README.md) | Scripts | [1806402](https://www.curseforge.com/projects/1806402) | `v2` | 🟢 Published |
+| [**Living SMP Chat**](MCPEDL/Script/Living-SMP-Chat/README.md) | Scripts | [1806402](https://www.curseforge.com/projects/1806402) | `v3` | 🟢 Published |
 | [**Target HUD Entity Inspector**](MCPEDL/Script/Target-HUD-Entity-Inspector/README.md) | Scripts | [1798491](https://www.curseforge.com/projects/1798491) | `v2` | 🟢 Published |
 | [**Universal Clutch**](MCPEDL/Script/Universal-Clutch/README.md) | Scripts | [1804905](https://www.curseforge.com/projects/1804905) | `v4` | 🟢 Published |
 | [**Alphabet Scavenger Hunt**](MCPEDL/Minigame/Alphabet-Scavenger-Hunt/README.md) | Minigames | [1743214](https://www.curseforge.com/projects/1743214) | `v2` | 🟢 Published |
