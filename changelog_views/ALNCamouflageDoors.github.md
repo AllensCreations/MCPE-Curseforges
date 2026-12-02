@@ -1,13 +1,26 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v16] - 2026-12-02 - Brush And Grass
-
-### Improved & Balanced
-- **Paintbrush icon**: The Paintbrush icon is redrawn as a diagonal brush with a wooden handle, a metal band with rivets and a paint-dipped tip.
+## [v17] - 2026-12-02 - Door Directions And Iron Doors
 
 ### Fixed
+- **East and West doors**: Painting a door facing East or West now keeps it on the right side and swings open the same way as the door before it was painted.
+- **North and South trapdoors**: Painting a trapdoor facing North or South no longer flips it to the opposite side.
+- **Iron doors and iron trapdoors**: Painted iron doors and iron trapdoors now only open with redstone power, just like regular iron doors and trapdoors.
+- **Breaking and Creative mode**: Painted doors, trapdoors, and glass no longer drop items in Creative mode, and breaking the block underneath a painted door breaks the door too.
+
+<details>
+<summary><b>16.0.x</b> (1 release)</summary>
+
+### [v16] - 2026-12-02 - Brush And Grass
+
+#### Improved & Balanced
+- **Paintbrush icon**: The Paintbrush icon is redrawn as a diagonal brush with a wooden handle, a metal band with rivets and a paint-dipped tip.
+
+#### Fixed
 - **Brush messages**: Sneak-clicking a block the brush cannot paint no longer causes script errors. The message shows on the action bar again.
 - **Grass Block paint**: Paint made with Grass Block now uses the same green textures the game shows for the Grass Block in your inventory. Blocks already painted with it update by themselves.
+
+</details>
 
 <details>
 <summary><b>15.0.x</b> (1 release)</summary>
