@@ -194,11 +194,10 @@ def main() -> int:
         rver = repo_version()
         rver_suffix = f"-{rver}" if rver else ""
         for base_name, paths_kw in (("Maintenance", "REPO"), ("New-Pack", "NEW")):
-            zip_name = f"{base_name}{rver_suffix}.zip"
+            zip_name = f"{base_name}.zip"
             kit_path = tools_dir / zip_name
             kit_stamp = tools_dir / f".{base_name}-hash"
             old_kit_zips = [p for p in tools_dir.glob(f"{base_name}-*.zip") if p != kit_path]
-            old_kit_zips += [tools_dir / f"{base_name}.zip"]  # unversioned
             if args.all or not kit_path.is_file() or not kit_stamp.is_file() or kit_stamp.read_text().strip() != tools_hash:
                 out = Path(tmp) / f"kit_{paths_kw}"
                 try:
@@ -207,13 +206,10 @@ def main() -> int:
                     if made:
                         tools_dir.mkdir(parents=True, exist_ok=True)
                         write_kit_zip(kit_path, made[0], base_name + "_tools.txt", sorted(out.glob("*_files.zip")))
-                        # Also keep unversioned copy for backwards compatibility with existing links/workflows
-                        unversioned_kit = tools_dir / f"{base_name}.zip"
-                        if unversioned_kit != kit_path:
-                            shutil.copyfile(kit_path, unversioned_kit)
                         for old in old_kit_zips:
-                            if old.is_file() and old != kit_path and old != unversioned_kit:
+                            if old.is_file() and old != kit_path:
                                 old.unlink()
+                                changed.append(old.relative_to(ROOT).as_posix())
                         changed.append(kit_path.relative_to(ROOT).as_posix())
                         print(f"Built {kit_path.relative_to(ROOT)}")
                         kit_stamp.write_text(tools_hash + "\n", encoding="utf-8")
@@ -228,9 +224,6 @@ def main() -> int:
         ("files/scripts/compile_typescript.py", ROOT / "scripts" / "compile_typescript.py"),
         ("files/scripts/pixel_json_to_png.py", ROOT / "scripts" / "pixel_json_to_png.py"),
         ("files/docs/mcicons-index.md", ROOT / "docs" / "mcicons-index.md"),
-        ("files/INSTRUCTIONS.md", ROOT / "INSTRUCTIONS.md"),
-        ("files/DOCS_RULES.md", ROOT / "DOCS_RULES.md"),
-        ("files/PACK_GENERATOR_INSTRUCTIONS.md", ROOT / "PACK_GENERATOR_INSTRUCTIONS.md"),
     ]
     for cat, pack in packages():
         name = pack.name

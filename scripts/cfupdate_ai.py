@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CATEGORIES = ("Addons", "Script", "Maps", "Minigame")
+CATEGORIES = ("Addons", "Script", "Minigame")
 API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 SKIP_MODEL_SUBSTRINGS = (
     "embedding",
