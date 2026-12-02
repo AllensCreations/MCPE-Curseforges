@@ -1,8 +1,8 @@
 {
   "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "SuddenDeath V2.mcaddon": "6005f49d7a5413cb0c6927e781fb738dcf57bf7685243e2ce931ce598f8a0417"
+    "SuddenDeath V3.mcaddon": "e22a215f49dca104d846b716af0171c09556ef92c9052bdca0238bfbeb425ef7"
   },
-  "source_sha256": "6c61b88a0b9e79741849e1533ba7f9b48161eccfdf34af20404c4c841a2fd585"
+  "source_sha256": "b7ccbd19e5c30b9142d190ecbfeef1043350eef51a330d2adc9cdadae440aff2"
 }

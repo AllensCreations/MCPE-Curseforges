@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Sudden Death Roulette (v2)",
+    "name": "Sudden Death Roulette (v3)",
     "description": "Sudden Death Roulette: The Diamond Race. Find a diamond before the Grim claims you. Escalating random death rolls, three warnings and a jumpscare elimination. by ALNStudios",
     "uuid": "36ea54e6-d805-45bc-910f-952d9dc48214",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -21,7 +21,7 @@
       "language": "javascript",
       "uuid": "69b526db-8265-4a35-9118-9e7b25aa224e",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -31,7 +31,7 @@
   "dependencies": [
     {
       "module_name": "@minecraft/server",
-      "version": "1.13.0"
+      "version": "1.16.0"
     }
   ],
   "metadata": {
@@ -39,6 +39,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
