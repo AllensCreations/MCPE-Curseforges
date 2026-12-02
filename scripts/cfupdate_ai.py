@@ -82,6 +82,7 @@ def call_gemini(keys: list[str], models: list[str], prompt: str) -> dict:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
             "temperature": 0.2,
+            "maxOutputTokens": 8192,
             "responseMimeType": "application/json",
         },
     }
@@ -191,7 +192,7 @@ Rules:
 2. NEVER write comments in `.js`, `.mcfunction`, or `.json` files. TypeScript (`.ts`) is compiled automatically.
 3. NEVER invent features or fake compatibility. Only modify files inside `{pack_rel}`.
 4. Do NOT bump manifest `version` numbers (auto_bump_and_build.py handles version bumping).
-5. Always include an updated `CHANGELOG.md` entry at the top if you make code/content edits.
+5. Do NOT include `CHANGELOG.md` in `edits`; instead provide a short player-first `changelog_entry` string (1-2 `- ` bullets).
 6. If no safe, meaningful improvement is needed, return {{"skip": true, "reason": "..."}}.
 
 Return ONLY valid JSON matching this schema:
@@ -200,6 +201,7 @@ Return ONLY valid JSON matching this schema:
   "reason": "optional if skip=true",
   "summary": "short 1-line commit summary",
   "commit_type": "fix",
+  "changelog_entry": "- Fixed ...",
   "edits": [
     {{"path": "relative/path/inside/pack", "content": "full new file content"}}
   ]
@@ -220,6 +222,23 @@ def revert_repo() -> None:
     subprocess.run(["git", "-C", str(ROOT), "clean", "-fd"], check=False)
 
 
+def prepend_changelog(pack_dir: Path, entry: str) -> None:
+    entry = entry.strip()
+    if not entry:
+        return
+    changelog_path = pack_dir / "CHANGELOG.md"
+    existing = changelog_path.read_text(encoding="utf-8") if changelog_path.is_file() else "# Changelog\n"
+    section = f"## Latest Update\n\n{entry}\n\n"
+    lines = existing.splitlines(keepends=True)
+    for idx, line in enumerate(lines):
+        if line.startswith("## "):
+            updated = "".join(lines[:idx]) + section + "".join(lines[idx:])
+            changelog_path.write_text(updated, encoding="utf-8")
+            return
+    sep = "\n\n" if existing and not existing.endswith("\n\n") else ""
+    changelog_path.write_text(existing + sep + section, encoding="utf-8")
+
+
 def apply_and_verify(pack_dir: Path, plan: dict, dry_run: bool) -> bool:
     edits = plan.get("edits") or []
     if not edits:
@@ -231,6 +250,8 @@ def apply_and_verify(pack_dir: Path, plan: dict, dry_run: bool) -> bool:
         if rel_path.is_absolute() or ".." in rel_path.parts:
             print(f"[reject] unsafe path: {rel_path}", file=sys.stderr)
             return False
+        if rel_path.name.upper() == "CHANGELOG.MD":
+            continue
         target = (pack_dir / rel_path).resolve()
         if not str(target).startswith(str(pack_dir.resolve())):
             print(f"[reject] path escapes pack: {rel_path}", file=sys.stderr)
@@ -239,6 +260,8 @@ def apply_and_verify(pack_dir: Path, plan: dict, dry_run: bool) -> bool:
         target.write_text(edit["content"], encoding="utf-8")
         if target.suffix == ".ts":
             touched_ts = True
+
+    prepend_changelog(pack_dir, str(plan.get("changelog_entry", "")))
 
     if touched_ts:
         code, out = run_cmd([sys.executable, "scripts/compile_typescript.py"])
