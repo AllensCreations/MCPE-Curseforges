@@ -854,7 +854,7 @@
       "textures": "textures/blocks/stone_granite"
     },
     "aln_cd_d283": {
-      "textures": "textures/blocks/grass_side"
+      "textures": "textures/blocks/grass_side_carried"
     },
     "aln_cd_d284": {
       "textures": "textures/blocks/grass_path_side"
@@ -2654,7 +2654,7 @@
       "textures": "textures/blocks/stone_granite"
     },
     "aln_cd_t271": {
-      "textures": "textures/blocks/grass_top"
+      "textures": "textures/blocks/grass_carried"
     },
     "aln_cd_t272": {
       "textures": "textures/blocks/grass_path_top"

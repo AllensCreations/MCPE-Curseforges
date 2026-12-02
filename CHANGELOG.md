@@ -4,6 +4,17 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v363] - 2026-12-02 - Brush And Grass
+
+**Spec**: spec_v363.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 5
+
+### Improved & Balanced
+- **Paintbrush icon**: The Paintbrush icon is redrawn as a diagonal brush with a wooden handle, a metal band with rivets and a paint-dipped tip.
+
+### Fixed
+- **Brush messages**: Sneak-clicking a block the brush cannot paint no longer causes script errors. The message shows on the action bar again.
+- **Grass Block paint**: Paint made with Grass Block now uses the same green textures the game shows for the Grass Block in your inventory. Blocks already painted with it update by themselves.
+
 ## [v362] - 2026-12-02 - Doors Load
 
 **Spec**: spec_v362.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 7

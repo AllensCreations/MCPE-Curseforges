@@ -6,7 +6,14 @@ import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoo
 const BRUSH_ID = "aln:paintbrush";
 const LAST_HOTBAR_SLOT = 8;
 function say(player, text) {
-    player.onScreenDisplay.setActionBar(text);
+    system.run(() => {
+        try {
+            player.onScreenDisplay.setActionBar(text);
+        }
+        catch (error) {
+            console.warn("ALN:CamouflageDoors message error: " + String(error));
+        }
+    });
 }
 function hotbarColor(player) {
     const slot = player.selectedSlotIndex + 1;

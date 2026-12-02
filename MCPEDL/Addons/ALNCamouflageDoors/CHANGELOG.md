@@ -2,6 +2,15 @@
 
 ---
 
+## [v16] - 2026-12-02 - Brush And Grass
+
+### Improved & Balanced
+- **Paintbrush icon**: The Paintbrush icon is redrawn as a diagonal brush with a wooden handle, a metal band with rivets and a paint-dipped tip.
+
+### Fixed
+- **Brush messages**: Sneak-clicking a block the brush cannot paint no longer causes script errors. The message shows on the action bar again.
+- **Grass Block paint**: Paint made with Grass Block now uses the same green textures the game shows for the Grass Block in your inventory. Blocks already painted with it update by themselves.
+
 ## [v15] - 2026-12-02 - Doors Load
 
 ### Fixed

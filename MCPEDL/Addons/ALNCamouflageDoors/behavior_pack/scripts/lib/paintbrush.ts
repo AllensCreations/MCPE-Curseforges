@@ -8,7 +8,13 @@ const BRUSH_ID = "aln:paintbrush";
 const LAST_HOTBAR_SLOT = 8;
 
 function say(player: Player, text: string): void {
-  player.onScreenDisplay.setActionBar(text);
+  system.run(() => {
+    try {
+      player.onScreenDisplay.setActionBar(text);
+    } catch (error) {
+      console.warn("ALN:CamouflageDoors message error: " + String(error));
+    }
+  });
 }
 
 function hotbarColor(player: Player): string | undefined {
