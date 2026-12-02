@@ -1,8 +1,0 @@
-{
-  "changelog_version": "13.0.0",
-  "manifest_version": "13.0.0",
-  "packages": {
-    "ALNCamouflageDoors V13.mcaddon": "0879ca4e6a25c2ce23d1f8d1e2a78bc029041fd34863dd7081d53fa4f3fb7c2e"
-  },
-  "source_sha256": "59137bf0b7cb5a994baea9e8befb6282348b98c5aec677ac3efa983ba6782f33"
-}

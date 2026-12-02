@@ -1,12 +1,23 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v14] - 2026-12-02 - Brush Checks
-
-### Improved & Balanced
-- **Brush messages**: The brush now shows a message when a block is not paintable, when painted blocks did not load, or when painting fails.
+## [v15] - 2026-12-02 - Doors Load
 
 ### Fixed
+- **Doors and trapdoors**: Painted doors and trapdoors load again, so the Paintbrush can paint them. Their collision shape used the old format.
+- **Redstone**: Painted doors and trapdoors now load with the redstone component, so they can follow redstone power.
+
+<details>
+<summary><b>14.0.x</b> (1 release)</summary>
+
+### [v14] - 2026-12-02 - Brush Checks
+
+#### Improved & Balanced
+- **Brush messages**: The brush now shows a message when a block is not paintable, when painted blocks did not load, or when painting fails.
+
+#### Fixed
 - **Redstone start**: If the redstone hook is not available, doors and trapdoors still register and can be painted.
+
+</details>
 
 <details>
 <summary><b>13.0.x</b> (1 release)</summary>

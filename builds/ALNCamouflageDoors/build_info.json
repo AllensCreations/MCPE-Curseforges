@@ -1,8 +1,8 @@
 {
-  "changelog_version": "14.0.0",
-  "manifest_version": "14.0.0",
+  "changelog_version": "15.0.0",
+  "manifest_version": "15.0.0",
   "packages": {
-    "ALNCamouflageDoors V14.mcaddon": "a1290b20d67db4cdf3d7631db5ac639be43f60a9124997f7e5b32532cba81c5f"
+    "ALNCamouflageDoors V15.mcaddon": "72f86659d42a298eeffdf3f72029339a3a22dcce3b0826e66cfbd52510b3b176"
   },
-  "source_sha256": "b953b3380c12a5dc17e9ac35c4d4f45259fec4c4e17112cced3632d896d852f1"
+  "source_sha256": "3cff2fccd2fedfee1dcb184929965c064696596bfb62a60d3232f5f8559e8ccf"
 }
