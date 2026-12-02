@@ -2,7 +2,7 @@
 
 Generated file. Do not edit by hand: it is rebuilt with every build.
 
-51 Add-ons · 6 Maps · 11 Scripts · 6 Minigames
+52 Add-ons · 6 Maps · 11 Scripts · 6 Minigames
 
 ## AI Review Kits
 
@@ -35,6 +35,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **ALN:LootSpawner (Arcane Relic Duplicator)** | 1.0.8 | ⚪ Not Published | [Source](Addons/ALNLootSpawner-Arcane-Relic-Duplicator) | [Package](../Package/ALNLootSpawner-Arcane-Relic-Duplicator.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNLootSpawner-Arcane-Relic-Duplicator-1.0.8.zip) |
 | **ALN:OneClickSort** | v12 | 🟢 Published ([v12](https://www.curseforge.com/projects/1818338)) | [Source](Addons/ALNOneClickSort) | [Package](../Package/ALNOneClickSort.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNOneClickSort-v12.zip) |
 | **ALN:OpCodex** | v8 | 🟢 Published ([v8](https://www.curseforge.com/projects/1834372)) | [Source](Addons/ALNOpCodex) | [Package](../Package/ALNOpCodex.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNOpCodex-v8.zip) |
+| **ALN:OreGeode** | 1.0.0 | ⚪ Not Published | [Source](Addons/ALNOreGeode) | [Package](../Package/ALNOreGeode.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNOreGeode-1.0.0.zip) |
 | **ALN:PirateTokens** | 1.0.4 | 🟢 Published ([1.0.4](https://www.curseforge.com/projects/1824277)) | [Source](Addons/ALNPirateTokens) | [Package](../Package/ALNPirateTokens.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNPirateTokens-1.0.4.zip) |
 | **ALN:SpiritSphere** | 10.0.0 | 🟢 Published ([v10](https://www.curseforge.com/projects/1831969)) | [Source](Addons/ALNSpiritSphere) | [Package](../Package/ALNSpiritSphere.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNSpiritSphere-10.0.0.zip) |
 | **ALN:TriviaBot** | v6 | 🟢 Published ([v6](https://www.curseforge.com/projects/1841611)) | [Source](Addons/ALNTriviaBot) | [Package](../Package/ALNTriviaBot.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNTriviaBot-v6.zip) |

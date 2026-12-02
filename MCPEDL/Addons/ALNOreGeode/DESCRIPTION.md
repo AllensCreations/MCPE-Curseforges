@@ -72,3 +72,4 @@ Mine any ore as usual. Sometimes the ore turns into an Ore Geode instead of its 
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:OreGeode Bedrock mod, throwable geode, ore drops, random loot, mining geodes, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
