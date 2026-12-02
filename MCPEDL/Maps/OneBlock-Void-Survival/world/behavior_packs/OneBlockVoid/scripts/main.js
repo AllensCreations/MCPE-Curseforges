@@ -45,7 +45,8 @@ try {
       event.cancel = true;
       if (player) {
         player.sendMessage("§c[Liquid Protection] Liquids cannot be poured directly into the Sacred OneBlock Core!");
-        player.playSound("note.bass", player.location, { volume: 0.8, pitch: 0.8 });
+        player.playSound("note.bass", { volume: 0.8, pitch: 0.8 });
+
       }
     }
   } catch (e) {}

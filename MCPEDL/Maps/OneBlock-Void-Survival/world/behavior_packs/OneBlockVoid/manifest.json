@@ -1,7 +1,8 @@
 {
   "format_version": 2,
   "header": {
-    "description": "Void survival map featuring progressive block mining, 43 procedural theme islands, and vanilla survival compatibility. by ALNStudios",
+    "description": "Mine one regenerating block, unlock phases, find 43 mystery islands across three dimensions, and trade with the Dimension Shifter. by ALNStudios",
+
     "name": "OneBlock Void Survival (v11)",
     "uuid": "6f42a0f9-6c11-4974-9bb5-075b3447d2d9",
     "version": [

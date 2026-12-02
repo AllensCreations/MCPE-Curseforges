@@ -2,6 +2,17 @@
 
 ---
 
+## [v12] - 2026-12-02 - Shifter Names And Sound Fix
+
+### Improved & Balanced
+
+- **Readable Item Names In The Shifter Menu**: The Dimension Shifter trade menu now shows capitalized item and payment names, for example "Iron Ingot", "Golden Apple" and "Bottle o' Enchanting", instead of lowercase names.
+- **Clearer Pack Description**: The pack description shown in the game now lists the main features: the regenerating block, phases, 43 mystery islands and the Dimension Shifter.
+
+### Fixed
+
+- **Liquid Protection Sound**: The warning sound played when pouring liquid onto the OneBlock core now uses its intended volume and pitch.
+
 ## [v11] - 2026-12-01 - Shifter Variety
 
 ### Improved & Balanced

@@ -25,8 +25,9 @@ export function pickWeighted(items) {
   const total = items.reduce((sum, item) => sum + (item.weight || 1), 0);
   let random = Math.random() * total;
   for (const item of items) {
-    if (random < item.weight) return item;
-    random -= item.weight;
+    if (random < (item.weight || 1)) return item;
+    random -= (item.weight || 1);
+
   }
   return items[0];
 }

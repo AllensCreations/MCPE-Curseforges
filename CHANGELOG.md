@@ -4,6 +4,19 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v358] - 2026-12-02 - Shifter Names And Sound Fix
+
+**Spec**: spec_v358.txt | **Target**: MCPEDL/Maps/OneBlock-Void-Survival | **Files edited**: 11
+
+### Improved & Balanced
+
+- **Readable Item Names In The Shifter Menu**: The Dimension Shifter trade menu now shows capitalized item and payment names, for example "Iron Ingot", "Golden Apple" and "Bottle o' Enchanting", instead of lowercase names.
+- **Clearer Pack Description**: The pack description shown in the game now lists the main features: the regenerating block, phases, 43 mystery islands and the Dimension Shifter.
+
+### Fixed
+
+- **Liquid Protection Sound**: The warning sound played when pouring liquid onto the OneBlock core now uses its intended volume and pitch.
+
 ## [v357] - 2026-12-01 - Shifter Variety
 
 **Spec**: spec_v357.txt | **Target**: MCPEDL/Maps/OneBlock-Void-Survival | **Files edited**: 8

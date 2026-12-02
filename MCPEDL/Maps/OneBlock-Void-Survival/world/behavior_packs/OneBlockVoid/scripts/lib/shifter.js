@@ -3,6 +3,13 @@ import { ActionFormData } from "@minecraft/server-ui";
 import { rollRarityTier, getDimensionState, buildTradeStacks, hoverDropAboveOneBlock, dropAtPlayer } from "./helpers.js";
 import { DIMENSION_TRADE_POOLS, RARITY_TIERS } from "./rarities.js";
 
+function displayName(id) {
+  if (id === "minecraft:experience_bottle") return "Bottle o' Enchanting";
+  const small = ["of", "the", "o"];
+  return id.replace("minecraft:", "").split("_").map((w, i) => (i > 0 && small.includes(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+}
+
+
 // -------------------------------------------------------------
 // Dimension Shifter Engine
 // -------------------------------------------------------------
@@ -171,8 +178,9 @@ export function openShifterTradeModal(player, dimKey) {
   form.body("§7Choose a trade to purchase using your gathered materials.\nStock is shared across all players on the island!");
 
   for (const trade of state.trades) {
-    const currName = trade.currency.replace("minecraft:", "").replace(/_/g, " ");
-    const itemName = trade.itemId.replace("minecraft:", "").replace(/_/g, " ");
+    const currName = displayName(trade.currency);
+    const itemName = displayName(trade.itemId);
+
     const stockStr = trade.stock > 0 ? `§a[Stock: ${trade.stock}]` : "§c[SOLD OUT]";
 
     form.button(
@@ -208,7 +216,8 @@ export function openShifterTradeModal(player, dimKey) {
     }
 
     if (availableCurrency < selectedTrade.cost) {
-      const currName = selectedTrade.currency.replace("minecraft:", "").replace(/_/g, " ");
+      const currName = displayName(selectedTrade.currency);
+
       player.sendMessage(`§c[Dimension Shifter] You need §e${selectedTrade.cost}x ${currName}§c, but you only have §e${availableCurrency}§c!`);
       player.playSound("note.bass", { pitch: 0.8, volume: 1.0 });
       return;
@@ -249,7 +258,8 @@ export function openShifterTradeModal(player, dimKey) {
     }
     selectedTrade.stock--;
 
-    const itemName = selectedTrade.itemId.replace("minecraft:", "").replace(/_/g, " ");
+    const itemName = displayName(selectedTrade.itemId);
+
     player.sendMessage(`§a[Dimension Shifter] Trade complete! Purchased §e${selectedTrade.itemCount}x ${itemName}§a!`);
     player.playSound("random.orb", { pitch: 1.2, volume: 1.0 });
     player.dimension.spawnParticle("minecraft:totem_particle", player.location);
