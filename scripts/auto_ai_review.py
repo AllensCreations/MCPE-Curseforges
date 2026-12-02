@@ -261,6 +261,25 @@ def main() -> int:
             changed.append(zpath.relative_to(ROOT).as_posix())
             print(f"Bundled {zpath.relative_to(ROOT)}")
 
+    if not only and (ROOT / OUT_DIR).is_dir():
+        active_names = {pack.name for _, pack in packages()}
+        kit_prefixes = ("Maintenance", "New-Pack")
+        for fpath in sorted((ROOT / OUT_DIR).iterdir()):
+            if not fpath.is_file():
+                continue
+            name = fpath.name
+            remove = False
+            if name.startswith(".") and name.endswith(".source-hash"):
+                remove = name[1:-len(".source-hash")] not in active_names
+            elif fpath.suffix == ".txt" and name != "bedrock-samples.txt":
+                remove = fpath.stem not in active_names
+            elif fpath.suffix == ".zip" and not any(name == k + ".zip" or name.startswith(k + "-") for k in kit_prefixes):
+                remove = not any(name == p + ".zip" or name.startswith(p + "-") for p in active_names)
+            if remove:
+                fpath.unlink()
+                changed.append(fpath.relative_to(ROOT).as_posix())
+                print(f"Pruned orphan {fpath.relative_to(ROOT)}")
+
     # Root README list (only between the markers)
 
     readme = ROOT / "README.md"

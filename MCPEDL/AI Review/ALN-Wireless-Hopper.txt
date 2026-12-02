@@ -7,7 +7,7 @@
 - **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALN-Wireless-Hopper/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 38
-- **Skipped binary:** 22
+- **Skipped binary:** 24
 - **Paths not found:** 0
 
 ### Files in this export
@@ -54,7 +54,7 @@
 
 - `MCPEDL/Addons/ALN-Wireless-Hopper/texture_sources/hopper_ring_colors.json` (137985 bytes)
 
-### Skipped (binary): 22 file(s)
+### Skipped (binary): 24 file(s)
 
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/banner.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/items/wireless_remote.png`
@@ -64,6 +64,8 @@
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/recipes/wireless_remote_recipe.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/recipes/wireless_remote_recipe_label.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/assets/snapshots/Screenshot_20261130_144656_com.mojang.v126661xxxx.jpg`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/behavior_pack/pack_icon.png`
+- `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/pack_icon.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_brown.png`
 - `MCPEDL/Addons/ALN-Wireless-Hopper/resource_pack/textures/items/entity/hopper_ring_cyan.png`
@@ -2344,13 +2346,13 @@ Minecraft Bedrock add-on, ALN Wireless Hopper Bedrock mod, wireless hopper, remo
 }
 ```
 
-## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/README.md (23 lines, 1066 bytes)
+## FILE: MCPEDL/Addons/ALN-Wireless-Hopper/README.md (23 lines, 1038 bytes)
 
 ```
 # ALN Wireless Hopper
 
 <!-- CURSEFORGE-BADGE:START -->
-[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+[![CurseForge](https://img.shields.io/badge/CurseForge-v2.0.5-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1841743)
 <!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALN Wireless Hopper** for Minecraft Bedrock Edition.
