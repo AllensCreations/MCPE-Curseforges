@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/ALNCamouflageDoors`
 - **Destination:** `MCPEDL/Addons/ALNCamouflageDoors`
-- **CURRENT VERSION: v13 / NEXT UPDATE: v14**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
+- **CURRENT VERSION: v14 / NEXT UPDATE: v15**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 34
 - **Skipped binary:** 15
@@ -214,7 +214,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v13 / NEXT UPDATE: v14).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v14 / NEXT UPDATE: v15).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -862,11 +862,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v13)",
+    "name": "ALN:CamouflageDoors (v14)",
     "description": "Paint doors, trapdoors and glass with block textures by ALNStudios",
     "uuid": "1893c240-881d-4f0f-a0ff-046f09947711",
     "version": [
-      13,
+      14,
       0,
       0
     ],
@@ -881,7 +881,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "52f368ae-f610-4d1c-92f5-fbc32af756b9",
       "version": [
-        13,
+        14,
         0,
         0
       ]
@@ -891,7 +891,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "14c9afed-4aa9-4296-b823-aa64b3d62c22",
       "version": [
-        13,
+        14,
         0,
         0
       ],
@@ -902,7 +902,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
       "version": [
-        13,
+        14,
         0,
         0
       ]
@@ -921,7 +921,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "13.0.0"
+    "version": "14.0.0"
   }
 }
 ```
@@ -1043,10 +1043,10 @@ export function initGlassPaintEvents(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (78 lines, 2835 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (104 lines, 3868 bytes)
 
 ```
-import { world, system, EntityComponentTypes, Player, Dimension, Vector3, Direction, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
+import { world, system, EntityComponentTypes, BlockTypes, Player, Dimension, Vector3, Direction, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
 import { isPaintableGlassBlock, paintGlass } from "./glass_paint.js";
 import { PAINTABLE, colorName } from "./itemCatalog.js";
 import { isSupportedBlock } from "./supportedBlocks.js";
@@ -1070,7 +1070,20 @@ function hotbarColor(player: Player): string | undefined {
   return item ? item.typeId : undefined;
 }
 
+function loaded(id: string): boolean {
+  return BlockTypes.get(id) !== undefined;
+}
+
 function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined, face: Direction): void {
+  try {
+    paintChecked(player, dimension, location, color, wasOpen, face);
+  } catch (error) {
+    console.warn("ALN:CamouflageDoors paint error: " + String(error));
+    say(player, "§cPaint error: " + String(error));
+  }
+}
+
+function paintChecked(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined, face: Direction): void {
   if (!color) {
     say(player, "§ePut a block in the hotbar slot to the right of the brush");
     return;
@@ -1086,13 +1099,25 @@ function paintTarget(player: Player, dimension: Dimension, location: Vector3, co
   }
   let painted = false;
   if (isPaintableDoorBlock(block.typeId)) {
+    if (!loaded("aln:painted_door")) {
+      say(player, "§cPainted door blocks did not load. Check the pack version and the Content Log");
+      return;
+    }
     painted = paintDoor(block, entry.door, wasOpen);
   } else if (isPaintableTrapdoorBlock(block.typeId)) {
+    if (!loaded("aln:painted_trapdoor")) {
+      say(player, "§cPainted trapdoor blocks did not load. Check the pack version and the Content Log");
+      return;
+    }
     painted = paintTrapdoor(block, entry.trap, wasOpen);
   } else if (isPaintableGlassBlock(block.typeId)) {
+    if (!loaded("aln:painted_glass")) {
+      say(player, "§cPainted glass blocks did not load. Check the pack version and the Content Log");
+      return;
+    }
     painted = paintGlass(block, entry.door, face);
   }
-  say(player, painted ? "§aPainted with §f" + colorName(color) : "§cThat block could not be painted");
+  say(player, painted ? "§aPainted with §f" + colorName(color) : "§cCould not paint " + block.typeId);
 }
 
 function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
@@ -1106,6 +1131,7 @@ function onUse(event: PlayerInteractWithBlockBeforeEvent): void {
     return;
   }
   if (!isPaintableDoorBlock(block.typeId) && !isPaintableTrapdoorBlock(block.typeId) && !isPaintableGlassBlock(block.typeId)) {
+    say(player, "§eNot paintable: " + block.typeId);
     return;
   }
   event.cancel = true;
@@ -1125,10 +1151,10 @@ export function initPaintbrush(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (320 lines, 12291 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (338 lines, 12821 bytes)
 
 ```
-import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
+import { world, BlockPermutation, ItemStack, Block, Player, EntityComponentTypes, BlockComponentRegistry, BlockCustomComponent, BlockComponentRedstoneUpdateEvent, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
 import {
   DOOR_BLOCK_IDS,
   TRAPDOOR_BLOCK_IDS,
@@ -1420,27 +1446,45 @@ function applyPower(block: Block, level: number, isDoor: boolean): void {
   }
 }
 
+function registerWithFallback(
+  registry: BlockComponentRegistry,
+  name: string,
+  component: BlockCustomComponent,
+  redstone: (event: BlockComponentRedstoneUpdateEvent) => void,
+): void {
+  try {
+    registry.registerCustomComponent(name, { ...component, onRedstoneUpdate: redstone });
+  } catch (error) {
+    console.warn("ALN:CamouflageDoors: redstone hook unavailable for " + name + ": " + String(error));
+    registry.registerCustomComponent(name, component);
+  }
+}
+
 export function registerPaintedBlocks(registry: BlockComponentRegistry): void {
-  registry.registerCustomComponent("aln:painted_door_use", {
-    onPlayerInteract(event) {
-      if (!holdingBrushSneaking(event.player)) {
-        toggleDoor(event.block);
-      }
+  registerWithFallback(
+    registry,
+    "aln:painted_door_use",
+    {
+      onPlayerInteract(event) {
+        if (!holdingBrushSneaking(event.player)) {
+          toggleDoor(event.block);
+        }
+      },
     },
-    onRedstoneUpdate(event) {
-      applyPower(event.block, event.powerLevel, true);
+    (event) => applyPower(event.block, event.powerLevel, true),
+  );
+  registerWithFallback(
+    registry,
+    "aln:painted_trapdoor_use",
+    {
+      onPlayerInteract(event) {
+        if (!holdingBrushSneaking(event.player)) {
+          toggleTrapdoor(event.block);
+        }
+      },
     },
-  });
-  registry.registerCustomComponent("aln:painted_trapdoor_use", {
-    onPlayerInteract(event) {
-      if (!holdingBrushSneaking(event.player)) {
-        toggleTrapdoor(event.block);
-      }
-    },
-    onRedstoneUpdate(event) {
-      applyPower(event.block, event.powerLevel, false);
-    },
-  });
+    (event) => applyPower(event.block, event.powerLevel, false),
+  );
 }
 
 export function initPaintedBlockEvents(): void {
@@ -1893,7 +1937,7 @@ export function isSupportedBlock(typeId: string): boolean {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/main.ts (15 lines, 472 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/main.ts (20 lines, 658 bytes)
 
 ```
 import { system } from "@minecraft/server";
@@ -1902,22 +1946,35 @@ import { initPaintbrush } from "./lib/paintbrush.js";
 import { initGlassPaintEvents } from "./lib/glass_paint.js";
 
 system.beforeEvents.startup.subscribe((initEvent) => {
-  registerPaintedBlocks(initEvent.blockComponentRegistry);
+  try {
+    registerPaintedBlocks(initEvent.blockComponentRegistry);
+  } catch (error) {
+    console.warn("ALN:CamouflageDoors could not register block components: " + String(error));
+  }
 });
 
 system.run(() => {
+  console.warn("ALN:CamouflageDoors v14 script loaded");
   initPaintedBlockEvents();
   initPaintbrush();
   initGlassPaintEvents();
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md (62 lines, 2142 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md (62 lines, 2189 bytes)
 
 ```
 # Changelog — ALN:CamouflageDoors
 
 ---
+
+## [v14] - 2026-12-02 - Brush Checks
+
+### Improved & Balanced
+- **Brush messages**: The brush now shows a message when a block is not paintable, when painted blocks did not load, or when painting fails.
+
+### Fixed
+- **Redstone start**: If the redstone hook is not available, doors and trapdoors still register and can be painted.
 
 ## [v13] - 2026-12-02 - Full Blocks
 
@@ -1967,14 +2024,6 @@ system.run(() => {
 
 ### Added
 - **One-way glass**: Paint any side of a Glass block, one side or several.
-
-### Improved & Balanced
-- **Brush message**: The failure message now says block instead of door.
-
-### Fixed
-- **Door position**: A painted door now stays on the same side of its space instead of turning. Replace doors painted before this update.
-
-## [v8] - 2026-12-01 - Hotbar Paint
 
 (older entries omitted; ask for the full file if needed)
 ```
@@ -2090,7 +2139,7 @@ Download the current release of **ALNCamouflageDoors** for Minecraft Bedrock Edi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V13.mcaddon)
+- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V14.mcaddon)
 
 ## Installation
 
@@ -2115,11 +2164,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v13)",
+    "name": "ALN:CamouflageDoors (v14)",
     "description": "Textures and models for ALN:CamouflageDoors by ALNStudios",
     "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
     "version": [
-      13,
+      14,
       0,
       0
     ],
@@ -2134,7 +2183,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "b5d5298f-4e37-4ff6-9bb5-63dabccba333",
       "version": [
-        13,
+        14,
         0,
         0
       ]
@@ -2145,7 +2194,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "13.0.0"
+    "version": "14.0.0"
   }
 }
 ```

@@ -1,17 +1,30 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v13] - 2026-12-02 - Full Blocks
+## [v14] - 2026-12-02 - Brush Checks
 
-### Added
+### Improved & Balanced
+- **Brush messages**: The brush now shows a message when a block is not paintable, when painted blocks did not load, or when painting fails.
+
+### Fixed
+- **Redstone start**: If the redstone hook is not available, doors and trapdoors still register and can be painted.
+
+<details>
+<summary><b>13.0.x</b> (1 release)</summary>
+
+### [v13] - 2026-12-02 - Full Blocks
+
+#### Added
 - **Grass Block**: Grass Block can now be used as paint.
 - **Supported list**: All paint blocks are now listed in one file.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Full blocks only**: Slabs, stairs, fences, plants, buttons and other partial blocks can no longer be used as paint. Doors already painted with them keep their look.
 
-### Fixed
+#### Fixed
 - **Paintbrush**: The Paintbrush works again. The redstone update needed a newer pack format, so doors and trapdoors did not load. The pack now needs Minecraft 1.26.60 or newer.
 - **Paint name**: The brush message now shows the right block name.
+
+</details>
 
 <details>
 <summary><b>12.0.x</b> (1 release)</summary>
