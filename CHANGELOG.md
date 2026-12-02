@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-12-02 - New Addon ALNOreGeode
+
+### Added
+- **ALNOreGeode**: New addon project created from a pack script.
+
 ## [v363] - 2026-12-02 - Brush And Grass
 
 **Spec**: spec_v363.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 5
