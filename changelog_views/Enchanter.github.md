@@ -1,13 +1,23 @@
 # Changelog — Enchanter
 
-## [v2] - 2026-11-13
-
-### Improved & Balanced
-- **Readable Menus**: Menu text no longer uses colors that blend into the panel. The title keeps its gold and yellow.
+## [v3] - 2026-12-02
 
 ### Fixed
+- **Enchanting Menu Stability**: Fixed an issue where opening the slider configuration screen could fail unexpectedly on certain devices.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [v2] - 2026-11-13
+
+#### Improved & Balanced
+- **Readable Menus**: Menu text no longer uses colors that blend into the panel. The title keeps its gold and yellow.
+
+#### Fixed
 - **Spear Icons**: Spears now show their icons in the item list.
 - **Nautilus Armor Icons**: Nautilus armor now shows its icon in the item list.
+
+</details>
 
 <details>
 <summary><b>1.0.x</b> (2 releases)</summary>
