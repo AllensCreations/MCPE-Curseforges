@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "aln:capture_pod_strong"
+    },
+    "tags": ["crafting_table"],
+    "pattern": [
+      " G ",
+      "GPG",
+      " D "
+    ],
+    "key": {
+      "G": {
+        "item": "minecraft:gold_ingot"
+      },
+      "P": {
+        "item": "aln:capture_pod_normal"
+      },
+      "D": {
+        "item": "minecraft:diamond"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "aln:capture_pod_strong",
+      "count": 1
+    }
+  }
+}

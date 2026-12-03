@@ -1,0 +1,35 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:capture_pod_end",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 16,
+      "minecraft:cooldown": {
+        "category": "aln_capture_pod",
+        "duration": 0.5
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "aln_capture_pod_end"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "§dEnd Capture Pod"
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "minecraft:snowball"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true,
+        "launch_power_scale": 1.6,
+        "max_launch_power": 1.6
+      },
+      "aln:throw_pod": {}
+    }
+  }
+}

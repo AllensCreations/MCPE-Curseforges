@@ -59,6 +59,7 @@ Source files for established Minecraft Bedrock add-ons by ALNStudios.
 | ALNDoubleJump | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNDoubleJump/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNDoubleJump/ALNDoubleJump%20V5.mcaddon) |
 | ALNOreGeode | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNOreGeode/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V1.mcaddon) |
 | ALNStructurePlacer | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNStructurePlacer/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNStructurePlacer/ALNStructurePlacer%20V1.mcaddon) |
+| ALNMobCapturePods | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNMobCapturePods/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V1.mcaddon) |
 
 Download links point to the currently published package files.
 

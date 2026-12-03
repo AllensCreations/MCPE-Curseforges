@@ -1,0 +1,18 @@
+{
+  "resource_pack_name": "ALN:MobCapturePods",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "aln_capture_pod_normal": {
+      "textures": "textures/items/aln_capture_pod_normal"
+    },
+    "aln_capture_pod_strong": {
+      "textures": "textures/items/aln_capture_pod_strong"
+    },
+    "aln_capture_pod_end": {
+      "textures": "textures/items/aln_capture_pod_end"
+    },
+    "aln_filled_pod": {
+      "textures": "textures/items/aln_filled_pod"
+    }
+  }
+}

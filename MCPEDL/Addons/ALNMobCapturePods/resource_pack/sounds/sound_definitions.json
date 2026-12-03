@@ -1,0 +1,26 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "aln.pod.throw": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/aln/pod/throw"
+      ],
+      "max_distance": 32
+    },
+    "aln.pod.capture": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/aln/pod/capture"
+      ],
+      "max_distance": 48
+    },
+    "aln.pod.release": {
+      "category": "neutral",
+      "sounds": [
+        "sounds/aln/pod/release"
+      ],
+      "max_distance": 48
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:MobCapturePods (v1)",
+    "description": "Throw tiered tech-sphere capture pods to collect and release mobs anywhere by ALNStudios",
+    "uuid": "8307aee6-6db7-4ad9-be02-559e252f531e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "62929827-9177-4ef5-b3c3-08a7b2b84ad7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "285c2f16-8282-4cda-8341-c39840f3c44a",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.11.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "1.0.0"
+  }
+}
