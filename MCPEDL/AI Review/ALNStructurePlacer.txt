@@ -17,7 +17,7 @@
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/items/watchtower.json`
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/manifest.json`
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/lib/README.md`
-- `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.js`
+- `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.ts`
 - `MCPEDL/Addons/ALNStructurePlacer/CHANGELOG.md`
 - `MCPEDL/Addons/ALNStructurePlacer/DESCRIPTION.md`
 - `MCPEDL/Addons/ALNStructurePlacer/project.json`
@@ -902,7 +902,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/lib/README.md (17 lines, 1285 bytes)
+## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/lib/README.md (17 lines, 1411 bytes)
 
 ```
 # ALN:StructurePlacer Scripts
@@ -910,7 +910,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 This add-on places bundled `.mcstructure` files using custom `aln_struct:*` items, automatically rotating each structure to match the player's cardinal facing (North, East, South, West), with sneak bounding-box preview and per-player undo history.
 
 ## Files
-- `scripts/main.js`: Registers `world.afterEvents.itemUse` handler and uses `player.getBlockFromViewDirection({ maxDistance: 12 })` to target the aimed block; maps `aln_struct:<slug>` items to `aln_struct:<slug>` structures via `world.structureManager`, draws `minecraft:villager_happy` bounding-box previews while sneaking, snapshots pre-placement blocks into `StructureSaveMode.Memory` for `aln_struct:undo_tool` (up to 5 undos per player), and consumes 1 item in non-Creative modes.
+- `scripts/main.ts` -> `scripts/main.js`: TypeScript source type-checked against `@minecraft/server` (`2.11.0`) and compiled to `scripts/main.js`. Registers `world.afterEvents.itemUse` handler and uses `player.getBlockFromViewDirection({ maxDistance: 12 })` to target the aimed block; maps `aln_struct:<slug>` items to `aln_struct:<slug>` structures via `world.structureManager`, draws `minecraft:villager_happy` bounding-box previews while sneaking, snapshots pre-placement blocks into `StructureSaveMode.Memory` for `aln_struct:undo_tool` (up to 5 undos per player), and consumes 1 item in non-Creative modes.
 - `scripts/lib/`: Holds no `.js` files yet; all logic lives in `scripts/main.js`.
 
 ## IDs Used
@@ -923,25 +923,37 @@ This add-on places bundled `.mcstructure` files using custom `aln_struct:*` item
 - Very large structures exceeding Bedrock's `createFromWorld` bounds will still place, but without an undo snapshot.
 ```
 
-## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.js (214 lines, 6440 bytes)
+## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.ts (231 lines, 7168 bytes)
 
 ```
 import {
   world,
-  system,
   GameMode,
   StructureRotation,
   StructureSaveMode,
   Direction,
+  type Player,
+  type Block,
+  type Dimension,
+  type Vector3,
+  EntityEquippableComponent,
+  EquipmentSlot,
 } from "@minecraft/server";
 
 const STRUCTURE_PREFIX = "aln_struct:";
 const UNDO_ITEM_ID = "aln_struct:undo_tool";
 const MAX_UNDO_HISTORY = 5;
 
-const undoHistory = new Map();
+interface UndoEntry {
+  undoId: string;
+  dimensionId: string;
+  origin: Vector3;
+  structureId: string;
+}
 
-function getCardinalRotation(yaw) {
+const undoHistory = new Map<string, UndoEntry[]>();
+
+function getCardinalRotation(yaw: number): { cardinal: string; rotation: StructureRotation } {
   const normalized = ((yaw % 360) + 360) % 360;
   if (normalized >= 315 || normalized < 45) {
     return { cardinal: "South", rotation: StructureRotation.None };
@@ -955,8 +967,8 @@ function getCardinalRotation(yaw) {
   return { cardinal: "East", rotation: StructureRotation.Rotate270 };
 }
 
-function getPlacementOrigin(blockLoc, face) {
-  const origin = { x: blockLoc.x, y: blockLoc.y, z: blockLoc.z };
+function getPlacementOrigin(blockLoc: Vector3, face: Direction): Vector3 {
+  const origin: Vector3 = { x: blockLoc.x, y: blockLoc.y, z: blockLoc.z };
   if (face === Direction.Up) origin.y += 1;
   else if (face === Direction.Down) origin.y -= 1;
   else if (face === Direction.North) origin.z -= 1;
@@ -966,20 +978,20 @@ function getPlacementOrigin(blockLoc, face) {
   return origin;
 }
 
-function getRotatedSize(size, rotation) {
+function getRotatedSize(size: Vector3, rotation: StructureRotation): Vector3 {
   if (rotation === StructureRotation.Rotate90 || rotation === StructureRotation.Rotate270) {
     return { x: size.z, y: size.y, z: size.x };
   }
   return { x: size.x, y: size.y, z: size.z };
 }
 
-function spawnBoundingBoxPreview(dimension, origin, size) {
+function spawnBoundingBoxPreview(dimension: Dimension, origin: Vector3, size: Vector3): void {
   const maxX = origin.x + size.x;
   const maxY = origin.y + size.y;
   const maxZ = origin.z + size.z;
   const step = Math.max(1, Math.floor(Math.max(size.x, size.y, size.z) / 16));
 
-  const trySpawn = (x, y, z) => {
+  const trySpawn = (x: number, y: number, z: number): void => {
     try {
       dimension.spawnParticle("minecraft:villager_happy", { x, y, z });
     } catch {
@@ -1006,21 +1018,23 @@ function spawnBoundingBoxPreview(dimension, origin, size) {
   }
 }
 
-function consumeHeldItem(player) {
+function consumeHeldItem(player: Player): void {
   if (player.getGameMode() === GameMode.Creative) return;
-  const equippable = player.getComponent("minecraft:equippable");
+  const equippable = player.getComponent(EntityEquippableComponent.componentId) as
+    | EntityEquippableComponent
+    | undefined;
   if (!equippable) return;
-  const held = equippable.getEquipment("Mainhand");
+  const held = equippable.getEquipment(EquipmentSlot.Mainhand);
   if (!held) return;
   if (held.amount > 1) {
     held.amount -= 1;
-    equippable.setEquipment("Mainhand", held);
+    equippable.setEquipment(EquipmentSlot.Mainhand, held);
   } else {
-    equippable.setEquipment("Mainhand", undefined);
+    equippable.setEquipment(EquipmentSlot.Mainhand, undefined);
   }
 }
 
-function undoLastPlacement(player) {
+function undoLastPlacement(player: Player): void {
   const stack = undoHistory.get(player.id);
   if (!stack || stack.length === 0) {
     player.onScreenDisplay.setActionBar("§cNothing to undo.");
@@ -1028,6 +1042,7 @@ function undoLastPlacement(player) {
   }
 
   const entry = stack.pop();
+  if (!entry) return;
   try {
     const dimension = world.getDimension(entry.dimensionId);
     world.structureManager.place(entry.undoId, dimension, entry.origin, {
@@ -1038,11 +1053,12 @@ function undoLastPlacement(player) {
     player.playSound("random.pop");
     player.onScreenDisplay.setActionBar(`§aUndid placement of §e${entry.structureId.replace(STRUCTURE_PREFIX, "")}`);
   } catch (err) {
-    player.onScreenDisplay.setActionBar(`§cUndo failed: ${err?.message ?? "area unavailable"}`);
+    const message = err instanceof Error ? err.message : "area unavailable";
+    player.onScreenDisplay.setActionBar(`§cUndo failed: ${message}`);
   }
 }
 
-function handleStructureUse(player, block, blockFace, structureId) {
+function handleStructureUse(player: Player, block: Block, blockFace: Direction, structureId: string): void {
   const structure = world.structureManager.get(structureId);
   if (!structure) {
     player.onScreenDisplay.setActionBar(`§cStructure not found: ${structureId}`);
@@ -1063,7 +1079,7 @@ function handleStructureUse(player, block, blockFace, structureId) {
   }
 
   const undoId = `aln_undo:${player.id.slice(-8)}_${Date.now()}`;
-  const end = {
+  const end: Vector3 = {
     x: origin.x + rotatedSize.x - 1,
     y: origin.y + rotatedSize.y - 1,
     z: origin.z + rotatedSize.z - 1,
@@ -1117,7 +1133,8 @@ function handleStructureUse(player, block, blockFace, structureId) {
       } catch {
       }
     }
-    player.onScreenDisplay.setActionBar(`§cFailed to place structure: ${err?.message ?? "out of bounds"}`);
+    const message = err instanceof Error ? err.message : "out of bounds";
+    player.onScreenDisplay.setActionBar(`§cFailed to place structure: ${message}`);
   }
 }
 
