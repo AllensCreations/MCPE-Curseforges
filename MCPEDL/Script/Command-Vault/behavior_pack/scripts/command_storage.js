@@ -57,3 +57,25 @@ export function deleteCommandsByIndex(player, indicesToDelete) {
     return { success: false, deletedCount: 0, message: String(err) };
   }
 }
+
+export function addCommands(player, entries) {
+  const current = getSavedCommands(player);
+  for (const e of entries) {
+    current.push({ label: e.label, command: e.command });
+  }
+  try {
+    player.setDynamicProperty(PROP_KEY, JSON.stringify(current));
+    return { success: true, count: entries.length };
+  } catch (err) {
+    return { success: false, count: 0, message: String(err) };
+  }
+}
+
+export function replaceCommands(player, entries) {
+  try {
+    player.setDynamicProperty(PROP_KEY, JSON.stringify(entries));
+    return { success: true, count: entries.length };
+  } catch (err) {
+    return { success: false, count: 0, message: String(err) };
+  }
+}

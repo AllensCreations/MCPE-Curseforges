@@ -5,36 +5,32 @@ Extracted from the script files; nothing here was run in game.
 
 ## Files
 
-| File | Lines | Purpose |
-| :-- | --: | :-- |
-| `scripts/command_storage.js` | 60 | (no header comment) |
-| `scripts/command_ui.js` | 181 | (no header comment) |
-| `scripts/main.js` | 21 | (no header comment) |
+| File | Purpose |
+| :-- | :-- |
+| `scripts/command_storage.js` | Per-player saved commands in a dynamic property (save, add, replace, delete) |
+| `scripts/command_codec.js` | Encodes saved commands to a copyable `CV1.` text code and decodes it back |
+| `scripts/command_presets.js` | Built-in survival command list |
+| `scripts/command_ui.js` | All menus, repeat runner, import and export screens |
+| `scripts/main.js` | Opens the menu when a renamed Book is used |
 
 ## Imports
 
 - `@minecraft/server` (in `command_ui.js`, `main.js`)
 - `@minecraft/server-ui` (in `command_ui.js`)
-- `./command_storage.js` (in `command_ui.js`)
-- `./command_ui.js` (in `main.js`)
 
 ## Events
 
 - `world.afterEvents.itemUse`
 - `world.afterEvents.worldLoad`
 
-## Custom ids
-
-- none found
-- plus 2 vanilla `minecraft:` id(s)
-
 ## Features found
 
 - ActionFormData
-- ModalFormData
+- ModalFormData (dropdown, toggle, slider, textField)
 - dynamic properties (saved data)
 - runCommand
+- system.runInterval and system.clearRun (repeat)
 
 ## Notes (AI review)
 
-Known limits, design decisions and things to check on the next update go here. Not filled in yet.
+The copy code is encoded and checksummed, not secure encryption. Not tested in game: textField defaultValue option, slider signature, preset command syntax on the current game version.
