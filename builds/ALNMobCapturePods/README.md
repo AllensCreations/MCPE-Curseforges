@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNMobCapturePods** by ALNS
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNMobCapturePods V6.mcaddon`** | `.mcaddon` | ~43 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V6.mcaddon) |
+| **`ALNMobCapturePods V6.mcaddon`** | `.mcaddon` | ~315 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V6.mcaddon) |
 
 ---
 
