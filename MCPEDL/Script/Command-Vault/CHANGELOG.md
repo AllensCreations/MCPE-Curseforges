@@ -2,6 +2,12 @@
 
 ---
 
+## [v4] - 2026-12-03
+
+### Improved & Balanced
+
+- **Smoother Menu Navigation**: Improved command vault menus to return smoothly to the main screen after executing or deleting macros.
+
 ## [v3] - 2026-11-18 - Fix Submenu Transitions
 
 ### Fixed

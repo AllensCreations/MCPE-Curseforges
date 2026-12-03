@@ -1,8 +1,0 @@
-{
-  "changelog_version": "2.0.1",
-  "manifest_version": "2.0.1",
-  "packages": {
-    "CommandVault V2.0.1.mcpack": "3fcf9b30b297c9136da33bf925f1858dae7dee9ccde093d1796944b185ca2440"
-  },
-  "source_sha256": "931b20f1ffbf17e10475517e5e1a94f8488ac7d26bd4a89d71c0a1742df5b50f"
-}

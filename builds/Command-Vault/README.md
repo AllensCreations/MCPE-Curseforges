@@ -8,7 +8,7 @@ This folder contains compiled release packages for **Command Vault** by ALNStudi
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`CommandVault V3.mcpack`** | `.mcpack` | ~112 KB | Script Behavior Pack archive ready for import. | [Download (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Command-Vault/CommandVault%20V3.mcpack) |
+| **`CommandVault V4.mcpack`** | `.mcpack` | ~112 KB | Script Behavior Pack archive ready for import. | [Download (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Command-Vault/CommandVault%20V4.mcpack) |
 
 ---
 

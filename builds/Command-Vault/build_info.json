@@ -1,8 +1,8 @@
 {
-  "changelog_version": "3.0.0",
-  "manifest_version": "3.0.0",
+  "changelog_version": "4.0.0",
+  "manifest_version": "4.0.0",
   "packages": {
-    "CommandVault V3.mcpack": "d7790c66d110df173a9743633efab584564ba93b9bdc4b0e6bc45bf7730b1f06"
+    "CommandVault V4.mcpack": "b9d03f3ab200558b2cf658c11e6b95ce7fbde092ce718d9e6a526cded996f10f"
   },
-  "source_sha256": "3547d7aa85d6d5c61c767a8105437c87a232f57314604bd0bb36f6df9ed31dc9"
+  "source_sha256": "b35123f6924630a2a6295b2b19270fa8b841540effc2c45f513fdc4c7d597243"
 }

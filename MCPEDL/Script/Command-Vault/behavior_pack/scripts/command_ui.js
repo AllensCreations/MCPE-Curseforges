@@ -104,6 +104,8 @@ export function openExecuteCommandScreen(player) {
     } catch (err) {
       player.onScreenDisplay.setActionBar(`§c[CommandVault] §fError: ${err?.message || "Execution failed."}`);
     }
+
+    system.run(() => openMainMenu(player));
   }).catch(() => {});
 }
 
