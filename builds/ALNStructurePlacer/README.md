@@ -1,6 +1,6 @@
-# Alnstructureplacer - Downloads and Releases
+# ALNStructurePlacer - Downloads and Releases
 
-This folder contains compiled release packages for **Alnstructureplacer** by ALNStudios.
+This folder contains compiled release packages for **ALNStructurePlacer** by ALNStudios.
 
 ---
 

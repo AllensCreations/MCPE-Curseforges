@@ -11,15 +11,8 @@ const STRUCTURE_PREFIX = "aln_struct:";
 const UNDO_ITEM_ID = "aln_struct:undo_tool";
 const MAX_UNDO_HISTORY = 5;
 
-/** @type {Map<string, Array<{ undoId: string, dimensionId: string, origin: { x: number, y: number, z: number }, structureId: string }>>} */
 const undoHistory = new Map();
 
-/**
- * Maps player yaw to a cardinal direction label and Bedrock StructureRotation.
- * Yaw: 0 = South (+Z), 90 = West (-X), 180/-180 = North (-Z), -90/270 = East (+X).
- * @param {number} yaw
- * @returns {{ cardinal: string, rotation: StructureRotation }}
- */
 function getCardinalRotation(yaw) {
   const normalized = ((yaw % 360) + 360) % 360;
   if (normalized >= 315 || normalized < 45) {
@@ -34,12 +27,6 @@ function getCardinalRotation(yaw) {
   return { cardinal: "East", rotation: StructureRotation.Rotate270 };
 }
 
-/**
- * Computes the placement origin on top of or adjacent to the clicked block face.
- * @param {{ x: number, y: number, z: number }} blockLoc
- * @param {Direction} face
- * @returns {{ x: number, y: number, z: number }}
- */
 function getPlacementOrigin(blockLoc, face) {
   const origin = { x: blockLoc.x, y: blockLoc.y, z: blockLoc.z };
   if (face === Direction.Up) origin.y += 1;
@@ -51,12 +38,6 @@ function getPlacementOrigin(blockLoc, face) {
   return origin;
 }
 
-/**
- * Returns rotated dimensions (swapping X and Z for 90/270 degree rotations).
- * @param {{ x: number, y: number, z: number }} size
- * @param {StructureRotation} rotation
- * @returns {{ x: number, y: number, z: number }}
- */
 function getRotatedSize(size, rotation) {
   if (rotation === StructureRotation.Rotate90 || rotation === StructureRotation.Rotate270) {
     return { x: size.z, y: size.y, z: size.x };
@@ -64,12 +45,6 @@ function getRotatedSize(size, rotation) {
   return { x: size.x, y: size.y, z: size.z };
 }
 
-/**
- * Draws a particle bounding box around the target placement region.
- * @param {import("@minecraft/server").Dimension} dimension
- * @param {{ x: number, y: number, z: number }} origin
- * @param {{ x: number, y: number, z: number }} size
- */
 function spawnBoundingBoxPreview(dimension, origin, size) {
   const maxX = origin.x + size.x;
   const maxY = origin.y + size.y;
@@ -80,7 +55,6 @@ function spawnBoundingBoxPreview(dimension, origin, size) {
     try {
       dimension.spawnParticle("minecraft:villager_happy", { x, y, z });
     } catch {
-      // Ignore particles outside loaded/valid world bounds
     }
   };
 
@@ -104,10 +78,6 @@ function spawnBoundingBoxPreview(dimension, origin, size) {
   }
 }
 
-/**
- * Consumes 1 item from the player's selected hotbar slot unless in Creative mode.
- * @param {import("@minecraft/server").Player} player
- */
 function consumeHeldItem(player) {
   if (player.getGameMode() === GameMode.Creative) return;
   const equippable = player.getComponent("minecraft:equippable");
@@ -122,10 +92,6 @@ function consumeHeldItem(player) {
   }
 }
 
-/**
- * Undoes the most recent structure placement for a player.
- * @param {import("@minecraft/server").Player} player
- */
 function undoLastPlacement(player) {
   const stack = undoHistory.get(player.id);
   if (!stack || stack.length === 0) {
@@ -148,13 +114,6 @@ function undoLastPlacement(player) {
   }
 }
 
-/**
- * Places or previews a structure at the clicked block face.
- * @param {import("@minecraft/server").Player} player
- * @param {import("@minecraft/server").Block} block
- * @param {Direction} blockFace
- * @param {string} structureId
- */
 function handleStructureUse(player, block, blockFace, structureId) {
   const structure = world.structureManager.get(structureId);
   if (!structure) {
@@ -191,7 +150,6 @@ function handleStructureUse(player, block, blockFace, structureId) {
     });
     savedUndo = true;
   } catch {
-    // Structure may be larger than world bounds or max snapshot size; still allow placement.
   }
 
   try {
@@ -215,7 +173,6 @@ function handleStructureUse(player, block, blockFace, structureId) {
           try {
             world.structureManager.delete(oldest.undoId);
           } catch {
-            // Ignore cleanup errors
           }
         }
       }
@@ -230,7 +187,6 @@ function handleStructureUse(player, block, blockFace, structureId) {
       try {
         world.structureManager.delete(undoId);
       } catch {
-        // Ignore cleanup errors
       }
     }
     player.onScreenDisplay.setActionBar(`§cFailed to place structure: ${err?.message ?? "out of bounds"}`);
