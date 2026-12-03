@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/ALNMobCapturePods`
 - **Destination:** `MCPEDL/Addons/ALNMobCapturePods`
-- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
+- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 39
 - **Skipped binary:** 34
@@ -235,7 +235,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -1130,11 +1130,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v2)",
+    "name": "ALN:MobCapturePods (v3)",
     "description": "Throw tiered tech-sphere capture pods to collect and release mobs anywhere by ALNStudios",
     "uuid": "8307aee6-6db7-4ad9-be02-559e252f531e",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -1149,7 +1149,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "62929827-9177-4ef5-b3c3-08a7b2b84ad7",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -1159,7 +1159,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "285c2f16-8282-4cda-8341-c39840f3c44a",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -1170,7 +1170,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -1185,7 +1185,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
@@ -1304,7 +1304,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts (226 lines, 7052 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts (226 lines, 7037 bytes)
 
 ```
 import {
@@ -1468,6 +1468,14 @@ function runPokemonCaptureSequence(
   }, totalSteps * 2 + 2);
 }
 
+function safeGetProjectileTier(projectile: Entity): PodTier | undefined {
+  try {
+    return getPodTierFromProjectileId(projectile.typeId);
+  } catch {
+    return undefined;
+  }
+}
+
 export function initCaptureListeners(): void {
   world.afterEvents.itemUse.subscribe((event) => {
     const tier = getPodTierFromItemId(event.itemStack.typeId);
@@ -1477,11 +1485,7 @@ export function initCaptureListeners(): void {
   });
 
   world.afterEvents.projectileHitEntity.subscribe((event) => {
-    const projectile = event.projectile;
-    if (!projectile.isValid) {
-      return;
-    }
-    const tier = getPodTierFromProjectileId(projectile.typeId);
+    const tier = safeGetProjectileTier(event.projectile);
     if (!tier) {
       return;
     }
@@ -1520,11 +1524,7 @@ export function initCaptureListeners(): void {
   });
 
   world.afterEvents.projectileHitBlock.subscribe((event) => {
-    const projectile = event.projectile;
-    if (!projectile.isValid) {
-      return;
-    }
-    const tier = getPodTierFromProjectileId(projectile.typeId);
+    const tier = safeGetProjectileTier(event.projectile);
     if (!tier) {
       return;
     }
@@ -1929,12 +1929,18 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md (22 lines, 1459 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md (28 lines, 1804 bytes)
 
 ```
 # Changelog — ALN:MobCapturePods
 
 ---
+
+## [3.0.0] - 2026-12-03
+
+### Fixed
+- **Projectile Hit Capture**: Fixed projectile impact handling when pods are removed on impact so mob captures and missed-pod returns trigger reliably.
+- **Held Item Render Controller**: Switched pod attachables to the custom pod render controller, resolving missing enchanted texture/material Molang errors.
 
 ## [2.0.0] - 2026-12-03
 
@@ -2059,7 +2065,7 @@ Download the current release of **ALNMobCapturePods** for Minecraft Bedrock Edit
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V2.mcaddon)
+- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V3.mcaddon)
 
 ## Installation
 
@@ -2125,7 +2131,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_end.json (19 lines, 433 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_end.json (19 lines, 436 bytes)
 
 ```
 {
@@ -2142,13 +2148,13 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "geometry": {
         "default": "geometry.aln_capture_pod"
       },
-      "render_controllers": ["controller.render.item_default"]
+      "render_controllers": ["controller.render.aln_capture_pod"]
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_normal.json (19 lines, 439 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_normal.json (19 lines, 442 bytes)
 
 ```
 {
@@ -2165,13 +2171,13 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "geometry": {
         "default": "geometry.aln_capture_pod"
       },
-      "render_controllers": ["controller.render.item_default"]
+      "render_controllers": ["controller.render.aln_capture_pod"]
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_strong.json (19 lines, 439 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_strong.json (19 lines, 442 bytes)
 
 ```
 {
@@ -2188,13 +2194,13 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "geometry": {
         "default": "geometry.aln_capture_pod"
       },
-      "render_controllers": ["controller.render.item_default"]
+      "render_controllers": ["controller.render.aln_capture_pod"]
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/filled_pod.json (19 lines, 423 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/filled_pod.json (19 lines, 426 bytes)
 
 ```
 {
@@ -2211,7 +2217,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "geometry": {
         "default": "geometry.aln_capture_pod"
       },
-      "render_controllers": ["controller.render.item_default"]
+      "render_controllers": ["controller.render.aln_capture_pod"]
     }
   }
 }
@@ -2339,11 +2345,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v2)",
+    "name": "ALN:MobCapturePods (v3)",
     "description": "Tech-sphere textures and sound effects for ALN:MobCapturePods by ALNStudios",
     "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -2358,7 +2364,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "9c2665f9-f4da-4b73-b5f0-bbd34160770e",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -2369,7 +2375,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
