@@ -1,9 +1,24 @@
 # Changelog — Command Vault
 
-## [v4] - 2026-12-03
+## [v5] - 2026-12-03 - Repeat, Saved Commands and Copy Codes
+
+### Added
+- **Repeat Toggle**: Execute and Saved Commands screens can repeat a command a set number of times, or until stopped, with a seconds delay. A Stop Repeat button appears in the vault while a repeat runs.
+- **Saved Commands Button**: 19 ready-made survival commands (heal, hunger, night vision, time, weather, keep inventory and more) you can run directly or add to your vault.
+- **Copy Code and Paste Code**: Export your saved commands as one text code and paste it in another world to restore them, adding to or replacing the current list.
 
 ### Improved & Balanced
+- **Auto Close**: Executing a command now closes the menu instead of returning to it.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [v4] - 2026-12-03
+
+#### Improved & Balanced
 - **Smoother Menu Navigation**: Improved command vault menus to return smoothly to the main screen after executing or deleting macros.
+
+</details>
 
 <details>
 <summary><b>3.0.x</b> (1 release)</summary>

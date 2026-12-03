@@ -4,15 +4,17 @@
 
 - **Export request:** `MCPEDL/Script/Command-Vault`
 - **Destination:** `MCPEDL/Script/Command-Vault`
-- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Script/Command-Vault/CHANGELOG.md`)
+- **CURRENT VERSION: v5 / NEXT UPDATE: v6**  (`MCPEDL/Script/Command-Vault/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 9
+- **Text files:** 11
 - **Skipped binary:** 2
 - **Paths not found:** 0
 
 ### Files in this export
 
 - `MCPEDL/Script/Command-Vault/behavior_pack/manifest.json`
+- `MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_codec.js`
+- `MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_presets.js`
 - `MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_storage.js`
 - `MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_ui.js`
 - `MCPEDL/Script/Command-Vault/behavior_pack/scripts/lib/README.md`
@@ -173,7 +175,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v5 / NEXT UPDATE: v6).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -471,7 +473,7 @@ Placeholders `<PackName>`, `<MainAction>`, `<version>`. NEVER hardcode one pack.
 
 ### 1.16 Bedrock Developer Role and Trusted Sources
 - Role: expert Minecraft Bedrock Add-on and Script API developer. Build and maintain complete Behavior Packs, Resource Packs and Script API modules. Official NPM packages first (`@minecraft/server`, `@minecraft/server-ui`, `@minecraft/math`); on any error, deprecated API or version mismatch verify through the Context7 libraries below (1.17).
-- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under behavior_pack/scripts/ (`scripts/compile_typescript.py` automatically type-checks and compiles them to comment-free .js for Minecraft Bedrock runtime compatibility). Existing packs may keep their clean JavaScript. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
+- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under `<pack>/src/` (`src/main.ts` and `src/lib/`), using `tsconfig.json` and `esbuild` in `package.json` with matching `@minecraft/server` / `@minecraft/server-ui` types to bundle into `behavior_pack/scripts/main.js` (marking `@minecraft/server` and `@minecraft/server-ui` as `--external`), or under `behavior_pack/scripts/` for legacy `scripts/compile_typescript.py` compilation. When refactoring or migrating a pack to TypeScript, move all scripts into `<pack>/src/` (`src/main.ts` and `src/lib/`), migrate existing `.js` files to typed `.ts` files, and bundle into `behavior_pack/scripts/main.js`; existing untouched packs may keep their clean JavaScript until updated. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
 - Assets: binary PNGs live in the Resource Pack `textures/` folder, registered by JSON (`textures/item_texture.json`, `textures/terrain_texture.json`), NEVER mixed with the registration files. Recipes reference vanilla item identifiers directly. NEVER duplicate vanilla PNGs unless needed as templates.
 - Trusted sources (rely strictly and exclusively on these four Context7 libraries, queried per 1.17; NEVER invent API methods, outdated syntax or item ids): `/microsoftdocs/minecraft-creator` (Script API, `@minecraft/server`, `@minecraft/server-ui`, JSON schemas, versions); `/mojang/bedrock-samples` (vanilla textures, recipes, entities, definitions, formats); `/websites/wiki_bedrock_dev` (manifest structure, techniques); `/allenscreations/mcpe-curseforges` (this repo's rules and scripts). No other library, site or package page is a source. Priority and disagreements follow 1.1: report, NEVER choose silently.
 - Failure (script does not load, texture does not render, syntax changed in a newer update): query the Context7 libraries above (1.17) for the exact updated syntax, manifest dependency versions, valid vanilla identifiers and working patterns BEFORE rewriting code.
@@ -774,11 +776,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "Command Vault (v3)",
+    "name": "Command Vault (v5)",
     "description": "Saved command macro and quick-execute UI menu. by ALNStudios",
     "uuid": "20d71889-5d8a-4e87-a926-3fe7365a2bf7",
     "version": [
-      3,
+      5,
       0,
       0
     ],
@@ -794,7 +796,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "08edd354-0ac7-4023-b665-990d16d3140c",
       "version": [
-        3,
+        5,
         0,
         0
       ],
@@ -815,13 +817,171 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "authors": [
       "ALNStudios"
     ],
-    "version": "3.0.0",
+    "version": "5.0.0",
     "product_type": "addon"
   }
 }
 ```
 
-## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_storage.js (60 lines, 1721 bytes)
+## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_codec.js (128 lines, 4250 bytes)
+
+```
+const PREFIX = "CV1.";
+const KEY = [67, 86, 33, 65, 76, 78, 83, 116, 117, 100, 105, 111];
+const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const MAX_ENTRIES = 200;
+
+function utf8Encode(str) {
+  const out = [];
+  for (let i = 0; i < str.length; i++) {
+    let c = str.charCodeAt(i);
+    if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+      const d = str.charCodeAt(i + 1);
+      if (d >= 0xdc00 && d <= 0xdfff) {
+        c = 0x10000 + ((c - 0xd800) << 10) + (d - 0xdc00);
+        i++;
+      }
+    }
+    if (c < 0x80) {
+      out.push(c);
+    } else if (c < 0x800) {
+      out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
+    } else if (c < 0x10000) {
+      out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    } else {
+      out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+  }
+  return out;
+}
+
+function utf8Decode(bytes) {
+  let out = "";
+  for (let i = 0; i < bytes.length; i++) {
+    const b = bytes[i];
+    let c;
+    if (b < 0x80) {
+      c = b;
+    } else if (b >= 0xc0 && b < 0xe0) {
+      c = ((b & 31) << 6) | (bytes[++i] & 63);
+    } else if (b >= 0xe0 && b < 0xf0) {
+      c = ((b & 15) << 12) | ((bytes[++i] & 63) << 6) | (bytes[++i] & 63);
+    } else {
+      c = ((b & 7) << 18) | ((bytes[++i] & 63) << 12) | ((bytes[++i] & 63) << 6) | (bytes[++i] & 63);
+    }
+    out += String.fromCodePoint(c);
+  }
+  return out;
+}
+
+function b64Encode(bytes) {
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const a = bytes[i];
+    const b = i + 1 < bytes.length ? bytes[i + 1] : 0;
+    const c = i + 2 < bytes.length ? bytes[i + 2] : 0;
+    out += B64[a >> 2] + B64[((a & 3) << 4) | (b >> 4)];
+    if (i + 1 < bytes.length) out += B64[((b & 15) << 2) | (c >> 6)];
+    if (i + 2 < bytes.length) out += B64[c & 63];
+  }
+  return out;
+}
+
+function b64Decode(str) {
+  const bytes = [];
+  for (let i = 0; i < str.length; i += 4) {
+    const v = [];
+    for (let j = 0; j < 4 && i + j < str.length; j++) {
+      const idx = B64.indexOf(str[i + j]);
+      if (idx < 0) return null;
+      v.push(idx);
+    }
+    if (v.length < 2) return null;
+    bytes.push((v[0] << 2) | (v[1] >> 4));
+    if (v.length > 2) bytes.push(((v[1] & 15) << 4) | (v[2] >> 2));
+    if (v.length > 3) bytes.push(((v[2] & 3) << 6) | v[3]);
+  }
+  return bytes;
+}
+
+function checksum(bytes) {
+  let h = 5381;
+  for (const b of bytes) {
+    h = ((h * 33) ^ b) >>> 0;
+  }
+  return h.toString(36);
+}
+
+function xor(bytes) {
+  return bytes.map((b, i) => b ^ KEY[i % KEY.length]);
+}
+
+export function encodeCommands(commands) {
+  const list = commands.map((c) => [c.label, c.command]);
+  const bytes = xor(utf8Encode(JSON.stringify(list)));
+  return PREFIX + b64Encode(bytes) + "." + checksum(bytes);
+}
+
+export function decodeCommands(text) {
+  if (!text || typeof text !== "string") return { success: false, message: "Paste a code first." };
+  const clean = text.replace(/\s+/g, "");
+  if (!clean.startsWith(PREFIX)) return { success: false, message: "Not a Command Vault code." };
+  const body = clean.substring(PREFIX.length);
+  const dot = body.lastIndexOf(".");
+  if (dot < 0) return { success: false, message: "Code is incomplete." };
+  const data = body.substring(0, dot);
+  const sum = body.substring(dot + 1);
+  const bytes = b64Decode(data);
+  if (!bytes || checksum(bytes) !== sum) {
+    return { success: false, message: "Code is damaged or was cut off." };
+  }
+  try {
+    const parsed = JSON.parse(utf8Decode(xor(bytes)));
+    if (!Array.isArray(parsed)) return { success: false, message: "Code has no commands." };
+    const commands = [];
+    for (const entry of parsed.slice(0, MAX_ENTRIES)) {
+      if (!Array.isArray(entry) || typeof entry[1] !== "string") continue;
+      let cmd = entry[1].trim();
+      while (cmd.startsWith("/")) cmd = cmd.substring(1).trim();
+      if (!cmd) continue;
+      const label = typeof entry[0] === "string" && entry[0].trim() ? entry[0].trim() : cmd;
+      commands.push({ label, command: cmd });
+    }
+    if (commands.length === 0) return { success: false, message: "Code has no commands." };
+    return { success: true, commands };
+  } catch {
+    return { success: false, message: "Code could not be read." };
+  }
+}
+```
+
+## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_presets.js (22 lines, 1426 bytes)
+
+```
+export const SURVIVAL_PRESETS = [
+  { label: "Full Heal", command: "effect @s instant_health 1 10 true" },
+  { label: "Fill Hunger", command: "effect @s saturation 5 10 true" },
+  { label: "Regeneration (30s)", command: "effect @s regeneration 30 2 true" },
+  { label: "Night Vision (10 min)", command: "effect @s night_vision 600 0 true" },
+  { label: "Water Breathing (5 min)", command: "effect @s water_breathing 300 0 true" },
+  { label: "Fire Resistance (5 min)", command: "effect @s fire_resistance 300 0 true" },
+  { label: "Haste Mining (5 min)", command: "effect @s haste 300 1 true" },
+  { label: "Speed Boost (5 min)", command: "effect @s speed 300 1 true" },
+  { label: "Slow Falling (1 min)", command: "effect @s slow_falling 60 0 true" },
+  { label: "Clear My Effects", command: "effect @s clear" },
+  { label: "Set Spawn Here", command: "spawnpoint @s ~ ~ ~" },
+  { label: "Set Day", command: "time set day" },
+  { label: "Skip Night (Sunrise)", command: "time set sunrise" },
+  { label: "Clear Weather", command: "weather clear" },
+  { label: "Kill Nearby Hostiles (32m)", command: "kill @e[family=monster,r=32]" },
+  { label: "Keep Inventory On", command: "gamerule keepinventory true" },
+  { label: "Show Coordinates On", command: "gamerule showcoordinates true" },
+  { label: "Mob Griefing Off", command: "gamerule mobgriefing false" },
+  { label: "Cooked Beef x16", command: "give @s cooked_beef 16" },
+];
+```
+
+## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_storage.js (82 lines, 2384 bytes)
 
 ```
 const PROP_KEY = "aln_saved_commands";
@@ -883,48 +1043,139 @@ export function deleteCommandsByIndex(player, indicesToDelete) {
     return { success: false, deletedCount: 0, message: String(err) };
   }
 }
+
+export function addCommands(player, entries) {
+  const current = getSavedCommands(player);
+  for (const e of entries) {
+    current.push({ label: e.label, command: e.command });
+  }
+  try {
+    player.setDynamicProperty(PROP_KEY, JSON.stringify(current));
+    return { success: true, count: entries.length };
+  } catch (err) {
+    return { success: false, count: 0, message: String(err) };
+  }
+}
+
+export function replaceCommands(player, entries) {
+  try {
+    player.setDynamicProperty(PROP_KEY, JSON.stringify(entries));
+    return { success: true, count: entries.length };
+  } catch (err) {
+    return { success: false, count: 0, message: String(err) };
+  }
+}
 ```
 
-## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_ui.js (181 lines, 5873 bytes)
+## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_ui.js (330 lines, 10911 bytes)
 
 ```
 import { system } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
-import { deleteCommandsByIndex, getSavedCommands, saveCommand } from "./command_storage.js";
+import {
+  addCommands,
+  deleteCommandsByIndex,
+  getSavedCommands,
+  replaceCommands,
+  saveCommand,
+} from "./command_storage.js";
+import { decodeCommands, encodeCommands } from "./command_codec.js";
+import { SURVIVAL_PRESETS } from "./command_presets.js";
+
+const activeRepeats = new Map();
+
+function labelOf(c) {
+  return c.label && c.label !== c.command ? `${c.label} (/${c.command})` : `/${c.command}`;
+}
+
+function bar(player, text) {
+  try {
+    player.onScreenDisplay.setActionBar(text);
+  } catch {}
+}
+
+export function isRepeating(player) {
+  return activeRepeats.has(player.id);
+}
+
+export function stopRepeat(player, finished) {
+  const run = activeRepeats.get(player.id);
+  if (run === undefined) return false;
+  system.clearRun(run.id);
+  activeRepeats.delete(player.id);
+  bar(player, finished ? "§a[CommandVault] §fRepeat finished." : "§e[CommandVault] §fRepeat stopped.");
+  return true;
+}
+
+function runOnce(player, command) {
+  try {
+    player.runCommand(command);
+    return true;
+  } catch (err) {
+    bar(player, `§c[CommandVault] §fError: ${err?.message || "Execution failed."}`);
+    return false;
+  }
+}
+
+function runCommandWithRepeat(player, command, repeat, times, seconds) {
+  stopRepeat(player);
+  if (!runOnce(player, command)) return;
+  if (!repeat) {
+    bar(player, `§a[CommandVault] §fExecuted: §e/${command}`);
+    return;
+  }
+  let count = 1;
+  const id = system.runInterval(() => {
+    try {
+      player.runCommand(command);
+    } catch {
+      stopRepeat(player);
+      return;
+    }
+    count++;
+    bar(player, `§b[CommandVault] §fRepeat §e${count}${times > 0 ? "/" + times : ""} §7/${command}`);
+    if (times > 0 && count >= times) stopRepeat(player, true);
+  }, Math.max(1, seconds) * 20);
+  activeRepeats.set(player.id, { id });
+  bar(player, `§a[CommandVault] §fRepeating: §e/${command} §7(open the vault to stop)`);
+}
+
+function addRepeatControls(form) {
+  return form
+    .toggle("Repeat", { defaultValue: false, tooltip: "Run the command again and again" })
+    .slider("Repeat Times (0 = until stopped)", 0, 100, { defaultValue: 5, valueStep: 1 })
+    .slider("Seconds Between Runs", 1, 10, { defaultValue: 1, valueStep: 1 });
+}
 
 export function openMainMenu(player) {
   const commands = getSavedCommands(player);
+  const actions = [];
   const form = new ActionFormData()
     .title("§3§lALN:CommandVault")
-    .body(`§7Saved Commands: §b${commands.length}`)
-    .button("§aCreate Command", "textures/items/book_writable")
-    .button("§eExecute Command", "textures/items/repeater")
-    .button("§cDelete Command", "textures/ui/cancel")
-    .button("§bAbout", "textures/items/paper")
-    .button("§8Exit", "textures/ui/cancel");
+    .body(`§7Saved Commands: §b${commands.length}`);
+
+  const add = (text, icon, fn) => {
+    form.button(text, icon);
+    actions.push(fn);
+  };
+
+  if (isRepeating(player)) {
+    add("§c§lStop Repeat", "textures/ui/cancel", () => stopRepeat(player));
+  }
+  add("§aCreate Command", "textures/items/book_writable", () => openCreateCommandScreen(player));
+  add("§eExecute Command", "textures/items/repeater", () => openExecuteCommandScreen(player));
+  add("§6Saved Commands", "textures/items/book_enchanted", () => openPresetScreen(player));
+  add("§dCopy Code (Export)", "textures/items/map_filled", () => openExportScreen(player));
+  add("§dPaste Code (Import)", "textures/items/map_empty", () => openImportScreen(player));
+  add("§cDelete Command", "textures/ui/cancel", () => openDeleteCommandScreen(player));
+  add("§bAbout", "textures/items/paper", () => openAboutScreen(player));
+  add("§8Exit", "textures/ui/cancel", () => {});
 
   form.show(player).then((res) => {
     if (res.canceled) return;
-
-    system.run(() => {
-      switch (res.selection) {
-        case 0:
-          openCreateCommandScreen(player);
-          break;
-        case 1:
-          openExecuteCommandScreen(player);
-          break;
-        case 2:
-          openDeleteCommandScreen(player);
-          break;
-        case 3:
-          openAboutScreen(player);
-          break;
-        case 4:
-        default:
-          break;
-      }
-    });
+    const fn = actions[res.selection];
+    if (!fn) return;
+    system.run(() => fn());
   }).catch(() => {});
 }
 
@@ -946,9 +1197,9 @@ export function openCreateCommandScreen(player) {
 
     if (result.success) {
       player.playSound("random.orb");
-      player.onScreenDisplay.setActionBar(`§a[CommandVault] §fSaved command: §e/${result.command}`);
+      bar(player, `§a[CommandVault] §fSaved command: §e/${result.command}`);
     } else {
-      player.onScreenDisplay.setActionBar(`§c[CommandVault] §fError: ${result.message || "Failed to save command."}`);
+      bar(player, `§c[CommandVault] §fError: ${result.message || "Failed to save command."}`);
     }
 
     system.run(() => openMainMenu(player));
@@ -958,22 +1209,15 @@ export function openCreateCommandScreen(player) {
 export function openExecuteCommandScreen(player) {
   const commands = getSavedCommands(player);
   if (commands.length === 0) {
-    player.onScreenDisplay.setActionBar("§c[CommandVault] §fNo saved commands yet! Use Create Command first.");
+    bar(player, "§c[CommandVault] §fNo saved commands yet! Use Create Command first.");
     system.run(() => openMainMenu(player));
     return;
   }
 
-  const dropdownItems = commands.map((c) => {
-    if (c.label && c.label !== c.command) {
-      return `${c.label} (/${c.command})`;
-    }
-    return `/${c.command}`;
-  });
-
   const form = new ModalFormData()
     .title("§e§lExecute Command")
-    .dropdown("Select Saved Command", dropdownItems)
-    .submitButton("Execute Command");
+    .dropdown("Select Saved Command", commands.map(labelOf));
+  addRepeatControls(form).submitButton("Execute Command");
 
   form.show(player).then((res) => {
     if (res.canceled) {
@@ -981,26 +1225,114 @@ export function openExecuteCommandScreen(player) {
       return;
     }
 
-    const [selectedIndex] = res.formValues;
+    const [selectedIndex, repeat, times, seconds] = res.formValues;
     const target = commands[selectedIndex];
     if (!target || !target.command) {
       system.run(() => openMainMenu(player));
       return;
     }
 
-    try {
-      player.runCommand(target.command);
-      player.onScreenDisplay.setActionBar(`§a[CommandVault] §fExecuted: §e/${target.command}`);
-    } catch (err) {
-      player.onScreenDisplay.setActionBar(`§c[CommandVault] §fError: ${err?.message || "Execution failed."}`);
+    runCommandWithRepeat(player, target.command, repeat === true, times, seconds);
+  }).catch(() => {});
+}
+
+export function openPresetScreen(player) {
+  const form = new ModalFormData()
+    .title("§6§lSaved Commands")
+    .dropdown("Survival Command", SURVIVAL_PRESETS.map(labelOf))
+    .toggle("Add to My Vault instead of running", { defaultValue: false });
+  addRepeatControls(form).submitButton("Use Command");
+
+  form.show(player).then((res) => {
+    if (res.canceled) {
+      system.run(() => openMainMenu(player));
+      return;
     }
+
+    const [selectedIndex, addToVault, repeat, times, seconds] = res.formValues;
+    const target = SURVIVAL_PRESETS[selectedIndex];
+    if (!target) {
+      system.run(() => openMainMenu(player));
+      return;
+    }
+
+    if (addToVault === true) {
+      const result = addCommands(player, [target]);
+      if (result.success) {
+        player.playSound("random.orb");
+        bar(player, `§a[CommandVault] §fAdded to vault: §e${target.label}`);
+      } else {
+        bar(player, `§c[CommandVault] §fError: ${result.message || "Failed to add command."}`);
+      }
+      system.run(() => openMainMenu(player));
+      return;
+    }
+
+    runCommandWithRepeat(player, target.command, repeat === true, times, seconds);
+  }).catch(() => {});
+}
+
+export function openExportScreen(player) {
+  const commands = getSavedCommands(player);
+  if (commands.length === 0) {
+    bar(player, "§c[CommandVault] §fNo saved commands to copy!");
+    system.run(() => openMainMenu(player));
+    return;
+  }
+
+  const form = new ModalFormData()
+    .title("§d§lCopy Code")
+    .textField(
+      `Your code (${commands.length} commands). Select all, copy it, then paste it in another world.`,
+      "code",
+      { defaultValue: encodeCommands(commands) }
+    )
+    .submitButton("Done");
+
+  form.show(player).then(() => {
+    system.run(() => openMainMenu(player));
+  }).catch(() => {});
+}
+
+export function openImportScreen(player) {
+  const form = new ModalFormData()
+    .title("§d§lPaste Code")
+    .textField("Paste Command Vault code", "CV1.xxxxx")
+    .dropdown("Import Mode", ["Add to my saved commands", "Replace all my saved commands"])
+    .submitButton("Import");
+
+  form.show(player).then((res) => {
+    if (res.canceled) {
+      system.run(() => openMainMenu(player));
+      return;
+    }
+
+    const [code, mode] = res.formValues;
+    const decoded = decodeCommands(code);
+    if (!decoded.success) {
+      bar(player, `§c[CommandVault] §fImport failed: ${decoded.message}`);
+      system.run(() => openMainMenu(player));
+      return;
+    }
+
+    const result = mode === 1
+      ? replaceCommands(player, decoded.commands)
+      : addCommands(player, decoded.commands);
+
+    if (result.success) {
+      player.playSound("random.orb");
+      bar(player, `§a[CommandVault] §fImported §e${result.count} §fcommand(s).`);
+    } else {
+      bar(player, `§c[CommandVault] §fError: ${result.message || "Failed to import."}`);
+    }
+    system.run(() => openMainMenu(player));
   }).catch(() => {});
 }
 
 export function openDeleteCommandScreen(player) {
   const commands = getSavedCommands(player);
   if (commands.length === 0) {
-    player.onScreenDisplay.setActionBar("§c[CommandVault] §fNo saved commands to delete!");
+    bar(player, "§c[CommandVault] §fNo saved commands to delete!");
     system.run(() => openMainMenu(player));
     return;
   }
@@ -1009,10 +1341,7 @@ export function openDeleteCommandScreen(player) {
     .title("§c§lDelete Commands");
 
   for (const c of commands) {
-    const itemLabel = (c.label && c.label !== c.command)
-      ? `${c.label} (/${c.command})`
-      : `/${c.command}`;
-    form.toggle(`Delete ${itemLabel}`, false);
+    form.toggle(`Delete ${labelOf(c)}`, { defaultValue: false });
   }
 
   form.submitButton("Delete Selected");
@@ -1033,14 +1362,14 @@ export function openDeleteCommandScreen(player) {
     }
 
     if (indicesToDelete.length === 0) {
-      player.onScreenDisplay.setActionBar("§e[CommandVault] §fNo commands selected for deletion.");
+      bar(player, "§e[CommandVault] §fNo commands selected for deletion.");
     } else {
       const result = deleteCommandsByIndex(player, indicesToDelete);
       if (result.success) {
         player.playSound("random.break");
-        player.onScreenDisplay.setActionBar(`§c[CommandVault] §fDeleted §e${result.deletedCount} §fcommand(s).`);
+        bar(player, `§c[CommandVault] §fDeleted §e${result.deletedCount} §fcommand(s).`);
       } else {
-        player.onScreenDisplay.setActionBar(`§c[CommandVault] §fError: ${result.message || "Failed to delete commands."}`);
+        bar(player, `§c[CommandVault] §fError: ${result.message || "Failed to delete commands."}`);
       }
     }
 
@@ -1058,8 +1387,10 @@ export function openAboutScreen(player) {
       "1. Rename a vanilla Book or Quill to 'Command Vault' on an Anvil.\n" +
       "2. Right-click or hold the book to open the vault menu.\n" +
       "3. Use 'Create Command' to save commands with custom labels.\n" +
-      "4. Execute saved macros directly with player command authority.\n" +
-      "5. Use 'Delete Command' to toggle and remove multiple saved macros."
+      "4. 'Execute Command' runs a saved macro and closes the menu. Turn on Repeat to loop it; open the vault and press Stop Repeat to end it.\n" +
+      "5. 'Saved Commands' holds ready-made survival commands you can run or add to your vault.\n" +
+      "6. 'Copy Code' gives you a text code of your saved commands. 'Paste Code' imports it in any world.\n" +
+      "7. Use 'Delete Command' to toggle and remove multiple saved macros."
     )
     .button("§7Back to Menu", "textures/ui/refresh_light");
 
@@ -1070,7 +1401,7 @@ export function openAboutScreen(player) {
 }
 ```
 
-## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/lib/README.md (41 lines, 994 bytes)
+## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/lib/README.md (37 lines, 1278 bytes)
 
 ```
 # Command Vault: script notes (scripts/lib)
@@ -1080,39 +1411,35 @@ Extracted from the script files; nothing here was run in game.
 
 ## Files
 
-| File | Lines | Purpose |
-| :-- | --: | :-- |
-| `scripts/command_storage.js` | 60 | (no header comment) |
-| `scripts/command_ui.js` | 181 | (no header comment) |
-| `scripts/main.js` | 21 | (no header comment) |
+| File | Purpose |
+| :-- | :-- |
+| `scripts/command_storage.js` | Per-player saved commands in a dynamic property (save, add, replace, delete) |
+| `scripts/command_codec.js` | Encodes saved commands to a copyable `CV1.` text code and decodes it back |
+| `scripts/command_presets.js` | Built-in survival command list |
+| `scripts/command_ui.js` | All menus, repeat runner, import and export screens |
+| `scripts/main.js` | Opens the menu when a renamed Book is used |
 
 ## Imports
 
 - `@minecraft/server` (in `command_ui.js`, `main.js`)
 - `@minecraft/server-ui` (in `command_ui.js`)
-- `./command_storage.js` (in `command_ui.js`)
-- `./command_ui.js` (in `main.js`)
 
 ## Events
 
 - `world.afterEvents.itemUse`
 - `world.afterEvents.worldLoad`
 
-## Custom ids
-
-- none found
-- plus 2 vanilla `minecraft:` id(s)
-
 ## Features found
 
 - ActionFormData
-- ModalFormData
+- ModalFormData (dropdown, toggle, slider, textField)
 - dynamic properties (saved data)
 - runCommand
+- system.runInterval and system.clearRun (repeat)
 
 ## Notes (AI review)
 
-Known limits, design decisions and things to check on the next update go here. Not filled in yet.
+The copy code is encoded and checksummed, not secure encryption. Not tested in game: textField defaultValue option, slider signature, preset command syntax on the current game version.
 ```
 
 ## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/main.js (21 lines, 546 bytes)
@@ -1140,12 +1467,28 @@ world.afterEvents.itemUse.subscribe((event) => {
 });
 ```
 
-## FILE: MCPEDL/Script/Command-Vault/CHANGELOG.md (26 lines, 989 bytes)
+## FILE: MCPEDL/Script/Command-Vault/CHANGELOG.md (42 lines, 1896 bytes)
 
 ```
 # Changelog — Command Vault
 
 ---
+
+## [v5] - 2026-12-03 - Repeat, Saved Commands and Copy Codes
+
+### Added
+- **Repeat Toggle**: Execute and Saved Commands screens can repeat a command a set number of times, or until stopped, with a seconds delay. A Stop Repeat button appears in the vault while a repeat runs.
+- **Saved Commands Button**: 19 ready-made survival commands (heal, hunger, night vision, time, weather, keep inventory and more) you can run directly or add to your vault.
+- **Copy Code and Paste Code**: Export your saved commands as one text code and paste it in another world to restore them, adding to or replacing the current list.
+
+### Improved & Balanced
+- **Auto Close**: Executing a command now closes the menu instead of returning to it.
+
+## [v4] - 2026-12-03
+
+### Improved & Balanced
+
+- **Smoother Menu Navigation**: Improved command vault menus to return smoothly to the main screen after executing or deleting macros.
 
 ## [v3] - 2026-11-18 - Fix Submenu Transitions
 
@@ -1260,7 +1603,7 @@ Minecraft Bedrock add-on, Command Vault Bedrock mod, command macro UI, quick exe
 # Command Vault
 
 <!-- CURSEFORGE-BADGE:START -->
-[![CurseForge](https://img.shields.io/badge/CurseForge-v3-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1813175)
+[![CurseForge](https://img.shields.io/badge/CurseForge-v4-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1813175)
 <!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **Command Vault** for Minecraft Bedrock Edition.
@@ -1268,7 +1611,7 @@ Download the current release of **Command Vault** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcpack`
-- **Direct download:** [Download Command Vault (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Command-Vault/CommandVault%20V3.mcpack)
+- **Direct download:** [Download Command Vault (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Command-Vault/CommandVault%20V5.mcpack)
 
 ## Installation
 
