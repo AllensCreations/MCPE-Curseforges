@@ -11,7 +11,11 @@
 
 ## Overview
 
-ALN:StructurePlacer turns `.mcstructure` files into placeable inventory items. Hold any structure item and use it on a block to place the build immediately, oriented to the cardinal direction you are facing. Includes starter structures (`Starter Hut` and `Watchtower`) plus an `Undo Last Structure` tool that restores up to 5 recent placements per player.
+**Do you want to add community `.mcstructure` builds to your world in seconds—without wrestling with Structure Block coordinates?**
+
+ALN:StructurePlacer turns `.mcstructure` files into placeable inventory items. Hold any structure item and use it on a block to place the build immediately, oriented to the cardinal direction you are facing. It ships with ready-to-place starter structures (`Starter Hut` and `Watchtower`) plus an `Undo Last Structure` tool that restores up to 5 recent placements per player.
+
+If you want to upload community `.mcstructure` files (or your own exports) and turn them into a custom `.mcaddon`, use the **MC Structure Placer Builder**: [https://mc-structure-placer-builder.vercel.app/](https://mc-structure-placer-builder.vercel.app/)
 
 ## Key Features
 
@@ -36,7 +40,7 @@ ALN:StructurePlacer turns `.mcstructure` files into placeable inventory items. H
 2. Take a structure item (`Starter Hut` or `Watchtower`) and the `Undo Last Structure` tool from the Creative inventory.
 3. Aim at a block within 12 blocks: Sneak + Use to preview the bounding box, or Use normally to place the structure facing your direction.
 4. In Survival or Adventure mode, placing a structure consumes 1 item; in Creative mode, items are not consumed.
-5. Want to add your own builds? Export `.mcstructure` files using a Minecraft Bedrock Structure Block or download `.mcstructure` files from community creators, and package them into your own `.mcaddon` using the MC Structure Placer Builder.
+5. Want to upload community `.mcstructure` files or your own Structure Block exports? Use [https://mc-structure-placer-builder.vercel.app/](https://mc-structure-placer-builder.vercel.app/) to package them into a ready-to-download `.mcaddon`.
 
 ## Compatibility
 
