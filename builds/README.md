@@ -61,6 +61,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **ALNTriviaBot** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNTriviaBot/ALNTriviaBot%20V6.mcaddon) | [`ALNTriviaBot/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNTriviaBot/) |
 | **ALNDoubleJump** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNDoubleJump/ALNDoubleJump%20V5.mcaddon) | [`ALNDoubleJump/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNDoubleJump/) |
 | **ALNOreGeode** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNOreGeode/ALNOreGeode%20V1.mcaddon) | [`ALNOreGeode/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNOreGeode/) |
+| **Alnstructureplacer** | Complete Pack (`.mcaddon`) | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNStructurePlacer/ALNStructurePlacer%20V1.mcaddon) | [`ALNStructurePlacer/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNStructurePlacer/) |
 
 ### Worlds and Maps
 

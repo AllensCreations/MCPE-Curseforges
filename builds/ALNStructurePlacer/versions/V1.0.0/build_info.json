@@ -1,0 +1,8 @@
+{
+  "changelog_version": null,
+  "manifest_version": "1.0.0",
+  "packages": {
+    "ALNStructurePlacer V1.mcaddon": "71056a416639c3d2d2b29e5cab16dbaf2fbde14015cb4eda5d18a3e013156308"
+  },
+  "source_sha256": "3fa6eaef63fca6eb2d34164dd1432cc0b29f814971f3e2d3b4ee4e24d13575a1"
+}

@@ -2,7 +2,7 @@
 
 Generated file. Do not edit by hand: it is rebuilt with every build.
 
-52 Add-ons · 6 Maps · 11 Scripts · 6 Minigames
+53 Add-ons · 6 Maps · 11 Scripts · 6 Minigames
 
 ## AI Review Kits
 
@@ -41,6 +41,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **ALN:TriviaBot** | v6 | 🟢 Published ([v6](https://www.curseforge.com/projects/1841611)) | [Source](Addons/ALNTriviaBot) | [Package](../Package/ALNTriviaBot.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNTriviaBot-v6.zip) |
 | **ALN:UncraftableCraftable** | 1.0.0 | ⚪ Not Published | [Source](Addons/ALNUncraftableCraftable) | [Package](../Package/ALNUncraftableCraftable.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNUncraftableCraftable-1.0.0.zip) |
 | **ALN:WarpScrolls** | v6 | 🟢 Published ([v6](https://www.curseforge.com/projects/1831750)) | [Source](Addons/ALNWarpScrolls) | [Package](../Package/ALNWarpScrolls.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNWarpScrolls-v6.zip) |
+| **ALNStructurePlacer** | v1 | ⚪ Not Published | [Source](Addons/ALNStructurePlacer) | - | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNStructurePlacer.zip) |
 | **Cheat Stick** | v4 | 🟢 Published ([v4](https://www.curseforge.com/projects/1798250)) | [Source](Addons/Cheat-Stick) | [Package](../Package/Cheat-Stick.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Cheat-Stick-v4.zip) |
 | **Combat Helper** | v21 | 🟢 Published ([v21](https://www.curseforge.com/projects/1816055)) | [Source](Addons/ALN-Pointer) | [Package](../Package/ALN-Pointer.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALN-Pointer-v21.zip) |
 | **Copper-Carrier Logistics** | v2 | ⚪ Not Published | [Source](Addons/Copper-Carrier-Logistics) | [Package](../Package/Copper-Carrier-Logistics.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Copper-Carrier-Logistics-v2.zip) |
