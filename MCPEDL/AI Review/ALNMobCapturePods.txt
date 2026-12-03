@@ -7,7 +7,7 @@
 - **CURRENT VERSION: v6 / NEXT UPDATE: v7**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 39
-- **Skipped binary:** 34
+- **Skipped binary:** 38
 - **Paths not found:** 0
 
 ### Files in this export
@@ -55,7 +55,7 @@
 
 - `MCPEDL/Addons/ALNMobCapturePods/texture_sources/capture_pods.json` (48660 bytes)
 
-### Skipped (binary): 34 file(s)
+### Skipped (binary): 38 file(s)
 
 - `MCPEDL/Addons/ALNMobCapturePods/assets/banner.png`
 - `MCPEDL/Addons/ALNMobCapturePods/assets/items/aln_capture_pod_end.png`
@@ -80,6 +80,10 @@
 - `MCPEDL/Addons/ALNMobCapturePods/assets/recipes/capture_pod_normal_recipe_label.png`
 - `MCPEDL/Addons/ALNMobCapturePods/assets/recipes/capture_pod_strong_recipe.png`
 - `MCPEDL/Addons/ALNMobCapturePods/assets/recipes/capture_pod_strong_recipe_label.png`
+- `MCPEDL/Addons/ALNMobCapturePods/assets/snapshots/Screenshot_20261204_060047_com.mojang.v126661xxxx.jpg`
+- `MCPEDL/Addons/ALNMobCapturePods/assets/snapshots/Screenshot_20261204_060049_com.mojang.v126661xxxx.jpg`
+- `MCPEDL/Addons/ALNMobCapturePods/assets/snapshots/Screenshot_20261204_060051_com.mojang.v126661xxxx.jpg`
+- `MCPEDL/Addons/ALNMobCapturePods/assets/snapshots/lv_0_20261204060144.gif`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/sounds/aln/pod/capture.ogg`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/sounds/aln/pod/release.ogg`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/sounds/aln/pod/throw.ogg`
