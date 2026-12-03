@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNStructurePlacer** by ALN
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNStructurePlacer V1.mcaddon`** | `.mcaddon` | ~7 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNStructurePlacer/ALNStructurePlacer%20V1.mcaddon) |
+| **`ALNStructurePlacer V1.mcaddon`** | `.mcaddon` | ~10 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNStructurePlacer/ALNStructurePlacer%20V1.mcaddon) |
 
 ---
 
