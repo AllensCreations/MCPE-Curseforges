@@ -902,7 +902,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/lib/README.md (17 lines, 1231 bytes)
+## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/lib/README.md (17 lines, 1285 bytes)
 
 ```
 # ALN:StructurePlacer Scripts
@@ -910,7 +910,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 This add-on places bundled `.mcstructure` files using custom `aln_struct:*` items, automatically rotating each structure to match the player's cardinal facing (North, East, South, West), with sneak bounding-box preview and per-player undo history.
 
 ## Files
-- `scripts/main.js`: Registers `world.beforeEvents.itemUseOn` and `world.beforeEvents.itemUse` handlers; maps `aln_struct:<slug>` items to `aln_struct:<slug>` structures via `world.structureManager`, draws `minecraft:villager_happy` bounding-box previews while sneaking, snapshots pre-placement blocks into `StructureSaveMode.Memory` for `aln_struct:undo_tool` (up to 5 undos per player), and consumes 1 item in non-Creative modes.
+- `scripts/main.js`: Registers `world.afterEvents.itemUse` handler and uses `player.getBlockFromViewDirection({ maxDistance: 12 })` to target the aimed block; maps `aln_struct:<slug>` items to `aln_struct:<slug>` structures via `world.structureManager`, draws `minecraft:villager_happy` bounding-box previews while sneaking, snapshots pre-placement blocks into `StructureSaveMode.Memory` for `aln_struct:undo_tool` (up to 5 undos per player), and consumes 1 item in non-Creative modes.
 - `scripts/lib/`: Holds no `.js` files yet; all logic lives in `scripts/main.js`.
 
 ## IDs Used
@@ -923,7 +923,7 @@ This add-on places bundled `.mcstructure` files using custom `aln_struct:*` item
 - Very large structures exceeding Bedrock's `createFromWorld` bounds will still place, but without an undo snapshot.
 ```
 
-## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.js (222 lines, 6630 bytes)
+## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.js (214 lines, 6440 bytes)
 
 ```
 import {
@@ -1121,30 +1121,22 @@ function handleStructureUse(player, block, blockFace, structureId) {
   }
 }
 
-world.beforeEvents.itemUseOn.subscribe((ev) => {
-  const { itemStack, source, block, blockFace } = ev;
-  if (!itemStack || !source) return;
-
-  if (itemStack.typeId === UNDO_ITEM_ID) {
-    ev.cancel = true;
-    system.run(() => undoLastPlacement(source));
-    return;
-  }
-
-  if (itemStack.typeId.startsWith(STRUCTURE_PREFIX)) {
-    ev.cancel = true;
-    const structureId = itemStack.typeId;
-    system.run(() => handleStructureUse(source, block, blockFace, structureId));
-  }
-});
-
-world.beforeEvents.itemUse.subscribe((ev) => {
+world.afterEvents.itemUse.subscribe((ev) => {
   const { itemStack, source } = ev;
   if (!itemStack || !source) return;
 
   if (itemStack.typeId === UNDO_ITEM_ID) {
-    ev.cancel = true;
-    system.run(() => undoLastPlacement(source));
+    undoLastPlacement(source);
+    return;
+  }
+
+  if (itemStack.typeId.startsWith(STRUCTURE_PREFIX)) {
+    const hit = source.getBlockFromViewDirection({ maxDistance: 12 });
+    if (!hit) {
+      source.onScreenDisplay.setActionBar("§cAim at a block within 12 blocks.");
+      return;
+    }
+    handleStructureUse(source, hit.block, hit.face, itemStack.typeId);
   }
 });
 ```
@@ -1248,10 +1240,14 @@ Minecraft Bedrock add-on, ALN:StructurePlacer Bedrock mod, mcstructure placer, i
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNStructurePlacer/README.md (19 lines, 817 bytes)
+## FILE: MCPEDL/Addons/ALNStructurePlacer/README.md (23 lines, 1058 bytes)
 
 ```
 # ALNStructurePlacer
+
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALNStructurePlacer** for Minecraft Bedrock Edition.
 
