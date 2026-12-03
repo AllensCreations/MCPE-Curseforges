@@ -4,6 +4,15 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v366] - 2026-12-03 - Safer Door Painting
+
+**Spec**: spec_v366.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 4
+
+### Fixed
+- **Door painting**: If painting a door fails partway, the door now goes back to how it was instead of being left half painted.
+- **Missing paint sets**: If a door or trapdoor paint set does not load, the Paintbrush now says which one is missing instead of a general paint error.
+- **Broken powered doors**: Breaking a powered painted door or trapdoor now clears its saved redstone state, so a door placed there later starts clean.
+
 ## [v365] - 2026-12-03 - Simple Names and Silent Commands
 
 **Spec**: spec_v365.txt | **Target**: MCPEDL/Script/Command-Vault | **Files edited**: 2

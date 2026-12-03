@@ -2,6 +2,13 @@
 
 ---
 
+## [v18] - 2026-12-03 - Safer Door Painting
+
+### Fixed
+- **Door painting**: If painting a door fails partway, the door now goes back to how it was instead of being left half painted.
+- **Missing paint sets**: If a door or trapdoor paint set does not load, the Paintbrush now says which one is missing instead of a general paint error.
+- **Broken powered doors**: Breaking a powered painted door or trapdoor now clears its saved redstone state, so a door placed there later starts clean.
+
 ## [v17] - 2026-12-02 - Door Directions And Iron Doors
 
 ### Fixed

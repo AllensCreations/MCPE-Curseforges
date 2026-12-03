@@ -11,7 +11,7 @@ system.beforeEvents.startup.subscribe((initEvent) => {
     }
 });
 system.run(() => {
-    console.warn("ALN:CamouflageDoors v16 script loaded");
+    console.warn("ALN:CamouflageDoors v18 script loaded");
     initPaintedBlockEvents();
     initPaintbrush();
     initGlassPaintEvents();

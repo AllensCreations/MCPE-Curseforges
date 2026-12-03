@@ -1,6 +1,6 @@
 import { world, system, EntityComponentTypes, BlockTypes, Player, Dimension, Vector3, Direction, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
 import { isPaintableGlassBlock, paintGlass } from "./glass_paint.js";
-import { PAINTABLE, colorName } from "./itemCatalog.js";
+import { PAINTABLE, colorName, DOOR_BLOCK_IDS, TRAPDOOR_BLOCK_IDS, splitIndex } from "./itemCatalog.js";
 import { isSupportedBlock } from "./supportedBlocks.js";
 import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor, currentOpen } from "./painted_block_handler.js";
 
@@ -28,8 +28,8 @@ function hotbarColor(player: Player): string | undefined {
   return item ? item.typeId : undefined;
 }
 
-function loaded(id: string): boolean {
-  return BlockTypes.get(id) !== undefined;
+function loaded(id: string | undefined): boolean {
+  return id !== undefined && BlockTypes.get(id) !== undefined;
 }
 
 function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined, face: Direction): void {
@@ -57,13 +57,13 @@ function paintChecked(player: Player, dimension: Dimension, location: Vector3, c
   }
   let painted = false;
   if (isPaintableDoorBlock(block.typeId)) {
-    if (!loaded("aln:painted_door")) {
+    if (!loaded(DOOR_BLOCK_IDS[splitIndex(entry.door).block])) {
       say(player, "§cPainted door blocks did not load. Check the pack version and the Content Log");
       return;
     }
     painted = paintDoor(block, entry.door, wasOpen);
   } else if (isPaintableTrapdoorBlock(block.typeId)) {
-    if (!loaded("aln:painted_trapdoor")) {
+    if (!loaded(TRAPDOOR_BLOCK_IDS[splitIndex(entry.trap).block])) {
       say(player, "§cPainted trapdoor blocks did not load. Check the pack version and the Content Log");
       return;
     }

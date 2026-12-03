@@ -104,12 +104,12 @@ function repaintDoor(block: Block, index: number, forceOpen: boolean | undefined
   const permutation = block.permutation;
   const open = forceOpen !== undefined ? forceOpen : stateOf(permutation, "aln:open") === true;
   const half = String(stateOf(permutation, "aln:half"));
-  block.setPermutation(
-    doorPermutation(index, half, kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), open, stateOf(permutation, "aln:hinge") === true),
-  );
+  const painted = doorPermutation(index, half, kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), open, stateOf(permutation, "aln:hinge") === true);
   const other = half === "lower" ? block.above() : block.below();
-  if (other && isPaintedDoor(other.typeId)) {
-    other.setPermutation(withStateOf(other.permutation, "aln:open", open));
+  const synced = other && isPaintedDoor(other.typeId) ? withStateOf(other.permutation, "aln:open", open) : undefined;
+  block.setPermutation(painted);
+  if (other && synced) {
+    other.setPermutation(synced);
   }
   return true;
 }
@@ -125,11 +125,25 @@ function convertDoor(block: Block, index: number, forceOpen: boolean | undefined
   const edge = DOOR_DIRECTION_EDGE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
   const open = forceOpen !== undefined ? forceOpen : stateOf(lower.permutation, "open_bit") === true;
   const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
-  world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);
   const lowerIndex = isUpper ? vanillaDoorIndex(block.typeId, "lower") : index;
   const upperIndex = isUpper ? index : vanillaDoorIndex(block.typeId, "upper");
-  lower.setPermutation(doorPermutation(lowerIndex, "lower", kind, edge, open, hinge));
-  upper.setPermutation(doorPermutation(upperIndex, "upper", kind, edge, open, hinge));
+  const lowerPermutation = doorPermutation(lowerIndex, "lower", kind, edge, open, hinge);
+  const upperPermutation = doorPermutation(upperIndex, "upper", kind, edge, open, hinge);
+  const lowerBefore = lower.permutation;
+  const key = originKey(block.dimension.id, lower.x, lower.y, lower.z);
+  world.setDynamicProperty(key, block.typeId);
+  try {
+    lower.setPermutation(lowerPermutation);
+    upper.setPermutation(upperPermutation);
+  } catch (error) {
+    try {
+      lower.setPermutation(lowerBefore);
+    } catch {
+      console.warn("ALN:CamouflageDoors could not restore the door after a paint error");
+    }
+    world.setDynamicProperty(key, undefined);
+    throw error;
+  }
   return true;
 }
 
@@ -197,6 +211,7 @@ function breakDoorAt(lower: Block, upper: Block | undefined, kind: Kind, creativ
     upper.setPermutation(air);
   }
   const item = dropOrigin(lower.dimension.id, lower.x, lower.y, lower.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
+  clearPower(lower, lower.y);
   if (!creative) {
     lower.dimension.spawnItem(item, { x: lower.x + 0.5, y: lower.y + 0.5, z: lower.z + 0.5 });
   }
@@ -210,6 +225,7 @@ function onBroken(event: PlayerBreakBlockAfterEvent): void {
   const kind = kindOf(permutation);
   if (isPaintedTrapdoor(id)) {
     const item = dropOrigin(event.dimension.id, block.x, block.y, block.z, kind === "iron" ? "minecraft:iron_trapdoor" : "minecraft:trapdoor");
+    clearPower(block, block.y);
     if (!creative) {
       event.dimension.spawnItem(item, { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
     }
@@ -223,6 +239,7 @@ function onBroken(event: PlayerBreakBlockAfterEvent): void {
     }
     const lowerY = isLower ? block.y : block.y - 1;
     const item = dropOrigin(event.dimension.id, block.x, lowerY, block.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
+    clearPower(block, lowerY);
     if (!creative) {
       event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
     }
@@ -251,6 +268,7 @@ function onExploded(event: BlockExplodeAfterEvent): void {
     }
   }
   const key = originKey(event.dimension.id, block.x, y, block.z);
+  clearPower(block, y);
   const stored = world.getDynamicProperty(key);
   if (typeof stored !== "string") {
     return;
@@ -289,6 +307,10 @@ function toggleTrapdoor(block: Block): void {
 
 function powerKey(block: Block, y: number): string {
   return "aln_pow:" + block.dimension.id + ":" + block.x + ":" + y + ":" + block.z;
+}
+
+function clearPower(block: Block, y: number): void {
+  world.setDynamicProperty(powerKey(block, y), undefined);
 }
 
 function powerOf(block: Block | undefined): number {
