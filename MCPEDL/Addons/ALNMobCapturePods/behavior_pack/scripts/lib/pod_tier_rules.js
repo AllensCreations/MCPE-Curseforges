@@ -134,6 +134,15 @@ export function getPodTierFromItemId(itemId) {
         return "end";
     return undefined;
 }
+export function getPodTierFromProjectileId(projectileId) {
+    if (projectileId === "aln:capture_pod_normal_proj")
+        return "normal";
+    if (projectileId === "aln:capture_pod_strong_proj")
+        return "strong";
+    if (projectileId === "aln:capture_pod_end_proj")
+        return "end";
+    return undefined;
+}
 export function getPodItemIdFromTier(tier) {
     if (tier === "end")
         return "aln:capture_pod_end";

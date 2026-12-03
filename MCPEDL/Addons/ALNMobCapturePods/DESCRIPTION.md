@@ -17,7 +17,7 @@ ALN:MobCapturePods adds three craftable, throwable tech-sphere pods for transpor
 
 ### Normal Capture Pod
 - **What Happens**: Captures passive creatures and villagers such as Cows, Sheep, Pigs, Chickens, Wolves, Cats, Horses, and Villagers, crafting 2 pods at a time from Iron Ingots, an Ender Pearl, and Redstone Dust.
-- **How It Works**: Throw the Normal Capture Pod at a passive mob; on impact, swirling capture particles and a chime play while the mob is stored in a Filled Capture Pod.
+- **How It Works**: Throw the Normal Capture Pod at a passive mob; on impact, the 3D pod hovers open above the mob, pulls it upward into a converging particle beam, and stores it inside a Filled Capture Pod.
 - **Good To Know**: Missing a target or hitting a block returns your empty pod so you do not lose materials on a missed throw.
 
 ### Strong Capture Pod

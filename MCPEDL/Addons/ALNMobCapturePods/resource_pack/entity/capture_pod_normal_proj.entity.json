@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:capture_pod_normal_proj",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_normal_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "spin": "animation.aln_capture_pod.spin"
+      },
+      "scripts": {
+        "animate": ["spin"]
+      },
+      "render_controllers": ["controller.render.aln_capture_pod"]
+    }
+  }
+}

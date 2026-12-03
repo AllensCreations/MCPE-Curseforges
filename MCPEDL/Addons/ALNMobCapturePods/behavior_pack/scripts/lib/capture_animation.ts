@@ -14,23 +14,19 @@ import {
   canCaptureEntity,
   formatEntityDisplayName,
   getPodItemIdFromTier,
+  getPodTierFromItemId,
+  getPodTierFromProjectileId,
   PodTier,
 } from "./pod_tier_rules.js";
 
-interface PendingThrow {
-  tier: PodTier;
-  tick: number;
-}
-
-const pendingThrows = new Map<string, PendingThrow>();
 const POD_TIER_PROP = "aln:pod_tier";
 const MOB_TYPE_PROP = "aln:mob_type";
 const MOB_HEALTH_PROP = "aln:mob_health";
 const MOB_MAX_HEALTH_PROP = "aln:mob_max_health";
 const MOB_NAME_PROP = "aln:mob_name";
+const capturingEntities = new Set<string>();
 
-export function recordPodThrow(player: Player, tier: PodTier): void {
-  pendingThrows.set(player.id, { tier, tick: system.currentTick });
+export function recordPodThrow(player: Player, _tier: PodTier): void {
   try {
     player.playSound("aln.pod.throw");
   } catch {
@@ -51,27 +47,6 @@ function giveOrDropItem(player: Player | undefined, dimension: Dimension, locati
     }
   }
   dimension.spawnItem(stack, location);
-}
-
-function spawnCaptureParticles(dimension: Dimension, center: Vector3): void {
-  const rings = [0, 1, 2];
-  for (const step of rings) {
-    system.runTimeout(() => {
-      const radius = Math.max(0.25, 1.15 - step * 0.35);
-      const yOffset = 0.35 + step * 0.35;
-      const points = 10;
-      for (let i = 0; i < points; i++) {
-        const angle = (Math.PI * 2 * i) / points + step * 0.6;
-        const px = center.x + Math.cos(angle) * radius;
-        const py = center.y + yOffset;
-        const pz = center.z + Math.sin(angle) * radius;
-        try {
-          dimension.spawnParticle("minecraft:villager_happy", { x: px, y: py, z: pz });
-        } catch {
-        }
-      }
-    }, step * 2);
-  }
 }
 
 function buildFilledPodItem(target: Entity, tier: PodTier): ItemStack {
@@ -96,45 +71,99 @@ function buildFilledPodItem(target: Entity, tier: PodTier): ItemStack {
   return filled;
 }
 
-export function initCaptureListeners(): void {
-  world.afterEvents.entitySpawn.subscribe((event) => {
-    const entity = event.entity;
-    if (!entity.isValid || entity.typeId !== "minecraft:snowball") {
-      return;
-    }
-    const now = system.currentTick;
-    let matchedPlayerId: string | undefined;
-    let matchedTier: PodTier | undefined;
-    let bestDistSq = 9;
+function runPokemonCaptureSequence(
+  target: Entity,
+  dim: Dimension,
+  sourcePlayer: Player | undefined,
+  tier: PodTier,
+  filledPod: ItemStack
+): void {
+  const startLoc = { ...target.location };
+  const podLoc: Vector3 = {
+    x: startLoc.x,
+    y: startLoc.y + 1.75,
+    z: startLoc.z,
+  };
 
-    for (const [playerId, info] of pendingThrows.entries()) {
-      if (now - info.tick > 3) {
-        pendingThrows.delete(playerId);
-        continue;
-      }
-      const players = world.getAllPlayers();
-      const player = players.find((p) => p.id === playerId);
-      if (!player || player.dimension.id !== entity.dimension.id) {
-        continue;
-      }
-      const head = player.getHeadLocation();
-      const dx = entity.location.x - head.x;
-      const dy = entity.location.y - head.y;
-      const dz = entity.location.z - head.z;
-      const distSq = dx * dx + dy * dy + dz * dz;
-      if (distSq < bestDistSq) {
-        bestDistSq = distSq;
-        matchedPlayerId = playerId;
-        matchedTier = info.tier;
-      }
-    }
+  let animPod: Entity | undefined;
+  try {
+    animPod = dim.spawnEntity("aln:capture_pod_anim", podLoc);
+  } catch {
+  }
 
-    if (matchedPlayerId && matchedTier) {
-      pendingThrows.delete(matchedPlayerId);
+  const totalSteps = 8;
+  for (let step = 0; step < totalSteps; step++) {
+    system.runTimeout(() => {
+      const progress = (step + 1) / totalSteps;
+      if (target.isValid) {
+        try {
+          target.clearVelocity();
+          target.teleport({
+            x: podLoc.x,
+            y: startLoc.y + (podLoc.y - 0.35 - startLoc.y) * progress,
+            z: podLoc.z,
+          });
+        } catch {
+        }
+      }
+
+      const radius = Math.max(0.12, 0.85 * (1.0 - progress));
+      const beamY = startLoc.y + 0.3 + progress * 1.35;
+      const points = 6;
+      for (let i = 0; i < points; i++) {
+        const angle = (Math.PI * 2 * i) / points + step * 0.8;
+        const px = podLoc.x + Math.cos(angle) * radius;
+        const pz = podLoc.z + Math.sin(angle) * radius;
+        try {
+          dim.spawnParticle("minecraft:villager_happy", { x: px, y: beamY, z: pz });
+          if (i % 2 === 0) {
+            dim.spawnParticle("minecraft:endrod", { x: px, y: beamY + 0.1, z: pz });
+          }
+        } catch {
+        }
+      }
+    }, step * 2);
+  }
+
+  system.runTimeout(() => {
+    capturingEntities.delete(target.id);
+    if (target.isValid) {
       try {
-        entity.setDynamicProperty(POD_TIER_PROP, matchedTier);
+        target.remove();
       } catch {
       }
+    }
+    if (animPod && animPod.isValid) {
+      try {
+        animPod.remove();
+      } catch {
+      }
+    }
+    try {
+      dim.playSound("aln.pod.capture", podLoc);
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI * 2 * i) / 8;
+        dim.spawnParticle("minecraft:villager_happy", {
+          x: podLoc.x + Math.cos(angle) * 0.4,
+          y: podLoc.y + 0.2,
+          z: podLoc.z + Math.sin(angle) * 0.4,
+        });
+      }
+    } catch {
+    }
+    giveOrDropItem(sourcePlayer, dim, podLoc, filledPod);
+    if (sourcePlayer && sourcePlayer.isValid) {
+      const label = filledPod.nameTag ?? "Mob";
+      sourcePlayer.onScreenDisplay.setActionBar(`§aCaptured ${label}`);
+    }
+  }, totalSteps * 2 + 2);
+}
+
+export function initCaptureListeners(): void {
+  world.afterEvents.itemUse.subscribe((event) => {
+    const tier = getPodTierFromItemId(event.itemStack.typeId);
+    if (tier) {
+      recordPodThrow(event.source, tier);
     }
   });
 
@@ -143,18 +172,17 @@ export function initCaptureListeners(): void {
     if (!projectile.isValid) {
       return;
     }
-    const rawTier = projectile.getDynamicProperty(POD_TIER_PROP);
-    if (rawTier !== "normal" && rawTier !== "strong" && rawTier !== "end") {
+    const tier = getPodTierFromProjectileId(projectile.typeId);
+    if (!tier) {
       return;
     }
-    const tier: PodTier = rawTier;
     const hitInfo = event.getEntityHit();
     const target = hitInfo.entity;
     const sourcePlayer = event.source instanceof Player ? event.source : undefined;
     const hitLoc = event.location;
     const dim = event.dimension;
 
-    if (!target || !target.isValid) {
+    if (!target || !target.isValid || capturingEntities.has(target.id)) {
       giveOrDropItem(sourcePlayer, dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
       return;
     }
@@ -177,27 +205,9 @@ export function initCaptureListeners(): void {
       return;
     }
 
-    const targetLoc = { ...target.location };
+    capturingEntities.add(target.id);
     const filledPod = buildFilledPodItem(target, tier);
-
-    spawnCaptureParticles(dim, targetLoc);
-    try {
-      dim.playSound("aln.pod.capture", targetLoc);
-    } catch {
-    }
-
-    try {
-      target.remove();
-    } catch {
-      giveOrDropItem(sourcePlayer, dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
-      return;
-    }
-
-    giveOrDropItem(sourcePlayer, dim, targetLoc, filledPod);
-    if (sourcePlayer) {
-      const label = filledPod.nameTag ?? "Mob";
-      sourcePlayer.onScreenDisplay.setActionBar(`§aCaptured ${label}`);
-    }
+    runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod);
   });
 
   world.afterEvents.projectileHitBlock.subscribe((event) => {
@@ -205,11 +215,10 @@ export function initCaptureListeners(): void {
     if (!projectile.isValid) {
       return;
     }
-    const rawTier = projectile.getDynamicProperty(POD_TIER_PROP);
-    if (rawTier !== "normal" && rawTier !== "strong" && rawTier !== "end") {
+    const tier = getPodTierFromProjectileId(projectile.typeId);
+    if (!tier) {
       return;
     }
-    const tier: PodTier = rawTier;
     const sourcePlayer = event.source instanceof Player ? event.source : undefined;
     giveOrDropItem(sourcePlayer, event.dimension, event.location, new ItemStack(getPodItemIdFromTier(tier), 1));
   });

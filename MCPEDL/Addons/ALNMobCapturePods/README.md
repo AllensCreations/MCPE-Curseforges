@@ -9,7 +9,7 @@ Download the current release of **ALNMobCapturePods** for Minecraft Bedrock Edit
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V1.mcaddon)
+- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V2.mcaddon)
 
 ## Installation
 

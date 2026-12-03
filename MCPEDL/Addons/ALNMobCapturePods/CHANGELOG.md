@@ -2,6 +2,16 @@
 
 ---
 
+## [2.0.0] - 2026-12-03
+
+### Added
+- **3D 8x8 Tech-Sphere Model**: Added an 8x8x8 stepped 3D sphere model and held-item attachables for all three empty pod tiers and the Filled Capture Pod while keeping 32x32 inventory icons.
+- **Custom Thrown Projectile Entities**: Replaced the placeholder snowball projectile with custom 3D spinning pod projectiles so thrown pods render with their own tier colors and textures.
+- **Open-Pod Capture Sequence**: Added a timed capture sequence where the 3D pod opens above the target mob, pulls the mob upward into a converging particle beam, and snaps shut before awarding the Filled Capture Pod.
+
+### Fixed
+- **Projectile Capture Detection**: Fixed an issue where throwing a Capture Pod failed to trigger mob capture.
+
 ## [1.0.0] - 2026-12-03
 
 ### Added

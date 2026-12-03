@@ -1,0 +1,18 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "aln:capture_pod_normal",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_normal_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "render_controllers": ["controller.render.item_default"]
+    }
+  }
+}

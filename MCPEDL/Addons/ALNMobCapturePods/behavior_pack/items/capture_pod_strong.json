@@ -22,7 +22,7 @@
         "value": "§6Strong Capture Pod"
       },
       "minecraft:projectile": {
-        "projectile_entity": "minecraft:snowball"
+        "projectile_entity": "aln:capture_pod_strong_proj"
       },
       "minecraft:throwable": {
         "do_swing_animation": true,
