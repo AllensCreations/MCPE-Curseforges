@@ -64,6 +64,9 @@
     "last_published_version": "10",
     "last_release_version": "6"
   },
+  "MCPEDL/Addons/ALNStructurePlacer": {
+    "project_id": "1849650"
+  },
   "MCPEDL/Addons/ALNTriviaBot": {
     "project_id": "1841611",
     "last_published_version": "6",
