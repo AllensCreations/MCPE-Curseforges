@@ -4,7 +4,6 @@ import {
   Entity,
   EntityComponentTypes,
   EntityHealthComponent,
-  EntityInventoryComponent,
   GameMode,
   ItemStack,
   Player,
@@ -50,24 +49,18 @@ function getFaceOffset(face: Direction): Vector3 {
   }
 }
 
-function giveOrDropEmptyPod(player: Player | undefined, dim: Dimension, loc: Vector3, tier: PodTier): void {
-  const emptyPod = new ItemStack(getPodItemIdFromTier(tier), 1);
-  if (player && player.isValid) {
-    if (player.getGameMode() === GameMode.Creative) {
-      return;
-    }
-    const inv = player.getComponent(EntityComponentTypes.Inventory) as EntityInventoryComponent | undefined;
-    const container = inv?.container;
-    if (container) {
-      const leftover = container.addItem(emptyPod);
-      if (!leftover) {
-        return;
-      }
-      dim.spawnItem(leftover, loc);
-      return;
-    }
+function dropEmptyPodOnFloor(player: Player | undefined, dim: Dimension, loc: Vector3, tier: PodTier): void {
+  if (player && player.isValid && player.getGameMode() === GameMode.Creative) {
+    return;
   }
-  dim.spawnItem(emptyPod, loc);
+  try {
+    dim.spawnItem(new ItemStack(getPodItemIdFromTier(tier), 1), {
+      x: loc.x,
+      y: loc.y + 0.2,
+      z: loc.z,
+    });
+  } catch {
+  }
 }
 
 function isFilledPodProj(projectile: Entity): boolean {
@@ -117,6 +110,11 @@ function spawnReleasedMob(dim: Dimension, spawnPos: Vector3, data: ReleasedMobDa
     }
   }
 
+  try {
+    spawned.playAnimation("animation.aln_mob_grow");
+  } catch {
+  }
+
   for (let i = 0; i < 10; i++) {
     const angle = (Math.PI * 2 * i) / 10;
     try {
@@ -150,7 +148,7 @@ function spawnReleasedMob(dim: Dimension, spawnPos: Vector3, data: ReleasedMobDa
     }
   }, 8);
 
-  giveOrDropEmptyPod(sourcePlayer, dim, spawnPos, data.podTier);
+  dropEmptyPodOnFloor(sourcePlayer, dim, spawnPos, data.podTier);
 
   if (sourcePlayer && sourcePlayer.isValid) {
     const displayMob = data.mobName.length > 0 ? data.mobName : formatEntityDisplayName(data.mobType);

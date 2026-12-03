@@ -13,20 +13,24 @@ export function recordPodThrow(player, _tier) {
     catch {
     }
 }
-function giveOrDropItem(player, dimension, location, stack) {
-    if (player && player.isValid) {
-        const inv = player.getComponent(EntityComponentTypes.Inventory);
-        const container = inv?.container;
-        if (container) {
-            const leftover = container.addItem(stack);
-            if (!leftover) {
-                return;
-            }
-            dimension.spawnItem(leftover, location);
-            return;
-        }
+function dropItemOnFloor(dimension, location, stack) {
+    try {
+        dimension.spawnItem(stack, {
+            x: location.x,
+            y: location.y + 0.2,
+            z: location.z,
+        });
     }
-    dimension.spawnItem(stack, location);
+    catch {
+    }
+}
+function computeCaptureChance(tier, target) {
+    const healthComp = target.getComponent(EntityComponentTypes.Health);
+    const current = healthComp ? Math.max(1, healthComp.currentValue) : 20;
+    const max = healthComp ? Math.max(1, healthComp.effectiveMax) : 20;
+    const healthRatio = Math.min(1, current / max);
+    const base = tier === "end" ? 0.9 : tier === "strong" ? 0.8 : 0.65;
+    return Math.min(0.98, base + (1 - healthRatio) * 0.3);
 }
 function buildFilledPodItem(target, tier) {
     const filled = new ItemStack("aln:filled_pod", 1);
@@ -49,15 +53,17 @@ function buildFilledPodItem(target, tier) {
     return filled;
 }
 function runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod) {
-    const startLoc = { ...target.location };
-    const podLoc = {
-        x: startLoc.x,
-        y: startLoc.y + 1.75,
-        z: startLoc.z,
+    const groundLoc = { ...target.location };
+    const podAirLoc = {
+        x: groundLoc.x,
+        y: groundLoc.y + 1.75,
+        z: groundLoc.z,
     };
+    const captureChance = computeCaptureChance(tier, target);
+    const shakeCount = 3 + Math.floor(Math.random() * 3);
     let animPod;
     try {
-        animPod = dim.spawnEntity("aln:capture_pod_anim", podLoc);
+        animPod = dim.spawnEntity("aln:capture_pod_anim", podAirLoc);
     }
     catch {
     }
@@ -68,29 +74,29 @@ function runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod) {
     }
     catch {
     }
-    const totalSteps = 8;
-    for (let step = 0; step < totalSteps; step++) {
+    const pullSteps = 8;
+    for (let step = 0; step < pullSteps; step++) {
         system.runTimeout(() => {
-            const progress = (step + 1) / totalSteps;
+            const progress = (step + 1) / pullSteps;
             if (target.isValid) {
                 try {
                     target.clearVelocity();
                     target.teleport({
-                        x: podLoc.x,
-                        y: startLoc.y + (podLoc.y - 0.35 - startLoc.y) * progress,
-                        z: podLoc.z,
+                        x: podAirLoc.x,
+                        y: groundLoc.y + (podAirLoc.y - 0.35 - groundLoc.y) * progress,
+                        z: podAirLoc.z,
                     });
                 }
                 catch {
                 }
             }
             const radius = Math.max(0.12, 0.85 * (1.0 - progress));
-            const beamY = startLoc.y + 0.3 + progress * 1.35;
+            const beamY = groundLoc.y + 0.3 + progress * 1.35;
             const points = 6;
             for (let i = 0; i < points; i++) {
                 const angle = (Math.PI * 2 * i) / points + step * 0.8;
-                const px = podLoc.x + Math.cos(angle) * radius;
-                const pz = podLoc.z + Math.sin(angle) * radius;
+                const px = podAirLoc.x + Math.cos(angle) * radius;
+                const pz = podAirLoc.z + Math.sin(angle) * radius;
                 try {
                     dim.spawnParticle("minecraft:villager_happy", { x: px, y: beamY, z: pz });
                     if (i % 2 === 0) {
@@ -102,15 +108,49 @@ function runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod) {
             }
         }, step * 2);
     }
+    const dropTick = pullSteps * 2;
     system.runTimeout(() => {
-        if (target.isValid) {
+        if (animPod && animPod.isValid) {
             try {
-                target.remove();
+                animPod.teleport(groundLoc);
             }
             catch {
             }
         }
-    }, totalSteps * 2);
+        if (target.isValid) {
+            try {
+                target.clearVelocity();
+                target.teleport(groundLoc);
+                target.addEffect("invisibility", shakeCount * 8 + 10, { showParticles: false });
+                target.addEffect("slowness", shakeCount * 8 + 10, { amplifier: 255, showParticles: false });
+            }
+            catch {
+            }
+        }
+    }, dropTick);
+    for (let s = 0; s < shakeCount; s++) {
+        system.runTimeout(() => {
+            if (target.isValid) {
+                try {
+                    target.clearVelocity();
+                    target.teleport(groundLoc);
+                }
+                catch {
+                }
+            }
+            try {
+                dim.playSound("aln.pod.throw", groundLoc);
+                dim.spawnParticle("minecraft:villager_happy", {
+                    x: groundLoc.x,
+                    y: groundLoc.y + 0.35,
+                    z: groundLoc.z,
+                });
+            }
+            catch {
+            }
+        }, dropTick + 4 + s * 7);
+    }
+    const resolveTick = dropTick + 4 + shakeCount * 7;
     system.runTimeout(() => {
         capturingEntities.delete(target.id);
         if (animPod && animPod.isValid) {
@@ -120,25 +160,62 @@ function runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod) {
             catch {
             }
         }
+        const succeeded = Math.random() < captureChance;
+        if (succeeded) {
+            if (target.isValid) {
+                try {
+                    target.remove();
+                }
+                catch {
+                }
+            }
+            try {
+                dim.playSound("aln.pod.capture", groundLoc);
+                for (let i = 0; i < 10; i++) {
+                    const angle = (Math.PI * 2 * i) / 10;
+                    dim.spawnParticle("minecraft:villager_happy", {
+                        x: groundLoc.x + Math.cos(angle) * 0.45,
+                        y: groundLoc.y + 0.35,
+                        z: groundLoc.z + Math.sin(angle) * 0.45,
+                    });
+                }
+            }
+            catch {
+            }
+            dropItemOnFloor(dim, groundLoc, filledPod);
+            if (sourcePlayer && sourcePlayer.isValid) {
+                const label = filledPod.nameTag ?? "Mob";
+                sourcePlayer.onScreenDisplay.setActionBar(`§aCaptured ${label} §7(pick it up!)`);
+            }
+            return;
+        }
+        if (target.isValid) {
+            try {
+                target.removeEffect("invisibility");
+                target.removeEffect("slowness");
+                target.playAnimation("animation.aln_mob_grow");
+            }
+            catch {
+            }
+        }
         try {
-            dim.playSound("aln.pod.capture", podLoc);
-            for (let i = 0; i < 10; i++) {
-                const angle = (Math.PI * 2 * i) / 10;
-                dim.spawnParticle("minecraft:villager_happy", {
-                    x: podLoc.x + Math.cos(angle) * 0.45,
-                    y: podLoc.y + 0.25,
-                    z: podLoc.z + Math.sin(angle) * 0.45,
+            dim.playSound("aln.pod.release", groundLoc);
+            for (let i = 0; i < 6; i++) {
+                const angle = (Math.PI * 2 * i) / 6;
+                dim.spawnParticle("minecraft:villager_angry", {
+                    x: groundLoc.x + Math.cos(angle) * 0.4,
+                    y: groundLoc.y + 0.5,
+                    z: groundLoc.z + Math.sin(angle) * 0.4,
                 });
             }
         }
         catch {
         }
-        giveOrDropItem(sourcePlayer, dim, podLoc, filledPod);
+        dropItemOnFloor(dim, groundLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
         if (sourcePlayer && sourcePlayer.isValid) {
-            const label = filledPod.nameTag ?? "Mob";
-            sourcePlayer.onScreenDisplay.setActionBar(`§aCaptured ${label}`);
+            sourcePlayer.onScreenDisplay.setActionBar("§eThe mob broke free!");
         }
-    }, 27);
+    }, resolveTick);
 }
 function safeGetProjectileTier(projectile) {
     try {
@@ -166,7 +243,7 @@ export function initCaptureListeners() {
         const hitLoc = event.location;
         const dim = event.dimension;
         if (!target || !target.isValid || capturingEntities.has(target.id)) {
-            giveOrDropItem(sourcePlayer, dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
+            dropItemOnFloor(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
             return;
         }
         const healthComp = target.getComponent(EntityComponentTypes.Health);
@@ -174,7 +251,7 @@ export function initCaptureListeners() {
             if (sourcePlayer) {
                 sourcePlayer.onScreenDisplay.setActionBar("§cThat target cannot be captured.");
             }
-            giveOrDropItem(sourcePlayer, dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
+            dropItemOnFloor(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
             return;
         }
         const check = canCaptureEntity(tier, target.typeId);
@@ -182,7 +259,7 @@ export function initCaptureListeners() {
             if (sourcePlayer) {
                 sourcePlayer.onScreenDisplay.setActionBar(`§c${check.reason ?? "Cannot capture this mob."}`);
             }
-            giveOrDropItem(sourcePlayer, dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
+            dropItemOnFloor(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
             return;
         }
         capturingEntities.add(target.id);
@@ -194,7 +271,6 @@ export function initCaptureListeners() {
         if (!tier) {
             return;
         }
-        const sourcePlayer = event.source instanceof Player ? event.source : undefined;
-        giveOrDropItem(sourcePlayer, event.dimension, event.location, new ItemStack(getPodItemIdFromTier(tier), 1));
+        dropItemOnFloor(event.dimension, event.location, new ItemStack(getPodItemIdFromTier(tier), 1));
     });
 }

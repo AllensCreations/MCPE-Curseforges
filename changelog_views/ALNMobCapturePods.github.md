@@ -1,9 +1,20 @@
 # Changelog — ALN:MobCapturePods
 
-## [5.0.0] - 2026-12-03
+## [6.0.0] - 2026-12-03
 
-### Improved & Balanced
+### Added
+- **Floor Drop & 3-5 Shake Capture Roll**: After pulling and shrinking the mob into the open pod, the pod now drops to the ground and shakes 3 to 5 times to roll capture success (with higher chances for stronger pods and damaged mobs). On success, the Filled Capture Pod drops on the floor to pick up; if the mob breaks free, it pops back out and drops the empty pod.
+- **Small-to-Big Release Growth**: Releasing a mob from a thrown Filled Capture Pod now plays a growth animation from small to full size alongside the open-pod burst, and drops the empty pod on the floor instead of auto-inserting into your inventory.
+
+<details>
+<summary><b>5.0.x</b> (1 release)</summary>
+
+### [5.0.0] - 2026-12-03
+
+#### Improved & Balanced
 - **2D Held Pod Icons**: Reverted held pods in hand to their 32x32 2D icons to avoid foot-offset attachable rendering, while keeping the 8x8 3D sphere model for thrown projectiles, open-pod capture animations, and throwable Filled Capture Pods.
+
+</details>
 
 <details>
 <summary><b>4.0.x</b> (1 release)</summary>

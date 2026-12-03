@@ -24,24 +24,19 @@ function getFaceOffset(face) {
             return { x: 0, y: 0.65, z: 0 };
     }
 }
-function giveOrDropEmptyPod(player, dim, loc, tier) {
-    const emptyPod = new ItemStack(getPodItemIdFromTier(tier), 1);
-    if (player && player.isValid) {
-        if (player.getGameMode() === GameMode.Creative) {
-            return;
-        }
-        const inv = player.getComponent(EntityComponentTypes.Inventory);
-        const container = inv?.container;
-        if (container) {
-            const leftover = container.addItem(emptyPod);
-            if (!leftover) {
-                return;
-            }
-            dim.spawnItem(leftover, loc);
-            return;
-        }
+function dropEmptyPodOnFloor(player, dim, loc, tier) {
+    if (player && player.isValid && player.getGameMode() === GameMode.Creative) {
+        return;
     }
-    dim.spawnItem(emptyPod, loc);
+    try {
+        dim.spawnItem(new ItemStack(getPodItemIdFromTier(tier), 1), {
+            x: loc.x,
+            y: loc.y + 0.2,
+            z: loc.z,
+        });
+    }
+    catch {
+    }
 }
 function isFilledPodProj(projectile) {
     try {
@@ -89,6 +84,11 @@ function spawnReleasedMob(dim, spawnPos, data, sourcePlayer) {
             healthComp.setCurrentValue(Math.max(1, clamped));
         }
     }
+    try {
+        spawned.playAnimation("animation.aln_mob_grow");
+    }
+    catch {
+    }
     for (let i = 0; i < 10; i++) {
         const angle = (Math.PI * 2 * i) / 10;
         try {
@@ -122,7 +122,7 @@ function spawnReleasedMob(dim, spawnPos, data, sourcePlayer) {
             }
         }
     }, 8);
-    giveOrDropEmptyPod(sourcePlayer, dim, spawnPos, data.podTier);
+    dropEmptyPodOnFloor(sourcePlayer, dim, spawnPos, data.podTier);
     if (sourcePlayer && sourcePlayer.isValid) {
         const displayMob = data.mobName.length > 0 ? data.mobName : formatEntityDisplayName(data.mobType);
         sourcePlayer.onScreenDisplay.setActionBar(`§bReleased §f${displayMob}`);
