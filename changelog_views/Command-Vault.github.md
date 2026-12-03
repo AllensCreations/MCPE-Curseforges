@@ -1,9 +1,19 @@
 # Changelog — Command Vault
 
-## [v3] - 2026-11-18 - Fix Submenu Transitions
+## [v4] - 2026-12-03
 
-### Fixed
+### Improved & Balanced
+- **Smoother Menu Navigation**: Improved command vault menus to return smoothly to the main screen after executing or deleting macros.
+
+<details>
+<summary><b>3.0.x</b> (1 release)</summary>
+
+### [v3] - 2026-11-18 - Fix Submenu Transitions
+
+#### Fixed
 - **Submenu Dialog Stalling**: Wrapped submenu transitions in `system.run()` to prevent Minecraft Bedrock from silently ignoring consecutive modal form requests when clicking Delete Command.
+
+</details>
 
 <details>
 <summary><b>2.0.x</b> (1 release)</summary>
