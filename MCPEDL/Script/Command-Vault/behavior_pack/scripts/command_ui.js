@@ -1,4 +1,4 @@
-import { system } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import {
   addCommands,
@@ -13,7 +13,26 @@ import { SURVIVAL_PRESETS } from "./command_presets.js";
 const activeRepeats = new Map();
 
 function labelOf(c) {
-  return c.label && c.label !== c.command ? `${c.label} (/${c.command})` : `/${c.command}`;
+  return c.label && c.label.trim() ? c.label.trim() : `/${c.command}`;
+}
+
+function quiet(command, fn) {
+  let changed = false;
+  try {
+    if (world.gameRules.sendCommandFeedback && !/sendcommandfeedback/i.test(command)) {
+      world.gameRules.sendCommandFeedback = false;
+      changed = true;
+    }
+  } catch {}
+  try {
+    return fn();
+  } finally {
+    if (changed) {
+      try {
+        world.gameRules.sendCommandFeedback = true;
+      } catch {}
+    }
+  }
 }
 
 function bar(player, text) {
@@ -37,7 +56,7 @@ export function stopRepeat(player, finished) {
 
 function runOnce(player, command) {
   try {
-    player.runCommand(command);
+    quiet(command, () => player.runCommand(command));
     return true;
   } catch (err) {
     bar(player, `§c[CommandVault] §fError: ${err?.message || "Execution failed."}`);
@@ -45,27 +64,27 @@ function runOnce(player, command) {
   }
 }
 
-function runCommandWithRepeat(player, command, repeat, times, seconds) {
+function runCommandWithRepeat(player, command, name, repeat, times, seconds) {
   stopRepeat(player);
   if (!runOnce(player, command)) return;
   if (!repeat) {
-    bar(player, `§a[CommandVault] §fExecuted: §e/${command}`);
+    bar(player, `§a[CommandVault] §fExecuted: §e${name}`);
     return;
   }
   let count = 1;
   const id = system.runInterval(() => {
     try {
-      player.runCommand(command);
+      quiet(command, () => player.runCommand(command));
     } catch {
       stopRepeat(player);
       return;
     }
     count++;
-    bar(player, `§b[CommandVault] §fRepeat §e${count}${times > 0 ? "/" + times : ""} §7/${command}`);
+    bar(player, `§b[CommandVault] §fRepeat §e${count}${times > 0 ? "/" + times : ""} §7${name}`);
     if (times > 0 && count >= times) stopRepeat(player, true);
   }, Math.max(1, seconds) * 20);
   activeRepeats.set(player.id, { id });
-  bar(player, `§a[CommandVault] §fRepeating: §e/${command} §7(open the vault to stop)`);
+  bar(player, `§a[CommandVault] §fRepeating: §e${name} §7(open the vault to stop)`);
 }
 
 function addRepeatControls(form) {
@@ -125,7 +144,7 @@ export function openCreateCommandScreen(player) {
 
     if (result.success) {
       player.playSound("random.orb");
-      bar(player, `§a[CommandVault] §fSaved command: §e/${result.command}`);
+      bar(player, `§a[CommandVault] §fSaved: §e${(labelInput && labelInput.trim()) || "/" + result.command}`);
     } else {
       bar(player, `§c[CommandVault] §fError: ${result.message || "Failed to save command."}`);
     }
@@ -160,7 +179,7 @@ export function openExecuteCommandScreen(player) {
       return;
     }
 
-    runCommandWithRepeat(player, target.command, repeat === true, times, seconds);
+    runCommandWithRepeat(player, target.command, labelOf(target), repeat === true, times, seconds);
   }).catch(() => {});
 }
 
@@ -196,7 +215,7 @@ export function openPresetScreen(player) {
       return;
     }
 
-    runCommandWithRepeat(player, target.command, repeat === true, times, seconds);
+    runCommandWithRepeat(player, target.command, labelOf(target), repeat === true, times, seconds);
   }).catch(() => {});
 }
 
@@ -211,7 +230,7 @@ export function openExportScreen(player) {
   const form = new ModalFormData()
     .title("§d§lCopy Code")
     .textField(
-      `Your code (${commands.length} commands). Select all, copy it, then paste it in another world.`,
+      `Your code (${commands.length} commands). Tap the box, Select All, Copy. Paste it in another world with Paste Code.`,
       "code",
       { defaultValue: encodeCommands(commands) }
     )
@@ -225,7 +244,7 @@ export function openExportScreen(player) {
 export function openImportScreen(player) {
   const form = new ModalFormData()
     .title("§d§lPaste Code")
-    .textField("Paste Command Vault code", "CV1.xxxxx")
+    .textField("Tap the box, Paste your code, then press Import", "CV1.xxxxx")
     .dropdown("Import Mode", ["Add to my saved commands", "Replace all my saved commands"])
     .submitButton("Import");
 

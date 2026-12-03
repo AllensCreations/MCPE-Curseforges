@@ -4,6 +4,15 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v365] - 2026-12-03 - Simple Names and Silent Commands
+
+**Spec**: spec_v365.txt | **Target**: MCPEDL/Script/Command-Vault | **Files edited**: 2
+
+### Improved & Balanced
+- **Simple Names**: Saved and preset commands now show just their name in the menus and the action bar, without the raw command text.
+- **Silent Commands**: Command feedback no longer fills the chat when a command runs from the vault.
+- **Copy and Paste Hints**: The Copy Code and Paste Code screens now explain how to copy and paste the code.
+
 ## [v364] - 2026-12-03 - Repeat, Saved Commands and Copy Codes
 
 **Spec**: spec_v364.txt | **Target**: MCPEDL/Script/Command-Vault | **Files edited**: 6
