@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Script/Command-Vault`
 - **Destination:** `MCPEDL/Script/Command-Vault`
-- **CURRENT VERSION: v5 / NEXT UPDATE: v6**  (`MCPEDL/Script/Command-Vault/CHANGELOG.md`)
+- **CURRENT VERSION: v6 / NEXT UPDATE: v7**  (`MCPEDL/Script/Command-Vault/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 11
 - **Skipped binary:** 2
@@ -175,7 +175,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v5 / NEXT UPDATE: v6).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v6 / NEXT UPDATE: v7).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -776,11 +776,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "Command Vault (v5)",
+    "name": "Command Vault (v6)",
     "description": "Saved command macro and quick-execute UI menu. by ALNStudios",
     "uuid": "20d71889-5d8a-4e87-a926-3fe7365a2bf7",
     "version": [
-      5,
+      6,
       0,
       0
     ],
@@ -796,7 +796,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "08edd354-0ac7-4023-b665-990d16d3140c",
       "version": [
-        5,
+        6,
         0,
         0
       ],
@@ -817,7 +817,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "authors": [
       "ALNStudios"
     ],
-    "version": "5.0.0",
+    "version": "6.0.0",
     "product_type": "addon"
   }
 }
@@ -1067,10 +1067,10 @@ export function replaceCommands(player, entries) {
 }
 ```
 
-## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_ui.js (330 lines, 10911 bytes)
+## FILE: MCPEDL/Script/Command-Vault/behavior_pack/scripts/command_ui.js (349 lines, 11440 bytes)
 
 ```
-import { system } from "@minecraft/server";
+import { system, world } from "@minecraft/server";
 import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import {
   addCommands,
@@ -1085,7 +1085,26 @@ import { SURVIVAL_PRESETS } from "./command_presets.js";
 const activeRepeats = new Map();
 
 function labelOf(c) {
-  return c.label && c.label !== c.command ? `${c.label} (/${c.command})` : `/${c.command}`;
+  return c.label && c.label.trim() ? c.label.trim() : `/${c.command}`;
+}
+
+function quiet(command, fn) {
+  let changed = false;
+  try {
+    if (world.gameRules.sendCommandFeedback && !/sendcommandfeedback/i.test(command)) {
+      world.gameRules.sendCommandFeedback = false;
+      changed = true;
+    }
+  } catch {}
+  try {
+    return fn();
+  } finally {
+    if (changed) {
+      try {
+        world.gameRules.sendCommandFeedback = true;
+      } catch {}
+    }
+  }
 }
 
 function bar(player, text) {
@@ -1109,7 +1128,7 @@ export function stopRepeat(player, finished) {
 
 function runOnce(player, command) {
   try {
-    player.runCommand(command);
+    quiet(command, () => player.runCommand(command));
     return true;
   } catch (err) {
     bar(player, `§c[CommandVault] §fError: ${err?.message || "Execution failed."}`);
@@ -1117,27 +1136,27 @@ function runOnce(player, command) {
   }
 }
 
-function runCommandWithRepeat(player, command, repeat, times, seconds) {
+function runCommandWithRepeat(player, command, name, repeat, times, seconds) {
   stopRepeat(player);
   if (!runOnce(player, command)) return;
   if (!repeat) {
-    bar(player, `§a[CommandVault] §fExecuted: §e/${command}`);
+    bar(player, `§a[CommandVault] §fExecuted: §e${name}`);
     return;
   }
   let count = 1;
   const id = system.runInterval(() => {
     try {
-      player.runCommand(command);
+      quiet(command, () => player.runCommand(command));
     } catch {
       stopRepeat(player);
       return;
     }
     count++;
-    bar(player, `§b[CommandVault] §fRepeat §e${count}${times > 0 ? "/" + times : ""} §7/${command}`);
+    bar(player, `§b[CommandVault] §fRepeat §e${count}${times > 0 ? "/" + times : ""} §7${name}`);
     if (times > 0 && count >= times) stopRepeat(player, true);
   }, Math.max(1, seconds) * 20);
   activeRepeats.set(player.id, { id });
-  bar(player, `§a[CommandVault] §fRepeating: §e/${command} §7(open the vault to stop)`);
+  bar(player, `§a[CommandVault] §fRepeating: §e${name} §7(open the vault to stop)`);
 }
 
 function addRepeatControls(form) {
@@ -1197,7 +1216,7 @@ export function openCreateCommandScreen(player) {
 
     if (result.success) {
       player.playSound("random.orb");
-      bar(player, `§a[CommandVault] §fSaved command: §e/${result.command}`);
+      bar(player, `§a[CommandVault] §fSaved: §e${(labelInput && labelInput.trim()) || "/" + result.command}`);
     } else {
       bar(player, `§c[CommandVault] §fError: ${result.message || "Failed to save command."}`);
     }
@@ -1232,7 +1251,7 @@ export function openExecuteCommandScreen(player) {
       return;
     }
 
-    runCommandWithRepeat(player, target.command, repeat === true, times, seconds);
+    runCommandWithRepeat(player, target.command, labelOf(target), repeat === true, times, seconds);
   }).catch(() => {});
 }
 
@@ -1268,7 +1287,7 @@ export function openPresetScreen(player) {
       return;
     }
 
-    runCommandWithRepeat(player, target.command, repeat === true, times, seconds);
+    runCommandWithRepeat(player, target.command, labelOf(target), repeat === true, times, seconds);
   }).catch(() => {});
 }
 
@@ -1283,7 +1302,7 @@ export function openExportScreen(player) {
   const form = new ModalFormData()
     .title("§d§lCopy Code")
     .textField(
-      `Your code (${commands.length} commands). Select all, copy it, then paste it in another world.`,
+      `Your code (${commands.length} commands). Tap the box, Select All, Copy. Paste it in another world with Paste Code.`,
       "code",
       { defaultValue: encodeCommands(commands) }
     )
@@ -1297,7 +1316,7 @@ export function openExportScreen(player) {
 export function openImportScreen(player) {
   const form = new ModalFormData()
     .title("§d§lPaste Code")
-    .textField("Paste Command Vault code", "CV1.xxxxx")
+    .textField("Tap the box, Paste your code, then press Import", "CV1.xxxxx")
     .dropdown("Import Mode", ["Add to my saved commands", "Replace all my saved commands"])
     .submitButton("Import");
 
@@ -1467,12 +1486,19 @@ world.afterEvents.itemUse.subscribe((event) => {
 });
 ```
 
-## FILE: MCPEDL/Script/Command-Vault/CHANGELOG.md (42 lines, 1896 bytes)
+## FILE: MCPEDL/Script/Command-Vault/CHANGELOG.md (49 lines, 2322 bytes)
 
 ```
 # Changelog — Command Vault
 
 ---
+
+## [v6] - 2026-12-03 - Simple Names and Silent Commands
+
+### Improved & Balanced
+- **Simple Names**: Saved and preset commands now show just their name in the menus and the action bar, without the raw command text.
+- **Silent Commands**: Command feedback no longer fills the chat when a command runs from the vault.
+- **Copy and Paste Hints**: The Copy Code and Paste Code screens now explain how to copy and paste the code.
 
 ## [v5] - 2026-12-03 - Repeat, Saved Commands and Copy Codes
 
@@ -1611,7 +1637,7 @@ Download the current release of **Command Vault** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcpack`
-- **Direct download:** [Download Command Vault (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Command-Vault/CommandVault%20V5.mcpack)
+- **Direct download:** [Download Command Vault (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Command-Vault/CommandVault%20V6.mcpack)
 
 ## Installation
 

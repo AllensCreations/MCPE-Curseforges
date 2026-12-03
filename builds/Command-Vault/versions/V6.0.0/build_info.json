@@ -1,0 +1,8 @@
+{
+  "changelog_version": "6.0.0",
+  "manifest_version": "6.0.0",
+  "packages": {
+    "CommandVault V6.mcpack": "d418999722249757afd64bf2c49247baeadd7c4d32de074ad7888e203bce38c9"
+  },
+  "source_sha256": "c70c373f431f47eea34f991dfee652a7b126df1faa66136a7cae4ac81893e8c3"
+}
