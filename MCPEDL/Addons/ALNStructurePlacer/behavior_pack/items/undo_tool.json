@@ -1,0 +1,18 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln_struct:undo_tool",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 1,
+      "minecraft:icon": "aln_struct_undo",
+      "minecraft:display_name": {
+        "value": "item.aln_struct:undo_tool.name"
+      }
+    }
+  }
+}

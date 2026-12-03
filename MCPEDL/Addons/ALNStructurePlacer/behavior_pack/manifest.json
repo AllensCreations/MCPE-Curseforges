@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:StructurePlacer (v1)",
+    "description": "Place custom .mcstructure builds in-game with auto N/E/S/W rotation, sneak preview, and undo. by ALNStudios",
+    "uuid": "b8c4e120-7f1a-4c3e-9a21-5d8e3f10a101",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "b8c4e120-7f1a-4c3e-9a21-5d8e3f10a102",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b8c4e120-7f1a-4c3e-9a21-5d8e3f10a201",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.11.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "1.0.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "resource_pack_name": "ALN Structure Placer",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "aln_struct_blueprint": {
+      "textures": "textures/items/aln_struct_blueprint"
+    },
+    "aln_struct_undo": {
+      "textures": "textures/items/aln_struct_undo"
+    }
+  }
+}

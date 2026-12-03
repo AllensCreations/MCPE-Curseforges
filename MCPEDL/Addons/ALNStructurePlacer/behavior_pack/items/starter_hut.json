@@ -1,0 +1,18 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln_struct:starter_hut",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "aln_struct_blueprint",
+      "minecraft:display_name": {
+        "value": "item.aln_struct:starter_hut.name"
+      }
+    }
+  }
+}
