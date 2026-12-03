@@ -3,7 +3,7 @@
 This add-on places bundled `.mcstructure` files using custom `aln_struct:*` items, automatically rotating each structure to match the player's cardinal facing (North, East, South, West), with sneak bounding-box preview and per-player undo history.
 
 ## Files
-- `scripts/main.js`: Registers `world.beforeEvents.itemUseOn` and `world.beforeEvents.itemUse` handlers; maps `aln_struct:<slug>` items to `aln_struct:<slug>` structures via `world.structureManager`, draws `minecraft:villager_happy` bounding-box previews while sneaking, snapshots pre-placement blocks into `StructureSaveMode.Memory` for `aln_struct:undo_tool` (up to 5 undos per player), and consumes 1 item in non-Creative modes.
+- `scripts/main.js`: Registers `world.afterEvents.itemUse` handler and uses `player.getBlockFromViewDirection({ maxDistance: 12 })` to target the aimed block; maps `aln_struct:<slug>` items to `aln_struct:<slug>` structures via `world.structureManager`, draws `minecraft:villager_happy` bounding-box previews while sneaking, snapshots pre-placement blocks into `StructureSaveMode.Memory` for `aln_struct:undo_tool` (up to 5 undos per player), and consumes 1 item in non-Creative modes.
 - `scripts/lib/`: Holds no `.js` files yet; all logic lives in `scripts/main.js`.
 
 ## IDs Used

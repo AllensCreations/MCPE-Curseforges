@@ -2,7 +2,7 @@
   "changelog_version": "1.0.0",
   "manifest_version": "1.0.0",
   "packages": {
-    "ALNStructurePlacer V1.mcaddon": "d60b2ec47b5b2e47e344a54b5bde525c4042452a4dc21dbe839d992c09bab78f"
+    "ALNStructurePlacer V1.mcaddon": "981b769aabac726b77e6acdafba14f741cb6e422747622a2b66351f9b994aa25"
   },
-  "source_sha256": "4c9f7ef943de1dafd962e3448d21787090111789c871ba33e0be88708325f4b3"
+  "source_sha256": "caf860239ae8e162415900b13dc0e0f8c27a6e1a99863fa6dc25750e7805dedd"
 }
