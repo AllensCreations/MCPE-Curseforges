@@ -4,14 +4,18 @@
 
 - **Export request:** `MCPEDL/Addons/ALNMobCapturePods`
 - **Destination:** `MCPEDL/Addons/ALNMobCapturePods`
-- **CURRENT VERSION: v1 / NEXT UPDATE: v2**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
+- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 23
-- **Skipped binary:** 30
+- **Text files:** 39
+- **Skipped binary:** 34
 - **Paths not found:** 0
 
 ### Files in this export
 
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_anim.json`
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_end_proj.json`
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_normal_proj.json`
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_strong_proj.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_end.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_normal.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_strong.json`
@@ -29,14 +33,26 @@
 - `MCPEDL/Addons/ALNMobCapturePods/DESCRIPTION.md`
 - `MCPEDL/Addons/ALNMobCapturePods/project.json`
 - `MCPEDL/Addons/ALNMobCapturePods/README.md`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/animations/capture_pod.animation.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_end.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_normal.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_strong.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/filled_pod.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_anim.entity.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_end_proj.entity.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_normal_proj.entity.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_strong_proj.entity.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/manifest.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/models/entity/capture_pod.geo.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/render_controllers/capture_pod.render_controllers.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/sounds/sound_definitions.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/texts/en_US.lang`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/texts/languages.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/textures/item_texture.json`
 - `MCPEDL/Addons/ALNMobCapturePods/texture_sources/capture_pods.json`
+- `MCPEDL/Addons/ALNMobCapturePods/texture_sources/capture_pods_3d.json`
 
-### Skipped (binary): 30 file(s)
+### Skipped (binary): 34 file(s)
 
 - `MCPEDL/Addons/ALNMobCapturePods/assets/banner.png`
 - `MCPEDL/Addons/ALNMobCapturePods/assets/items/aln_capture_pod_end.png`
@@ -64,6 +80,10 @@
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/sounds/aln/pod/capture.ogg`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/sounds/aln/pod/release.ogg`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/sounds/aln/pod/throw.ogg`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/textures/items/3d/aln_capture_pod_end_3d.png`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/textures/items/3d/aln_capture_pod_normal_3d.png`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/textures/items/3d/aln_capture_pod_strong_3d.png`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/textures/items/3d/aln_filled_pod_3d.png`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/textures/items/aln_capture_pod_end.png`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/textures/items/aln_capture_pod_normal.png`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/textures/items/aln_capture_pod_strong.png`
@@ -215,7 +235,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v1 / NEXT UPDATE: v2).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -810,7 +830,152 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_end.json (36 lines, 810 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_anim.json (27 lines, 543 bytes)
+
+```
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:capture_pod_anim",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "height": 0.1,
+        "width": 0.1
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_end_proj.json (34 lines, 788 bytes)
+
+```
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:capture_pod_end_proj",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["projectile", "capture_pod"]
+      },
+      "minecraft:collision_box": {
+        "height": 0.3,
+        "width": 0.3
+      },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": "eye_height",
+        "angle_offset": 0.0,
+        "offset": [0, -0.1, 0],
+        "on_hit": {
+          "remove_on_hit": {}
+        },
+        "gravity": 0.025,
+        "power": 1.65
+      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {}
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_normal_proj.json (34 lines, 790 bytes)
+
+```
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:capture_pod_normal_proj",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["projectile", "capture_pod"]
+      },
+      "minecraft:collision_box": {
+        "height": 0.3,
+        "width": 0.3
+      },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": "eye_height",
+        "angle_offset": 0.0,
+        "offset": [0, -0.1, 0],
+        "on_hit": {
+          "remove_on_hit": {}
+        },
+        "gravity": 0.03,
+        "power": 1.45
+      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {}
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_strong_proj.json (34 lines, 790 bytes)
+
+```
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:capture_pod_strong_proj",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": ["projectile", "capture_pod"]
+      },
+      "minecraft:collision_box": {
+        "height": 0.3,
+        "width": 0.3
+      },
+      "minecraft:physics": {},
+      "minecraft:projectile": {
+        "anchor": "eye_height",
+        "angle_offset": 0.0,
+        "offset": [0, -0.1, 0],
+        "on_hit": {
+          "remove_on_hit": {}
+        },
+        "gravity": 0.03,
+        "power": 1.55
+      },
+      "minecraft:pushable_by_entity": {},
+      "minecraft:pushable_by_block": {}
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_end.json (36 lines, 816 bytes)
 
 ```
 {
@@ -837,7 +1002,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "value": "§dEnd Capture Pod"
       },
       "minecraft:projectile": {
-        "projectile_entity": "minecraft:snowball"
+        "projectile_entity": "aln:capture_pod_end_proj"
       },
       "minecraft:throwable": {
         "do_swing_animation": true,
@@ -850,7 +1015,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_normal.json (36 lines, 821 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_normal.json (36 lines, 830 bytes)
 
 ```
 {
@@ -877,7 +1042,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "value": "§bNormal Capture Pod"
       },
       "minecraft:projectile": {
-        "projectile_entity": "minecraft:snowball"
+        "projectile_entity": "aln:capture_pod_normal_proj"
       },
       "minecraft:throwable": {
         "do_swing_animation": true,
@@ -890,7 +1055,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_strong.json (36 lines, 821 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_strong.json (36 lines, 830 bytes)
 
 ```
 {
@@ -917,7 +1082,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "value": "§6Strong Capture Pod"
       },
       "minecraft:projectile": {
-        "projectile_entity": "minecraft:snowball"
+        "projectile_entity": "aln:capture_pod_strong_proj"
       },
       "minecraft:throwable": {
         "do_swing_animation": true,
@@ -965,11 +1130,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v1)",
+    "name": "ALN:MobCapturePods (v2)",
     "description": "Throw tiered tech-sphere capture pods to collect and release mobs anywhere by ALNStudios",
     "uuid": "8307aee6-6db7-4ad9-be02-559e252f531e",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -984,7 +1149,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "62929827-9177-4ef5-b3c3-08a7b2b84ad7",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -994,7 +1159,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "285c2f16-8282-4cda-8341-c39840f3c44a",
       "version": [
-        1,
+        2,
         0,
         0
       ],
@@ -1005,7 +1170,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -1020,7 +1185,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }
 ```
@@ -1139,7 +1304,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts (217 lines, 7131 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts (226 lines, 7052 bytes)
 
 ```
 import {
@@ -1158,23 +1323,19 @@ import {
   canCaptureEntity,
   formatEntityDisplayName,
   getPodItemIdFromTier,
+  getPodTierFromItemId,
+  getPodTierFromProjectileId,
   PodTier,
 } from "./pod_tier_rules.js";
 
-interface PendingThrow {
-  tier: PodTier;
-  tick: number;
-}
-
-const pendingThrows = new Map<string, PendingThrow>();
 const POD_TIER_PROP = "aln:pod_tier";
 const MOB_TYPE_PROP = "aln:mob_type";
 const MOB_HEALTH_PROP = "aln:mob_health";
 const MOB_MAX_HEALTH_PROP = "aln:mob_max_health";
 const MOB_NAME_PROP = "aln:mob_name";
+const capturingEntities = new Set<string>();
 
-export function recordPodThrow(player: Player, tier: PodTier): void {
-  pendingThrows.set(player.id, { tier, tick: system.currentTick });
+export function recordPodThrow(player: Player, _tier: PodTier): void {
   try {
     player.playSound("aln.pod.throw");
   } catch {
@@ -1195,27 +1356,6 @@ function giveOrDropItem(player: Player | undefined, dimension: Dimension, locati
     }
   }
   dimension.spawnItem(stack, location);
-}
-
-function spawnCaptureParticles(dimension: Dimension, center: Vector3): void {
-  const rings = [0, 1, 2];
-  for (const step of rings) {
-    system.runTimeout(() => {
-      const radius = Math.max(0.25, 1.15 - step * 0.35);
-      const yOffset = 0.35 + step * 0.35;
-      const points = 10;
-      for (let i = 0; i < points; i++) {
-        const angle = (Math.PI * 2 * i) / points + step * 0.6;
-        const px = center.x + Math.cos(angle) * radius;
-        const py = center.y + yOffset;
-        const pz = center.z + Math.sin(angle) * radius;
-        try {
-          dimension.spawnParticle("minecraft:villager_happy", { x: px, y: py, z: pz });
-        } catch {
-        }
-      }
-    }, step * 2);
-  }
 }
 
 function buildFilledPodItem(target: Entity, tier: PodTier): ItemStack {
@@ -1240,45 +1380,99 @@ function buildFilledPodItem(target: Entity, tier: PodTier): ItemStack {
   return filled;
 }
 
-export function initCaptureListeners(): void {
-  world.afterEvents.entitySpawn.subscribe((event) => {
-    const entity = event.entity;
-    if (!entity.isValid || entity.typeId !== "minecraft:snowball") {
-      return;
-    }
-    const now = system.currentTick;
-    let matchedPlayerId: string | undefined;
-    let matchedTier: PodTier | undefined;
-    let bestDistSq = 9;
+function runPokemonCaptureSequence(
+  target: Entity,
+  dim: Dimension,
+  sourcePlayer: Player | undefined,
+  tier: PodTier,
+  filledPod: ItemStack
+): void {
+  const startLoc = { ...target.location };
+  const podLoc: Vector3 = {
+    x: startLoc.x,
+    y: startLoc.y + 1.75,
+    z: startLoc.z,
+  };
 
-    for (const [playerId, info] of pendingThrows.entries()) {
-      if (now - info.tick > 3) {
-        pendingThrows.delete(playerId);
-        continue;
-      }
-      const players = world.getAllPlayers();
-      const player = players.find((p) => p.id === playerId);
-      if (!player || player.dimension.id !== entity.dimension.id) {
-        continue;
-      }
-      const head = player.getHeadLocation();
-      const dx = entity.location.x - head.x;
-      const dy = entity.location.y - head.y;
-      const dz = entity.location.z - head.z;
-      const distSq = dx * dx + dy * dy + dz * dz;
-      if (distSq < bestDistSq) {
-        bestDistSq = distSq;
-        matchedPlayerId = playerId;
-        matchedTier = info.tier;
-      }
-    }
+  let animPod: Entity | undefined;
+  try {
+    animPod = dim.spawnEntity("aln:capture_pod_anim", podLoc);
+  } catch {
+  }
 
-    if (matchedPlayerId && matchedTier) {
-      pendingThrows.delete(matchedPlayerId);
+  const totalSteps = 8;
+  for (let step = 0; step < totalSteps; step++) {
+    system.runTimeout(() => {
+      const progress = (step + 1) / totalSteps;
+      if (target.isValid) {
+        try {
+          target.clearVelocity();
+          target.teleport({
+            x: podLoc.x,
+            y: startLoc.y + (podLoc.y - 0.35 - startLoc.y) * progress,
+            z: podLoc.z,
+          });
+        } catch {
+        }
+      }
+
+      const radius = Math.max(0.12, 0.85 * (1.0 - progress));
+      const beamY = startLoc.y + 0.3 + progress * 1.35;
+      const points = 6;
+      for (let i = 0; i < points; i++) {
+        const angle = (Math.PI * 2 * i) / points + step * 0.8;
+        const px = podLoc.x + Math.cos(angle) * radius;
+        const pz = podLoc.z + Math.sin(angle) * radius;
+        try {
+          dim.spawnParticle("minecraft:villager_happy", { x: px, y: beamY, z: pz });
+          if (i % 2 === 0) {
+            dim.spawnParticle("minecraft:endrod", { x: px, y: beamY + 0.1, z: pz });
+          }
+        } catch {
+        }
+      }
+    }, step * 2);
+  }
+
+  system.runTimeout(() => {
+    capturingEntities.delete(target.id);
+    if (target.isValid) {
       try {
-        entity.setDynamicProperty(POD_TIER_PROP, matchedTier);
+        target.remove();
       } catch {
       }
+    }
+    if (animPod && animPod.isValid) {
+      try {
+        animPod.remove();
+      } catch {
+      }
+    }
+    try {
+      dim.playSound("aln.pod.capture", podLoc);
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI * 2 * i) / 8;
+        dim.spawnParticle("minecraft:villager_happy", {
+          x: podLoc.x + Math.cos(angle) * 0.4,
+          y: podLoc.y + 0.2,
+          z: podLoc.z + Math.sin(angle) * 0.4,
+        });
+      }
+    } catch {
+    }
+    giveOrDropItem(sourcePlayer, dim, podLoc, filledPod);
+    if (sourcePlayer && sourcePlayer.isValid) {
+      const label = filledPod.nameTag ?? "Mob";
+      sourcePlayer.onScreenDisplay.setActionBar(`§aCaptured ${label}`);
+    }
+  }, totalSteps * 2 + 2);
+}
+
+export function initCaptureListeners(): void {
+  world.afterEvents.itemUse.subscribe((event) => {
+    const tier = getPodTierFromItemId(event.itemStack.typeId);
+    if (tier) {
+      recordPodThrow(event.source, tier);
     }
   });
 
@@ -1287,18 +1481,17 @@ export function initCaptureListeners(): void {
     if (!projectile.isValid) {
       return;
     }
-    const rawTier = projectile.getDynamicProperty(POD_TIER_PROP);
-    if (rawTier !== "normal" && rawTier !== "strong" && rawTier !== "end") {
+    const tier = getPodTierFromProjectileId(projectile.typeId);
+    if (!tier) {
       return;
     }
-    const tier: PodTier = rawTier;
     const hitInfo = event.getEntityHit();
     const target = hitInfo.entity;
     const sourcePlayer = event.source instanceof Player ? event.source : undefined;
     const hitLoc = event.location;
     const dim = event.dimension;
 
-    if (!target || !target.isValid) {
+    if (!target || !target.isValid || capturingEntities.has(target.id)) {
       giveOrDropItem(sourcePlayer, dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
       return;
     }
@@ -1321,27 +1514,9 @@ export function initCaptureListeners(): void {
       return;
     }
 
-    const targetLoc = { ...target.location };
+    capturingEntities.add(target.id);
     const filledPod = buildFilledPodItem(target, tier);
-
-    spawnCaptureParticles(dim, targetLoc);
-    try {
-      dim.playSound("aln.pod.capture", targetLoc);
-    } catch {
-    }
-
-    try {
-      target.remove();
-    } catch {
-      giveOrDropItem(sourcePlayer, dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
-      return;
-    }
-
-    giveOrDropItem(sourcePlayer, dim, targetLoc, filledPod);
-    if (sourcePlayer) {
-      const label = filledPod.nameTag ?? "Mob";
-      sourcePlayer.onScreenDisplay.setActionBar(`§aCaptured ${label}`);
-    }
+    runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod);
   });
 
   world.afterEvents.projectileHitBlock.subscribe((event) => {
@@ -1349,11 +1524,10 @@ export function initCaptureListeners(): void {
     if (!projectile.isValid) {
       return;
     }
-    const rawTier = projectile.getDynamicProperty(POD_TIER_PROP);
-    if (rawTier !== "normal" && rawTier !== "strong" && rawTier !== "end") {
+    const tier = getPodTierFromProjectileId(projectile.typeId);
+    if (!tier) {
       return;
     }
-    const tier: PodTier = rawTier;
     const sourcePlayer = event.source instanceof Player ? event.source : undefined;
     giveOrDropItem(sourcePlayer, event.dimension, event.location, new ItemStack(getPodItemIdFromTier(tier), 1));
   });
@@ -1488,7 +1662,7 @@ export function releaseCapturedMob(player: Player, itemStack: ItemStack | undefi
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_tier_rules.ts (195 lines, 4936 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_tier_rules.ts (202 lines, 5254 bytes)
 
 ```
 export type PodTier = "normal" | "strong" | "end";
@@ -1637,6 +1811,13 @@ export function getPodTierFromItemId(itemId: string): PodTier | undefined {
   return undefined;
 }
 
+export function getPodTierFromProjectileId(projectileId: string): PodTier | undefined {
+  if (projectileId === "aln:capture_pod_normal_proj") return "normal";
+  if (projectileId === "aln:capture_pod_strong_proj") return "strong";
+  if (projectileId === "aln:capture_pod_end_proj") return "end";
+  return undefined;
+}
+
 export function getPodItemIdFromTier(tier: PodTier): string {
   if (tier === "end") return "aln:capture_pod_end";
   if (tier === "strong") return "aln:capture_pod_strong";
@@ -1687,7 +1868,7 @@ export function formatEntityDisplayName(typeId: string): string {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/README.md (23 lines, 2190 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/README.md (23 lines, 2296 bytes)
 
 ```
 # ALN:MobCapturePods Script Architecture
@@ -1697,8 +1878,8 @@ This directory contains the modular TypeScript modules for **ALN:MobCapturePods*
 ## File Overview
 
 - `../main.ts` — Entry point. Registers the `aln:throw_pod` and `aln:release_pod` custom item components in `system.beforeEvents.startup`, and initializes projectile capture listeners inside `world.afterEvents.worldLoad`.
-- `pod_tier_rules.ts` — Defines the three pod tiers (`normal`, `strong`, `end`), mob categorization sets, uncapturable entity exclusions (players, projectiles, `minecraft:ender_dragon`, `minecraft:wither`), tier compatibility checks (`canCaptureEntity`), and display name formatting.
-- `capture_animation.ts` — Tracks pod throws via `recordPodThrow`, tags spawned `minecraft:snowball` projectiles with `aln:pod_tier` in `world.afterEvents.entitySpawn`, handles `world.afterEvents.projectileHitEntity` (swirling `minecraft:villager_happy` particles, `aln.pod.capture` sound, entity removal, and `aln:filled_pod` creation with dynamic properties), and returns missed pods on `world.afterEvents.projectileHitBlock`.
+- `pod_tier_rules.ts` — Defines the three pod tiers (`normal`, `strong`, `end`), projectile-to-tier mapping (`getPodTierFromProjectileId`), mob categorization sets, uncapturable entity exclusions (players, projectiles, `minecraft:ender_dragon`, `minecraft:wither`), tier compatibility checks (`canCaptureEntity`), and display name formatting.
+- `capture_animation.ts` — Plays `aln.pod.throw` on `world.afterEvents.itemUse`, handles `world.afterEvents.projectileHitEntity` for custom projectile entities (`aln:capture_pod_*_proj`), spawns the hovering `aln:capture_pod_anim` 3D pod above the target, pulls the mob upward with a converging spiral particle beam, removes the mob, plays `aln.pod.capture`, creates `aln:filled_pod` with dynamic properties, and returns missed pods on `world.afterEvents.projectileHitBlock`.
 - `pod_release.ts` — Handles `aln:release_pod` item use on `aln:filled_pod`, computes the player's crosshair spawn position (`getBlockFromViewDirection` with face offset or head/view fallback), spawns the stored mob, restores custom name and health, plays `aln.pod.release`, and returns an empty pod of the matching tier outside Creative mode.
 
 ## Custom Components & Events
@@ -1748,12 +1929,22 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md (12 lines, 703 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md (22 lines, 1459 bytes)
 
 ```
 # Changelog — ALN:MobCapturePods
 
 ---
+
+## [2.0.0] - 2026-12-03
+
+### Added
+- **3D 8x8 Tech-Sphere Model**: Added an 8x8x8 stepped 3D sphere model and held-item attachables for all three empty pod tiers and the Filled Capture Pod while keeping 32x32 inventory icons.
+- **Custom Thrown Projectile Entities**: Replaced the placeholder snowball projectile with custom 3D spinning pod projectiles so thrown pods render with their own tier colors and textures.
+- **Open-Pod Capture Sequence**: Added a timed capture sequence where the 3D pod opens above the target mob, pulls the mob upward into a converging particle beam, and snaps shut before awarding the Filled Capture Pod.
+
+### Fixed
+- **Projectile Capture Detection**: Fixed an issue where throwing a Capture Pod failed to trigger mob capture.
 
 ## [1.0.0] - 2026-12-03
 
@@ -1764,7 +1955,7 @@ world.afterEvents.worldLoad.subscribe(() => {
 - **Custom Pod Audio**: Added custom throw, capture, and release sound effects for all pod interactions.
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/DESCRIPTION.md (78 lines, 5213 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/DESCRIPTION.md (78 lines, 5250 bytes)
 
 ```
 # ALN:MobCapturePods — Throwable Tech-Sphere Mob Collectors
@@ -1786,7 +1977,7 @@ ALN:MobCapturePods adds three craftable, throwable tech-sphere pods for transpor
 
 ### Normal Capture Pod
 - **What Happens**: Captures passive creatures and villagers such as Cows, Sheep, Pigs, Chickens, Wolves, Cats, Horses, and Villagers, crafting 2 pods at a time from Iron Ingots, an Ender Pearl, and Redstone Dust.
-- **How It Works**: Throw the Normal Capture Pod at a passive mob; on impact, swirling capture particles and a chime play while the mob is stored in a Filled Capture Pod.
+- **How It Works**: Throw the Normal Capture Pod at a passive mob; on impact, the 3D pod hovers open above the mob, pulls it upward into a converging particle beam, and stores it inside a Filled Capture Pod.
 - **Good To Know**: Missing a target or hitting a block returns your empty pod so you do not lose materials on a missed throw.
 
 ### Strong Capture Pod
@@ -1854,17 +2045,21 @@ Minecraft Bedrock add-on, ALN:MobCapturePods Bedrock mod, mob capture pod add-on
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/README.md (19 lines, 811 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/README.md (23 lines, 1052 bytes)
 
 ```
 # ALNMobCapturePods
+
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALNMobCapturePods** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V1.mcaddon)
+- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V2.mcaddon)
 
 ## Installation
 
@@ -1877,17 +2072,278 @@ Download the current release of **ALNMobCapturePods** for Minecraft Bedrock Edit
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNMobCapturePods/DESCRIPTION.md).
 ```
 
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/animations/capture_pod.animation.json (49 lines, 1050 bytes)
+
+```
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.aln_capture_pod.spin": {
+      "loop": true,
+      "animation_length": 0.5,
+      "bones": {
+        "root": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.5": [360, 180, 0]
+          }
+        }
+      }
+    },
+    "animation.aln_capture_pod.open_capture": {
+      "loop": false,
+      "animation_length": 1.0,
+      "bones": {
+        "root": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.75": [0, 360, 0],
+            "0.85": [0, 360, -12],
+            "0.93": [0, 360, 12],
+            "1.0": [0, 360, 0]
+          }
+        },
+        "top_shell": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.15": [65, 0, 0],
+            "0.7": [65, 0, 0],
+            "0.82": [0, 0, 0]
+          }
+        },
+        "core": {
+          "scale": {
+            "0.0": [1, 1, 1],
+            "0.2": [1.3, 1.3, 1.3],
+            "0.7": [1.3, 1.3, 1.3],
+            "0.82": [1, 1, 1]
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_end.json (19 lines, 433 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "aln:capture_pod_end",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_end_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "render_controllers": ["controller.render.item_default"]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_normal.json (19 lines, 439 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "aln:capture_pod_normal",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_normal_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "render_controllers": ["controller.render.item_default"]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/capture_pod_strong.json (19 lines, 439 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "aln:capture_pod_strong",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_strong_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "render_controllers": ["controller.render.item_default"]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/attachables/filled_pod.json (19 lines, 423 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "aln:filled_pod",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_filled_pod_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "render_controllers": ["controller.render.item_default"]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_anim.entity.json (25 lines, 595 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:capture_pod_anim",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_filled_pod_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "open_capture": "animation.aln_capture_pod.open_capture"
+      },
+      "scripts": {
+        "animate": ["open_capture"]
+      },
+      "render_controllers": ["controller.render.aln_capture_pod"]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_end_proj.entity.json (25 lines, 580 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:capture_pod_end_proj",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_end_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "spin": "animation.aln_capture_pod.spin"
+      },
+      "scripts": {
+        "animate": ["spin"]
+      },
+      "render_controllers": ["controller.render.aln_capture_pod"]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_normal_proj.entity.json (25 lines, 586 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:capture_pod_normal_proj",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_normal_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "spin": "animation.aln_capture_pod.spin"
+      },
+      "scripts": {
+        "animate": ["spin"]
+      },
+      "render_controllers": ["controller.render.aln_capture_pod"]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_strong_proj.entity.json (25 lines, 586 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:capture_pod_strong_proj",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_strong_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "spin": "animation.aln_capture_pod.spin"
+      },
+      "scripts": {
+        "animate": ["spin"]
+      },
+      "render_controllers": ["controller.render.aln_capture_pod"]
+    }
+  }
+}
+```
+
 ## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/manifest.json (37 lines, 634 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v1)",
+    "name": "ALN:MobCapturePods (v2)",
     "description": "Tech-sphere textures and sound effects for ALN:MobCapturePods by ALNStudios",
     "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -1902,7 +2358,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "9c2665f9-f4da-4b73-b5f0-bbd34160770e",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -1913,7 +2369,83 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/models/entity/capture_pod.geo.json (51 lines, 1440 bytes)
+
+```
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.aln_capture_pod",
+        "texture_width": 32,
+        "texture_height": 32,
+        "visible_bounds_width": 1.5,
+        "visible_bounds_height": 1.5,
+        "visible_bounds_offset": [0, 0.25, 0]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [0, 4, 0]
+        },
+        {
+          "name": "bottom_shell",
+          "parent": "root",
+          "pivot": [0, 4, 0],
+          "cubes": [
+            {"origin": [-2, 0, -2], "size": [4, 1, 4], "uv": [0, 24]},
+            {"origin": [-3, 1, -3], "size": [6, 1, 6], "uv": [0, 16]},
+            {"origin": [-4, 2, -4], "size": [8, 2, 8], "uv": [0, 0]}
+          ]
+        },
+        {
+          "name": "core",
+          "parent": "root",
+          "pivot": [0, 4, 0],
+          "cubes": [
+            {"origin": [-2.5, 2.5, -2.5], "size": [5, 3, 5], "uv": [12, 24]},
+            {"origin": [-1.5, 3, -4.3], "size": [3, 2, 1], "uv": [24, 16]}
+          ]
+        },
+        {
+          "name": "top_shell",
+          "parent": "root",
+          "pivot": [0, 4, 4],
+          "cubes": [
+            {"origin": [-4, 4, -4], "size": [8, 2, 8], "uv": [0, 0]},
+            {"origin": [-3, 6, -3], "size": [6, 1, 6], "uv": [0, 16]},
+            {"origin": [-2, 7, -2], "size": [4, 1, 4], "uv": [0, 24]}
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/render_controllers/capture_pod.render_controllers.json (17 lines, 289 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.aln_capture_pod": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
   }
 }
 ```
@@ -6422,6 +6954,4429 @@ item.aln:filled_pod=Filled Capture Pod
         0,
         0,
         0
+      ]
+    ]
+  }
+]
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/texture_sources/capture_pods_3d.json (4419 lines, 48264 bytes)
+
+```
+[
+  {
+    "name": "aln_capture_pod_normal_3d",
+    "folder": "items/3d",
+    "size": 32,
+    "palette": {
+      "0": "#00000000",
+      "1": "#232a36",
+      "2": "#647287",
+      "3": "#9eb0c7",
+      "4": "#1c7aa3",
+      "5": "#40e0ff",
+      "6": "#d9faff"
+    },
+    "pixels": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "name": "aln_capture_pod_strong_3d",
+    "folder": "items/3d",
+    "size": 32,
+    "palette": {
+      "0": "#00000000",
+      "1": "#29181c",
+      "2": "#7d5259",
+      "3": "#b88286",
+      "4": "#c95b16",
+      "5": "#ff5238",
+      "6": "#ffe5cc"
+    },
+    "pixels": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "name": "aln_capture_pod_end_3d",
+    "folder": "items/3d",
+    "size": 32,
+    "palette": {
+      "0": "#00000000",
+      "1": "#1c142b",
+      "2": "#4b3b6b",
+      "3": "#7c65a8",
+      "4": "#7a24ab",
+      "5": "#e040fb",
+      "6": "#f7d9ff"
+    },
+    "pixels": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    ]
+  },
+  {
+    "name": "aln_filled_pod_3d",
+    "folder": "items/3d",
+    "size": 32,
+    "palette": {
+      "0": "#00000000",
+      "1": "#142b23",
+      "2": "#487d6b",
+      "3": "#7ec2aa",
+      "4": "#19945d",
+      "5": "#5effb3",
+      "6": "#ffffff"
+    },
+    "pixels": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      [
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        1,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3
+      ],
+      [
+        1,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        1,
+        4,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        1,
+        4,
+        4,
+        4,
+        3,
+        4,
+        4,
+        4,
+        1,
+        3,
+        4,
+        4,
+        4,
+        4,
+        3,
+        4
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6,
+        4,
+        4
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        1,
+        2,
+        3,
+        2,
+        2,
+        3,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
       ]
     ]
   }
