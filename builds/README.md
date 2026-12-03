@@ -102,6 +102,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **Loot and XP Stick** | Script Pack (.mcpack) | [Download (.mcpack)](Loot-and-XP-Stick/LootXPStick%20V1.mcpack) | [`Loot-and-XP-Stick/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Loot-and-XP-Stick/) |
 | **ALNOneClickSort** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNOneClickSort/ALNOneClickSort%20V12.mcaddon) | [`ALNOneClickSort/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNOneClickSort/) |
 | **ALN QualityOfLife Part 2** | Script Pack (.mcpack) | [Download (.mcpack)](ALN-QualityOfLife-Part-2/ALNQualityOfLifePart2%20V1.mcpack) | [`ALN-QualityOfLife-Part-2/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALN-QualityOfLife-Part-2/) |
+| **Confetti Creeper** | Script Pack (`.mcpack`) | [Download (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Confetti-Creeper/ConfettiCreeper%20V1.mcpack) | [`Confetti-Creeper/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Confetti-Creeper/) |
 
 ---
 

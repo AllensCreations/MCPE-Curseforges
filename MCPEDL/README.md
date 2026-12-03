@@ -2,7 +2,7 @@
 
 Generated file. Do not edit by hand: it is rebuilt with every build.
 
-53 Add-ons · 6 Maps · 11 Scripts · 6 Minigames
+53 Add-ons · 6 Maps · 12 Scripts · 6 Minigames
 
 ## AI Review Kits
 
@@ -93,6 +93,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **Always Critical** | v2 | 🟢 Published ([v2](https://www.curseforge.com/projects/1804718)) | [Source](Script/Always-Critical) | [Package](../Package/Always-Critical.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Always-Critical-v2.zip) |
 | **Chrono-Bed** | v2 | ⚪ Not Published | [Source](Script/Chrono-Bed) | [Package](../Package/Chrono-Bed.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Chrono-Bed-v2.zip) |
 | **Command Vault** | v6 | 🟢 Published ([v6](https://www.curseforge.com/projects/1813175)) | [Source](Script/Command-Vault) | [Package](../Package/Command-Vault.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Command-Vault-v6.zip) |
+| **Confetti Creeper** | 1.0.0 | ⚪ Not Published | [Source](Script/Confetti-Creeper) | [Package](../Package/Confetti-Creeper.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Confetti-Creeper-1.0.0.zip) |
 | **Gameplay Optimizer** | v2 | ⚪ Not Published | [Source](Script/Gameplay-Optimizer) | [Package](../Package/Gameplay-Optimizer.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Gameplay-Optimizer-v2.zip) |
 | **Living SMP Chat** | v3 | 🟢 Published ([v3](https://www.curseforge.com/projects/1806402)) | [Source](Script/Living-SMP-Chat) | [Package](../Package/Living-SMP-Chat.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Living-SMP-Chat-v3.zip) |
 | **Loot and XP Stick** | v1 | ⚪ Not Published | [Source](Script/Loot-and-XP-Stick) | [Package](../Package/Loot-and-XP-Stick.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Loot-and-XP-Stick-v1.zip) |

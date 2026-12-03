@@ -1,5 +1,9 @@
 # Confetti Creeper
 
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
+
 Download the current release of **Confetti Creeper** for Minecraft Bedrock Edition.
 
 ## Download
@@ -15,4 +19,4 @@ Download the current release of **Confetti Creeper** for Minecraft Bedrock Editi
 
 ## Pack Information
 
-For gameplay features, usage details, compatibility notes, and other project information, read the [full description](DESCRIPTION.md).
+For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Script/Confetti-Creeper/DESCRIPTION.md).

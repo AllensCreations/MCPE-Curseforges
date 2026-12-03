@@ -1,0 +1,8 @@
+{
+  "changelog_version": "1.0.0",
+  "manifest_version": "1.0.0",
+  "packages": {
+    "ConfettiCreeper V1.mcpack": "2ee1037f385a38e3b56dbed9d120c68382f7ad74ed093c3eef1226423ec0952d"
+  },
+  "source_sha256": "420835b7ec957a0d24fa32495c5ff2a837e3bec138cc729b53befde035c16493"
+}

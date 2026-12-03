@@ -66,3 +66,4 @@ Players explore and build normally while this Behavior Pack watches for Creeper 
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, Confetti Creeper Bedrock mod, safe creeper, no creeper griefing, confetti explosion, Creeper, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
