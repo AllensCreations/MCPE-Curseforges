@@ -2,7 +2,7 @@
 
 Generated file. Do not edit by hand: it is rebuilt with every build.
 
-53 Add-ons · 6 Maps · 12 Scripts · 6 Minigames
+54 Add-ons · 6 Maps · 12 Scripts · 6 Minigames
 
 ## AI Review Kits
 
@@ -33,6 +33,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **ALN:ChronoStop** | 1.0.0 | ⚪ Not Published | [Source](Addons/ALNChronoStop) | [Package](../Package/ALNChronoStop.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNChronoStop-1.0.0.zip) |
 | **ALN:DoubleJump** | v5 | 🟢 Published ([v5](https://www.curseforge.com/projects/1841674)) | [Source](Addons/ALNDoubleJump) | [Package](../Package/ALNDoubleJump.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNDoubleJump-v5.zip) |
 | **ALN:LootSpawner (Arcane Relic Duplicator)** | 1.0.8 | ⚪ Not Published | [Source](Addons/ALNLootSpawner-Arcane-Relic-Duplicator) | [Package](../Package/ALNLootSpawner-Arcane-Relic-Duplicator.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNLootSpawner-Arcane-Relic-Duplicator-1.0.8.zip) |
+| **ALN:MobCapturePods** | 1.0.0 | ⚪ Not Published | [Source](Addons/ALNMobCapturePods) | [Package](../Package/ALNMobCapturePods.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNMobCapturePods-1.0.0.zip) |
 | **ALN:OneClickSort** | v12 | 🟢 Published ([v12](https://www.curseforge.com/projects/1818338)) | [Source](Addons/ALNOneClickSort) | [Package](../Package/ALNOneClickSort.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNOneClickSort-v12.zip) |
 | **ALN:OpCodex** | v8 | 🟢 Published ([v8](https://www.curseforge.com/projects/1834372)) | [Source](Addons/ALNOpCodex) | [Package](../Package/ALNOpCodex.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNOpCodex-v8.zip) |
 | **ALN:OreGeode** | 1.0.0 | ⚪ Not Published | [Source](Addons/ALNOreGeode) | [Package](../Package/ALNOreGeode.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNOreGeode-1.0.0.zip) |

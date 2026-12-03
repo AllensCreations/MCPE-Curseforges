@@ -74,3 +74,4 @@ ALN:MobCapturePods adds three craftable, throwable tech-sphere pods for transpor
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:MobCapturePods Bedrock mod, mob capture pod add-on, throwable mob collector, Normal Capture Pod, Strong Capture Pod, End Capture Pod, transport villagers Bedrock, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
