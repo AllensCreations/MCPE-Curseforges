@@ -1,3 +1,3 @@
-item.aln_struct:undo_tool.name=§cUndo Last Structure
-item.aln_struct:starter_hut.name=§bStructure: Starter Hut
-item.aln_struct:watchtower.name=§bStructure: Watchtower
+item.alnsp:undo_tool.name=§cUndo Last Structure
+item.alnsp:starter_hut.name=§bStructure: Starter Hut
+item.alnsp:watchtower.name=§bStructure: Watchtower

@@ -1,6 +1,6 @@
 import { world, GameMode, StructureRotation, StructureSaveMode, Direction, EntityEquippableComponent, EquipmentSlot, } from "@minecraft/server";
-const STRUCTURE_PREFIX = "aln_struct:";
-const UNDO_ITEM_ID = "aln_struct:undo_tool";
+const STRUCTURE_PREFIX = "alnsp:";
+const UNDO_ITEM_ID = "alnsp:undo_tool";
 const MAX_UNDO_HISTORY = 5;
 const undoHistory = new Map();
 function getCardinalRotation(yaw) {
@@ -111,25 +111,29 @@ function undoLastPlacement(player) {
     }
 }
 function handleStructureUse(player, block, blockFace, structureId) {
+    const packIds = world.structureManager.getPackStructureIds();
     const structure = world.structureManager.get(structureId);
-    if (!structure) {
+    if (!structure && !packIds.includes(structureId)) {
         player.onScreenDisplay.setActionBar(`§cStructure not found: ${structureId}`);
         return;
     }
     const origin = getPlacementOrigin(block.location, blockFace);
     const { cardinal, rotation } = getCardinalRotation(player.getRotation().y);
-    const rotatedSize = getRotatedSize(structure.size, rotation);
+    const baseSize = structure?.size ?? { x: 5, y: 5, z: 5 };
+    const rotatedSize = getRotatedSize(baseSize, rotation);
     const shortName = structureId.replace(STRUCTURE_PREFIX, "");
     if (player.isSneaking) {
         spawnBoundingBoxPreview(player.dimension, origin, rotatedSize);
-        player.onScreenDisplay.setActionBar(`§bPreview: §f${shortName} §7(${rotatedSize.x}x${rotatedSize.y}x${rotatedSize.z}) §e[${cardinal}]`);
+        const sizeLabel = structure ? `${rotatedSize.x}x${rotatedSize.y}x${rotatedSize.z}` : "pack";
+        player.onScreenDisplay.setActionBar(`§bPreview: §f${shortName} §7(${sizeLabel}) §e[${cardinal}]`);
         return;
     }
     const undoId = `aln_undo:${player.id.slice(-8)}_${Date.now()}`;
+    const undoSpan = structure ? rotatedSize : { x: 16, y: 16, z: 16 };
     const end = {
-        x: origin.x + rotatedSize.x - 1,
-        y: origin.y + rotatedSize.y - 1,
-        z: origin.z + rotatedSize.z - 1,
+        x: origin.x + undoSpan.x - 1,
+        y: origin.y + undoSpan.y - 1,
+        z: origin.z + undoSpan.z - 1,
     };
     let savedUndo = false;
     try {
