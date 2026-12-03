@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v4)",
+    "name": "ALN:MobCapturePods (v5)",
     "description": "Throw tiered tech-sphere capture pods to collect and release mobs anywhere by ALNStudios",
     "uuid": "8307aee6-6db7-4ad9-be02-559e252f531e",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "data",
       "uuid": "62929827-9177-4ef5-b3c3-08a7b2b84ad7",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -30,7 +30,7 @@
       "language": "javascript",
       "uuid": "285c2f16-8282-4cda-8341-c39840f3c44a",
       "version": [
-        4,
+        5,
         0,
         0
       ],
@@ -41,7 +41,7 @@
     {
       "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -56,6 +56,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
 }

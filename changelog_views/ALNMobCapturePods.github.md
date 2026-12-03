@@ -1,13 +1,23 @@
 # Changelog — ALN:MobCapturePods
 
-## [4.0.0] - 2026-12-03
+## [5.0.0] - 2026-12-03
 
-### Added
+### Improved & Balanced
+- **2D Held Pod Icons**: Reverted held pods in hand to their 32x32 2D icons to avoid foot-offset attachable rendering, while keeping the 8x8 3D sphere model for thrown projectiles, open-pod capture animations, and throwable Filled Capture Pods.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [4.0.0] - 2026-12-03
+
+#### Added
 - **Throwable Filled Capture Pod**: Filled Capture Pods can now be thrown like a Capture Pod; on impact with a block or entity, the pod bursts open, releases the stored mob with its saved health and name, and returns an empty pod of the matching tier.
 - **Mob Shrinking & Capture Shake**: Target mobs now visually shrink while being pulled into the hovering open pod, followed by a brief hover-and-shake confirmation before awarding the Filled Capture Pod.
 
-### Fixed
+#### Fixed
 - **Held 3D Pod Hand Attachment**: Bound the held 3D sphere model to the player's hand bone with palm-sized first-person and third-person wield positioning so it renders in your hand instead of at your feet.
+
+</details>
 
 <details>
 <summary><b>3.0.x</b> (1 release)</summary>

@@ -2,6 +2,11 @@
 
 ---
 
+## [5.0.0] - 2026-12-03
+
+### Improved & Balanced
+- **2D Held Pod Icons**: Reverted held pods in hand to their 32x32 2D icons to avoid foot-offset attachable rendering, while keeping the 8x8 3D sphere model for thrown projectiles, open-pod capture animations, and throwable Filled Capture Pods.
+
 ## [4.0.0] - 2026-12-03
 
 ### Added
