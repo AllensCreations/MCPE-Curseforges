@@ -131,6 +131,14 @@ function runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod) {
         }
     }, totalSteps * 2 + 2);
 }
+function safeGetProjectileTier(projectile) {
+    try {
+        return getPodTierFromProjectileId(projectile.typeId);
+    }
+    catch {
+        return undefined;
+    }
+}
 export function initCaptureListeners() {
     world.afterEvents.itemUse.subscribe((event) => {
         const tier = getPodTierFromItemId(event.itemStack.typeId);
@@ -139,11 +147,7 @@ export function initCaptureListeners() {
         }
     });
     world.afterEvents.projectileHitEntity.subscribe((event) => {
-        const projectile = event.projectile;
-        if (!projectile.isValid) {
-            return;
-        }
-        const tier = getPodTierFromProjectileId(projectile.typeId);
+        const tier = safeGetProjectileTier(event.projectile);
         if (!tier) {
             return;
         }
@@ -177,11 +181,7 @@ export function initCaptureListeners() {
         runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod);
     });
     world.afterEvents.projectileHitBlock.subscribe((event) => {
-        const projectile = event.projectile;
-        if (!projectile.isValid) {
-            return;
-        }
-        const tier = getPodTierFromProjectileId(projectile.typeId);
+        const tier = safeGetProjectileTier(event.projectile);
         if (!tier) {
             return;
         }

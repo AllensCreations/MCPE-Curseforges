@@ -2,6 +2,12 @@
 
 ---
 
+## [3.0.0] - 2026-12-03
+
+### Fixed
+- **Projectile Hit Capture**: Fixed projectile impact handling when pods are removed on impact so mob captures and missed-pod returns trigger reliably.
+- **Held Item Render Controller**: Switched pod attachables to the custom pod render controller, resolving missing enchanted texture/material Molang errors.
+
 ## [2.0.0] - 2026-12-03
 
 ### Added
