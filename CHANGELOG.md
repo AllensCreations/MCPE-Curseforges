@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-12-04 - New Script Confetti Creeper
+
+### Added
+- **Confetti Creeper**: New script project created from a pack script.
+
 ## [v366] - 2026-12-03 - Safer Door Painting
 
 **Spec**: spec_v366.txt | **Target**: MCPEDL/Addons/ALNCamouflageDoors | **Files edited**: 4
