@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/ALNCamouflageDoors`
 - **Destination:** `MCPEDL/Addons/ALNCamouflageDoors`
-- **CURRENT VERSION: v17 / NEXT UPDATE: v18**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
+- **CURRENT VERSION: v18 / NEXT UPDATE: v19**  (`MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 34
 - **Skipped binary:** 15
@@ -214,7 +214,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v17 / NEXT UPDATE: v18).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v18 / NEXT UPDATE: v19).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -862,11 +862,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v17)",
+    "name": "ALN:CamouflageDoors (v18)",
     "description": "Paint doors, trapdoors and glass with block textures by ALNStudios",
     "uuid": "1893c240-881d-4f0f-a0ff-046f09947711",
     "version": [
-      17,
+      18,
       0,
       0
     ],
@@ -881,7 +881,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "52f368ae-f610-4d1c-92f5-fbc32af756b9",
       "version": [
-        17,
+        18,
         0,
         0
       ]
@@ -891,7 +891,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "14c9afed-4aa9-4296-b823-aa64b3d62c22",
       "version": [
-        17,
+        18,
         0,
         0
       ],
@@ -902,7 +902,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
       "version": [
-        17,
+        18,
         0,
         0
       ]
@@ -921,7 +921,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "17.0.0"
+    "version": "18.0.0"
   }
 }
 ```
@@ -1049,12 +1049,12 @@ export function initGlassPaintEvents(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (110 lines, 4012 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/paintbrush.ts (110 lines, 4144 bytes)
 
 ```
 import { world, system, EntityComponentTypes, BlockTypes, Player, Dimension, Vector3, Direction, PlayerInteractWithBlockBeforeEvent } from "@minecraft/server";
 import { isPaintableGlassBlock, paintGlass } from "./glass_paint.js";
-import { PAINTABLE, colorName } from "./itemCatalog.js";
+import { PAINTABLE, colorName, DOOR_BLOCK_IDS, TRAPDOOR_BLOCK_IDS, splitIndex } from "./itemCatalog.js";
 import { isSupportedBlock } from "./supportedBlocks.js";
 import { isPaintableDoorBlock, isPaintableTrapdoorBlock, paintDoor, paintTrapdoor, currentOpen } from "./painted_block_handler.js";
 
@@ -1082,8 +1082,8 @@ function hotbarColor(player: Player): string | undefined {
   return item ? item.typeId : undefined;
 }
 
-function loaded(id: string): boolean {
-  return BlockTypes.get(id) !== undefined;
+function loaded(id: string | undefined): boolean {
+  return id !== undefined && BlockTypes.get(id) !== undefined;
 }
 
 function paintTarget(player: Player, dimension: Dimension, location: Vector3, color: string | undefined, wasOpen: boolean | undefined, face: Direction): void {
@@ -1111,13 +1111,13 @@ function paintChecked(player: Player, dimension: Dimension, location: Vector3, c
   }
   let painted = false;
   if (isPaintableDoorBlock(block.typeId)) {
-    if (!loaded("aln:painted_door")) {
+    if (!loaded(DOOR_BLOCK_IDS[splitIndex(entry.door).block])) {
       say(player, "§cPainted door blocks did not load. Check the pack version and the Content Log");
       return;
     }
     painted = paintDoor(block, entry.door, wasOpen);
   } else if (isPaintableTrapdoorBlock(block.typeId)) {
-    if (!loaded("aln:painted_trapdoor")) {
+    if (!loaded(TRAPDOOR_BLOCK_IDS[splitIndex(entry.trap).block])) {
       say(player, "§cPainted trapdoor blocks did not load. Check the pack version and the Content Log");
       return;
     }
@@ -1163,7 +1163,7 @@ export function initPaintbrush(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (369 lines, 14027 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/behavior_pack/scripts/lib/painted_block_handler.ts (391 lines, 14742 bytes)
 
 ```
 import { world, BlockPermutation, ItemStack, Block, Player, GameMode, EntityComponentTypes, BlockComponentRegistry, BlockCustomComponent, BlockComponentRedstoneUpdateEvent, PlayerBreakBlockAfterEvent, BlockExplodeAfterEvent } from "@minecraft/server";
@@ -1272,12 +1272,12 @@ function repaintDoor(block: Block, index: number, forceOpen: boolean | undefined
   const permutation = block.permutation;
   const open = forceOpen !== undefined ? forceOpen : stateOf(permutation, "aln:open") === true;
   const half = String(stateOf(permutation, "aln:half"));
-  block.setPermutation(
-    doorPermutation(index, half, kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), open, stateOf(permutation, "aln:hinge") === true),
-  );
+  const painted = doorPermutation(index, half, kindOf(permutation), toEdge(stateOf(permutation, "aln:dir")), open, stateOf(permutation, "aln:hinge") === true);
   const other = half === "lower" ? block.above() : block.below();
-  if (other && isPaintedDoor(other.typeId)) {
-    other.setPermutation(withStateOf(other.permutation, "aln:open", open));
+  const synced = other && isPaintedDoor(other.typeId) ? withStateOf(other.permutation, "aln:open", open) : undefined;
+  block.setPermutation(painted);
+  if (other && synced) {
+    other.setPermutation(synced);
   }
   return true;
 }
@@ -1293,11 +1293,25 @@ function convertDoor(block: Block, index: number, forceOpen: boolean | undefined
   const edge = DOOR_DIRECTION_EDGE[toEdge(stateOf(lower.permutation, "minecraft:cardinal_direction"))];
   const open = forceOpen !== undefined ? forceOpen : stateOf(lower.permutation, "open_bit") === true;
   const hinge = stateOf(upper.permutation, "door_hinge_bit") === true || stateOf(lower.permutation, "door_hinge_bit") === true;
-  world.setDynamicProperty(originKey(block.dimension.id, lower.x, lower.y, lower.z), block.typeId);
   const lowerIndex = isUpper ? vanillaDoorIndex(block.typeId, "lower") : index;
   const upperIndex = isUpper ? index : vanillaDoorIndex(block.typeId, "upper");
-  lower.setPermutation(doorPermutation(lowerIndex, "lower", kind, edge, open, hinge));
-  upper.setPermutation(doorPermutation(upperIndex, "upper", kind, edge, open, hinge));
+  const lowerPermutation = doorPermutation(lowerIndex, "lower", kind, edge, open, hinge);
+  const upperPermutation = doorPermutation(upperIndex, "upper", kind, edge, open, hinge);
+  const lowerBefore = lower.permutation;
+  const key = originKey(block.dimension.id, lower.x, lower.y, lower.z);
+  world.setDynamicProperty(key, block.typeId);
+  try {
+    lower.setPermutation(lowerPermutation);
+    upper.setPermutation(upperPermutation);
+  } catch (error) {
+    try {
+      lower.setPermutation(lowerBefore);
+    } catch {
+      console.warn("ALN:CamouflageDoors could not restore the door after a paint error");
+    }
+    world.setDynamicProperty(key, undefined);
+    throw error;
+  }
   return true;
 }
 
@@ -1365,6 +1379,7 @@ function breakDoorAt(lower: Block, upper: Block | undefined, kind: Kind, creativ
     upper.setPermutation(air);
   }
   const item = dropOrigin(lower.dimension.id, lower.x, lower.y, lower.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
+  clearPower(lower, lower.y);
   if (!creative) {
     lower.dimension.spawnItem(item, { x: lower.x + 0.5, y: lower.y + 0.5, z: lower.z + 0.5 });
   }
@@ -1378,6 +1393,7 @@ function onBroken(event: PlayerBreakBlockAfterEvent): void {
   const kind = kindOf(permutation);
   if (isPaintedTrapdoor(id)) {
     const item = dropOrigin(event.dimension.id, block.x, block.y, block.z, kind === "iron" ? "minecraft:iron_trapdoor" : "minecraft:trapdoor");
+    clearPower(block, block.y);
     if (!creative) {
       event.dimension.spawnItem(item, { x: block.x + 0.5, y: block.y + 0.5, z: block.z + 0.5 });
     }
@@ -1391,6 +1407,7 @@ function onBroken(event: PlayerBreakBlockAfterEvent): void {
     }
     const lowerY = isLower ? block.y : block.y - 1;
     const item = dropOrigin(event.dimension.id, block.x, lowerY, block.z, kind === "iron" ? "minecraft:iron_door" : "minecraft:wooden_door");
+    clearPower(block, lowerY);
     if (!creative) {
       event.dimension.spawnItem(item, { x: block.x + 0.5, y: lowerY + 0.5, z: block.z + 0.5 });
     }
@@ -1419,6 +1436,7 @@ function onExploded(event: BlockExplodeAfterEvent): void {
     }
   }
   const key = originKey(event.dimension.id, block.x, y, block.z);
+  clearPower(block, y);
   const stored = world.getDynamicProperty(key);
   if (typeof stored !== "string") {
     return;
@@ -1457,6 +1475,10 @@ function toggleTrapdoor(block: Block): void {
 
 function powerKey(block: Block, y: number): string {
   return "aln_pow:" + block.dimension.id + ":" + block.x + ":" + y + ":" + block.z;
+}
+
+function clearPower(block: Block, y: number): void {
+  world.setDynamicProperty(powerKey(block, y), undefined);
 }
 
 function powerOf(block: Block | undefined): number {
@@ -1997,19 +2019,26 @@ system.beforeEvents.startup.subscribe((initEvent) => {
 });
 
 system.run(() => {
-  console.warn("ALN:CamouflageDoors v16 script loaded");
+  console.warn("ALN:CamouflageDoors v18 script loaded");
   initPaintedBlockEvents();
   initPaintbrush();
   initGlassPaintEvents();
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md (62 lines, 2965 bytes)
+## FILE: MCPEDL/Addons/ALNCamouflageDoors/CHANGELOG.md (62 lines, 3206 bytes)
 
 ```
 # Changelog — ALN:CamouflageDoors
 
 ---
+
+## [v18] - 2026-12-03 - Safer Door Painting
+
+### Fixed
+- **Door painting**: If painting a door fails partway, the door now goes back to how it was instead of being left half painted.
+- **Missing paint sets**: If a door or trapdoor paint set does not load, the Paintbrush now says which one is missing instead of a general paint error.
+- **Broken powered doors**: Breaking a powered painted door or trapdoor now clears its saved redstone state, so a door placed there later starts clean.
 
 ## [v17] - 2026-12-02 - Door Directions And Iron Doors
 
@@ -2060,13 +2089,6 @@ system.run(() => {
 ### Added
 - **Redstone**: Painted doors and trapdoors open and close with redstone power.
 
-### Fixed
-- **Painted glass vanishing**: Painted glass shows again. Replace glass painted in v10 and v11.
-
-## [v11] - 2026-12-01 - Safe Blocks
-
-### Added
-- **Explosion drops**: Painted doors, trapdoors and glass now drop their item when blown up.
 
 (older entries omitted; ask for the full file if needed)
 ```
@@ -2174,7 +2196,7 @@ Minecraft Bedrock add-on, ALN:CamouflageDoors Bedrock mod, secret door, painted 
 # ALNCamouflageDoors
 
 <!-- CURSEFORGE-BADGE:START -->
-[![CurseForge](https://img.shields.io/badge/CurseForge-v11-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1844112)
+[![CurseForge](https://img.shields.io/badge/CurseForge-v17-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1844112)
 <!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALNCamouflageDoors** for Minecraft Bedrock Edition.
@@ -2182,7 +2204,7 @@ Download the current release of **ALNCamouflageDoors** for Minecraft Bedrock Edi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V17.mcaddon)
+- **Direct download:** [Download ALNCamouflageDoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNCamouflageDoors/ALNCamouflageDoors%20V18.mcaddon)
 
 ## Installation
 
@@ -2207,11 +2229,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:CamouflageDoors (v17)",
+    "name": "ALN:CamouflageDoors (v18)",
     "description": "Textures and models for ALN:CamouflageDoors by ALNStudios",
     "uuid": "5a87bd6e-bd4a-48e4-a22c-3c6b04b31af1",
     "version": [
-      17,
+      18,
       0,
       0
     ],
@@ -2226,7 +2248,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "b5d5298f-4e37-4ff6-9bb5-63dabccba333",
       "version": [
-        17,
+        18,
         0,
         0
       ]
@@ -2237,7 +2259,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "17.0.0"
+    "version": "18.0.0"
   }
 }
 ```

@@ -1,12 +1,24 @@
 # Changelog — ALN:CamouflageDoors
 
-## [v17] - 2026-12-02 - Door Directions And Iron Doors
+## [v18] - 2026-12-03 - Safer Door Painting
 
 ### Fixed
+- **Door painting**: If painting a door fails partway, the door now goes back to how it was instead of being left half painted.
+- **Missing paint sets**: If a door or trapdoor paint set does not load, the Paintbrush now says which one is missing instead of a general paint error.
+- **Broken powered doors**: Breaking a powered painted door or trapdoor now clears its saved redstone state, so a door placed there later starts clean.
+
+<details>
+<summary><b>17.0.x</b> (1 release)</summary>
+
+### [v17] - 2026-12-02 - Door Directions And Iron Doors
+
+#### Fixed
 - **East and West doors**: Painting a door facing East or West now keeps it on the right side and swings open the same way as the door before it was painted.
 - **North and South trapdoors**: Painting a trapdoor facing North or South no longer flips it to the opposite side.
 - **Iron doors and iron trapdoors**: Painted iron doors and iron trapdoors now only open with redstone power, just like regular iron doors and trapdoors.
 - **Breaking and Creative mode**: Painted doors, trapdoors, and glass no longer drop items in Creative mode, and breaking the block underneath a painted door breaks the door too.
+
+</details>
 
 <details>
 <summary><b>16.0.x</b> (1 release)</summary>

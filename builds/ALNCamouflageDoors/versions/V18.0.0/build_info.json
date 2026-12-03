@@ -1,0 +1,8 @@
+{
+  "changelog_version": "18.0.0",
+  "manifest_version": "18.0.0",
+  "packages": {
+    "ALNCamouflageDoors V18.mcaddon": "8b1783658dda28e70cb83c2280264ce0a08636d997347c67d90074a3e6789dbe"
+  },
+  "source_sha256": "779f6de56ea8ceb19cc260616f6711c52ad67456a29a99395a2d7444698a4230"
+}
