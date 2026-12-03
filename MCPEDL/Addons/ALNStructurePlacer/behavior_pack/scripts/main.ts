@@ -13,7 +13,6 @@ import {
   EquipmentSlot,
 } from "@minecraft/server";
 
-const STRUCTURE_PREFIX = "alnsp:";
 const UNDO_ITEM_ID = "alnsp:undo_tool";
 const MAX_UNDO_HISTORY = 5;
 
@@ -26,6 +25,19 @@ interface UndoEntry {
 }
 
 const undoHistory = new Map<string, UndoEntry[]>();
+let cachedPackStructureIds: Set<string> | null = null;
+
+function getPackStructureIdSet(): Set<string> {
+  if (!cachedPackStructureIds) {
+    cachedPackStructureIds = new Set(world.structureManager.getPackStructureIds());
+  }
+  return cachedPackStructureIds;
+}
+
+function getShortStructureName(structureId: string): string {
+  const idx = structureId.indexOf(":");
+  return idx >= 0 ? structureId.slice(idx + 1) : structureId;
+}
 
 function getCardinalRotation(yaw: number): { cardinal: string; rotation: StructureRotation } {
   const normalized = ((yaw % 360) + 360) % 360;
@@ -159,7 +171,7 @@ function undoLastPlacement(player: Player): void {
     });
     world.structureManager.delete(entry.undoId);
     player.playSound("random.pop");
-    player.onScreenDisplay.setActionBar(`§aUndid placement of §e${entry.structureId.replace(STRUCTURE_PREFIX, "")}`);
+    player.onScreenDisplay.setActionBar(`§aUndid placement of §e${getShortStructureName(entry.structureId)}`);
   } catch (err) {
     const message = err instanceof Error ? err.message : "area unavailable";
     player.onScreenDisplay.setActionBar(`§cUndo failed: ${message}`);
@@ -167,9 +179,8 @@ function undoLastPlacement(player: Player): void {
 }
 
 function handleStructureUse(player: Player, block: Block, blockFace: Direction, structureId: string): void {
-  const packIds = world.structureManager.getPackStructureIds();
   const structure = world.structureManager.get(structureId);
-  if (!structure && !packIds.includes(structureId)) {
+  if (!structure && !getPackStructureIdSet().has(structureId)) {
     player.onScreenDisplay.setActionBar(`§cStructure not found: ${structureId}`);
     return;
   }
@@ -178,7 +189,7 @@ function handleStructureUse(player: Player, block: Block, blockFace: Direction, 
   const { cardinal, rotation } = getCardinalRotation(player.getRotation().y);
   const baseSize = structure?.size ?? { x: 5, y: 5, z: 5 };
   const rotatedSize = getRotatedSize(baseSize, rotation);
-  const shortName = structureId.replace(STRUCTURE_PREFIX, "");
+  const shortName = getShortStructureName(structureId);
 
   if (player.isSneaking) {
     spawnBoundingBoxPreview(player.dimension, origin, rotatedSize);
@@ -260,7 +271,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
     return;
   }
 
-  if (itemStack.typeId.startsWith(STRUCTURE_PREFIX)) {
+  if (getPackStructureIdSet().has(itemStack.typeId)) {
     const hit = source.getBlockFromViewDirection({ maxDistance: 12 });
     if (!hit) {
       source.onScreenDisplay.setActionBar("§cAim at a block within 12 blocks.");
@@ -268,4 +279,16 @@ world.afterEvents.itemUse.subscribe((ev) => {
     }
     handleStructureUse(source, hit.block, hit.face, itemStack.typeId);
   }
+});
+
+world.afterEvents.playerLeave.subscribe((ev) => {
+  const stack = undoHistory.get(ev.playerId);
+  if (!stack) return;
+  for (const entry of stack) {
+    try {
+      world.structureManager.delete(entry.undoId);
+    } catch {
+    }
+  }
+  undoHistory.delete(ev.playerId);
 });

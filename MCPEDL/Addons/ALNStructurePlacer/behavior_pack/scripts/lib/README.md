@@ -3,7 +3,7 @@
 This add-on places bundled `.mcstructure` files using custom `aln_struct:*` items, automatically rotating each structure to match the player's cardinal facing (North, East, South, West), with sneak bounding-box preview and per-player undo history.
 
 ## Files
-- `scripts/main.ts` -> `scripts/main.js`: TypeScript source type-checked against `@minecraft/server` (`2.11.0`) and compiled to `scripts/main.js`. Registers `world.afterEvents.itemUse` handler and uses `player.getBlockFromViewDirection({ maxDistance: 12 })` to target the aimed block; maps `aln_struct:<slug>` items to `aln_struct:<slug>` structures via `world.structureManager`, draws `minecraft:villager_happy` bounding-box previews while sneaking, snapshots pre-placement blocks into `StructureSaveMode.Memory` for `aln_struct:undo_tool` (up to 5 undos per player), and consumes 1 item in non-Creative modes.
+- `scripts/main.ts` -> `scripts/main.js`: TypeScript source type-checked against `@minecraft/server` (`2.11.0`) and compiled to `scripts/main.js`. Lazily caches `world.structureManager.getPackStructureIds()` in a `Set` for O(1) lookup across both `alnsp:*` starter structures and any compatible expansion pack `.mcstructure` items; handles `world.afterEvents.itemUse`, `getBlockFromViewDirection({ maxDistance: 12 })`, N/E/S/W rotation, sneak particle preview, loot-free `alnsp:undo_tool` (with `playerLeave` cleanup), and Survival item consumption.
 - `scripts/lib/`: Holds no `.js` files yet; all logic lives in `scripts/main.js`.
 
 ## IDs Used
