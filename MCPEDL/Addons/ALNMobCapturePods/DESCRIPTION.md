@@ -28,15 +28,15 @@ ALN:MobCapturePods adds three craftable, throwable tech-sphere pods for transpor
 - **What Happens**: Captures all Normal and Strong tier mobs plus End and rare aerial creatures including Endermen, Phantoms, Guardians, Shulkers, Vexes, and Wardens, crafted from a Strong Capture Pod, Eye of Ender, Amethyst Shards, and Crying Obsidian.
 - **Good To Know**: Bosses such as the Ender Dragon and Wither, as well as other players, cannot be captured.
 
-### Crosshair Release & Return
-- **What Happens**: Using a Filled Capture Pod spawns the stored mob at your crosshair with its saved health and custom name intact, plays a release sound, and returns an empty Capture Pod of the same tier.
-- **How It Works**: Aim at the ground or block where you want the creature to appear and use the Filled Capture Pod.
+### Throwable Release & Return
+- **What Happens**: Throwing a Filled Capture Pod launches it like a tech-sphere; on impact with any block or entity, it bursts open to spawn the stored mob with its saved health and custom name intact, plays a release sound, and returns an empty Capture Pod of the same tier.
+- **How It Works**: Aim and throw the Filled Capture Pod wherever you want the creature to appear.
 
 ## How to Use
 
 1. Craft a Normal Capture Pod on a Crafting Table using 3 Iron Ingots, 1 Ender Pearl, and 1 Redstone Dust.
 2. Throw the pod at a compatible mob to capture it into a Filled Capture Pod.
-3. Aim at any open spot within 6 blocks and use the Filled Capture Pod to release the mob and reclaim your empty pod.
+3. Throw the Filled Capture Pod anywhere to release the mob and reclaim your empty pod.
 
 ## Common Questions
 

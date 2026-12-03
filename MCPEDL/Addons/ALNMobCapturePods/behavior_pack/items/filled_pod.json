@@ -10,6 +10,10 @@
     "components": {
       "minecraft:max_stack_size": 1,
       "minecraft:glint": true,
+      "minecraft:cooldown": {
+        "category": "aln_capture_pod",
+        "duration": 0.5
+      },
       "minecraft:icon": {
         "textures": {
           "default": "aln_filled_pod"
@@ -17,6 +21,14 @@
       },
       "minecraft:display_name": {
         "value": "§aFilled Capture Pod"
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:filled_pod_proj"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true,
+        "launch_power_scale": 1.45,
+        "max_launch_power": 1.45
       },
       "aln:release_pod": {}
     }

@@ -1,6 +1,26 @@
 {
   "format_version": "1.8.0",
   "animations": {
+    "animation.aln_capture_pod.wield_first_person": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [3.0, 2.0, -3.5],
+          "rotation": [15, -25, 0],
+          "scale": [0.55, 0.55, 0.55]
+        }
+      }
+    },
+    "animation.aln_capture_pod.wield_third_person": {
+      "loop": true,
+      "bones": {
+        "root": {
+          "position": [0.5, 1.5, -1.5],
+          "rotation": [75, 0, 0],
+          "scale": [0.55, 0.55, 0.55]
+        }
+      }
+    },
     "animation.aln_capture_pod.spin": {
       "loop": true,
       "animation_length": 0.5,
@@ -15,31 +35,33 @@
     },
     "animation.aln_capture_pod.open_capture": {
       "loop": false,
-      "animation_length": 1.0,
+      "animation_length": 1.35,
       "bones": {
         "root": {
           "rotation": {
             "0.0": [0, 0, 0],
-            "0.75": [0, 360, 0],
-            "0.85": [0, 360, -12],
-            "0.93": [0, 360, 12],
-            "1.0": [0, 360, 0]
+            "0.7": [0, 360, 0],
+            "0.88": [0, 360, -14],
+            "1.0": [0, 360, 14],
+            "1.12": [0, 360, -10],
+            "1.24": [0, 360, 10],
+            "1.35": [0, 360, 0]
           }
         },
         "top_shell": {
           "rotation": {
             "0.0": [0, 0, 0],
-            "0.15": [65, 0, 0],
-            "0.7": [65, 0, 0],
-            "0.82": [0, 0, 0]
+            "0.14": [65, 0, 0],
+            "0.72": [65, 0, 0],
+            "0.84": [0, 0, 0]
           }
         },
         "core": {
           "scale": {
             "0.0": [1, 1, 1],
-            "0.2": [1.3, 1.3, 1.3],
-            "0.7": [1.3, 1.3, 1.3],
-            "0.82": [1, 1, 1]
+            "0.18": [1.35, 1.35, 1.35],
+            "0.72": [1.35, 1.35, 1.35],
+            "0.84": [1, 1, 1]
           }
         }
       }

@@ -1,8 +1,8 @@
 {
-  "changelog_version": "3.0.0",
-  "manifest_version": "3.0.0",
+  "changelog_version": "4.0.0",
+  "manifest_version": "4.0.0",
   "packages": {
-    "ALNMobCapturePods V3.mcaddon": "578566b8756b7a9d1f1ae310cf4471c0e06fe5e2d0b42ff3adc01a813152fbfa"
+    "ALNMobCapturePods V4.mcaddon": "1d4a18f6a81daaae681d6edceef1dad2d57c4f9f2ceef6d47ed09827e2695404"
   },
-  "source_sha256": "5fb86d4eeef4c4897987c9a006ce3dec074366b26e65ab38a9c3fbf73ba71546"
+  "source_sha256": "13a717a9ac07a0ddcd2d4355d8d03bb73ec99ba797ad81fb59797849c886d911"
 }

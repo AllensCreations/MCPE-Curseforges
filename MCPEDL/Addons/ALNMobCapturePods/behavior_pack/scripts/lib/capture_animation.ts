@@ -91,6 +91,13 @@ function runPokemonCaptureSequence(
   } catch {
   }
 
+  try {
+    target.playAnimation("animation.aln_mob_shrink", {
+      stopExpression: "!q.is_alive",
+    });
+  } catch {
+  }
+
   const totalSteps = 8;
   for (let step = 0; step < totalSteps; step++) {
     system.runTimeout(() => {
@@ -126,13 +133,16 @@ function runPokemonCaptureSequence(
   }
 
   system.runTimeout(() => {
-    capturingEntities.delete(target.id);
     if (target.isValid) {
       try {
         target.remove();
       } catch {
       }
     }
+  }, totalSteps * 2);
+
+  system.runTimeout(() => {
+    capturingEntities.delete(target.id);
     if (animPod && animPod.isValid) {
       try {
         animPod.remove();
@@ -141,12 +151,12 @@ function runPokemonCaptureSequence(
     }
     try {
       dim.playSound("aln.pod.capture", podLoc);
-      for (let i = 0; i < 8; i++) {
-        const angle = (Math.PI * 2 * i) / 8;
+      for (let i = 0; i < 10; i++) {
+        const angle = (Math.PI * 2 * i) / 10;
         dim.spawnParticle("minecraft:villager_happy", {
-          x: podLoc.x + Math.cos(angle) * 0.4,
-          y: podLoc.y + 0.2,
-          z: podLoc.z + Math.sin(angle) * 0.4,
+          x: podLoc.x + Math.cos(angle) * 0.45,
+          y: podLoc.y + 0.25,
+          z: podLoc.z + Math.sin(angle) * 0.45,
         });
       }
     } catch {
@@ -156,7 +166,7 @@ function runPokemonCaptureSequence(
       const label = filledPod.nameTag ?? "Mob";
       sourcePlayer.onScreenDisplay.setActionBar(`§aCaptured ${label}`);
     }
-  }, totalSteps * 2 + 2);
+  }, 27);
 }
 
 function safeGetProjectileTier(projectile: Entity): PodTier | undefined {

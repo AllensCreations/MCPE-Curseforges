@@ -2,6 +2,15 @@
 
 ---
 
+## [4.0.0] - 2026-12-03
+
+### Added
+- **Throwable Filled Capture Pod**: Filled Capture Pods can now be thrown like a Capture Pod; on impact with a block or entity, the pod bursts open, releases the stored mob with its saved health and name, and returns an empty pod of the matching tier.
+- **Mob Shrinking & Capture Shake**: Target mobs now visually shrink while being pulled into the hovering open pod, followed by a brief hover-and-shake confirmation before awarding the Filled Capture Pod.
+
+### Fixed
+- **Held 3D Pod Hand Attachment**: Bound the held 3D sphere model to the player's hand bone with palm-sized first-person and third-person wield positioning so it renders in your hand instead of at your feet.
+
 ## [3.0.0] - 2026-12-03
 
 ### Fixed

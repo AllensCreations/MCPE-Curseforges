@@ -10,7 +10,17 @@
         "default": "textures/items/3d/aln_filled_pod_3d"
       },
       "geometry": {
-        "default": "geometry.aln_capture_pod"
+        "default": "geometry.aln_capture_pod_held"
+      },
+      "animations": {
+        "wield_first_person": "animation.aln_capture_pod.wield_first_person",
+        "wield_third_person": "animation.aln_capture_pod.wield_third_person"
+      },
+      "scripts": {
+        "animate": [
+          { "wield_first_person": "c.is_first_person" },
+          { "wield_third_person": "!c.is_first_person" }
+        ]
       },
       "render_controllers": ["controller.render.aln_capture_pod"]
     }

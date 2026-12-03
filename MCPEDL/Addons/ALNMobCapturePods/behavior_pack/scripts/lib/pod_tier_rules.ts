@@ -43,6 +43,11 @@ const UNCAPTURABLE_ENTITIES = new Set<string>([
   "minecraft:painting",
   "minecraft:wind_charge_projectile",
   "minecraft:breeze_wind_charge_projectile",
+  "aln:capture_pod_normal_proj",
+  "aln:capture_pod_strong_proj",
+  "aln:capture_pod_end_proj",
+  "aln:filled_pod_proj",
+  "aln:capture_pod_anim",
 ]);
 
 const NORMAL_MOBS = new Set<string>([

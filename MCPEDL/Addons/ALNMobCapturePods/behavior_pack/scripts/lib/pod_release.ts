@@ -1,12 +1,16 @@
 import {
+  Dimension,
   Direction,
+  Entity,
   EntityComponentTypes,
   EntityHealthComponent,
   EntityInventoryComponent,
   GameMode,
   ItemStack,
   Player,
+  system,
   Vector3,
+  world,
 } from "@minecraft/server";
 import { formatEntityDisplayName, getPodItemIdFromTier, PodTier } from "./pod_tier_rules.js";
 
@@ -15,88 +19,119 @@ const MOB_TYPE_PROP = "aln:mob_type";
 const MOB_HEALTH_PROP = "aln:mob_health";
 const MOB_NAME_PROP = "aln:mob_name";
 
+interface ReleasedMobData {
+  mobType: string;
+  mobHealth: number;
+  mobName: string;
+  podTier: PodTier;
+  tick: number;
+  playerId: string;
+}
+
+const pendingThrows = new Map<string, ReleasedMobData>();
+const projectileMobData = new Map<string, ReleasedMobData>();
+
 function getFaceOffset(face: Direction): Vector3 {
   switch (face) {
     case Direction.Up:
-      return { x: 0.5, y: 1.05, z: 0.5 };
+      return { x: 0, y: 0.65, z: 0 };
     case Direction.Down:
-      return { x: 0.5, y: -1.1, z: 0.5 };
+      return { x: 0, y: -1.1, z: 0 };
     case Direction.North:
-      return { x: 0.5, y: 0.1, z: -0.6 };
+      return { x: 0, y: 0.1, z: -0.7 };
     case Direction.South:
-      return { x: 0.5, y: 0.1, z: 1.6 };
+      return { x: 0, y: 0.1, z: 0.7 };
     case Direction.East:
-      return { x: 1.6, y: 0.1, z: 0.5 };
+      return { x: 0.7, y: 0.1, z: 0 };
     case Direction.West:
-      return { x: -0.6, y: 0.1, z: 0.5 };
+      return { x: -0.7, y: 0.1, z: 0 };
     default:
-      return { x: 0.5, y: 1.05, z: 0.5 };
+      return { x: 0, y: 0.65, z: 0 };
   }
 }
 
-function getCrosshairSpawnLocation(player: Player): Vector3 {
-  const hit = player.getBlockFromViewDirection({ maxDistance: 6, includePassableBlocks: false });
-  if (hit) {
-    const offset = getFaceOffset(hit.face);
-    return {
-      x: hit.block.location.x + offset.x,
-      y: hit.block.location.y + offset.y,
-      z: hit.block.location.z + offset.z,
-    };
+function giveOrDropEmptyPod(player: Player | undefined, dim: Dimension, loc: Vector3, tier: PodTier): void {
+  const emptyPod = new ItemStack(getPodItemIdFromTier(tier), 1);
+  if (player && player.isValid) {
+    if (player.getGameMode() === GameMode.Creative) {
+      return;
+    }
+    const inv = player.getComponent(EntityComponentTypes.Inventory) as EntityInventoryComponent | undefined;
+    const container = inv?.container;
+    if (container) {
+      const leftover = container.addItem(emptyPod);
+      if (!leftover) {
+        return;
+      }
+      dim.spawnItem(leftover, loc);
+      return;
+    }
   }
-  const head = player.getHeadLocation();
-  const dir = player.getViewDirection();
-  return {
-    x: head.x + dir.x * 3.0,
-    y: head.y + dir.y * 3.0,
-    z: head.z + dir.z * 3.0,
-  };
+  dim.spawnItem(emptyPod, loc);
 }
 
-export function releaseCapturedMob(player: Player, itemStack: ItemStack | undefined): void {
-  if (!itemStack || itemStack.typeId !== "aln:filled_pod") {
-    return;
-  }
-
-  const mobType = itemStack.getDynamicProperty(MOB_TYPE_PROP);
-  if (typeof mobType !== "string" || mobType.length === 0) {
-    player.onScreenDisplay.setActionBar("§cThis pod is empty or corrupted.");
-    return;
-  }
-
-  const spawnPos = getCrosshairSpawnLocation(player);
-  const dim = player.dimension;
-
-  let spawned;
+function isFilledPodProj(projectile: Entity): boolean {
   try {
-    spawned = dim.spawnEntity(mobType, spawnPos);
+    return projectile.typeId === "aln:filled_pod_proj";
   } catch {
-    player.onScreenDisplay.setActionBar("§cCould not release mob at this location.");
+    return false;
+  }
+}
+
+function spawnReleasedMob(dim: Dimension, spawnPos: Vector3, data: ReleasedMobData, sourcePlayer: Player | undefined): void {
+  let animPod: Entity | undefined;
+  try {
+    animPod = dim.spawnEntity("aln:capture_pod_anim", {
+      x: spawnPos.x,
+      y: spawnPos.y + 0.5,
+      z: spawnPos.z,
+    });
+  } catch {
+  }
+
+  let spawned: Entity | undefined;
+  try {
+    spawned = dim.spawnEntity(data.mobType, spawnPos);
+  } catch {
+    if (animPod && animPod.isValid) {
+      try {
+        animPod.remove();
+      } catch {
+      }
+    }
+    if (sourcePlayer && sourcePlayer.isValid) {
+      sourcePlayer.onScreenDisplay.setActionBar("§cCould not release mob at this location.");
+    }
     return;
   }
 
-  const savedName = itemStack.getDynamicProperty(MOB_NAME_PROP);
-  if (typeof savedName === "string" && savedName.length > 0) {
-    spawned.nameTag = savedName;
+  if (data.mobName.length > 0) {
+    spawned.nameTag = data.mobName;
   }
 
-  const savedHealth = itemStack.getDynamicProperty(MOB_HEALTH_PROP);
-  if (typeof savedHealth === "number" && savedHealth > 0) {
+  if (data.mobHealth > 0) {
     const healthComp = spawned.getComponent(EntityComponentTypes.Health) as EntityHealthComponent | undefined;
     if (healthComp) {
-      const clamped = Math.min(savedHealth, healthComp.effectiveMax);
+      const clamped = Math.min(data.mobHealth, healthComp.effectiveMax);
       healthComp.setCurrentValue(Math.max(1, clamped));
     }
   }
 
-  for (let i = 0; i < 8; i++) {
-    const angle = (Math.PI * 2 * i) / 8;
+  for (let i = 0; i < 10; i++) {
+    const angle = (Math.PI * 2 * i) / 10;
     try {
       dim.spawnParticle("minecraft:villager_happy", {
-        x: spawnPos.x + Math.cos(angle) * 0.6,
-        y: spawnPos.y + 0.5,
-        z: spawnPos.z + Math.sin(angle) * 0.6,
+        x: spawnPos.x + Math.cos(angle) * 0.65,
+        y: spawnPos.y + 0.45,
+        z: spawnPos.z + Math.sin(angle) * 0.65,
       });
+      if (i % 2 === 0) {
+        dim.spawnParticle("minecraft:endrod", {
+          x: spawnPos.x + Math.cos(angle) * 0.45,
+          y: spawnPos.y + 0.6,
+          z: spawnPos.z + Math.sin(angle) * 0.45,
+        });
+      }
     } catch {
     }
   }
@@ -106,18 +141,141 @@ export function releaseCapturedMob(player: Player, itemStack: ItemStack | undefi
   } catch {
   }
 
-  const rawTier = itemStack.getDynamicProperty(POD_TIER_PROP);
-  const tier: PodTier = rawTier === "strong" || rawTier === "end" ? rawTier : "normal";
-
-  if (player.getGameMode() !== GameMode.Creative) {
-    const inv = player.getComponent(EntityComponentTypes.Inventory) as EntityInventoryComponent | undefined;
-    const container = inv?.container;
-    if (container) {
-      container.setItem(player.selectedSlotIndex, new ItemStack(getPodItemIdFromTier(tier), 1));
+  system.runTimeout(() => {
+    if (animPod && animPod.isValid) {
+      try {
+        animPod.remove();
+      } catch {
+      }
     }
-  }
+  }, 8);
 
-  const displayMob =
-    typeof savedName === "string" && savedName.length > 0 ? savedName : formatEntityDisplayName(mobType);
-  player.onScreenDisplay.setActionBar(`§bReleased §f${displayMob}`);
+  giveOrDropEmptyPod(sourcePlayer, dim, spawnPos, data.podTier);
+
+  if (sourcePlayer && sourcePlayer.isValid) {
+    const displayMob = data.mobName.length > 0 ? data.mobName : formatEntityDisplayName(data.mobType);
+    sourcePlayer.onScreenDisplay.setActionBar(`§bReleased §f${displayMob}`);
+  }
+}
+
+export function releaseCapturedMob(player: Player, itemStack: ItemStack | undefined): void {
+  if (!itemStack || itemStack.typeId !== "aln:filled_pod") {
+    return;
+  }
+  const mobType = itemStack.getDynamicProperty(MOB_TYPE_PROP);
+  if (typeof mobType !== "string" || mobType.length === 0) {
+    player.onScreenDisplay.setActionBar("§cThis pod is empty or corrupted.");
+    return;
+  }
+  const savedHealth = itemStack.getDynamicProperty(MOB_HEALTH_PROP);
+  const savedName = itemStack.getDynamicProperty(MOB_NAME_PROP);
+  const rawTier = itemStack.getDynamicProperty(POD_TIER_PROP);
+
+  pendingThrows.set(player.id, {
+    mobType,
+    mobHealth: typeof savedHealth === "number" ? savedHealth : 20,
+    mobName: typeof savedName === "string" ? savedName : "",
+    podTier: rawTier === "strong" || rawTier === "end" ? rawTier : "normal",
+    tick: system.currentTick,
+    playerId: player.id,
+  });
+
+  try {
+    player.playSound("aln.pod.throw");
+  } catch {
+  }
+}
+
+export function initReleaseListeners(): void {
+  world.afterEvents.itemUse.subscribe((event) => {
+    if (event.itemStack.typeId === "aln:filled_pod") {
+      releaseCapturedMob(event.source, event.itemStack);
+    }
+  });
+
+  world.afterEvents.entitySpawn.subscribe((event) => {
+    const entity = event.entity;
+    if (!entity.isValid || entity.typeId !== "aln:filled_pod_proj") {
+      return;
+    }
+    const now = system.currentTick;
+    let matched: ReleasedMobData | undefined;
+    let bestDistSq = 9;
+    const players = world.getAllPlayers();
+
+    for (const [playerId, info] of pendingThrows.entries()) {
+      if (now - info.tick > 4) {
+        pendingThrows.delete(playerId);
+        continue;
+      }
+      const player = players.find((p) => p.id === playerId);
+      if (!player || player.dimension.id !== entity.dimension.id) {
+        continue;
+      }
+      const head = player.getHeadLocation();
+      const dx = entity.location.x - head.x;
+      const dy = entity.location.y - head.y;
+      const dz = entity.location.z - head.z;
+      const distSq = dx * dx + dy * dy + dz * dz;
+      if (distSq < bestDistSq) {
+        bestDistSq = distSq;
+        matched = info;
+      }
+    }
+
+    if (matched) {
+      pendingThrows.delete(matched.playerId);
+      projectileMobData.set(entity.id, matched);
+    }
+  });
+
+  world.afterEvents.projectileHitBlock.subscribe((event) => {
+    if (!isFilledPodProj(event.projectile)) {
+      return;
+    }
+    let projId = "";
+    try {
+      projId = event.projectile.id;
+    } catch {
+      return;
+    }
+    const data = projectileMobData.get(projId);
+    projectileMobData.delete(projId);
+    if (!data) {
+      return;
+    }
+    const blockHit = event.getBlockHit();
+    const offset = getFaceOffset(blockHit.face);
+    const spawnPos: Vector3 = {
+      x: event.location.x + offset.x,
+      y: event.location.y + offset.y,
+      z: event.location.z + offset.z,
+    };
+    const sourcePlayer = event.source instanceof Player ? event.source : undefined;
+    spawnReleasedMob(event.dimension, spawnPos, data, sourcePlayer);
+  });
+
+  world.afterEvents.projectileHitEntity.subscribe((event) => {
+    if (!isFilledPodProj(event.projectile)) {
+      return;
+    }
+    let projId = "";
+    try {
+      projId = event.projectile.id;
+    } catch {
+      return;
+    }
+    const data = projectileMobData.get(projId);
+    projectileMobData.delete(projId);
+    if (!data) {
+      return;
+    }
+    const spawnPos: Vector3 = {
+      x: event.location.x,
+      y: event.location.y + 0.35,
+      z: event.location.z,
+    };
+    const sourcePlayer = event.source instanceof Player ? event.source : undefined;
+    spawnReleasedMob(event.dimension, spawnPos, data, sourcePlayer);
+  });
 }
