@@ -4,9 +4,10 @@
 
 - **Export request:** `MCPEDL/Addons/ALNStructurePlacer`
 - **Destination:** `MCPEDL/Addons/ALNStructurePlacer`
+- **CURRENT VERSION: v1 / NEXT UPDATE: v2**  (`MCPEDL/Addons/ALNStructurePlacer/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 10
-- **Skipped binary:** 4
+- **Text files:** 14
+- **Skipped binary:** 5
 - **Paths not found:** 0
 
 ### Files in this export
@@ -15,15 +16,20 @@
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/items/undo_tool.json`
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/items/watchtower.json`
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/manifest.json`
+- `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.js`
+- `MCPEDL/Addons/ALNStructurePlacer/CHANGELOG.md`
+- `MCPEDL/Addons/ALNStructurePlacer/DESCRIPTION.md`
 - `MCPEDL/Addons/ALNStructurePlacer/project.json`
+- `MCPEDL/Addons/ALNStructurePlacer/README.md`
 - `MCPEDL/Addons/ALNStructurePlacer/resource_pack/manifest.json`
 - `MCPEDL/Addons/ALNStructurePlacer/resource_pack/texts/en_US.lang`
 - `MCPEDL/Addons/ALNStructurePlacer/resource_pack/texts/languages.json`
 - `MCPEDL/Addons/ALNStructurePlacer/resource_pack/textures/item_texture.json`
 
-### Skipped (binary): 4 file(s)
+### Skipped (binary): 5 file(s)
 
+- `MCPEDL/Addons/ALNStructurePlacer/assets/banner.png`
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/structures/aln_struct/starter_hut.mcstructure`
 - `MCPEDL/Addons/ALNStructurePlacer/behavior_pack/structures/aln_struct/watchtower.mcstructure`
 - `MCPEDL/Addons/ALNStructurePlacer/resource_pack/textures/items/aln_struct_blueprint.png`
@@ -175,7 +181,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (Target Update: vNext).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v1 / NEXT UPDATE: v2).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -896,7 +902,28 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.js (266 lines, 8456 bytes)
+## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/lib/README.md (17 lines, 1231 bytes)
+
+```
+# ALN:StructurePlacer Scripts
+
+This add-on places bundled `.mcstructure` files using custom `aln_struct:*` items, automatically rotating each structure to match the player's cardinal facing (North, East, South, West), with sneak bounding-box preview and per-player undo history.
+
+## Files
+- `scripts/main.js`: Registers `world.beforeEvents.itemUseOn` and `world.beforeEvents.itemUse` handlers; maps `aln_struct:<slug>` items to `aln_struct:<slug>` structures via `world.structureManager`, draws `minecraft:villager_happy` bounding-box previews while sneaking, snapshots pre-placement blocks into `StructureSaveMode.Memory` for `aln_struct:undo_tool` (up to 5 undos per player), and consumes 1 item in non-Creative modes.
+- `scripts/lib/`: Holds no `.js` files yet; all logic lives in `scripts/main.js`.
+
+## IDs Used
+- Structure & Item prefix: `aln_struct:` (`aln_struct:starter_hut`, `aln_struct:watchtower`)
+- Undo item: `aln_struct:undo_tool`
+- Memory undo structure prefix: `aln_undo:`
+
+## Known Limits
+- Undo snapshots are stored in memory (`StructureSaveMode.Memory`) and do not persist across world reloads.
+- Very large structures exceeding Bedrock's `createFromWorld` bounds will still place, but without an undo snapshot.
+```
+
+## FILE: MCPEDL/Addons/ALNStructurePlacer/behavior_pack/scripts/main.js (222 lines, 6630 bytes)
 
 ```
 import {
@@ -912,15 +939,8 @@ const STRUCTURE_PREFIX = "aln_struct:";
 const UNDO_ITEM_ID = "aln_struct:undo_tool";
 const MAX_UNDO_HISTORY = 5;
 
-/** @type {Map<string, Array<{ undoId: string, dimensionId: string, origin: { x: number, y: number, z: number }, structureId: string }>>} */
 const undoHistory = new Map();
 
-/**
- * Maps player yaw to a cardinal direction label and Bedrock StructureRotation.
- * Yaw: 0 = South (+Z), 90 = West (-X), 180/-180 = North (-Z), -90/270 = East (+X).
- * @param {number} yaw
- * @returns {{ cardinal: string, rotation: StructureRotation }}
- */
 function getCardinalRotation(yaw) {
   const normalized = ((yaw % 360) + 360) % 360;
   if (normalized >= 315 || normalized < 45) {
@@ -935,12 +955,6 @@ function getCardinalRotation(yaw) {
   return { cardinal: "East", rotation: StructureRotation.Rotate270 };
 }
 
-/**
- * Computes the placement origin on top of or adjacent to the clicked block face.
- * @param {{ x: number, y: number, z: number }} blockLoc
- * @param {Direction} face
- * @returns {{ x: number, y: number, z: number }}
- */
 function getPlacementOrigin(blockLoc, face) {
   const origin = { x: blockLoc.x, y: blockLoc.y, z: blockLoc.z };
   if (face === Direction.Up) origin.y += 1;
@@ -952,12 +966,6 @@ function getPlacementOrigin(blockLoc, face) {
   return origin;
 }
 
-/**
- * Returns rotated dimensions (swapping X and Z for 90/270 degree rotations).
- * @param {{ x: number, y: number, z: number }} size
- * @param {StructureRotation} rotation
- * @returns {{ x: number, y: number, z: number }}
- */
 function getRotatedSize(size, rotation) {
   if (rotation === StructureRotation.Rotate90 || rotation === StructureRotation.Rotate270) {
     return { x: size.z, y: size.y, z: size.x };
@@ -965,12 +973,6 @@ function getRotatedSize(size, rotation) {
   return { x: size.x, y: size.y, z: size.z };
 }
 
-/**
- * Draws a particle bounding box around the target placement region.
- * @param {import("@minecraft/server").Dimension} dimension
- * @param {{ x: number, y: number, z: number }} origin
- * @param {{ x: number, y: number, z: number }} size
- */
 function spawnBoundingBoxPreview(dimension, origin, size) {
   const maxX = origin.x + size.x;
   const maxY = origin.y + size.y;
@@ -981,7 +983,6 @@ function spawnBoundingBoxPreview(dimension, origin, size) {
     try {
       dimension.spawnParticle("minecraft:villager_happy", { x, y, z });
     } catch {
-      // Ignore particles outside loaded/valid world bounds
     }
   };
 
@@ -1005,10 +1006,6 @@ function spawnBoundingBoxPreview(dimension, origin, size) {
   }
 }
 
-/**
- * Consumes 1 item from the player's selected hotbar slot unless in Creative mode.
- * @param {import("@minecraft/server").Player} player
- */
 function consumeHeldItem(player) {
   if (player.getGameMode() === GameMode.Creative) return;
   const equippable = player.getComponent("minecraft:equippable");
@@ -1023,10 +1020,6 @@ function consumeHeldItem(player) {
   }
 }
 
-/**
- * Undoes the most recent structure placement for a player.
- * @param {import("@minecraft/server").Player} player
- */
 function undoLastPlacement(player) {
   const stack = undoHistory.get(player.id);
   if (!stack || stack.length === 0) {
@@ -1049,13 +1042,6 @@ function undoLastPlacement(player) {
   }
 }
 
-/**
- * Places or previews a structure at the clicked block face.
- * @param {import("@minecraft/server").Player} player
- * @param {import("@minecraft/server").Block} block
- * @param {Direction} blockFace
- * @param {string} structureId
- */
 function handleStructureUse(player, block, blockFace, structureId) {
   const structure = world.structureManager.get(structureId);
   if (!structure) {
@@ -1092,7 +1078,6 @@ function handleStructureUse(player, block, blockFace, structureId) {
     });
     savedUndo = true;
   } catch {
-    // Structure may be larger than world bounds or max snapshot size; still allow placement.
   }
 
   try {
@@ -1116,7 +1101,6 @@ function handleStructureUse(player, block, blockFace, structureId) {
           try {
             world.structureManager.delete(oldest.undoId);
           } catch {
-            // Ignore cleanup errors
           }
         }
       }
@@ -1131,7 +1115,6 @@ function handleStructureUse(player, block, blockFace, structureId) {
       try {
         world.structureManager.delete(undoId);
       } catch {
-        // Ignore cleanup errors
       }
     }
     player.onScreenDisplay.setActionBar(`§cFailed to place structure: ${err?.message ?? "out of bounds"}`);
@@ -1166,6 +1149,96 @@ world.beforeEvents.itemUse.subscribe((ev) => {
 });
 ```
 
+## FILE: MCPEDL/Addons/ALNStructurePlacer/CHANGELOG.md (11 lines, 491 bytes)
+
+```
+# Changelog — ALN:StructurePlacer
+
+---
+
+## [1.0.0] - 2026-12-03 - First Release
+
+### Added
+- **Per-structure items**: Added `aln_struct:starter_hut` and `aln_struct:watchtower` items backed by `.mcstructure` files.
+- **Automatic N/E/S/W rotation**: Structures rotate automatically to match the player's cardinal facing direction.
+- **Sneak preview & Undo tool**: Added particle bounding-box preview while sneaking and `aln_struct:undo_tool` to revert up to 5 recent placements per player.
+```
+
+## FILE: MCPEDL/Addons/ALNStructurePlacer/DESCRIPTION.md (72 lines, 4374 bytes)
+
+```
+# ALN:StructurePlacer — Instant Structure Items with Auto Rotation and Undo
+
+**By ALNStudios**
+
+[![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
+[![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
+
+**Place `.mcstructure` builds in one click using custom inventory items that automatically rotate to face North, East, South, or West.**
+
+> Sneak while using a structure item to preview its exact bounding box with particles before placing, or use the Undo tool to restore the last placement.
+
+## Overview
+
+ALN:StructurePlacer turns `.mcstructure` files into placeable inventory items. Hold any structure item and use it on a block to place the build immediately, oriented to the cardinal direction you are facing. Includes starter structures (`Starter Hut` and `Watchtower`) plus an `Undo Last Structure` tool that restores up to 5 recent placements per player.
+
+## Key Features
+
+### Automatic N/E/S/W Rotation
+- **What Happens**: Each placed structure rotates to match your cardinal facing direction (North, East, South, or West).
+- **How It Works**: Look in the direction you want the structure to face and use the structure item on a block face.
+- **Good To Know**: The actionbar shows the cardinal direction and structure name after placement.
+
+### Sneak Bounding-Box Preview
+- **What Happens**: Sneaking while using a structure item draws a particle outline around the exact rotated footprint instead of placing blocks.
+- **How It Works**: Hold Sneak and use the structure item on a block to inspect the `X x Y x Z` size and facing.
+- **Good To Know**: No items are consumed when previewing.
+
+### Built-in Undo Tool
+- **What Happens**: Using the `Undo Last Structure` item restores the terrain and blocks from before your last placement.
+- **How It Works**: Before placing a structure, the add-on saves an in-memory snapshot of the target area (up to 5 placements per player).
+- **Good To Know**: Undo snapshots are kept in memory for the current session.
+
+## How to Use
+
+1. Enable both the Behavior Pack and Resource Pack in your world settings.
+2. Take a structure item (`Starter Hut` or `Watchtower`) and the `Undo Last Structure` tool from the Creative inventory.
+3. Sneak + Use on a block to preview the bounding box, or Use normally to place the structure facing your direction.
+4. In Survival or Adventure mode, placing a structure consumes 1 item; in Creative mode, items are not consumed.
+
+## Compatibility
+
+- Minecraft Bedrock Edition: 1.26.60
+- Experimental features: No experiment requirement detected in the inspected files.
+- Achievements: Yes, achievement-friendly. (no cheats or experimental toggles required).
+- Verification: Source created, not tested in game.
+
+## Creator and Permissions
+
+- Creator: ALNStudios
+- Profiles: [CurseForge Profile](https://www.curseforge.com/members/allenscreations/projects) · [MCPEDL Profile](https://mcpedl.com/user/alnstudios/)
+
+<a href="https://www.curseforge.com/members/allenscreations/projects"><img src="https://raw.githubusercontent.com/AllensCreations/MCPE-Curseforges/main/assets/Images/curseforge.jpg" alt="CurseForge" width="45%"></a> <a href="https://mcpedl.com/user/alnstudios/"><img src="https://raw.githubusercontent.com/AllensCreations/MCPE-Curseforges/main/assets/Images/MCPEDL.jpg" alt="MCPEDL" width="45%"></a>
+
+## Guidelines and Attribution
+
+- Creator: ALNStudios
+- Rights & Reservation: All rights reserved for ALNStudios.
+- Content Creators: Content creators are permitted to feature this creation in videos and streams with credit to ALNStudios.
+- Redistribution: Do not re-upload this pack or provide direct monetized download bypasses. Link directly to the official repository page.
+- Disclaimer: This is an unofficial community creation. It is not an official Minecraft product and is not approved by or associated with Mojang or Microsoft.
+
+---
+
+© All rights reserved for ALNStudios.
+
+---
+
+## Search & Discovery Keywords
+
+Minecraft Bedrock add-on, ALN:StructurePlacer Bedrock mod, mcstructure placer, instant structure builder, structure rotation, undo structure, Minecraft PE building, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+```
+
 ## FILE: MCPEDL/Addons/ALNStructurePlacer/project.json (5 lines, 55 bytes)
 
 ```
@@ -1173,6 +1246,29 @@ world.beforeEvents.itemUse.subscribe((ev) => {
   "type": "addon",
   "name": "ALN:StructurePlacer"
 }
+```
+
+## FILE: MCPEDL/Addons/ALNStructurePlacer/README.md (19 lines, 817 bytes)
+
+```
+# ALNStructurePlacer
+
+Download the current release of **ALNStructurePlacer** for Minecraft Bedrock Edition.
+
+## Download
+
+- **Package format:** `.mcaddon`
+- **Direct download:** [Download ALNStructurePlacer (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNStructurePlacer/ALNStructurePlacer%20V1.mcaddon)
+
+## Installation
+
+1. Download the package using the link above.
+2. Open the downloaded file with Minecraft to import it.
+3. If the package contains a pack that must be enabled separately, activate it in your world's settings.
+
+## Pack Information
+
+For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNStructurePlacer/DESCRIPTION.md).
 ```
 
 ## FILE: MCPEDL/Addons/ALNStructurePlacer/resource_pack/manifest.json (37 lines, 625 bytes)

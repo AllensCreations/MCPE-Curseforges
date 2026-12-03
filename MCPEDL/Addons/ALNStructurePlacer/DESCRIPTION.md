@@ -41,7 +41,7 @@ ALN:StructurePlacer turns `.mcstructure` files into placeable inventory items. H
 
 - Minecraft Bedrock Edition: 1.26.60
 - Experimental features: No experiment requirement detected in the inspected files.
-- Achievements: Yes, achievement-friendly (no cheats or experimental toggles required).
+- Achievements: Yes, achievement-friendly. (no cheats or experimental toggles required).
 - Verification: Source created, not tested in game.
 
 ## Creator and Permissions
@@ -68,3 +68,4 @@ ALN:StructurePlacer turns `.mcstructure` files into placeable inventory items. H
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:StructurePlacer Bedrock mod, mcstructure placer, instant structure builder, structure rotation, undo structure, Minecraft PE building, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
