@@ -1173,7 +1173,7 @@ world.afterEvents.itemUse.subscribe((ev) => {
 - **Sneak preview & Undo tool**: Added particle bounding-box preview while sneaking and `aln_struct:undo_tool` to revert up to 5 recent placements per player.
 ```
 
-## FILE: MCPEDL/Addons/ALNStructurePlacer/DESCRIPTION.md (72 lines, 4374 bytes)
+## FILE: MCPEDL/Addons/ALNStructurePlacer/DESCRIPTION.md (74 lines, 4839 bytes)
 
 ```
 # ALN:StructurePlacer — Instant Structure Items with Auto Rotation and Undo
@@ -1212,8 +1212,9 @@ ALN:StructurePlacer turns `.mcstructure` files into placeable inventory items. H
 
 1. Enable both the Behavior Pack and Resource Pack in your world settings.
 2. Take a structure item (`Starter Hut` or `Watchtower`) and the `Undo Last Structure` tool from the Creative inventory.
-3. Sneak + Use on a block to preview the bounding box, or Use normally to place the structure facing your direction.
+3. Aim at a block within 12 blocks: Sneak + Use to preview the bounding box, or Use normally to place the structure facing your direction.
 4. In Survival or Adventure mode, placing a structure consumes 1 item; in Creative mode, items are not consumed.
+5. Want to add your own builds? Export `.mcstructure` files using a Minecraft Bedrock Structure Block or download `.mcstructure` files from community creators, and package them into your own `.mcaddon` using the MC Structure Placer Builder.
 
 ## Compatibility
 
@@ -1221,6 +1222,7 @@ ALN:StructurePlacer turns `.mcstructure` files into placeable inventory items. H
 - Experimental features: No experiment requirement detected in the inspected files.
 - Achievements: Yes, achievement-friendly. (no cheats or experimental toggles required).
 - Verification: Source created, not tested in game.
+- Disclaimer: Always back up your world before placing large structures. Structure placement overwrites blocks in the target footprint; undo snapshots are stored in memory only for the current session.
 
 ## Creator and Permissions
 
