@@ -1,0 +1,8 @@
+{
+  "changelog_version": "8.0.0",
+  "manifest_version": "8.0.0",
+  "packages": {
+    "ALNMobCapturePods V8.mcaddon": "12c85acb64fc5a2c0c1df6bd9f2d02095cd5a4a544cffa21997f062a2c210589"
+  },
+  "source_sha256": "4b9d0be722e479f5d687fc62c7b1593b7f2e68a3260dc84cdefdbfb5c86646fe"
+}

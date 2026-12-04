@@ -2,6 +2,11 @@
 
 ---
 
+## [8.0.0] - 2026-12-04
+
+### Improved & Balanced
+- **Choreographed Open-and-Grow Release**: Throwing a Filled Capture Pod now raises the 3D pod into the air after impact, opens its top shell, and then spawns the stored mob growing from small to full size before dropping the 3D empty pod on the floor.
+
 ## [7.0.0] - 2026-12-04
 
 ### Added

@@ -1,14 +1,24 @@
 # Changelog — ALN:MobCapturePods
 
-## [7.0.0] - 2026-12-04
+## [8.0.0] - 2026-12-04
 
-### Added
+### Improved & Balanced
+- **Choreographed Open-and-Grow Release**: Throwing a Filled Capture Pod now raises the 3D pod into the air after impact, opens its top shell, and then spawns the stored mob growing from small to full size before dropping the 3D empty pod on the floor.
+
+<details>
+<summary><b>7.0.x</b> (1 release)</summary>
+
+### [7.0.0] - 2026-12-04
+
+#### Added
 - **3D Dropped Pods on the Floor**: Dropped empty and filled Capture Pods now render on the floor as gently bobbing 8x8 3D spheres that you pick up by walking near or interacting with them.
 - **7-10 Second Pokémon-Style Shake Sequence**: Capture shaking now spans 7-10 seconds across 3-5 dramatic rocking shakes with sound/particle pulses and action-bar status cues (`Shake 1...`, `Gotcha!`, or `broke free!`).
 - **Critical Capture**: Weakening a mob below 25% health grants a 15% chance for a fast 2-shake Critical Capture.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Rebalanced Capture Rates**: Tuned base full-health rates to 30% for Normal Capture Pods (up to 65% when weakened), 60% for Strong Capture Pods (75% on Normal-tier mobs, up to 90% when weakened), and 85% for End Capture Pods (95% on lower tiers, up to 99% when weakened).
+
+</details>
 
 <details>
 <summary><b>6.0.x</b> (1 release)</summary>

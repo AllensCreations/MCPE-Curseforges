@@ -1,8 +1,0 @@
-{
-  "changelog_version": "6.0.0",
-  "manifest_version": "6.0.0",
-  "packages": {
-    "ALNMobCapturePods V6.mcaddon": "d359470ff7f4e3d0c7a4344cde25fbe66d5da94fc1dd566c2dba4e861d1abd82"
-  },
-  "source_sha256": "3f31f8db5e34460c24506fceee4fb3999ffde06ed2237101c1dfe616baba52c8"
-}

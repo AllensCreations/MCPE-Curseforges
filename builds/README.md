@@ -62,7 +62,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **ALNDoubleJump** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNDoubleJump/ALNDoubleJump%20V5.mcaddon) | [`ALNDoubleJump/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNDoubleJump/) |
 | **ALNOreGeode** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNOreGeode/ALNOreGeode%20V1.mcaddon) | [`ALNOreGeode/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNOreGeode/) |
 | **ALNStructurePlacer** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNStructurePlacer/ALNStructurePlacer%20V1.mcaddon) | [`ALNStructurePlacer/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNStructurePlacer/) |
-| **ALNMobCapturePods** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNMobCapturePods/ALNMobCapturePods%20V7.mcaddon) | [`ALNMobCapturePods/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNMobCapturePods/) |
+| **ALNMobCapturePods** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNMobCapturePods/ALNMobCapturePods%20V8.mcaddon) | [`ALNMobCapturePods/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNMobCapturePods/) |
 
 ### Worlds and Maps
 

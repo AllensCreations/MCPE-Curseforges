@@ -66,72 +66,107 @@ function isFilledPodProj(projectile: Entity): boolean {
 }
 
 function spawnReleasedMob(dim: Dimension, spawnPos: Vector3, data: ReleasedMobData, sourcePlayer: Player | undefined): void {
+  const groundPos: Vector3 = {
+    x: spawnPos.x,
+    y: spawnPos.y,
+    z: spawnPos.z,
+  };
+  const airPos: Vector3 = {
+    x: groundPos.x,
+    y: groundPos.y + 1.55,
+    z: groundPos.z,
+  };
+
   let animPod: Entity | undefined;
   try {
     animPod = dim.spawnEntity("aln:capture_pod_anim", {
-      x: spawnPos.x,
-      y: spawnPos.y + 0.5,
-      z: spawnPos.z,
+      x: groundPos.x,
+      y: groundPos.y + 0.15,
+      z: groundPos.z,
     });
   } catch {
   }
 
-  let spawned: Entity | undefined;
-  try {
-    spawned = dim.spawnEntity(data.mobType, spawnPos);
-  } catch {
-    if (animPod && animPod.isValid) {
+  const riseSteps = 4;
+  for (let step = 0; step < riseSteps; step++) {
+    system.runTimeout(() => {
+      if (animPod && animPod.isValid) {
+        const progress = (step + 1) / riseSteps;
+        try {
+          animPod.teleport({
+            x: groundPos.x,
+            y: groundPos.y + 0.15 + (airPos.y - (groundPos.y + 0.15)) * progress,
+            z: groundPos.z,
+          });
+        } catch {
+        }
+      }
+    }, step * 2);
+  }
+
+  system.runTimeout(() => {
+    let spawned: Entity | undefined;
+    try {
+      spawned = dim.spawnEntity(data.mobType, groundPos);
+    } catch {
+      if (animPod && animPod.isValid) {
+        try {
+          animPod.remove();
+        } catch {
+        }
+      }
+      if (sourcePlayer && sourcePlayer.isValid) {
+        sourcePlayer.onScreenDisplay.setActionBar("§cCould not release mob at this location.");
+      }
+      return;
+    }
+
+    if (data.mobName.length > 0) {
+      spawned.nameTag = data.mobName;
+    }
+
+    if (data.mobHealth > 0) {
+      const healthComp = spawned.getComponent(EntityComponentTypes.Health) as EntityHealthComponent | undefined;
+      if (healthComp) {
+        const clamped = Math.min(data.mobHealth, healthComp.effectiveMax);
+        healthComp.setCurrentValue(Math.max(1, clamped));
+      }
+    }
+
+    try {
+      spawned.playAnimation("animation.aln_mob_grow");
+    } catch {
+    }
+
+    for (let i = 0; i < 12; i++) {
+      const angle = (Math.PI * 2 * i) / 12;
       try {
-        animPod.remove();
+        dim.spawnParticle("minecraft:villager_happy", {
+          x: groundPos.x + Math.cos(angle) * 0.65,
+          y: groundPos.y + 0.45,
+          z: groundPos.z + Math.sin(angle) * 0.65,
+        });
+        if (i % 2 === 0) {
+          dim.spawnParticle("minecraft:endrod", {
+            x: groundPos.x + Math.cos(angle) * 0.35,
+            y: airPos.y - 0.3,
+            z: groundPos.z + Math.sin(angle) * 0.35,
+          });
+        }
       } catch {
       }
     }
-    if (sourcePlayer && sourcePlayer.isValid) {
-      sourcePlayer.onScreenDisplay.setActionBar("§cCould not release mob at this location.");
-    }
-    return;
-  }
 
-  if (data.mobName.length > 0) {
-    spawned.nameTag = data.mobName;
-  }
-
-  if (data.mobHealth > 0) {
-    const healthComp = spawned.getComponent(EntityComponentTypes.Health) as EntityHealthComponent | undefined;
-    if (healthComp) {
-      const clamped = Math.min(data.mobHealth, healthComp.effectiveMax);
-      healthComp.setCurrentValue(Math.max(1, clamped));
-    }
-  }
-
-  try {
-    spawned.playAnimation("animation.aln_mob_grow");
-  } catch {
-  }
-
-  for (let i = 0; i < 10; i++) {
-    const angle = (Math.PI * 2 * i) / 10;
     try {
-      dim.spawnParticle("minecraft:villager_happy", {
-        x: spawnPos.x + Math.cos(angle) * 0.65,
-        y: spawnPos.y + 0.45,
-        z: spawnPos.z + Math.sin(angle) * 0.65,
-      });
-      if (i % 2 === 0) {
-        dim.spawnParticle("minecraft:endrod", {
-          x: spawnPos.x + Math.cos(angle) * 0.45,
-          y: spawnPos.y + 0.6,
-          z: spawnPos.z + Math.sin(angle) * 0.45,
-        });
-      }
+      dim.playSound("aln.pod.release", groundPos);
     } catch {
     }
-  }
 
-  try {
-    dim.playSound("aln.pod.release", spawnPos);
-  } catch {
-  }
+    if (sourcePlayer && sourcePlayer.isValid) {
+      const displayMob = data.mobName.length > 0 ? data.mobName : formatEntityDisplayName(data.mobType);
+      sourcePlayer.onScreenDisplay.setActionBar(`§bReleased §f${displayMob}`);
+    }
+  }, 8);
 
   system.runTimeout(() => {
     if (animPod && animPod.isValid) {
@@ -140,14 +175,8 @@ function spawnReleasedMob(dim: Dimension, spawnPos: Vector3, data: ReleasedMobDa
       } catch {
       }
     }
-  }, 8);
-
-  dropEmptyPodOnFloor(sourcePlayer, dim, spawnPos, data.podTier);
-
-  if (sourcePlayer && sourcePlayer.isValid) {
-    const displayMob = data.mobName.length > 0 ? data.mobName : formatEntityDisplayName(data.mobType);
-    sourcePlayer.onScreenDisplay.setActionBar(`§bReleased §f${displayMob}`);
-  }
+    dropEmptyPodOnFloor(sourcePlayer, dim, groundPos, data.podTier);
+  }, 20);
 }
 
 export function releaseCapturedMob(player: Player, itemStack: ItemStack | undefined): void {
