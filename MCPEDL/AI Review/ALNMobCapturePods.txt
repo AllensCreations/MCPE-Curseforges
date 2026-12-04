@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/ALNMobCapturePods`
 - **Destination:** `MCPEDL/Addons/ALNMobCapturePods`
-- **CURRENT VERSION: v8 / NEXT UPDATE: v9**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
+- **CURRENT VERSION: v9 / NEXT UPDATE: v10**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 48
 - **Skipped binary:** 41
@@ -254,7 +254,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v8 / NEXT UPDATE: v9).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v9 / NEXT UPDATE: v10).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -1339,11 +1339,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v8)",
+    "name": "ALN:MobCapturePods (v9)",
     "description": "Throw tiered tech-sphere capture pods to collect and release mobs anywhere by ALNStudios",
     "uuid": "8307aee6-6db7-4ad9-be02-559e252f531e",
     "version": [
-      8,
+      9,
       0,
       0
     ],
@@ -1358,7 +1358,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "62929827-9177-4ef5-b3c3-08a7b2b84ad7",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -1368,7 +1368,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "285c2f16-8282-4cda-8341-c39840f3c44a",
       "version": [
-        8,
+        9,
         0,
         0
       ],
@@ -1379,7 +1379,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -1394,7 +1394,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "8.0.0"
+    "version": "9.0.0"
   }
 }
 ```
@@ -1513,7 +1513,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts (339 lines, 10546 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts (341 lines, 10624 bytes)
 
 ```
 import {
@@ -1584,7 +1584,15 @@ function computeCapturePlan(tier: PodTier, target: Entity): CaptureRollPlan {
   return { chance, isCritical: false };
 }
 
-function buildFilledPodItem(target: Entity, tier: PodTier): ItemStack {
+interface CaptureSnapshot {
+  mobType: string;
+  mobHealth: number;
+  mobName: string;
+  displayMob: string;
+  filledPod: ItemStack;
+}
+
+function buildCaptureSnapshot(target: Entity, tier: PodTier): CaptureSnapshot {
   const filled = new ItemStack("aln:filled_pod", 1);
   const healthComp = target.getComponent(EntityComponentTypes.Health) as EntityHealthComponent | undefined;
   const currentHealth = healthComp ? Math.max(1, Math.round(healthComp.currentValue)) : 20;
@@ -1603,7 +1611,13 @@ function buildFilledPodItem(target: Entity, tier: PodTier): ItemStack {
     `§7Health: §c${currentHealth}§7/§c${maxHealth}`,
     `§7Pod Tier: §b${tier.toUpperCase()}`,
   ]);
-  return filled;
+  return {
+    mobType: target.typeId,
+    mobHealth: currentHealth,
+    mobName: customName,
+    displayMob,
+    filledPod: filled,
+  };
 }
 
 function runPokemonCaptureSequence(
@@ -1611,7 +1625,7 @@ function runPokemonCaptureSequence(
   dim: Dimension,
   sourcePlayer: Player | undefined,
   tier: PodTier,
-  filledPod: ItemStack
+  snapshot: CaptureSnapshot
 ): void {
   const groundLoc = { ...target.location };
   const podAirLoc: Vector3 = {
@@ -1622,7 +1636,7 @@ function runPokemonCaptureSequence(
   const plan = computeCapturePlan(tier, target);
   const shakeCount = plan.isCritical ? 2 : 3 + Math.floor(Math.random() * 3);
   const shakeInterval = plan.isCritical ? 24 : 36;
-  const displayMob = formatEntityDisplayName(target.typeId);
+  const targetId = target.id;
 
   let animPod: Entity | undefined;
   try {
@@ -1672,20 +1686,16 @@ function runPokemonCaptureSequence(
   }
 
   const dropTick = pullSteps * 2;
-  const totalShakeDuration = shakeCount * shakeInterval + 30;
   system.runTimeout(() => {
-    if (animPod && animPod.isValid) {
+    if (target.isValid) {
       try {
-        animPod.teleport(groundLoc);
+        target.remove();
       } catch {
       }
     }
-    if (target.isValid) {
+    if (animPod && animPod.isValid) {
       try {
-        target.clearVelocity();
-        target.teleport(groundLoc);
-        target.addEffect("invisibility", totalShakeDuration, { showParticles: false });
-        target.addEffect("slowness", totalShakeDuration, { amplifier: 255, showParticles: false });
+        animPod.teleport(groundLoc);
       } catch {
       }
     }
@@ -1698,13 +1708,6 @@ function runPokemonCaptureSequence(
 
   for (let s = 0; s < shakeCount; s++) {
     system.runTimeout(() => {
-      if (target.isValid) {
-        try {
-          target.clearVelocity();
-          target.teleport(groundLoc);
-        } catch {
-        }
-      }
       if (animPod && animPod.isValid) {
         try {
           animPod.playAnimation("animation.aln_capture_pod.shake");
@@ -1728,7 +1731,7 @@ function runPokemonCaptureSequence(
 
   const resolveTick = dropTick + 12 + shakeCount * shakeInterval + 14;
   system.runTimeout(() => {
-    capturingEntities.delete(target.id);
+    capturingEntities.delete(targetId);
     if (animPod && animPod.isValid) {
       try {
         animPod.remove();
@@ -1738,12 +1741,6 @@ function runPokemonCaptureSequence(
 
     const succeeded = Math.random() < plan.chance;
     if (succeeded) {
-      if (target.isValid) {
-        try {
-          target.remove();
-        } catch {
-        }
-      }
       try {
         dim.playSound("aln.pod.capture", groundLoc);
         for (let i = 0; i < 12; i++) {
@@ -1756,21 +1753,26 @@ function runPokemonCaptureSequence(
         }
       } catch {
       }
-      spawn3DPodDrop(dim, groundLoc, filledPod, "filled");
+      spawn3DPodDrop(dim, groundLoc, snapshot.filledPod, "filled");
       if (sourcePlayer && sourcePlayer.isValid) {
-        const label = filledPod.nameTag ?? displayMob;
+        const label = snapshot.filledPod.nameTag ?? snapshot.displayMob;
         sourcePlayer.onScreenDisplay.setActionBar(`§aGotcha! ${label} §awas captured!`);
       }
       return;
     }
 
-    if (target.isValid) {
-      try {
-        target.removeEffect("invisibility");
-        target.removeEffect("slowness");
-        target.playAnimation("animation.aln_mob_grow");
-      } catch {
+    try {
+      const respawned = dim.spawnEntity(snapshot.mobType, groundLoc);
+      if (snapshot.mobName.length > 0) {
+        respawned.nameTag = snapshot.mobName;
       }
+      const healthComp = respawned.getComponent(EntityComponentTypes.Health) as EntityHealthComponent | undefined;
+      if (healthComp && snapshot.mobHealth > 0) {
+        const clamped = Math.min(snapshot.mobHealth, healthComp.effectiveMax);
+        healthComp.setCurrentValue(Math.max(1, clamped));
+      }
+      respawned.playAnimation("animation.aln_mob_grow");
+    } catch {
     }
     try {
       dim.playSound("aln.pod.release", groundLoc);
@@ -1786,7 +1788,7 @@ function runPokemonCaptureSequence(
     }
     spawn3DPodDrop(dim, groundLoc, new ItemStack(getPodItemIdFromTier(tier), 1), tier);
     if (sourcePlayer && sourcePlayer.isValid) {
-      sourcePlayer.onScreenDisplay.setActionBar(`§cOh no! §f${displayMob} §cbroke free!`);
+      sourcePlayer.onScreenDisplay.setActionBar(`§cOh no! §f${snapshot.displayMob} §cbroke free!`);
     }
   }, resolveTick);
 }
@@ -1842,8 +1844,8 @@ export function initCaptureListeners(): void {
     }
 
     capturingEntities.add(target.id);
-    const filledPod = buildFilledPodItem(target, tier);
-    runPokemonCaptureSequence(target, dim, sourcePlayer, tier, filledPod);
+    const snapshot = buildCaptureSnapshot(target, tier);
+    runPokemonCaptureSequence(target, dim, sourcePlayer, tier, snapshot);
   });
 
   world.afterEvents.projectileHitBlock.subscribe((event) => {
@@ -2618,12 +2620,17 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md (62 lines, 4438 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md (62 lines, 4364 bytes)
 
 ```
 # Changelog — ALN:MobCapturePods
 
 ---
+
+## [9.0.0] - 2026-12-04
+
+### Fixed
+- **True In-Pod Containment During Shakes**: Mobs are now removed from the world as soon as they enter the pod (instead of turning invisible), preventing them from attacking, shooting, or exploding while the pod shakes; if the mob breaks free, it respawns with its saved health and custom name intact.
 
 ## [8.0.0] - 2026-12-04
 
@@ -2676,11 +2683,6 @@ world.afterEvents.worldLoad.subscribe(() => {
 ### Fixed
 - **Projectile Capture Detection**: Fixed an issue where throwing a Capture Pod failed to trigger mob capture.
 
-## [1.0.0] - 2026-12-03
-
-### Added
-- **Three Capture Pod Tiers**: Added craftable Normal, Strong, and End Capture Pods with unlocked Crafting Table recipes and 32x32 metallic tech-sphere textures.
-- **Swirling Capture Sequence**: Throwing a pod at a compatible mob triggers swirling capture particles, plays a custom capture sound, and stores the mob's type, health, and custom name inside a Filled Capture Pod.
 
 (older entries omitted; ask for the full file if needed)
 ```
@@ -2789,7 +2791,7 @@ Download the current release of **ALNMobCapturePods** for Minecraft Bedrock Edit
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V8.mcaddon)
+- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V9.mcaddon)
 
 ## Installation
 
@@ -3297,11 +3299,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v8)",
+    "name": "ALN:MobCapturePods (v9)",
     "description": "Tech-sphere textures and sound effects for ALN:MobCapturePods by ALNStudios",
     "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
     "version": [
-      8,
+      9,
       0,
       0
     ],
@@ -3316,7 +3318,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "9c2665f9-f4da-4b73-b5f0-bbd34160770e",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -3327,7 +3329,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "8.0.0"
+    "version": "9.0.0"
   }
 }
 ```
