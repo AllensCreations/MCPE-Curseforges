@@ -2,6 +2,11 @@
 
 ---
 
+## [9.0.0] - 2026-12-04
+
+### Fixed
+- **True In-Pod Containment During Shakes**: Mobs are now removed from the world as soon as they enter the pod (instead of turning invisible), preventing them from attacking, shooting, or exploding while the pod shakes; if the mob breaks free, it respawns with its saved health and custom name intact.
+
 ## [8.0.0] - 2026-12-04
 
 ### Improved & Balanced

@@ -1,9 +1,19 @@
 # Changelog — ALN:MobCapturePods
 
-## [8.0.0] - 2026-12-04
+## [9.0.0] - 2026-12-04
 
-### Improved & Balanced
+### Fixed
+- **True In-Pod Containment During Shakes**: Mobs are now removed from the world as soon as they enter the pod (instead of turning invisible), preventing them from attacking, shooting, or exploding while the pod shakes; if the mob breaks free, it respawns with its saved health and custom name intact.
+
+<details>
+<summary><b>8.0.x</b> (1 release)</summary>
+
+### [8.0.0] - 2026-12-04
+
+#### Improved & Balanced
 - **Choreographed Open-and-Grow Release**: Throwing a Filled Capture Pod now raises the 3D pod into the air after impact, opens its top shell, and then spawns the stored mob growing from small to full size before dropping the 3D empty pod on the floor.
+
+</details>
 
 <details>
 <summary><b>7.0.x</b> (1 release)</summary>

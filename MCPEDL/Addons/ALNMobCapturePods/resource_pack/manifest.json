@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v8)",
+    "name": "ALN:MobCapturePods (v9)",
     "description": "Tech-sphere textures and sound effects for ALN:MobCapturePods by ALNStudios",
     "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
     "version": [
-      8,
+      9,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "resources",
       "uuid": "9c2665f9-f4da-4b73-b5f0-bbd34160770e",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -31,6 +31,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "8.0.0"
+    "version": "9.0.0"
   }
 }
