@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Addons/ALNMobCapturePods`
 - **Destination:** `MCPEDL/Addons/ALNMobCapturePods`
-- **CURRENT VERSION: v6 / NEXT UPDATE: v7**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
+- **CURRENT VERSION: v7 / NEXT UPDATE: v8**  (`MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 39
+- **Text files:** 48
 - **Skipped binary:** 41
 - **Paths not found:** 0
 
@@ -17,6 +17,10 @@
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_normal_proj.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/capture_pod_strong_proj.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/filled_pod_proj.json`
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/pod_drop_end.json`
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/pod_drop_filled.json`
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/pod_drop_normal.json`
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/pod_drop_strong.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_end.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_normal.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_strong.json`
@@ -26,6 +30,7 @@
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/recipes/capture_pod_normal.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/recipes/capture_pod_strong.json`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts`
+- `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_drop_pickup.ts`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_release.ts`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_tier_rules.ts`
 - `MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/README.md`
@@ -42,6 +47,10 @@
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_normal_proj.entity.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/capture_pod_strong_proj.entity.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/filled_pod_proj.entity.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/pod_drop_end.entity.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/pod_drop_filled.entity.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/pod_drop_normal.entity.json`
+- `MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/pod_drop_strong.entity.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/manifest.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/models/entity/capture_pod.geo.json`
 - `MCPEDL/Addons/ALNMobCapturePods/resource_pack/render_controllers/capture_pod.render_controllers.json`
@@ -245,7 +254,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v6 / NEXT UPDATE: v7).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v7 / NEXT UPDATE: v8).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -1023,6 +1032,146 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/pod_drop_end.json (31 lines, 644 bytes)
+
+```
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:pod_drop_end",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "height": 0.4,
+        "width": 0.4
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/pod_drop_filled.json (31 lines, 647 bytes)
+
+```
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:pod_drop_filled",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "height": 0.4,
+        "width": 0.4
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/pod_drop_normal.json (31 lines, 647 bytes)
+
+```
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:pod_drop_normal",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "height": 0.4,
+        "width": 0.4
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/entities/pod_drop_strong.json (31 lines, 647 bytes)
+
+```
+{
+  "format_version": "1.26.50",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:pod_drop_strong",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "spawn_category": "misc"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "height": 0.4,
+        "width": 0.4
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "deals_damage": "no"
+        }
+      }
+    }
+  }
+}
+```
+
 ## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/items/capture_pod_end.json (36 lines, 816 bytes)
 
 ```
@@ -1190,11 +1339,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v6)",
+    "name": "ALN:MobCapturePods (v7)",
     "description": "Throw tiered tech-sphere capture pods to collect and release mobs anywhere by ALNStudios",
     "uuid": "8307aee6-6db7-4ad9-be02-559e252f531e",
     "version": [
-      6,
+      7,
       0,
       0
     ],
@@ -1209,7 +1358,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "62929827-9177-4ef5-b3c3-08a7b2b84ad7",
       "version": [
-        6,
+        7,
         0,
         0
       ]
@@ -1219,7 +1368,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "285c2f16-8282-4cda-8341-c39840f3c44a",
       "version": [
-        6,
+        7,
         0,
         0
       ],
@@ -1230,7 +1379,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
       "version": [
-        6,
+        7,
         0,
         0
       ]
@@ -1245,7 +1394,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "6.0.0"
+    "version": "7.0.0"
   }
 }
 ```
@@ -1364,7 +1513,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts (308 lines, 9362 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/capture_animation.ts (339 lines, 10546 bytes)
 
 ```
 import {
@@ -1378,12 +1527,14 @@ import {
   Vector3,
   world,
 } from "@minecraft/server";
+import { spawn3DPodDrop } from "./pod_drop_pickup.js";
 import {
   canCaptureEntity,
   formatEntityDisplayName,
   getPodItemIdFromTier,
   getPodTierFromItemId,
   getPodTierFromProjectileId,
+  getRequiredPodTier,
   PodTier,
 } from "./pod_tier_rules.js";
 
@@ -1401,24 +1552,36 @@ export function recordPodThrow(player: Player, _tier: PodTier): void {
   }
 }
 
-function dropItemOnFloor(dimension: Dimension, location: Vector3, stack: ItemStack): void {
-  try {
-    dimension.spawnItem(stack, {
-      x: location.x,
-      y: location.y + 0.2,
-      z: location.z,
-    });
-  } catch {
-  }
+interface CaptureRollPlan {
+  chance: number;
+  isCritical: boolean;
 }
 
-function computeCaptureChance(tier: PodTier, target: Entity): number {
+function computeCapturePlan(tier: PodTier, target: Entity): CaptureRollPlan {
   const healthComp = target.getComponent(EntityComponentTypes.Health) as EntityHealthComponent | undefined;
   const current = healthComp ? Math.max(1, healthComp.currentValue) : 20;
   const max = healthComp ? Math.max(1, healthComp.effectiveMax) : 20;
   const healthRatio = Math.min(1, current / max);
-  const base = tier === "end" ? 0.9 : tier === "strong" ? 0.8 : 0.65;
-  return Math.min(0.98, base + (1 - healthRatio) * 0.3);
+  const missingRatio = 1 - healthRatio;
+  const required = getRequiredPodTier(target.typeId) ?? "strong";
+
+  const isCritical = healthRatio < 0.25 && Math.random() < 0.15;
+  if (isCritical) {
+    return { chance: 1.0, isCritical: true };
+  }
+
+  let chance = 0.3;
+  if (tier === "normal") {
+    chance = Math.min(0.65, 0.3 + missingRatio * 0.35);
+  } else if (tier === "strong") {
+    const base = required === "normal" ? 0.75 : 0.6;
+    chance = Math.min(0.9, base + missingRatio * 0.3);
+  } else {
+    const base = required === "end" ? 0.85 : 0.95;
+    chance = Math.min(0.99, base + missingRatio * 0.14);
+  }
+
+  return { chance, isCritical: false };
 }
 
 function buildFilledPodItem(target: Entity, tier: PodTier): ItemStack {
@@ -1456,8 +1619,10 @@ function runPokemonCaptureSequence(
     y: groundLoc.y + 1.75,
     z: groundLoc.z,
   };
-  const captureChance = computeCaptureChance(tier, target);
-  const shakeCount = 3 + Math.floor(Math.random() * 3);
+  const plan = computeCapturePlan(tier, target);
+  const shakeCount = plan.isCritical ? 2 : 3 + Math.floor(Math.random() * 3);
+  const shakeInterval = plan.isCritical ? 24 : 36;
+  const displayMob = formatEntityDisplayName(target.typeId);
 
   let animPod: Entity | undefined;
   try {
@@ -1507,6 +1672,7 @@ function runPokemonCaptureSequence(
   }
 
   const dropTick = pullSteps * 2;
+  const totalShakeDuration = shakeCount * shakeInterval + 30;
   system.runTimeout(() => {
     if (animPod && animPod.isValid) {
       try {
@@ -1518,10 +1684,15 @@ function runPokemonCaptureSequence(
       try {
         target.clearVelocity();
         target.teleport(groundLoc);
-        target.addEffect("invisibility", shakeCount * 8 + 10, { showParticles: false });
-        target.addEffect("slowness", shakeCount * 8 + 10, { amplifier: 255, showParticles: false });
+        target.addEffect("invisibility", totalShakeDuration, { showParticles: false });
+        target.addEffect("slowness", totalShakeDuration, { amplifier: 255, showParticles: false });
       } catch {
       }
+    }
+    if (sourcePlayer && sourcePlayer.isValid) {
+      sourcePlayer.onScreenDisplay.setActionBar(
+        plan.isCritical ? "§bCritical Capture!" : "§e..."
+      );
     }
   }, dropTick);
 
@@ -1534,6 +1705,12 @@ function runPokemonCaptureSequence(
         } catch {
         }
       }
+      if (animPod && animPod.isValid) {
+        try {
+          animPod.playAnimation("animation.aln_capture_pod.shake");
+        } catch {
+        }
+      }
       try {
         dim.playSound("aln.pod.throw", groundLoc);
         dim.spawnParticle("minecraft:villager_happy", {
@@ -1543,10 +1720,13 @@ function runPokemonCaptureSequence(
         });
       } catch {
       }
-    }, dropTick + 4 + s * 7);
+      if (sourcePlayer && sourcePlayer.isValid) {
+        sourcePlayer.onScreenDisplay.setActionBar(`§eShake ${s + 1}...`);
+      }
+    }, dropTick + 12 + s * shakeInterval);
   }
 
-  const resolveTick = dropTick + 4 + shakeCount * 7;
+  const resolveTick = dropTick + 12 + shakeCount * shakeInterval + 14;
   system.runTimeout(() => {
     capturingEntities.delete(target.id);
     if (animPod && animPod.isValid) {
@@ -1556,7 +1736,7 @@ function runPokemonCaptureSequence(
       }
     }
 
-    const succeeded = Math.random() < captureChance;
+    const succeeded = Math.random() < plan.chance;
     if (succeeded) {
       if (target.isValid) {
         try {
@@ -1566,8 +1746,8 @@ function runPokemonCaptureSequence(
       }
       try {
         dim.playSound("aln.pod.capture", groundLoc);
-        for (let i = 0; i < 10; i++) {
-          const angle = (Math.PI * 2 * i) / 10;
+        for (let i = 0; i < 12; i++) {
+          const angle = (Math.PI * 2 * i) / 12;
           dim.spawnParticle("minecraft:villager_happy", {
             x: groundLoc.x + Math.cos(angle) * 0.45,
             y: groundLoc.y + 0.35,
@@ -1576,10 +1756,10 @@ function runPokemonCaptureSequence(
         }
       } catch {
       }
-      dropItemOnFloor(dim, groundLoc, filledPod);
+      spawn3DPodDrop(dim, groundLoc, filledPod, "filled");
       if (sourcePlayer && sourcePlayer.isValid) {
-        const label = filledPod.nameTag ?? "Mob";
-        sourcePlayer.onScreenDisplay.setActionBar(`§aCaptured ${label} §7(pick it up!)`);
+        const label = filledPod.nameTag ?? displayMob;
+        sourcePlayer.onScreenDisplay.setActionBar(`§aGotcha! ${label} §awas captured!`);
       }
       return;
     }
@@ -1604,9 +1784,9 @@ function runPokemonCaptureSequence(
       }
     } catch {
     }
-    dropItemOnFloor(dim, groundLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
+    spawn3DPodDrop(dim, groundLoc, new ItemStack(getPodItemIdFromTier(tier), 1), tier);
     if (sourcePlayer && sourcePlayer.isValid) {
-      sourcePlayer.onScreenDisplay.setActionBar("§eThe mob broke free!");
+      sourcePlayer.onScreenDisplay.setActionBar(`§cOh no! §f${displayMob} §cbroke free!`);
     }
   }, resolveTick);
 }
@@ -1639,7 +1819,7 @@ export function initCaptureListeners(): void {
     const dim = event.dimension;
 
     if (!target || !target.isValid || capturingEntities.has(target.id)) {
-      dropItemOnFloor(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
+      spawn3DPodDrop(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1), tier);
       return;
     }
 
@@ -1648,7 +1828,7 @@ export function initCaptureListeners(): void {
       if (sourcePlayer) {
         sourcePlayer.onScreenDisplay.setActionBar("§cThat target cannot be captured.");
       }
-      dropItemOnFloor(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
+      spawn3DPodDrop(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1), tier);
       return;
     }
 
@@ -1657,7 +1837,7 @@ export function initCaptureListeners(): void {
       if (sourcePlayer) {
         sourcePlayer.onScreenDisplay.setActionBar(`§c${check.reason ?? "Cannot capture this mob."}`);
       }
-      dropItemOnFloor(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1));
+      spawn3DPodDrop(dim, hitLoc, new ItemStack(getPodItemIdFromTier(tier), 1), tier);
       return;
     }
 
@@ -1671,12 +1851,187 @@ export function initCaptureListeners(): void {
     if (!tier) {
       return;
     }
-    dropItemOnFloor(event.dimension, event.location, new ItemStack(getPodItemIdFromTier(tier), 1));
+    spawn3DPodDrop(event.dimension, event.location, new ItemStack(getPodItemIdFromTier(tier), 1), tier);
   });
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_release.ts (280 lines, 7620 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_drop_pickup.ts (171 lines, 5645 bytes)
+
+```
+import {
+  Dimension,
+  Entity,
+  EntityComponentTypes,
+  EntityInventoryComponent,
+  ItemStack,
+  Player,
+  system,
+  Vector3,
+  world,
+} from "@minecraft/server";
+import { formatEntityDisplayName, getPodItemIdFromTier, PodTier } from "./pod_tier_rules.js";
+
+export type PodDropKind = "normal" | "strong" | "end" | "filled";
+
+const DROP_KIND_PROP = "aln:drop_kind";
+const POD_TIER_PROP = "aln:pod_tier";
+const MOB_TYPE_PROP = "aln:mob_type";
+const MOB_HEALTH_PROP = "aln:mob_health";
+const MOB_MAX_HEALTH_PROP = "aln:mob_max_health";
+const MOB_NAME_PROP = "aln:mob_name";
+const SPAWN_TICK_PROP = "aln:spawn_tick";
+
+const DROP_ENTITY_IDS = new Set<string>([
+  "aln:pod_drop_normal",
+  "aln:pod_drop_strong",
+  "aln:pod_drop_end",
+  "aln:pod_drop_filled",
+]);
+
+function getDropEntityId(kind: PodDropKind): string {
+  if (kind === "filled") return "aln:pod_drop_filled";
+  if (kind === "end") return "aln:pod_drop_end";
+  if (kind === "strong") return "aln:pod_drop_strong";
+  return "aln:pod_drop_normal";
+}
+
+function reconstructItemFromEntity(entity: Entity): ItemStack | undefined {
+  const kind = entity.getDynamicProperty(DROP_KIND_PROP);
+  if (kind !== "filled") {
+    const tier: PodTier = kind === "end" || kind === "strong" ? kind : "normal";
+    return new ItemStack(getPodItemIdFromTier(tier), 1);
+  }
+
+  const mobType = entity.getDynamicProperty(MOB_TYPE_PROP);
+  if (typeof mobType !== "string" || mobType.length === 0) {
+    return new ItemStack("aln:capture_pod_normal", 1);
+  }
+  const rawHealth = entity.getDynamicProperty(MOB_HEALTH_PROP);
+  const rawMax = entity.getDynamicProperty(MOB_MAX_HEALTH_PROP);
+  const rawName = entity.getDynamicProperty(MOB_NAME_PROP);
+  const rawTier = entity.getDynamicProperty(POD_TIER_PROP);
+
+  const currentHealth = typeof rawHealth === "number" ? rawHealth : 20;
+  const maxHealth = typeof rawMax === "number" ? rawMax : 20;
+  const customName = typeof rawName === "string" ? rawName : "";
+  const tier: PodTier = rawTier === "end" || rawTier === "strong" ? rawTier : "normal";
+  const displayMob = customName.length > 0 ? customName : formatEntityDisplayName(mobType);
+
+  const filled = new ItemStack("aln:filled_pod", 1);
+  filled.setDynamicProperty(MOB_TYPE_PROP, mobType);
+  filled.setDynamicProperty(MOB_HEALTH_PROP, currentHealth);
+  filled.setDynamicProperty(MOB_MAX_HEALTH_PROP, maxHealth);
+  filled.setDynamicProperty(MOB_NAME_PROP, customName);
+  filled.setDynamicProperty(POD_TIER_PROP, tier);
+  filled.nameTag = `§aFilled Pod: §f${displayMob}`;
+  filled.setLore([
+    `§7Mob: §f${displayMob}`,
+    `§7Health: §c${currentHealth}§7/§c${maxHealth}`,
+    `§7Pod Tier: §b${tier.toUpperCase()}`,
+  ]);
+  return filled;
+}
+
+export function spawn3DPodDrop(
+  dimension: Dimension,
+  location: Vector3,
+  stack: ItemStack,
+  kind: PodDropKind
+): void {
+  try {
+    const dropEntity = dimension.spawnEntity(getDropEntityId(kind), {
+      x: location.x,
+      y: location.y + 0.15,
+      z: location.z,
+    });
+    dropEntity.setDynamicProperty(DROP_KIND_PROP, kind);
+    dropEntity.setDynamicProperty(SPAWN_TICK_PROP, system.currentTick);
+
+    if (kind === "filled") {
+      const mobType = stack.getDynamicProperty(MOB_TYPE_PROP);
+      const mobHealth = stack.getDynamicProperty(MOB_HEALTH_PROP);
+      const mobMax = stack.getDynamicProperty(MOB_MAX_HEALTH_PROP);
+      const mobName = stack.getDynamicProperty(MOB_NAME_PROP);
+      const podTier = stack.getDynamicProperty(POD_TIER_PROP);
+
+      if (typeof mobType === "string") dropEntity.setDynamicProperty(MOB_TYPE_PROP, mobType);
+      if (typeof mobHealth === "number") dropEntity.setDynamicProperty(MOB_HEALTH_PROP, mobHealth);
+      if (typeof mobMax === "number") dropEntity.setDynamicProperty(MOB_MAX_HEALTH_PROP, mobMax);
+      if (typeof mobName === "string") dropEntity.setDynamicProperty(MOB_NAME_PROP, mobName);
+      if (typeof podTier === "string") dropEntity.setDynamicProperty(POD_TIER_PROP, podTier);
+    }
+  } catch {
+    try {
+      dimension.spawnItem(stack, { x: location.x, y: location.y + 0.2, z: location.z });
+    } catch {
+    }
+  }
+}
+
+function tryPickupPodEntity(player: Player, entity: Entity): boolean {
+  if (!player.isValid || !entity.isValid) {
+    return false;
+  }
+  const stack = reconstructItemFromEntity(entity);
+  if (!stack) {
+    return false;
+  }
+  const inv = player.getComponent(EntityComponentTypes.Inventory) as EntityInventoryComponent | undefined;
+  const container = inv?.container;
+  if (!container) {
+    return false;
+  }
+  const leftover = container.addItem(stack);
+  if (leftover) {
+    return false;
+  }
+  try {
+    player.playSound("random.pop");
+  } catch {
+  }
+  try {
+    entity.remove();
+  } catch {
+  }
+  return true;
+}
+
+export function initPodDropPickupListeners(): void {
+  world.afterEvents.playerInteractWithEntity.subscribe((event) => {
+    const target = event.target;
+    if (!target.isValid || !DROP_ENTITY_IDS.has(target.typeId)) {
+      return;
+    }
+    tryPickupPodEntity(event.player, target);
+  });
+
+  system.runInterval(() => {
+    const now = system.currentTick;
+    for (const player of world.getAllPlayers()) {
+      if (!player.isValid) {
+        continue;
+      }
+      const nearby = player.dimension.getEntities({
+        location: player.location,
+        maxDistance: 1.5,
+      });
+      for (const ent of nearby) {
+        if (!ent.isValid || !DROP_ENTITY_IDS.has(ent.typeId)) {
+          continue;
+        }
+        const spawnTick = ent.getDynamicProperty(SPAWN_TICK_PROP);
+        if (typeof spawnTick === "number" && now - spawnTick < 15) {
+          continue;
+        }
+        tryPickupPodEntity(player, ent);
+      }
+    }
+  }, 5);
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_release.ts (274 lines, 7603 bytes)
 
 ```
 import {
@@ -1692,6 +2047,7 @@ import {
   Vector3,
   world,
 } from "@minecraft/server";
+import { spawn3DPodDrop } from "./pod_drop_pickup.js";
 import { formatEntityDisplayName, getPodItemIdFromTier, PodTier } from "./pod_tier_rules.js";
 
 const POD_TIER_PROP = "aln:pod_tier";
@@ -1734,14 +2090,7 @@ function dropEmptyPodOnFloor(player: Player | undefined, dim: Dimension, loc: Ve
   if (player && player.isValid && player.getGameMode() === GameMode.Creative) {
     return;
   }
-  try {
-    dim.spawnItem(new ItemStack(getPodItemIdFromTier(tier), 1), {
-      x: loc.x,
-      y: loc.y + 0.2,
-      z: loc.z,
-    });
-  } catch {
-  }
+  spawn3DPodDrop(dim, loc, new ItemStack(getPodItemIdFromTier(tier), 1), tier);
 }
 
 function isFilledPodProj(projectile: Entity): boolean {
@@ -1960,7 +2309,7 @@ export function initReleaseListeners(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_tier_rules.ts (207 lines, 5401 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/pod_tier_rules.ts (211 lines, 5498 bytes)
 
 ```
 export type PodTier = "normal" | "strong" | "end";
@@ -2013,6 +2362,10 @@ const UNCAPTURABLE_ENTITIES = new Set<string>([
   "aln:capture_pod_end_proj",
   "aln:filled_pod_proj",
   "aln:capture_pod_anim",
+  "aln:pod_drop_normal",
+  "aln:pod_drop_strong",
+  "aln:pod_drop_end",
+  "aln:pod_drop_filled",
 ]);
 
 const NORMAL_MOBS = new Set<string>([
@@ -2171,7 +2524,7 @@ export function formatEntityDisplayName(typeId: string): string {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/README.md (23 lines, 2525 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/lib/README.md (24 lines, 2436 bytes)
 
 ```
 # ALN:MobCapturePods Script Architecture
@@ -2180,10 +2533,11 @@ This directory contains the modular TypeScript modules for **ALN:MobCapturePods*
 
 ## File Overview
 
-- `../main.ts` — Entry point. Registers `aln:throw_pod` and `aln:release_pod` custom item components in `system.beforeEvents.startup`, and initializes capture and release listeners inside `world.afterEvents.worldLoad`.
-- `pod_tier_rules.ts` — Defines the three pod tiers (`normal`, `strong`, `end`), projectile-to-tier mapping (`getPodTierFromProjectileId`), mob categorization sets, uncapturable entity exclusions (players, projectiles, `aln:capture_pod_*_proj`, `aln:filled_pod_proj`, `aln:capture_pod_anim`, `minecraft:ender_dragon`, `minecraft:wither`), tier compatibility checks (`canCaptureEntity`), and display name formatting.
-- `capture_animation.ts` — Plays `aln.pod.throw` on `world.afterEvents.itemUse`, handles `world.afterEvents.projectileHitEntity` for custom projectile entities (`aln:capture_pod_*_proj`), spawns `aln:capture_pod_anim` above the target, plays `animation.aln_mob_shrink` while pulling the mob into the open pod, drops the pod to the ground for 3-5 shakes, rolls capture chance (tier + health), and drops either `aln:filled_pod` or the empty pod (with mob break-free) on the floor without auto-inserting into inventory.
-- `pod_release.ts` — Queues thrown `aln:filled_pod` data on `world.afterEvents.itemUse`, attaches it to `aln:filled_pod_proj` on `world.afterEvents.entitySpawn`, and on `projectileHitBlock` / `projectileHitEntity` spawns the stored mob at the impact point with `animation.aln_mob_grow` (small-to-big) and an open-pod burst, restores custom name and health, plays `aln.pod.release`, and drops an empty pod of the matching tier on the floor outside Creative mode.
+- `../main.ts` — Entry point. Registers `aln:throw_pod` and `aln:release_pod` custom item components in `system.beforeEvents.startup`, and initializes capture, release, and 3D drop pickup listeners inside `world.afterEvents.worldLoad`.
+- `pod_tier_rules.ts` — Defines the three pod tiers (`normal`, `strong`, `end`), projectile-to-tier mapping (`getPodTierFromProjectileId`), mob categorization sets, uncapturable entity exclusions (players, projectiles, `aln:capture_pod_*_proj`, `aln:filled_pod_proj`, `aln:capture_pod_anim`, `aln:pod_drop_*`, `minecraft:ender_dragon`, `minecraft:wither`), tier compatibility checks (`canCaptureEntity`), and display name formatting.
+- `pod_drop_pickup.ts` — Spawns bobbing 3D pickup entities (`aln:pod_drop_normal`, `aln:pod_drop_strong`, `aln:pod_drop_end`, `aln:pod_drop_filled`) on the floor with serialized item dynamic properties and transfers the exact `ItemStack` to players who walk within 1.5 blocks or interact with the entity.
+- `capture_animation.ts` — Handles pod throws and projectile hits, runs the 7-10 second 3-5 shake sequence (or 2-shake Critical Capture below 25% HP) with balanced tier/HP capture rates (Normal 30%-65%, Strong 60%-90%, End 85%-99%), and spawns 3D `aln:pod_drop_*` entities on the floor.
+- `pod_release.ts` — Queues thrown `aln:filled_pod` data, spawns the stored mob at impact with `animation.aln_mob_grow`, restores custom name and health, plays `aln.pod.release`, and drops a 3D empty pod of the matching tier on the floor outside Creative mode.
 
 ## Custom Components & Events
 
@@ -2198,12 +2552,13 @@ This directory contains the modular TypeScript modules for **ALN:MobCapturePods*
 - Custom `.ogg` sound files must be generated locally via `sound_sources/make_sounds.py` (requiring `ffmpeg`) and require a Minecraft client restart to load.
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/main.ts (31 lines, 936 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/behavior_pack/scripts/main.ts (33 lines, 1039 bytes)
 
 ```
 import { system, world } from "@minecraft/server";
 import { getPodTierFromItemId } from "./lib/pod_tier_rules.js";
 import { initCaptureListeners, recordPodThrow } from "./lib/capture_animation.js";
+import { initPodDropPickupListeners } from "./lib/pod_drop_pickup.js";
 import { initReleaseListeners, releaseCapturedMob } from "./lib/pod_release.js";
 
 system.beforeEvents.startup.subscribe((event) => {
@@ -2230,15 +2585,26 @@ system.beforeEvents.startup.subscribe((event) => {
 world.afterEvents.worldLoad.subscribe(() => {
   initCaptureListeners();
   initReleaseListeners();
+  initPodDropPickupListeners();
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md (48 lines, 3466 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/CHANGELOG.md (58 lines, 4328 bytes)
 
 ```
 # Changelog — ALN:MobCapturePods
 
 ---
+
+## [7.0.0] - 2026-12-04
+
+### Added
+- **3D Dropped Pods on the Floor**: Dropped empty and filled Capture Pods now render on the floor as gently bobbing 8x8 3D spheres that you pick up by walking near or interacting with them.
+- **7-10 Second Pokémon-Style Shake Sequence**: Capture shaking now spans 7-10 seconds across 3-5 dramatic rocking shakes with sound/particle pulses and action-bar status cues (`Shake 1...`, `Gotcha!`, or `broke free!`).
+- **Critical Capture**: Weakening a mob below 25% health grants a 15% chance for a fast 2-shake Critical Capture.
+
+### Improved & Balanced
+- **Rebalanced Capture Rates**: Tuned base full-health rates to 30% for Normal Capture Pods (up to 65% when weakened), 60% for Strong Capture Pods (75% on Normal-tier mobs, up to 90% when weakened), and 85% for End Capture Pods (95% on lower tiers, up to 99% when weakened).
 
 ## [6.0.0] - 2026-12-03
 
@@ -2389,7 +2755,7 @@ Download the current release of **ALNMobCapturePods** for Minecraft Bedrock Edit
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V6.mcaddon)
+- **Direct download:** [Download ALNMobCapturePods (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V7.mcaddon)
 
 ## Installation
 
@@ -2402,7 +2768,7 @@ Download the current release of **ALNMobCapturePods** for Minecraft Bedrock Edit
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNMobCapturePods/DESCRIPTION.md).
 ```
 
-## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/animations/capture_pod.animation.json (58 lines, 1359 bytes)
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/animations/capture_pod.animation.json (80 lines, 1751 bytes)
 
 ```
 {
@@ -2420,42 +2786,64 @@ For gameplay features, usage details, compatibility notes, and other project inf
         }
       }
     },
-    "animation.aln_capture_pod.open_capture": {
+    "animation.aln_capture_pod.bob": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "root": {
+          "position": {
+            "0.0": [0, 0, 0],
+            "1.0": [0, 1.5, 0],
+            "2.0": [0, 0, 0]
+          },
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "2.0": [0, 360, 0]
+          },
+          "scale": [0.75, 0.75, 0.75]
+        }
+      }
+    },
+    "animation.aln_capture_pod.shake": {
       "loop": false,
-      "animation_length": 2.6,
+      "animation_length": 0.55,
       "bones": {
         "root": {
           "rotation": {
             "0.0": [0, 0, 0],
-            "0.7": [0, 360, 0],
-            "0.95": [0, 360, -18],
-            "1.1": [0, 360, 18],
-            "1.25": [0, 360, 0],
-            "1.4": [0, 360, -18],
-            "1.55": [0, 360, 18],
-            "1.7": [0, 360, 0],
-            "1.85": [0, 360, -16],
-            "2.0": [0, 360, 16],
-            "2.15": [0, 360, 0],
-            "2.3": [0, 360, -12],
-            "2.45": [0, 360, 12],
-            "2.6": [0, 360, 0]
+            "0.12": [0, 0, -22],
+            "0.28": [0, 0, 22],
+            "0.42": [0, 0, -10],
+            "0.55": [0, 0, 0]
+          }
+        }
+      }
+    },
+    "animation.aln_capture_pod.open_capture": {
+      "loop": false,
+      "animation_length": 0.9,
+      "bones": {
+        "root": {
+          "rotation": {
+            "0.0": [0, 0, 0],
+            "0.75": [0, 360, 0],
+            "0.9": [0, 360, 0]
           }
         },
         "top_shell": {
           "rotation": {
             "0.0": [0, 0, 0],
-            "0.14": [65, 0, 0],
+            "0.15": [65, 0, 0],
             "0.72": [65, 0, 0],
-            "0.84": [0, 0, 0]
+            "0.86": [0, 0, 0]
           }
         },
         "core": {
           "scale": {
             "0.0": [1, 1, 1],
-            "0.18": [1.35, 1.35, 1.35],
+            "0.2": [1.35, 1.35, 1.35],
             "0.72": [1.35, 1.35, 1.35],
-            "0.84": [1, 1, 1]
+            "0.86": [1, 1, 1]
           }
         }
       }
@@ -2737,17 +3125,149 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/pod_drop_end.entity.json (29 lines, 605 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:pod_drop_end",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_end_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "bob": "animation.aln_capture_pod.bob"
+      },
+      "scripts": {
+        "animate": [
+          "bob"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.aln_capture_pod"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/pod_drop_filled.entity.json (29 lines, 603 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:pod_drop_filled",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_filled_pod_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "bob": "animation.aln_capture_pod.bob"
+      },
+      "scripts": {
+        "animate": [
+          "bob"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.aln_capture_pod"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/pod_drop_normal.entity.json (29 lines, 611 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:pod_drop_normal",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_normal_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "bob": "animation.aln_capture_pod.bob"
+      },
+      "scripts": {
+        "animate": [
+          "bob"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.aln_capture_pod"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/entity/pod_drop_strong.entity.json (29 lines, 611 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:pod_drop_strong",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_capture_pod_strong_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "bob": "animation.aln_capture_pod.bob"
+      },
+      "scripts": {
+        "animate": [
+          "bob"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.aln_capture_pod"
+      ]
+    }
+  }
+}
+```
+
 ## FILE: MCPEDL/Addons/ALNMobCapturePods/resource_pack/manifest.json (37 lines, 634 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MobCapturePods (v6)",
+    "name": "ALN:MobCapturePods (v7)",
     "description": "Tech-sphere textures and sound effects for ALN:MobCapturePods by ALNStudios",
     "uuid": "77558352-f45d-4e23-b578-b46dda5595e5",
     "version": [
-      6,
+      7,
       0,
       0
     ],
@@ -2762,7 +3282,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "9c2665f9-f4da-4b73-b5f0-bbd34160770e",
       "version": [
-        6,
+        7,
         0,
         0
       ]
@@ -2773,7 +3293,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "6.0.0"
+    "version": "7.0.0"
   }
 }
 ```
