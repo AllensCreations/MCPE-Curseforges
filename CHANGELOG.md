@@ -4,6 +4,20 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v369] - 2026-12-04 - Fox Care and Balance
+
+**Spec**: spec_v369.txt | **Target**: MCPEDL/Addons/Tameable-Companion-Fox | **Files edited**: 4
+
+### Added
+
+- **More Toys**: Feathers and string now work for playing with your fox, as well as sticks.
+
+### Improved & Balanced
+
+- **Axe Damage**: A fox holding an axe now deals 6 to 10 damage, down from 7 to 11, so axes no longer outclass swords.
+- **Pet and Take Tool**: Petting now works only on a fox with no tool, and sneaking with an empty hand on an armed fox always takes its tool back.
+- **Pack Description**: The Behavior Pack description now mentions petting and play.
+
 ## [v368] - 2026-12-04 - Pet and Play
 
 **Spec**: spec_v368.txt | **Target**: MCPEDL/Addons/Tameable-Companion-Fox | **Files edited**: 4

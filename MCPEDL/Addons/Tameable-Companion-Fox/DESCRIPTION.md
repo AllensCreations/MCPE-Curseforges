@@ -30,11 +30,11 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 
 ### Petting
 - **What Happens**: Sneak and interact with your own unarmed fox using an empty hand to pet it. Hearts appear and the fox makes a happy sound.
-- **Good To Know**: You can pet again after 2 seconds. A fox holding a tool is not petted, because that gesture takes the tool back.
+- **Good To Know**: You can pet again after 2 seconds. A fox holding a tool is not petted, because that gesture takes the tool back. Foxes armed before this update need a tool handed over again to count as armed.
 
 ### Playtime
-- **What Happens**: Interact with your own fox while holding a stick to play. The fox hops, hearts appear, and it runs faster for 6 seconds.
-- **Good To Know**: The stick is not used up. You can play again after 4 seconds.
+- **What Happens**: Interact with your own fox while holding a stick, a feather, or string to play. The fox hops, hearts appear, and it runs faster for 6 seconds.
+- **Good To Know**: The toy is not used up. You can play again after 4 seconds.
 
 ### Weapon Arming
 - **What Happens**: Interact with your own tamed fox while holding a sword, axe, pickaxe, shovel, or hoe to hand it over. The fox's damage depends on the tool it holds, and each tool gives it a different attack style.
@@ -44,7 +44,7 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 - **What Happens**: A fox holding a sword deals 5 to 9 damage and chases its targets faster.
 
 ### Axe Style
-- **What Happens**: A fox holding an axe deals 7 to 11 damage and leaps higher at its targets.
+- **What Happens**: A fox holding an axe deals 6 to 10 damage and leaps higher at its targets.
 - **Good To Know**: Axe attacks are slower, landing once every 1.5 seconds.
 
 ### Pickaxe Style
@@ -68,7 +68,7 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 3. Hold a sword, axe, pickaxe, shovel, or hoe and interact with your fox to arm it. Sneak and interact with an empty hand to take the tool back.
 4. Feed your fox sweet berries or glow berries when it is hurt to restore its health.
 5. Sneak and interact with an unarmed fox using an empty hand to pet it.
-6. Interact with your fox while holding a stick to play with it.
+6. Interact with your fox while holding a stick, a feather, or string to play with it.
 
 ## Compatibility
 

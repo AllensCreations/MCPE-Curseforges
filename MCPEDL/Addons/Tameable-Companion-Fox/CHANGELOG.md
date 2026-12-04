@@ -2,6 +2,18 @@
 
 ---
 
+## [v4] - 2026-12-04 - Fox Care and Balance
+
+### Added
+
+- **More Toys**: Feathers and string now work for playing with your fox, as well as sticks.
+
+### Improved & Balanced
+
+- **Axe Damage**: A fox holding an axe now deals 6 to 10 damage, down from 7 to 11, so axes no longer outclass swords.
+- **Pet and Take Tool**: Petting now works only on a fox with no tool, and sneaking with an empty hand on an armed fox always takes its tool back.
+- **Pack Description**: The Behavior Pack description now mentions petting and play.
+
 ## [v3] - 2026-12-04 - Pet and Play
 
 ### Added
