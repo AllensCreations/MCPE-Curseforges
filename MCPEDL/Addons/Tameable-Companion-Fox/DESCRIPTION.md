@@ -28,6 +28,14 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 ### Sit & Stand Commands
 - **What Happens**: Interact with a tamed fox using an empty hand to make it sit and stay in place. Interact again to make it stand up and follow you.
 
+### Petting
+- **What Happens**: Sneak and interact with your own unarmed fox using an empty hand to pet it. Hearts appear and the fox makes a happy sound.
+- **Good To Know**: You can pet again after 2 seconds. A fox holding a tool is not petted, because that gesture takes the tool back.
+
+### Playtime
+- **What Happens**: Interact with your own fox while holding a stick to play. The fox hops, hearts appear, and it runs faster for 6 seconds.
+- **Good To Know**: The stick is not used up. You can play again after 4 seconds.
+
 ### Weapon Arming
 - **What Happens**: Interact with your own tamed fox while holding a sword, axe, pickaxe, shovel, or hoe to hand it over. The fox's damage depends on the tool it holds, and each tool gives it a different attack style.
 - **Good To Know**: Wooden and golden tools deal the least damage, and stone, iron, diamond, and netherite tools deal more in that order. Sneak and interact with an empty hand to take the tool back. An armed fox drops its tool when it dies.
@@ -59,6 +67,8 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 2. Interact with your fox using an empty hand to make it sit, and interact again to make it stand up and follow you.
 3. Hold a sword, axe, pickaxe, shovel, or hoe and interact with your fox to arm it. Sneak and interact with an empty hand to take the tool back.
 4. Feed your fox sweet berries or glow berries when it is hurt to restore its health.
+5. Sneak and interact with an unarmed fox using an empty hand to pet it.
+6. Interact with your fox while holding a stick to play with it.
 
 ## Compatibility
 
@@ -90,5 +100,5 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 
 ## Search & Discovery Keywords
 
-Tameable Companion Fox Minecraft Bedrock, Berry Taming Bedrock, Bodyguard Protection Bedrock, Upgraded Vitality Bedrock, Sit & Stand Commands Bedrock, Weapon Arming Bedrock, Tool Attack Styles Bedrock, Healing Support Bedrock, Minecraft PE survival, MCPEDL, CurseForge Bedrock, ALNStudios, Minecraft Bedrock add-on, MCPEDL add-on.
+Tameable Companion Fox Minecraft Bedrock, Berry Taming Bedrock, Pet Fox Bedrock, Play With Fox Bedrock, Bodyguard Protection Bedrock, Upgraded Vitality Bedrock, Sit & Stand Commands Bedrock, Weapon Arming Bedrock, Tool Attack Styles Bedrock, Healing Support Bedrock, Minecraft PE survival, MCPEDL, CurseForge Bedrock, ALNStudios, Minecraft Bedrock add-on, MCPEDL add-on.
 

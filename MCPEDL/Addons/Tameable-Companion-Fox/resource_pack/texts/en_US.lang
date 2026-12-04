@@ -1,2 +1,4 @@
 action.interact.fox_give_weapon=Give Tool
 action.interact.fox_take_weapon=Take Tool
+action.interact.fox_pet=Pet
+action.interact.fox_play=Play

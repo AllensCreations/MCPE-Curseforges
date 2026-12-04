@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Tameable Companion Fox (v2)",
+    "name": "Tameable Companion Fox (v3)",
     "description": "Tameable foxes with sitting and equip interactions. by ALNStudios",
     "uuid": "d34a1439-f03d-4e88-b31e-982a2fc4a347",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "data",
       "uuid": "e868e811-abc0-44a8-a4f2-bae3143f138d",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -31,6 +31,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }

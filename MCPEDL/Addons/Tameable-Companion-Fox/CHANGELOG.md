@@ -2,6 +2,14 @@
 
 ---
 
+## [v3] - 2026-12-04 - Pet and Play
+
+### Added
+
+- **Petting**: Sneak and interact with your own unarmed fox using an empty hand to pet it. Hearts appear and the fox makes a happy sound.
+- **Playtime**: Interact with your own fox while holding a stick to play. The fox hops, hearts appear, and it runs faster for 6 seconds. The stick is not used up.
+- **Prompts**: The new actions show Pet and Play prompts on touch controls.
+
 ## [v2] - 2026-11-16
 
 **What's new in v1.8.5:** Packed with 3 updates, from v1.8.3 through v1.8.5. Includes: Fox Tool Balance; Fox Tool Attacks; Fox Combat Upgrade.

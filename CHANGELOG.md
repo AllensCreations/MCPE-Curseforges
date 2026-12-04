@@ -4,6 +4,16 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v368] - 2026-12-04 - Pet and Play
+
+**Spec**: spec_v368.txt | **Target**: MCPEDL/Addons/Tameable-Companion-Fox | **Files edited**: 4
+
+### Added
+
+- **Petting**: Sneak and interact with your own unarmed fox using an empty hand to pet it. Hearts appear and the fox makes a happy sound.
+- **Playtime**: Interact with your own fox while holding a stick to play. The fox hops, hearts appear, and it runs faster for 6 seconds. The stick is not used up.
+- **Prompts**: The new actions show Pet and Play prompts on touch controls.
+
 ## [v367] - 2026-12-04 - Blaze Powder Recipe
 
 **Spec**: spec_v367.txt | **Target**: MCPEDL/Addons/ALNHarderEnderEye | **Files edited**: 3

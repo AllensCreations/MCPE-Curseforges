@@ -567,6 +567,40 @@
                     { "test": "is_family", "subject": "other", "value": "player" },
                     { "test": "is_owner", "subject": "other", "value": true },
                     { "test": "is_sneak_held", "subject": "other", "value": true },
+                    { "test": "all_slots_empty", "subject": "other", "domain": "hand" },
+                    { "test": "all_slots_empty", "subject": "self", "domain": "hand" }
+                  ]
+                },
+                "event": "fox:pet",
+                "target": "self"
+              },
+              "cooldown": 2,
+              "interact_text": "action.interact.fox_pet",
+              "swing": true
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    { "test": "is_family", "subject": "other", "value": "player" },
+                    { "test": "is_owner", "subject": "other", "value": true },
+                    { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "stick" }
+                  ]
+                },
+                "event": "fox:play",
+                "target": "self"
+              },
+              "cooldown": 4,
+              "interact_text": "action.interact.fox_play",
+              "swing": true
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    { "test": "is_family", "subject": "other", "value": "player" },
+                    { "test": "is_owner", "subject": "other", "value": true },
+                    { "test": "is_sneak_held", "subject": "other", "value": true },
                     { "test": "all_slots_empty", "subject": "other", "domain": "hand" }
                   ]
                 },
@@ -1373,6 +1407,26 @@
         },
         "add": {
           "component_groups": ["fox:armed_netherite_hoe"]
+        }
+      },
+      "fox:pet": {
+        "queue_command": {
+          "target": "self",
+          "command": [
+            "particle minecraft:heart_particle ~ ~0.8 ~",
+            "playsound mob.fox.ambient @a ~ ~ ~ 1 1.4"
+          ]
+        }
+      },
+      "fox:play": {
+        "queue_command": {
+          "target": "self",
+          "command": [
+            "particle minecraft:heart_particle ~ ~0.8 ~",
+            "playsound mob.fox.ambient @a ~ ~ ~ 1 1.6",
+            "effect @s levitation 1 0 true",
+            "effect @s speed 6 1 true"
+          ]
         }
       },
       "fox:disarm": {
