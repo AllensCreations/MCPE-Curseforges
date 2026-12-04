@@ -63,7 +63,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **ALNOreGeode** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNOreGeode/ALNOreGeode%20V1.mcaddon) | [`ALNOreGeode/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNOreGeode/) |
 | **ALNStructurePlacer** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNStructurePlacer/ALNStructurePlacer%20V1.mcaddon) | [`ALNStructurePlacer/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNStructurePlacer/) |
 | **ALNMobCapturePods** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNMobCapturePods/ALNMobCapturePods%20V9.mcaddon) | [`ALNMobCapturePods/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNMobCapturePods/) |
-| **ALNHarderEnderEye** | Complete Pack (`.mcaddon`) | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V1.0.1.mcaddon) | [`ALNHarderEnderEye/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNHarderEnderEye/) |
+| **ALNHarderEnderEye** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNHarderEnderEye/ALNHarderEnderEye%20V1.0.1.mcaddon) | [`ALNHarderEnderEye/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNHarderEnderEye/) |
 
 ### Worlds and Maps
 

@@ -1,9 +1,19 @@
 # Changelog — Swarm Mob Booster
 
-## [v2] - 2026-10-29
+## [v3] - 2026-12-04
 
 ### Improved & Balanced
+- **Script API Compatibility Update**: Updated script module dependencies to ensure full stability with the latest Minecraft engine updates.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [v2] - 2026-10-29
+
+#### Improved & Balanced
 - **Maintenance release**: Repackaged the pack; no gameplay changes were recorded.
+
+</details>
 
 <details>
 <summary><b>1.0.x</b> (1 release)</summary>
