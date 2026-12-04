@@ -1,8 +1,0 @@
-{
-  "changelog_version": "1.8.0",
-  "manifest_version": "1.8.0",
-  "packages": {
-    "SwarmBooster V1.8.0.mcaddon": "003810afa05fc274c2521ade6e507ec96a3ac17c5e557d58f043b15bc333e88d"
-  },
-  "source_sha256": "e818ce2e24ff0451a054cd957f0cf7eb2356e3f3226d7e8e5f0ebf22bfdc025d"
-}

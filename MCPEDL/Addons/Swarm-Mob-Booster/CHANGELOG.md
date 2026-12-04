@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-04
+
+### Improved & Balanced
+
+- **Script API Compatibility Update**: Updated script module dependencies to ensure full stability with the latest Minecraft engine updates.
+
 ## [v2] - 2026-10-29
 
 ### Improved & Balanced

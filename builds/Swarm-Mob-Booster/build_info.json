@@ -1,8 +1,8 @@
 {
-  "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "SwarmBooster V2.mcaddon": "4ef1ffc5aed528e04ef0b2242fb5343576f6334fff123820933ab121cf62c76e"
+    "SwarmBooster V3.mcaddon": "967750b493c0fde08eb934a9c2df337aeed6cb769b8017e356553b7bb2d2f8c4"
   },
-  "source_sha256": "0472789ef08b189cce99d243c933e163355a8f80871733b4869da5fc6822f4e1"
+  "source_sha256": "4ea82e64df6450724bdd323da8fddb0ac34c9de69d8d76293658259426e508bc"
 }

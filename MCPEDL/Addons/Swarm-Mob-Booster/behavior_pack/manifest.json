@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Swarm Mob Booster (v2)",
+    "name": "Swarm Mob Booster (v3)",
     "description": "Massively multiplies spawn rates and cluster sizes for all vanilla mobs with balanced 30-40 density caps and live HUD radar. by ALNStudios",
     "uuid": "9ffb98b0-154b-45f6-8955-d23ae9213a21",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -21,7 +21,7 @@
       "type": "data",
       "uuid": "e3244636-8ff6-4ae7-b2ae-69788069418b",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -32,7 +32,7 @@
       "language": "javascript",
       "uuid": "b45d85a7-6c61-4bbe-b1ea-6fa23e55d20e",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -42,7 +42,7 @@
   "dependencies": [
     {
       "module_name": "@minecraft/server",
-      "version": "1.13.0"
+      "version": "2.11.0"
     }
   ],
   "subpacks": [
@@ -67,6 +67,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
