@@ -1,8 +1,18 @@
 # Changelog — Tameable Companion Fox
 
-## [v2] - 2026-11-16
+## [v3] - 2026-12-04 - Pet and Play
 
-### Improved & Balanced
+### Added
+- **Petting**: Sneak and interact with your own unarmed fox using an empty hand to pet it. Hearts appear and the fox makes a happy sound.
+- **Playtime**: Interact with your own fox while holding a stick to play. The fox hops, hearts appear, and it runs faster for 6 seconds. The stick is not used up.
+- **Prompts**: The new actions show Pet and Play prompts on touch controls.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [v2] - 2026-11-16
+
+#### Improved & Balanced
 - **Material Damage**: A fox's damage now depends on the tool it holds. Wooden and golden tools hit the softest, then stone, iron, diamond, and netherite.
 - **Effect Cooldowns**: Pickaxe slowness and hoe poison can only trigger once every 8 seconds.
 - **Swap Protection**: Swapping tools starts the effect cooldown, so it cannot be reset by switching.
@@ -12,10 +22,10 @@
 - **Owner Only Arming**: Only a fox's owner can hand it a weapon.
 - **Translated Prompts**: The weapon prompts now use language files so they can be translated.
 
-### Fixed
+#### Fixed
 - **Shovel Reach**: A shovel now lets the fox attack from farther away than a bare fox, as described.
 
-### Added
+#### Added
 - **Tool Arming**: Pickaxes, shovels, and hoes can now be handed to a tamed fox along with swords and axes.
 - **Pickaxe Style**: A pickaxe fox deals 5 damage and slows what it hits for 3 seconds.
 - **Shovel Style**: A shovel fox deals 5 damage and attacks from farther away.
@@ -23,6 +33,8 @@
 - **Weapon Styles**: A fox holding a sword chases targets faster, and a fox holding an axe leaps higher.
 - **Take Weapon Back**: Sneak and interact with an empty hand to take the weapon from your fox.
 - **Hostile Mob Defense**: Tamed foxes attack hostile mobs they can see within 16 blocks, except creepers.
+
+</details>
 
 <details>
 <summary><b>1.8.x</b> (4 releases)</summary>

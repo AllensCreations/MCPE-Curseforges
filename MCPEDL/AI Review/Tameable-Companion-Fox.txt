@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/Tameable-Companion-Fox`
 - **Destination:** `MCPEDL/Addons/Tameable-Companion-Fox`
-- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/Tameable-Companion-Fox/CHANGELOG.md`)
+- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/Tameable-Companion-Fox/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 9
 - **Skipped binary:** 5
@@ -176,7 +176,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -474,7 +474,7 @@ Placeholders `<PackName>`, `<MainAction>`, `<version>`. NEVER hardcode one pack.
 
 ### 1.16 Bedrock Developer Role and Trusted Sources
 - Role: expert Minecraft Bedrock Add-on and Script API developer. Build and maintain complete Behavior Packs, Resource Packs and Script API modules. Official NPM packages first (`@minecraft/server`, `@minecraft/server-ui`, `@minecraft/math`); on any error, deprecated API or version mismatch verify through the Context7 libraries below (1.17).
-- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under behavior_pack/scripts/ (`scripts/compile_typescript.py` automatically type-checks and compiles them to comment-free .js for Minecraft Bedrock runtime compatibility). Existing packs may keep their clean JavaScript. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
+- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under `<pack>/src/` (`src/main.ts` and `src/lib/`), using `tsconfig.json` and `esbuild` in `package.json` with matching `@minecraft/server` / `@minecraft/server-ui` types to bundle into `behavior_pack/scripts/main.js` (marking `@minecraft/server` and `@minecraft/server-ui` as `--external`), or under `behavior_pack/scripts/` for legacy `scripts/compile_typescript.py` compilation. When refactoring or migrating a pack to TypeScript, move all scripts into `<pack>/src/` (`src/main.ts` and `src/lib/`), migrate existing `.js` files to typed `.ts` files, and bundle into `behavior_pack/scripts/main.js`; existing untouched packs may keep their clean JavaScript until updated. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
 - Assets: binary PNGs live in the Resource Pack `textures/` folder, registered by JSON (`textures/item_texture.json`, `textures/terrain_texture.json`), NEVER mixed with the registration files. Recipes reference vanilla item identifiers directly. NEVER duplicate vanilla PNGs unless needed as templates.
 - Trusted sources (rely strictly and exclusively on these four Context7 libraries, queried per 1.17; NEVER invent API methods, outdated syntax or item ids): `/microsoftdocs/minecraft-creator` (Script API, `@minecraft/server`, `@minecraft/server-ui`, JSON schemas, versions); `/mojang/bedrock-samples` (vanilla textures, recipes, entities, definitions, formats); `/websites/wiki_bedrock_dev` (manifest structure, techniques); `/allenscreations/mcpe-curseforges` (this repo's rules and scripts). No other library, site or package page is a source. Priority and disagreements follow 1.1: report, NEVER choose silently.
 - Failure (script does not load, texture does not render, syntax changed in a newer update): query the Context7 libraries above (1.17) for the exact updated syntax, manifest dependency versions, valid vanilla identifiers and working patterns BEFORE rewriting code.
@@ -771,7 +771,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/Tameable-Companion-Fox/behavior_pack/entities/fox.json (1386 lines, 85396 bytes)
+## FILE: MCPEDL/Addons/Tameable-Companion-Fox/behavior_pack/entities/fox.json (1440 lines, 87374 bytes)
 
 ```
 {
@@ -1334,6 +1334,40 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
               "use_item": true,
               "equip_item_slot": "slot.weapon.mainhand",
               "interact_text": "action.interact.fox_give_weapon",
+              "swing": true
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    { "test": "is_family", "subject": "other", "value": "player" },
+                    { "test": "is_owner", "subject": "other", "value": true },
+                    { "test": "is_sneak_held", "subject": "other", "value": true },
+                    { "test": "all_slots_empty", "subject": "other", "domain": "hand" },
+                    { "test": "all_slots_empty", "subject": "self", "domain": "hand" }
+                  ]
+                },
+                "event": "fox:pet",
+                "target": "self"
+              },
+              "cooldown": 2,
+              "interact_text": "action.interact.fox_pet",
+              "swing": true
+            },
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    { "test": "is_family", "subject": "other", "value": "player" },
+                    { "test": "is_owner", "subject": "other", "value": true },
+                    { "test": "has_equipment", "subject": "other", "domain": "hand", "value": "stick" }
+                  ]
+                },
+                "event": "fox:play",
+                "target": "self"
+              },
+              "cooldown": 4,
+              "interact_text": "action.interact.fox_play",
               "swing": true
             },
             {
@@ -2151,6 +2185,26 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "component_groups": ["fox:armed_netherite_hoe"]
         }
       },
+      "fox:pet": {
+        "queue_command": {
+          "target": "self",
+          "command": [
+            "particle minecraft:heart_particle ~ ~0.8 ~",
+            "playsound mob.fox.ambient @a ~ ~ ~ 1 1.4"
+          ]
+        }
+      },
+      "fox:play": {
+        "queue_command": {
+          "target": "self",
+          "command": [
+            "particle minecraft:heart_particle ~ ~0.8 ~",
+            "playsound mob.fox.ambient @a ~ ~ ~ 1 1.6",
+            "effect @s levitation 1 0 true",
+            "effect @s speed 6 1 true"
+          ]
+        }
+      },
       "fox:disarm": {
         "remove": {
           "component_groups": ["fox:armed_wooden_sword", "fox:armed_stone_sword", "fox:armed_golden_sword", "fox:armed_iron_sword", "fox:armed_diamond_sword", "fox:armed_netherite_sword", "fox:armed_wooden_axe", "fox:armed_stone_axe", "fox:armed_golden_axe", "fox:armed_iron_axe", "fox:armed_diamond_axe", "fox:armed_netherite_axe", "fox:armed_wooden_pickaxe", "fox:cooldown_wooden_pickaxe", "fox:armed_stone_pickaxe", "fox:cooldown_stone_pickaxe", "fox:armed_golden_pickaxe", "fox:cooldown_golden_pickaxe", "fox:armed_iron_pickaxe", "fox:cooldown_iron_pickaxe", "fox:armed_diamond_pickaxe", "fox:cooldown_diamond_pickaxe", "fox:armed_netherite_pickaxe", "fox:cooldown_netherite_pickaxe", "fox:armed_wooden_shovel", "fox:armed_stone_shovel", "fox:armed_golden_shovel", "fox:armed_iron_shovel", "fox:armed_diamond_shovel", "fox:armed_netherite_shovel", "fox:armed_wooden_hoe", "fox:cooldown_wooden_hoe", "fox:armed_stone_hoe", "fox:cooldown_stone_hoe", "fox:armed_golden_hoe", "fox:cooldown_golden_hoe", "fox:armed_iron_hoe", "fox:cooldown_iron_hoe", "fox:armed_diamond_hoe", "fox:cooldown_diamond_hoe", "fox:armed_netherite_hoe", "fox:cooldown_netherite_hoe"]
@@ -2167,11 +2221,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "Tameable Companion Fox (v2)",
+    "name": "Tameable Companion Fox (v3)",
     "description": "Tameable foxes with sitting and equip interactions. by ALNStudios",
     "uuid": "d34a1439-f03d-4e88-b31e-982a2fc4a347",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -2186,7 +2240,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "e868e811-abc0-44a8-a4f2-bae3143f138d",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -2197,17 +2251,25 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/Tameable-Companion-Fox/CHANGELOG.md (75 lines, 3121 bytes)
+## FILE: MCPEDL/Addons/Tameable-Companion-Fox/CHANGELOG.md (83 lines, 3547 bytes)
 
 ```
 # Changelog — Tameable Companion Fox
 
 ---
+
+## [v3] - 2026-12-04 - Pet and Play
+
+### Added
+
+- **Petting**: Sneak and interact with your own unarmed fox using an empty hand to pet it. Hearts appear and the fox makes a happy sound.
+- **Playtime**: Interact with your own fox while holding a stick to play. The fox hops, hearts appear, and it runs faster for 6 seconds. The stick is not used up.
+- **Prompts**: The new actions show Pet and Play prompts on touch controls.
 
 ## [v2] - 2026-11-16
 
@@ -2281,7 +2343,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 - **Changelog started**: Version history is recorded from this release onward.
 ```
 
-## FILE: MCPEDL/Addons/Tameable-Companion-Fox/DESCRIPTION.md (95 lines, 5302 bytes)
+## FILE: MCPEDL/Addons/Tameable-Companion-Fox/DESCRIPTION.md (105 lines, 6006 bytes)
 
 ```
 # Tameable Companion Fox — Advanced Fox Companion
@@ -2314,6 +2376,14 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 ### Sit & Stand Commands
 - **What Happens**: Interact with a tamed fox using an empty hand to make it sit and stay in place. Interact again to make it stand up and follow you.
 
+### Petting
+- **What Happens**: Sneak and interact with your own unarmed fox using an empty hand to pet it. Hearts appear and the fox makes a happy sound.
+- **Good To Know**: You can pet again after 2 seconds. A fox holding a tool is not petted, because that gesture takes the tool back.
+
+### Playtime
+- **What Happens**: Interact with your own fox while holding a stick to play. The fox hops, hearts appear, and it runs faster for 6 seconds.
+- **Good To Know**: The stick is not used up. You can play again after 4 seconds.
+
 ### Weapon Arming
 - **What Happens**: Interact with your own tamed fox while holding a sword, axe, pickaxe, shovel, or hoe to hand it over. The fox's damage depends on the tool it holds, and each tool gives it a different attack style.
 - **Good To Know**: Wooden and golden tools deal the least damage, and stone, iron, diamond, and netherite tools deal more in that order. Sneak and interact with an empty hand to take the tool back. An armed fox drops its tool when it dies.
@@ -2345,6 +2415,8 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 2. Interact with your fox using an empty hand to make it sit, and interact again to make it stand up and follow you.
 3. Hold a sword, axe, pickaxe, shovel, or hoe and interact with your fox to arm it. Sneak and interact with an empty hand to take the tool back.
 4. Feed your fox sweet berries or glow berries when it is hurt to restore its health.
+5. Sneak and interact with an unarmed fox using an empty hand to pet it.
+6. Interact with your fox while holding a stick to play with it.
 
 ## Compatibility
 
@@ -2376,7 +2448,7 @@ Tame loyal foxes, command them to sit, and arm them with tools that each change 
 
 ## Search & Discovery Keywords
 
-Tameable Companion Fox Minecraft Bedrock, Berry Taming Bedrock, Bodyguard Protection Bedrock, Upgraded Vitality Bedrock, Sit & Stand Commands Bedrock, Weapon Arming Bedrock, Tool Attack Styles Bedrock, Healing Support Bedrock, Minecraft PE survival, MCPEDL, CurseForge Bedrock, ALNStudios, Minecraft Bedrock add-on, MCPEDL add-on.
+Tameable Companion Fox Minecraft Bedrock, Berry Taming Bedrock, Pet Fox Bedrock, Play With Fox Bedrock, Bodyguard Protection Bedrock, Upgraded Vitality Bedrock, Sit & Stand Commands Bedrock, Weapon Arming Bedrock, Tool Attack Styles Bedrock, Healing Support Bedrock, Minecraft PE survival, MCPEDL, CurseForge Bedrock, ALNStudios, Minecraft Bedrock add-on, MCPEDL add-on.
 ```
 
 ## FILE: MCPEDL/Addons/Tameable-Companion-Fox/README.md (23 lines, 1040 bytes)
@@ -2393,7 +2465,7 @@ Download the current release of **Tameable Companion Fox** for Minecraft Bedrock
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Tameable Companion Fox (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Tameable-Companion-Fox/CompanionFox%20V2.mcaddon)
+- **Direct download:** [Download Tameable Companion Fox (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Tameable-Companion-Fox/CompanionFox%20V3.mcaddon)
 
 ## Installation
 
@@ -2442,11 +2514,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "Tameable Companion Fox (v2)",
+    "name": "Tameable Companion Fox (v3)",
     "description": "Resource pack for Tameable Companion Fox. by ALNStudios",
     "uuid": "996c09c4-1460-4a46-b37c-3a164534b33f",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -2461,7 +2533,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "e9c739ea-d2b3-4984-aab2-f995b137ce69",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -2472,16 +2544,18 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/Tameable-Companion-Fox/resource_pack/texts/en_US.lang (3 lines, 84 bytes)
+## FILE: MCPEDL/Addons/Tameable-Companion-Fox/resource_pack/texts/en_US.lang (5 lines, 142 bytes)
 
 ```
 action.interact.fox_give_weapon=Give Tool
 action.interact.fox_take_weapon=Take Tool
+action.interact.fox_pet=Pet
+action.interact.fox_play=Play
 ```
 
 ## FILE: MCPEDL/Addons/Tameable-Companion-Fox/resource_pack/texts/languages.json (2 lines, 10 bytes)
