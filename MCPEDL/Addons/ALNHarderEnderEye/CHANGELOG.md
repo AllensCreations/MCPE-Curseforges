@@ -2,6 +2,11 @@
 
 ---
 
+## [v2] - 2026-12-04 - Blaze Powder Recipe
+
+### Improved & Balanced
+- **Blaze Powder Replaces Rabbit's Foot**: The Eye of Ender recipe now uses Blaze Powder in the bottom-left slot instead of Rabbit's Foot. Rabbit's Foot is no longer needed.
+
 ## [1.0.1] - 2026-12-04 - Vanilla Recipe Removed
 
 ### Improved & Balanced

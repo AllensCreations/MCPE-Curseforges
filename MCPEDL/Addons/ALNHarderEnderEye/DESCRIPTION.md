@@ -5,30 +5,30 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Craft an Eye of Ender from nine rare ingredients with an Ender Pearl locked in the center of the crafting table.**
+**Craft an Eye of Ender from nine ingredients, including a Nether Star and Heavy Core, with an Ender Pearl locked in the center.**
 
-> This add-on adds one new crafting table recipe that needs a Nether Star, Ghast Tear, Heart of the Sea, Heavy Core, Echo Shard, Rabbit's Foot, Phantom Membrane and Netherite Scrap around an Ender Pearl. It suits hardcore worlds where reaching the End should take real progression.
+> This add-on adds one new crafting table recipe that needs a Nether Star, Ghast Tear, Heart of the Sea, Heavy Core, Echo Shard, Blaze Powder, Phantom Membrane and Netherite Scrap around an Ender Pearl. It suits hardcore worlds where reaching the End should take real progression.
 
 ## Overview
 
-Gather all eight rare items, place an Ender Pearl in the middle of a 3x3 crafting table and surround it in the exact layout below to craft one Eye of Ender. The add-on only changes recipes: there are no new items, blocks, mobs or scripts.
+Gather the eight ingredients, place an Ender Pearl in the middle of a 3x3 crafting table and surround it in the exact layout below to craft one Eye of Ender. The add-on only changes recipes: there are no new items, blocks, mobs or scripts.
 
 ## Key Features
 
 ### Hardcore Eye of Ender Recipe
 - **What Happens**: A shaped 3x3 crafting table recipe turns one of each ingredient into one Eye of Ender. The Ender Pearl must sit in the center slot.
-- **How It Works**: Top row: Nether Star, Ghast Tear, Heart of the Sea. Middle row: Heavy Core, Ender Pearl, Echo Shard. Bottom row: Rabbit's Foot, Phantom Membrane, Netherite Scrap.
-- **Good To Know**: The recipe is unlocked from the start and needs a full crafting table, not the 2x2 inventory grid. The layout is fixed and is not mirrored. The original Eye of Ender recipe is disabled.
+- **How It Works**: Top row: Nether Star, Ghast Tear, Heart of the Sea. Middle row: Heavy Core, Ender Pearl, Echo Shard. Bottom row: Blaze Powder, Phantom Membrane, Netherite Scrap.
+- **Good To Know**: The recipe is unlocked from the start and needs a full crafting table, not the 2x2 inventory grid. The original Eye of Ender recipe is disabled.
 
 ## How to Use
 
-1. Collect a Nether Star, Ghast Tear, Heart of the Sea, Heavy Core, Echo Shard, Rabbit's Foot, Phantom Membrane, Netherite Scrap and an Ender Pearl.
+1. Collect a Nether Star, Ghast Tear, Heart of the Sea, Heavy Core, Echo Shard, Blaze Powder, Phantom Membrane, Netherite Scrap and an Ender Pearl.
 2. Open a crafting table and place the Ender Pearl in the center slot, then the other eight items in the layout above.
 3. Take the Eye of Ender from the result slot.
 
 ## Common Questions
 
-- **Can I still craft an Eye of Ender the normal way?**: No. The original recipe is turned off, so the nine-ingredient recipe is the only crafting table recipe for it.
+- **Can I still craft an Eye of Ender the normal way?**: No. The original Ender Pearl and Blaze Powder recipe is turned off, so the nine-ingredient recipe, which still uses Blaze Powder, is the only crafting table recipe for it.
 
 ## Compatibility
 

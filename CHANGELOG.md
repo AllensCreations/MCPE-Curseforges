@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v367] - 2026-12-04 - Blaze Powder Recipe
+
+**Spec**: spec_v367.txt | **Target**: MCPEDL/Addons/ALNHarderEnderEye | **Files edited**: 3
+
+### Improved & Balanced
+- **Blaze Powder Replaces Rabbit's Foot**: The Eye of Ender recipe now uses Blaze Powder in the bottom-left slot instead of Rabbit's Foot. Rabbit's Foot is no longer needed.
+
 ## 2026-12-04 - New Addon ALNHarderEnderEye
 
 ### Added
