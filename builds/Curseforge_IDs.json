@@ -45,7 +45,9 @@
     "last_release_version": "3"
   },
   "MCPEDL/Addons/ALNMobCapturePods": {
-    "project_id": "1849975"
+    "project_id": "1849975",
+    "last_published_version": "9",
+    "last_release_version": "8"
   },
   "MCPEDL/Addons/ALNOneClickSort": {
     "project_id": "1818338",
