@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-12-04 - New Addon More Pets
+
+### Added
+- **More Pets**: New addon project created from a pack script.
+
 ## [v369] - 2026-12-04 - Fox Care and Balance
 
 **Spec**: spec_v369.txt | **Target**: MCPEDL/Addons/Tameable-Companion-Fox | **Files edited**: 4
