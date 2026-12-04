@@ -1,0 +1,8 @@
+{
+  "changelog_version": "4.0.0",
+  "manifest_version": "4.0.0",
+  "packages": {
+    "CompanionFox V4.mcaddon": "429a8fca359a4f5c5c2e8248139fb5543ea5cb13c94159d9b53fb7471b6d49f2"
+  },
+  "source_sha256": "f05211cf29e37210f0a338d3af62088295f059ef89c834ef298124c938336d32"
+}

@@ -8,7 +8,7 @@ This folder contains compiled release packages for **Tameable Companion Fox** by
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`CompanionFox V3.mcaddon`** | `.mcaddon` | ~259 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Tameable-Companion-Fox/CompanionFox%20V3.mcaddon) |
+| **`CompanionFox V4.mcaddon`** | `.mcaddon` | ~259 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Tameable-Companion-Fox/CompanionFox%20V4.mcaddon) |
 
 ---
 

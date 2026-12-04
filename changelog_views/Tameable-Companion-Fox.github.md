@@ -1,11 +1,26 @@
 # Changelog — Tameable Companion Fox
 
-## [v3] - 2026-12-04 - Pet and Play
+## [v4] - 2026-12-04 - Fox Care and Balance
 
 ### Added
+- **More Toys**: Feathers and string now work for playing with your fox, as well as sticks.
+
+### Improved & Balanced
+- **Axe Damage**: A fox holding an axe now deals 6 to 10 damage, down from 7 to 11, so axes no longer outclass swords.
+- **Pet and Take Tool**: Petting now works only on a fox with no tool, and sneaking with an empty hand on an armed fox always takes its tool back.
+- **Pack Description**: The Behavior Pack description now mentions petting and play.
+
+<details>
+<summary><b>3.0.x</b> (1 release)</summary>
+
+### [v3] - 2026-12-04 - Pet and Play
+
+#### Added
 - **Petting**: Sneak and interact with your own unarmed fox using an empty hand to pet it. Hearts appear and the fox makes a happy sound.
 - **Playtime**: Interact with your own fox while holding a stick to play. The fox hops, hearts appear, and it runs faster for 6 seconds. The stick is not used up.
 - **Prompts**: The new actions show Pet and Play prompts on touch controls.
+
+</details>
 
 <details>
 <summary><b>2.0.x</b> (1 release)</summary>
