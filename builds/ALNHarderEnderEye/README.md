@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNHarderEnderEye** by ALNS
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNHarderEnderEye V1.0.1.mcaddon`** | `.mcaddon` | ~105 KB | Complete Add-on package for Minecraft Bedrock. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V1.0.1.mcaddon) |
+| **`ALNHarderEnderEye V2.mcaddon`** | `.mcaddon` | ~105 KB | Complete Add-on package for Minecraft Bedrock. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V2.mcaddon) |
 
 ---
 

@@ -9,7 +9,7 @@ Download the current release of **ALNHarderEnderEye** for Minecraft Bedrock Edit
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNHarderEnderEye (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V1.0.1.mcaddon)
+- **Direct download:** [Download ALNHarderEnderEye (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V2.mcaddon)
 
 ## Installation
 

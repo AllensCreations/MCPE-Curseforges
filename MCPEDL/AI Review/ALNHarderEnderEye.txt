@@ -4,10 +4,10 @@
 
 - **Export request:** `MCPEDL/Addons/ALNHarderEnderEye`
 - **Destination:** `MCPEDL/Addons/ALNHarderEnderEye`
-- **CURRENT VERSION: v1 / NEXT UPDATE: v2**  (`MCPEDL/Addons/ALNHarderEnderEye/CHANGELOG.md`)
+- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNHarderEnderEye/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 7
-- **Skipped binary:** 3
+- **Skipped binary:** 4
 - **Paths not found:** 0
 
 ### Files in this export
@@ -20,11 +20,12 @@
 - `MCPEDL/Addons/ALNHarderEnderEye/project.json`
 - `MCPEDL/Addons/ALNHarderEnderEye/README.md`
 
-### Skipped (binary): 3 file(s)
+### Skipped (binary): 4 file(s)
 
 - `MCPEDL/Addons/ALNHarderEnderEye/assets/banner.png`
 - `MCPEDL/Addons/ALNHarderEnderEye/assets/recipes/ender_eye_recipe.png`
 - `MCPEDL/Addons/ALNHarderEnderEye/assets/recipes/ender_eye_recipe_label.png`
+- `MCPEDL/Addons/ALNHarderEnderEye/behavior_pack/pack_icon.png`
 
 ---
 
@@ -172,7 +173,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v1 / NEXT UPDATE: v2).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -767,19 +768,19 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNHarderEnderEye/behavior_pack/manifest.json (37 lines, 628 bytes)
+## FILE: MCPEDL/Addons/ALNHarderEnderEye/behavior_pack/manifest.json (37 lines, 624 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:HarderEnderEye (v1.0.1)",
+    "name": "ALN:HarderEnderEye (v2)",
     "description": "A hardcore nine-ingredient Eye of Ender crafting recipe. by ALNStudios",
     "uuid": "935433f5-941a-45a3-83ee-c6a3e98f345e",
     "version": [
-      1,
+      2,
       0,
-      1
+      0
     ],
     "min_engine_version": [
       1,
@@ -792,9 +793,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "ab683e9f-67c6-4e8e-b8e4-80e95112920d",
       "version": [
-        1,
+        2,
         0,
-        1
+        0
       ]
     }
   ],
@@ -803,12 +804,12 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.1"
+    "version": "2.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNHarderEnderEye/behavior_pack/recipes/harder_ender_eye.json (22 lines, 758 bytes)
+## FILE: MCPEDL/Addons/ALNHarderEnderEye/behavior_pack/recipes/harder_ender_eye.json (22 lines, 759 bytes)
 
 ```
 {
@@ -816,7 +817,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
   "minecraft:recipe_shaped": {
     "description": { "identifier": "aln:harder_ender_eye" },
     "tags": ["crafting_table"],
-    "pattern": ["NGH", "CPE", "RMS"],
+    "pattern": ["NGH", "CPE", "BMS"],
     "key": {
       "N": { "item": "minecraft:nether_star" },
       "G": { "item": "minecraft:ghast_tear" },
@@ -824,7 +825,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "C": { "item": "minecraft:heavy_core" },
       "P": { "item": "minecraft:ender_pearl" },
       "E": { "item": "minecraft:echo_shard" },
-      "R": { "item": "minecraft:rabbit_foot" },
+      "B": { "item": "minecraft:blaze_powder" },
       "M": { "item": "minecraft:phantom_membrane" },
       "S": { "item": "minecraft:netherite_scrap" }
     },
@@ -864,12 +865,17 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNHarderEnderEye/CHANGELOG.md (14 lines, 468 bytes)
+## FILE: MCPEDL/Addons/ALNHarderEnderEye/CHANGELOG.md (19 lines, 711 bytes)
 
 ```
 # Changelog — ALN:HarderEnderEye
 
 ---
+
+## [v2] - 2026-12-04 - Blaze Powder Recipe
+
+### Improved & Balanced
+- **Blaze Powder Replaces Rabbit's Foot**: The Eye of Ender recipe now uses Blaze Powder in the bottom-left slot instead of Rabbit's Foot. Rabbit's Foot is no longer needed.
 
 ## [1.0.1] - 2026-12-04 - Vanilla Recipe Removed
 
@@ -882,7 +888,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 - **Hardcore Eye of Ender Recipe**: A new 3x3 crafting table recipe makes an Eye of Ender from an Ender Pearl in the center and eight rare ingredients around it.
 ```
 
-## FILE: MCPEDL/Addons/ALNHarderEnderEye/DESCRIPTION.md (65 lines, 3873 bytes)
+## FILE: MCPEDL/Addons/ALNHarderEnderEye/DESCRIPTION.md (65 lines, 3905 bytes)
 
 ```
 # ALN:HarderEnderEye — A hardcore nine-ingredient Eye of Ender recipe
@@ -892,30 +898,30 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Craft an Eye of Ender from nine rare ingredients with an Ender Pearl locked in the center of the crafting table.**
+**Craft an Eye of Ender from nine ingredients, including a Nether Star and Heavy Core, with an Ender Pearl locked in the center.**
 
-> This add-on adds one new crafting table recipe that needs a Nether Star, Ghast Tear, Heart of the Sea, Heavy Core, Echo Shard, Rabbit's Foot, Phantom Membrane and Netherite Scrap around an Ender Pearl. It suits hardcore worlds where reaching the End should take real progression.
+> This add-on adds one new crafting table recipe that needs a Nether Star, Ghast Tear, Heart of the Sea, Heavy Core, Echo Shard, Blaze Powder, Phantom Membrane and Netherite Scrap around an Ender Pearl. It suits hardcore worlds where reaching the End should take real progression.
 
 ## Overview
 
-Gather all eight rare items, place an Ender Pearl in the middle of a 3x3 crafting table and surround it in the exact layout below to craft one Eye of Ender. The add-on only changes recipes: there are no new items, blocks, mobs or scripts.
+Gather the eight ingredients, place an Ender Pearl in the middle of a 3x3 crafting table and surround it in the exact layout below to craft one Eye of Ender. The add-on only changes recipes: there are no new items, blocks, mobs or scripts.
 
 ## Key Features
 
 ### Hardcore Eye of Ender Recipe
 - **What Happens**: A shaped 3x3 crafting table recipe turns one of each ingredient into one Eye of Ender. The Ender Pearl must sit in the center slot.
-- **How It Works**: Top row: Nether Star, Ghast Tear, Heart of the Sea. Middle row: Heavy Core, Ender Pearl, Echo Shard. Bottom row: Rabbit's Foot, Phantom Membrane, Netherite Scrap.
-- **Good To Know**: The recipe is unlocked from the start and needs a full crafting table, not the 2x2 inventory grid. The layout is fixed and is not mirrored. The original Eye of Ender recipe is disabled.
+- **How It Works**: Top row: Nether Star, Ghast Tear, Heart of the Sea. Middle row: Heavy Core, Ender Pearl, Echo Shard. Bottom row: Blaze Powder, Phantom Membrane, Netherite Scrap.
+- **Good To Know**: The recipe is unlocked from the start and needs a full crafting table, not the 2x2 inventory grid. The original Eye of Ender recipe is disabled.
 
 ## How to Use
 
-1. Collect a Nether Star, Ghast Tear, Heart of the Sea, Heavy Core, Echo Shard, Rabbit's Foot, Phantom Membrane, Netherite Scrap and an Ender Pearl.
+1. Collect a Nether Star, Ghast Tear, Heart of the Sea, Heavy Core, Echo Shard, Blaze Powder, Phantom Membrane, Netherite Scrap and an Ender Pearl.
 2. Open a crafting table and place the Ender Pearl in the center slot, then the other eight items in the layout above.
 3. Take the Eye of Ender from the result slot.
 
 ## Common Questions
 
-- **Can I still craft an Eye of Ender the normal way?**: No. The original recipe is turned off, so the nine-ingredient recipe is the only crafting table recipe for it.
+- **Can I still craft an Eye of Ender the normal way?**: No. The original Ender Pearl and Blaze Powder recipe is turned off, so the nine-ingredient recipe, which still uses Blaze Powder, is the only crafting table recipe for it.
 
 ## Compatibility
 
@@ -956,17 +962,21 @@ Minecraft Bedrock add-on, ALN:HarderEnderEye Bedrock mod, hardcore Eye of Ender 
 {"type": "addon", "name": "ALN:HarderEnderEye"}
 ```
 
-## FILE: MCPEDL/Addons/ALNHarderEnderEye/README.md (19 lines, 815 bytes)
+## FILE: MCPEDL/Addons/ALNHarderEnderEye/README.md (23 lines, 1052 bytes)
 
 ```
 # ALNHarderEnderEye
+
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALNHarderEnderEye** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNHarderEnderEye (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V1.0.1.mcaddon)
+- **Direct download:** [Download ALNHarderEnderEye (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V2.mcaddon)
 
 ## Installation
 
