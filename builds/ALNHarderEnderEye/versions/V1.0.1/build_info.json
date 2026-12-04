@@ -1,0 +1,8 @@
+{
+  "changelog_version": "1.0.1",
+  "manifest_version": "1.0.1",
+  "packages": {
+    "ALNHarderEnderEye V1.0.1.mcaddon": "ab36bda9a065b5b3ddca796b2470d209d29d2e96facf23ae6a4cbf1427e44f59"
+  },
+  "source_sha256": "49ac50238d5e6fb0351234995122b968282e51b8750fa22d7831b382e3a6a791"
+}

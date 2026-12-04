@@ -61,3 +61,4 @@ Gather all eight rare items, place an Ender Pearl in the middle of a 3x3 craftin
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:HarderEnderEye Bedrock mod, hardcore Eye of Ender recipe, Ender Pearl crafting, Nether Star recipe, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+

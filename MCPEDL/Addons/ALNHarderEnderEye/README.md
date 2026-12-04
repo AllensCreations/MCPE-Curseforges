@@ -1,11 +1,15 @@
-# ALN:HarderEnderEye
+# ALNHarderEnderEye
 
-Download the current release of **ALN:HarderEnderEye** for Minecraft Bedrock Edition.
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
+
+Download the current release of **ALNHarderEnderEye** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALN:HarderEnderEye (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/README.md)
+- **Direct download:** [Download ALNHarderEnderEye (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V1.0.1.mcaddon)
 
 ## Installation
 
