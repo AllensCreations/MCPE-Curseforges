@@ -1,10 +1,25 @@
 # Changelog — ALN:MobCapturePods
 
-## [6.0.0] - 2026-12-03
+## [7.0.0] - 2026-12-04
 
 ### Added
+- **3D Dropped Pods on the Floor**: Dropped empty and filled Capture Pods now render on the floor as gently bobbing 8x8 3D spheres that you pick up by walking near or interacting with them.
+- **7-10 Second Pokémon-Style Shake Sequence**: Capture shaking now spans 7-10 seconds across 3-5 dramatic rocking shakes with sound/particle pulses and action-bar status cues (`Shake 1...`, `Gotcha!`, or `broke free!`).
+- **Critical Capture**: Weakening a mob below 25% health grants a 15% chance for a fast 2-shake Critical Capture.
+
+### Improved & Balanced
+- **Rebalanced Capture Rates**: Tuned base full-health rates to 30% for Normal Capture Pods (up to 65% when weakened), 60% for Strong Capture Pods (75% on Normal-tier mobs, up to 90% when weakened), and 85% for End Capture Pods (95% on lower tiers, up to 99% when weakened).
+
+<details>
+<summary><b>6.0.x</b> (1 release)</summary>
+
+### [6.0.0] - 2026-12-03
+
+#### Added
 - **Floor Drop & 3-5 Shake Capture Roll**: After pulling and shrinking the mob into the open pod, the pod now drops to the ground and shakes 3 to 5 times to roll capture success (with higher chances for stronger pods and damaged mobs). On success, the Filled Capture Pod drops on the floor to pick up; if the mob breaks free, it pops back out and drops the empty pod.
 - **Small-to-Big Release Growth**: Releasing a mob from a thrown Filled Capture Pod now plays a growth animation from small to full size alongside the open-pod burst, and drops the empty pod on the floor instead of auto-inserting into your inventory.
+
+</details>
 
 <details>
 <summary><b>5.0.x</b> (1 release)</summary>

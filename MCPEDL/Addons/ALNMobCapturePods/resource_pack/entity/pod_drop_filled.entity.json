@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:pod_drop_filled",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/3d/aln_filled_pod_3d"
+      },
+      "geometry": {
+        "default": "geometry.aln_capture_pod"
+      },
+      "animations": {
+        "bob": "animation.aln_capture_pod.bob"
+      },
+      "scripts": {
+        "animate": [
+          "bob"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.aln_capture_pod"
+      ]
+    }
+  }
+}

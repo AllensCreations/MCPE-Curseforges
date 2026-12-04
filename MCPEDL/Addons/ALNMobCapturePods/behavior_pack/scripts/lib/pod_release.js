@@ -1,4 +1,5 @@
 import { Direction, EntityComponentTypes, GameMode, ItemStack, Player, system, world, } from "@minecraft/server";
+import { spawn3DPodDrop } from "./pod_drop_pickup.js";
 import { formatEntityDisplayName, getPodItemIdFromTier } from "./pod_tier_rules.js";
 const POD_TIER_PROP = "aln:pod_tier";
 const MOB_TYPE_PROP = "aln:mob_type";
@@ -28,15 +29,7 @@ function dropEmptyPodOnFloor(player, dim, loc, tier) {
     if (player && player.isValid && player.getGameMode() === GameMode.Creative) {
         return;
     }
-    try {
-        dim.spawnItem(new ItemStack(getPodItemIdFromTier(tier), 1), {
-            x: loc.x,
-            y: loc.y + 0.2,
-            z: loc.z,
-        });
-    }
-    catch {
-    }
+    spawn3DPodDrop(dim, loc, new ItemStack(getPodItemIdFromTier(tier), 1), tier);
 }
 function isFilledPodProj(projectile) {
     try {

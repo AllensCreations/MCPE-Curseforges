@@ -40,6 +40,10 @@ const UNCAPTURABLE_ENTITIES = new Set([
     "aln:capture_pod_end_proj",
     "aln:filled_pod_proj",
     "aln:capture_pod_anim",
+    "aln:pod_drop_normal",
+    "aln:pod_drop_strong",
+    "aln:pod_drop_end",
+    "aln:pod_drop_filled",
 ]);
 const NORMAL_MOBS = new Set([
     "minecraft:allay",

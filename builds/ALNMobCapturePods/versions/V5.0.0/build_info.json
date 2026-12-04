@@ -1,8 +1,0 @@
-{
-  "changelog_version": "5.0.0",
-  "manifest_version": "5.0.0",
-  "packages": {
-    "ALNMobCapturePods V5.mcaddon": "0af25e27cf70683f0358ba33be39fde51bd22f879257f1b316e29577a0be2505"
-  },
-  "source_sha256": "e3ec29a0c3f148271604168f8035618a96e0bb9ed5ca017af4e6689107e125ce"
-}
