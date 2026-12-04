@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:HarderEnderEye (v1.0.1)",
+    "description": "A hardcore nine-ingredient Eye of Ender crafting recipe. by ALNStudios",
+    "uuid": "935433f5-941a-45a3-83ee-c6a3e98f345e",
+    "version": [
+      1,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ab683e9f-67c6-4e8e-b8e4-80e95112920d",
+      "version": [
+        1,
+        0,
+        1
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "1.0.1"
+  }
+}

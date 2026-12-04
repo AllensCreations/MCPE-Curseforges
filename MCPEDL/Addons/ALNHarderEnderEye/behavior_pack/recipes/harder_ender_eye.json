@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.40",
+  "minecraft:recipe_shaped": {
+    "description": { "identifier": "aln:harder_ender_eye" },
+    "tags": ["crafting_table"],
+    "pattern": ["NGH", "CPE", "RMS"],
+    "key": {
+      "N": { "item": "minecraft:nether_star" },
+      "G": { "item": "minecraft:ghast_tear" },
+      "H": { "item": "minecraft:heart_of_the_sea" },
+      "C": { "item": "minecraft:heavy_core" },
+      "P": { "item": "minecraft:ender_pearl" },
+      "E": { "item": "minecraft:echo_shard" },
+      "R": { "item": "minecraft:rabbit_foot" },
+      "M": { "item": "minecraft:phantom_membrane" },
+      "S": { "item": "minecraft:netherite_scrap" }
+    },
+    "unlock": { "context": "AlwaysUnlocked" },
+    "result": { "item": "minecraft:ender_eye" }
+  }
+}
