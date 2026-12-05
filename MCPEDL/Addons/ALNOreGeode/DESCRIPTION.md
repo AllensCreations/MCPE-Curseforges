@@ -113,3 +113,4 @@ Mine an ore in survival mode and you get that ore's Geode: a Coal Geode from Coa
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:OreGeode Bedrock mod, ore geodes, Coal Geode, Diamond Geode, throwable geode, ore drops, geode loot, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+

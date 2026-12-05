@@ -4,20 +4,39 @@
 
 - **Export request:** `MCPEDL/Addons/ALNOreGeode`
 - **Destination:** `MCPEDL/Addons/ALNOreGeode`
-- **CURRENT VERSION: v1 / NEXT UPDATE: v2**  (`MCPEDL/Addons/ALNOreGeode/CHANGELOG.md`)
+- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNOreGeode/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 21
-- **Skipped binary:** 2
+- **Text files:** 58
+- **Skipped binary:** 11
 - **Paths not found:** 0
 
 ### Files in this export
 
-- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/ore_geode_projectile.json`
-- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/ore_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/ancient_debris_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/coal_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/copper_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/diamond_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/emerald_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/gold_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/iron_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/lapis_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/quartz_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/redstone_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/ancient_debris_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/coal_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/copper_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/diamond_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/emerald_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/gold_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/iron_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/lapis_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/quartz_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/items/redstone_geode.json`
 - `MCPEDL/Addons/ALNOreGeode/behavior_pack/manifest.json`
 - `MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/config.ts`
 - `MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geode_drop_handler.ts`
 - `MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geode_shatter.ts`
+- `MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geodes.ts`
 - `MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/loot_table.ts`
 - `MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/main.ts`
@@ -25,19 +44,46 @@
 - `MCPEDL/Addons/ALNOreGeode/DESCRIPTION.md`
 - `MCPEDL/Addons/ALNOreGeode/project.json`
 - `MCPEDL/Addons/ALNOreGeode/README.md`
-- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/ore_geode_projectile.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/ancient_debris_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/coal_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/copper_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/diamond_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/emerald_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/gold_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/iron_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/lapis_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/quartz_geode.entity.json`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/entity/redstone_geode.entity.json`
 - `MCPEDL/Addons/ALNOreGeode/resource_pack/manifest.json`
 - `MCPEDL/Addons/ALNOreGeode/resource_pack/models/entity/ore_geode.geo.json`
 - `MCPEDL/Addons/ALNOreGeode/resource_pack/particles/geode_shards.json`
 - `MCPEDL/Addons/ALNOreGeode/resource_pack/render_controllers/ore_geode.rc.json`
 - `MCPEDL/Addons/ALNOreGeode/resource_pack/sounds/sound_definitions.json`
 - `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/item_texture.json`
-- `MCPEDL/Addons/ALNOreGeode/texture_sources/ore_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/ancient_debris_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/coal_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/copper_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/diamond_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/emerald_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/gold_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/iron_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/lapis_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/quartz_geode.json`
+- `MCPEDL/Addons/ALNOreGeode/texture_sources/redstone_geode.json`
 
-### Skipped (binary): 2 file(s)
+### Skipped (binary): 11 file(s)
 
 - `MCPEDL/Addons/ALNOreGeode/assets/banner.png`
-- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/ore_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/ancient_debris_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/coal_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/copper_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/diamond_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/emerald_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/gold_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/iron_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/lapis_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/quartz_geode.png`
+- `MCPEDL/Addons/ALNOreGeode/resource_pack/textures/items/redstone_geode.png`
 
 ---
 
@@ -185,7 +231,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v1 / NEXT UPDATE: v2).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -483,7 +529,7 @@ Placeholders `<PackName>`, `<MainAction>`, `<version>`. NEVER hardcode one pack.
 
 ### 1.16 Bedrock Developer Role and Trusted Sources
 - Role: expert Minecraft Bedrock Add-on and Script API developer. Build and maintain complete Behavior Packs, Resource Packs and Script API modules. Official NPM packages first (`@minecraft/server`, `@minecraft/server-ui`, `@minecraft/math`); on any error, deprecated API or version mismatch verify through the Context7 libraries below (1.17).
-- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under behavior_pack/scripts/ (`scripts/compile_typescript.py` automatically type-checks and compiles them to comment-free .js for Minecraft Bedrock runtime compatibility). Existing packs may keep their clean JavaScript. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
+- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under `<pack>/src/` (`src/main.ts` and `src/lib/`), using `tsconfig.json` and `esbuild` in `package.json` with matching `@minecraft/server` / `@minecraft/server-ui` types to bundle into `behavior_pack/scripts/main.js` (marking `@minecraft/server` and `@minecraft/server-ui` as `--external`), or under `behavior_pack/scripts/` for legacy `scripts/compile_typescript.py` compilation. When refactoring or migrating a pack to TypeScript, move all scripts into `<pack>/src/` (`src/main.ts` and `src/lib/`), migrate existing `.js` files to typed `.ts` files, and bundle into `behavior_pack/scripts/main.js`; existing untouched packs may keep their clean JavaScript until updated. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
 - Assets: binary PNGs live in the Resource Pack `textures/` folder, registered by JSON (`textures/item_texture.json`, `textures/terrain_texture.json`), NEVER mixed with the registration files. Recipes reference vanilla item identifiers directly. NEVER duplicate vanilla PNGs unless needed as templates.
 - Trusted sources (rely strictly and exclusively on these four Context7 libraries, queried per 1.17; NEVER invent API methods, outdated syntax or item ids): `/microsoftdocs/minecraft-creator` (Script API, `@minecraft/server`, `@minecraft/server-ui`, JSON schemas, versions); `/mojang/bedrock-samples` (vanilla textures, recipes, entities, definitions, formats); `/websites/wiki_bedrock_dev` (manifest structure, techniques); `/allenscreations/mcpe-curseforges` (this repo's rules and scripts). No other library, site or package page is a source. Priority and disagreements follow 1.1: report, NEVER choose silently.
 - Failure (script does not load, texture does not render, syntax changed in a newer update): query the Context7 libraries above (1.17) for the exact updated syntax, manifest dependency versions, valid vanilla identifiers and working patterns BEFORE rewriting code.
@@ -780,14 +826,14 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/ore_geode_projectile.json (41 lines, 951 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/ancient_debris_geode.json (41 lines, 962 bytes)
 
 ```
 {
   "format_version": "1.16.0",
   "minecraft:entity": {
     "description": {
-      "identifier": "aln:ore_geode",
+      "identifier": "aln:ancient_debris_geode",
       "is_spawnable": false,
       "is_summonable": true,
       "runtime_identifier": "minecraft:snowball"
@@ -825,46 +871,712 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/ore_geode.json (25 lines, 520 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/coal_geode.json (41 lines, 952 bytes)
 
 ```
 {
-  "format_version": "1.26.60",
-  "minecraft:item": {
+  "format_version": "1.16.0",
+  "minecraft:entity": {
     "description": {
-      "identifier": "aln:ore_geode",
-      "menu_category": {
-        "category": "items"
-      }
+      "identifier": "aln:coal_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
     },
     "components": {
-      "minecraft:max_stack_size": 64,
-      "minecraft:icon": "ore_geode",
-      "minecraft:display_name": {
-        "value": "Ore Geode"
-      },
-      "minecraft:throwable": {
-        "do_swing_animation": true
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
       },
       "minecraft:projectile": {
-        "projectile_entity": "aln:ore_geode"
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
       }
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/manifest.json (53 lines, 948 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/copper_geode.json (41 lines, 954 bytes)
+
+```
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:copper_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/diamond_geode.json (41 lines, 955 bytes)
+
+```
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:diamond_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/emerald_geode.json (41 lines, 955 bytes)
+
+```
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:emerald_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/gold_geode.json (41 lines, 952 bytes)
+
+```
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:gold_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/iron_geode.json (41 lines, 952 bytes)
+
+```
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:iron_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/lapis_geode.json (41 lines, 953 bytes)
+
+```
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:lapis_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/quartz_geode.json (41 lines, 954 bytes)
+
+```
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:quartz_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/entities/redstone_geode.json (41 lines, 956 bytes)
+
+```
+{
+  "format_version": "1.16.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "aln:redstone_geode",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "runtime_identifier": "minecraft:snowball"
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.25,
+        "height": 0.25
+      },
+      "minecraft:projectile": {
+        "on_hit": {
+          "impact_damage": {
+            "damage": 1
+          },
+          "remove_on_hit": {}
+        },
+        "power": 1.5,
+        "gravity": 0.03,
+        "angle_offset": 0
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:conditional_bandwidth_optimization": {
+        "default_values": {
+          "max_optimized_distance": 80,
+          "max_dropped_ticks": 10,
+          "use_motion_prediction_hints": true
+        }
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/ancient_debris_geode.json (25 lines, 564 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:ancient_debris_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "ancient_debris_geode",
+      "minecraft:display_name": {
+        "value": "Ancient Debris Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:ancient_debris_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/coal_geode.json (25 lines, 524 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:coal_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "coal_geode",
+      "minecraft:display_name": {
+        "value": "Coal Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:coal_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/copper_geode.json (25 lines, 532 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:copper_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "copper_geode",
+      "minecraft:display_name": {
+        "value": "Copper Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:copper_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/diamond_geode.json (25 lines, 536 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:diamond_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "diamond_geode",
+      "minecraft:display_name": {
+        "value": "Diamond Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:diamond_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/emerald_geode.json (25 lines, 536 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:emerald_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "emerald_geode",
+      "minecraft:display_name": {
+        "value": "Emerald Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:emerald_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/gold_geode.json (25 lines, 524 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:gold_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "gold_geode",
+      "minecraft:display_name": {
+        "value": "Gold Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:gold_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/iron_geode.json (25 lines, 524 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:iron_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "iron_geode",
+      "minecraft:display_name": {
+        "value": "Iron Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:iron_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/lapis_geode.json (25 lines, 535 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:lapis_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "lapis_geode",
+      "minecraft:display_name": {
+        "value": "Lapis Lazuli Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:lapis_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/quartz_geode.json (25 lines, 532 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:quartz_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "quartz_geode",
+      "minecraft:display_name": {
+        "value": "Quartz Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:quartz_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/items/redstone_geode.json (25 lines, 540 bytes)
+
+```
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:redstone_geode",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:max_stack_size": 64,
+      "minecraft:icon": "redstone_geode",
+      "minecraft:display_name": {
+        "value": "Redstone Geode"
+      },
+      "minecraft:throwable": {
+        "do_swing_animation": true
+      },
+      "minecraft:projectile": {
+        "projectile_entity": "aln:redstone_geode"
+      }
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/manifest.json (53 lines, 944 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:OreGeode (v1)",
-    "description": "Mined ores can turn into throwable Ore Geodes that shatter into random ores and ingots. by ALNStudios",
+    "name": "ALN:OreGeode (v2)",
+    "description": "Mined ores drop their own throwable Geode that shatters into ores, ingots and gems. by ALNStudios",
     "uuid": "4521599e-c877-4e16-961f-e223884548cf",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -881,7 +1593,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "entry": "scripts/main.js",
       "uuid": "c517482b-2659-4374-b2f2-9619124f3054",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -891,7 +1603,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "64d4ddb4-5e0c-473d-9cbf-f78e9a857452",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -906,47 +1618,43 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/config.ts (13 lines, 571 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/config.ts (8 lines, 376 bytes)
 
 ```
-export const GEODE_ITEM_ID = "aln:ore_geode";
-export const GEODE_DROP_CHANCE = 0.15;
 export const SMASH_SOUND_ID = "aln.geode.smash";
 export const SHARD_PARTICLE_ID = "aln:geode_shards";
 export const DROP_CLEANUP_RADIUS = 1.0;
-export const LOOT_ROLLS_MIN = 2;
-export const LOOT_ROLLS_MAX = 4;
 export const SILK_TOUCH_ENCHANTMENT_ID = "minecraft:silk_touch";
 export const ENCHANTABLE_COMPONENT_ID = "minecraft:enchantable";
+export const ITEM_COMPONENT_ID = "minecraft:item";
 export const ITEM_ENTITY_TYPE_ID = "minecraft:item";
-export const ANCIENT_DEBRIS_ID = "minecraft:ancient_debris";
-export const ORE_SUFFIX = "_ore";
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geode_drop_handler.ts (86 lines, 2172 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geode_drop_handler.ts (107 lines, 2691 bytes)
 
 ```
 import { GameMode, ItemStack, system, world } from "@minecraft/server";
-import type { ItemEnchantableComponent, PlayerBreakBlockAfterEvent } from "@minecraft/server";
+import type {
+  Dimension,
+  Entity,
+  EntityItemComponent,
+  ItemEnchantableComponent,
+  PlayerBreakBlockAfterEvent,
+  Vector3,
+} from "@minecraft/server";
 import {
-  ANCIENT_DEBRIS_ID,
   DROP_CLEANUP_RADIUS,
   ENCHANTABLE_COMPONENT_ID,
-  GEODE_DROP_CHANCE,
-  GEODE_ITEM_ID,
+  ITEM_COMPONENT_ID,
   ITEM_ENTITY_TYPE_ID,
-  ORE_SUFFIX,
   SILK_TOUCH_ENCHANTMENT_ID,
 } from "./config.js";
-
-export function isOreBlock(typeId: string): boolean {
-  return typeId.endsWith(ORE_SUFFIX) || typeId === ANCIENT_DEBRIS_ID;
-}
+import { geodeForOre } from "./geodes.js";
 
 function usedSilkTouch(event: PlayerBreakBlockAfterEvent): boolean {
   try {
@@ -969,6 +1677,41 @@ function isCreative(event: PlayerBreakBlockAfterEvent): boolean {
   }
 }
 
+function isVanillaDrop(entity: Entity, vanillaDrops: readonly string[]): boolean {
+  try {
+    const component = entity.getComponent(ITEM_COMPONENT_ID) as EntityItemComponent | undefined;
+    return component ? vanillaDrops.includes(component.itemStack.typeId) : false;
+  } catch {
+    return false;
+  }
+}
+
+function removeVanillaDrops(dimension: Dimension, center: Vector3, vanillaDrops: readonly string[]): boolean {
+  let candidates: Entity[];
+  try {
+    candidates = dimension.getEntities({
+      type: ITEM_ENTITY_TYPE_ID,
+      location: center,
+      maxDistance: DROP_CLEANUP_RADIUS,
+    });
+  } catch {
+    return false;
+  }
+  let removed = false;
+  for (const drop of candidates) {
+    if (!isVanillaDrop(drop, vanillaDrops)) {
+      continue;
+    }
+    try {
+      drop.remove();
+      removed = true;
+    } catch {
+      continue;
+    }
+  }
+  return removed;
+}
+
 function onPlayerBreakBlock(event: PlayerBreakBlockAfterEvent): void {
   let typeId: string;
   try {
@@ -976,37 +1719,22 @@ function onPlayerBreakBlock(event: PlayerBreakBlockAfterEvent): void {
   } catch {
     return;
   }
-  if (!isOreBlock(typeId)) {
+  const geode = geodeForOre(typeId);
+  if (!geode) {
     return;
   }
   if (isCreative(event) || usedSilkTouch(event)) {
-    return;
-  }
-  if (Math.random() >= GEODE_DROP_CHANCE) {
     return;
   }
   const dimension = event.dimension;
   const origin = event.block.location;
   const center = { x: origin.x + 0.5, y: origin.y + 0.5, z: origin.z + 0.5 };
   system.run(() => {
-    try {
-      const drops = dimension.getEntities({
-        type: ITEM_ENTITY_TYPE_ID,
-        location: center,
-        maxDistance: DROP_CLEANUP_RADIUS,
-      });
-      for (const drop of drops) {
-        try {
-          drop.remove();
-        } catch {
-          continue;
-        }
-      }
-    } catch {
+    if (!removeVanillaDrops(dimension, center, geode.vanillaDrops)) {
       return;
     }
     try {
-      dimension.spawnItem(new ItemStack(GEODE_ITEM_ID, 1), center);
+      dimension.spawnItem(new ItemStack(geode.id, 1), center);
     } catch {
       return;
     }
@@ -1018,24 +1746,26 @@ export function registerGeodeDropHandler(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geode_shatter.ts (61 lines, 1691 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geode_shatter.ts (65 lines, 1883 bytes)
 
 ```
 import { ItemStack, world } from "@minecraft/server";
 import type { Dimension, Entity, ProjectileHitBlockAfterEvent, ProjectileHitEntityAfterEvent, Vector3 } from "@minecraft/server";
-import { GEODE_ITEM_ID, SHARD_PARTICLE_ID, SMASH_SOUND_ID } from "./config.js";
+import { SHARD_PARTICLE_ID, SMASH_SOUND_ID } from "./config.js";
+import { geodeById } from "./geodes.js";
+import type { GeodeDef } from "./geodes.js";
 import { rollLoot } from "./loot_table.js";
 
-function isGeode(projectile: Entity): boolean {
+function geodeOf(projectile: Entity): GeodeDef | undefined {
   try {
-    return projectile.typeId === GEODE_ITEM_ID;
+    return geodeById(projectile.typeId);
   } catch {
-    return false;
+    return undefined;
   }
 }
 
-function spawnLoot(dimension: Dimension, location: Vector3): void {
-  for (const drop of rollLoot()) {
+function spawnLoot(dimension: Dimension, location: Vector3, geode: GeodeDef): void {
+  for (const drop of rollLoot(geode.loot)) {
     try {
       const offset = {
         x: location.x + (Math.random() - 0.5) * 0.6,
@@ -1057,24 +1787,26 @@ function attempt(action: () => void): void {
   }
 }
 
-function shatterAt(dimension: Dimension, location: Vector3): void {
+function shatterAt(dimension: Dimension, location: Vector3, geode: GeodeDef): void {
   attempt(() => dimension.playSound(SMASH_SOUND_ID, location));
   attempt(() => dimension.spawnParticle(SHARD_PARTICLE_ID, location));
-  spawnLoot(dimension, location);
+  spawnLoot(dimension, location, geode);
 }
 
 function onHitBlock(event: ProjectileHitBlockAfterEvent): void {
-  if (!isGeode(event.projectile)) {
+  const geode = geodeOf(event.projectile);
+  if (!geode) {
     return;
   }
-  shatterAt(event.dimension, event.location);
+  shatterAt(event.dimension, event.location, geode);
 }
 
 function onHitEntity(event: ProjectileHitEntityAfterEvent): void {
-  if (!isGeode(event.projectile)) {
+  const geode = geodeOf(event.projectile);
+  if (!geode) {
     return;
   }
-  shatterAt(event.dimension, event.location);
+  shatterAt(event.dimension, event.location, geode);
 }
 
 export function registerGeodeShatter(): void {
@@ -1083,14 +1815,160 @@ export function registerGeodeShatter(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/loot_table.ts (64 lines, 2059 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geodes.ts (144 lines, 5371 bytes)
 
 ```
-import { LOOT_ROLLS_MAX, LOOT_ROLLS_MIN } from "./config.js";
+import type { LootEntry } from "./loot_table.js";
 
+export interface GeodeDef {
+  readonly id: string;
+  readonly ores: readonly string[];
+  readonly vanillaDrops: readonly string[];
+  readonly loot: readonly LootEntry[];
+}
+
+export const GEODES: readonly GeodeDef[] = [
+  {
+    id: "aln:coal_geode",
+    ores: ["minecraft:coal_ore", "minecraft:deepslate_coal_ore"],
+    vanillaDrops: ["minecraft:coal"],
+    loot: [
+      { id: "minecraft:coal", chance: 100, min: 1, max: 3 },
+      { id: "minecraft:raw_iron", chance: 10, min: 1, max: 2 },
+      { id: "minecraft:raw_copper", chance: 6, min: 1, max: 2 },
+      { id: "minecraft:raw_gold", chance: 2, min: 1, max: 1 },
+    ],
+  },
+  {
+    id: "aln:iron_geode",
+    ores: ["minecraft:iron_ore", "minecraft:deepslate_iron_ore"],
+    vanillaDrops: ["minecraft:raw_iron"],
+    loot: [
+      { id: "minecraft:raw_iron", chance: 100, min: 1, max: 2 },
+      { id: "minecraft:coal", chance: 25, min: 1, max: 3 },
+      { id: "minecraft:raw_copper", chance: 12, min: 1, max: 2 },
+      { id: "minecraft:iron_ingot", chance: 8, min: 1, max: 2 },
+      { id: "minecraft:raw_gold", chance: 3, min: 1, max: 1 },
+    ],
+  },
+  {
+    id: "aln:copper_geode",
+    ores: ["minecraft:copper_ore", "minecraft:deepslate_copper_ore"],
+    vanillaDrops: ["minecraft:raw_copper"],
+    loot: [
+      { id: "minecraft:raw_copper", chance: 100, min: 2, max: 4 },
+      { id: "minecraft:coal", chance: 20, min: 1, max: 2 },
+      { id: "minecraft:raw_iron", chance: 10, min: 1, max: 2 },
+      { id: "minecraft:copper_ingot", chance: 8, min: 1, max: 2 },
+      { id: "minecraft:amethyst_shard", chance: 4, min: 1, max: 2 },
+    ],
+  },
+  {
+    id: "aln:gold_geode",
+    ores: ["minecraft:gold_ore", "minecraft:deepslate_gold_ore", "minecraft:nether_gold_ore"],
+    vanillaDrops: ["minecraft:raw_gold", "minecraft:gold_nugget"],
+    loot: [
+      { id: "minecraft:raw_gold", chance: 100, min: 1, max: 2 },
+      { id: "minecraft:gold_nugget", chance: 30, min: 2, max: 5 },
+      { id: "minecraft:raw_iron", chance: 12, min: 1, max: 2 },
+      { id: "minecraft:redstone", chance: 8, min: 2, max: 4 },
+      { id: "minecraft:gold_ingot", chance: 6, min: 1, max: 1 },
+      { id: "minecraft:emerald", chance: 2, min: 1, max: 1 },
+    ],
+  },
+  {
+    id: "aln:redstone_geode",
+    ores: ["minecraft:redstone_ore", "minecraft:lit_redstone_ore", "minecraft:deepslate_redstone_ore", "minecraft:lit_deepslate_redstone_ore"],
+    vanillaDrops: ["minecraft:redstone"],
+    loot: [
+      { id: "minecraft:redstone", chance: 100, min: 4, max: 6 },
+      { id: "minecraft:glowstone_dust", chance: 10, min: 1, max: 3 },
+      { id: "minecraft:lapis_lazuli", chance: 10, min: 2, max: 4 },
+      { id: "minecraft:raw_gold", chance: 4, min: 1, max: 1 },
+    ],
+  },
+  {
+    id: "aln:lapis_geode",
+    ores: ["minecraft:lapis_ore", "minecraft:deepslate_lapis_ore"],
+    vanillaDrops: ["minecraft:lapis_lazuli"],
+    loot: [
+      { id: "minecraft:lapis_lazuli", chance: 100, min: 4, max: 8 },
+      { id: "minecraft:redstone", chance: 12, min: 2, max: 4 },
+      { id: "minecraft:amethyst_shard", chance: 6, min: 1, max: 2 },
+      { id: "minecraft:raw_gold", chance: 4, min: 1, max: 1 },
+    ],
+  },
+  {
+    id: "aln:diamond_geode",
+    ores: ["minecraft:diamond_ore", "minecraft:deepslate_diamond_ore"],
+    vanillaDrops: ["minecraft:diamond"],
+    loot: [
+      { id: "minecraft:diamond", chance: 100, min: 1, max: 1 },
+      { id: "minecraft:gold_ingot", chance: 12, min: 1, max: 2 },
+      { id: "minecraft:lapis_lazuli", chance: 10, min: 2, max: 4 },
+      { id: "minecraft:emerald", chance: 4, min: 1, max: 1 },
+      { id: "minecraft:diamond", chance: 4, min: 1, max: 1 },
+    ],
+  },
+  {
+    id: "aln:emerald_geode",
+    ores: ["minecraft:emerald_ore", "minecraft:deepslate_emerald_ore"],
+    vanillaDrops: ["minecraft:emerald"],
+    loot: [
+      { id: "minecraft:emerald", chance: 100, min: 1, max: 1 },
+      { id: "minecraft:gold_ingot", chance: 10, min: 1, max: 2 },
+      { id: "minecraft:amethyst_shard", chance: 8, min: 1, max: 3 },
+      { id: "minecraft:diamond", chance: 3, min: 1, max: 1 },
+    ],
+  },
+  {
+    id: "aln:quartz_geode",
+    ores: ["minecraft:quartz_ore"],
+    vanillaDrops: ["minecraft:quartz"],
+    loot: [
+      { id: "minecraft:quartz", chance: 100, min: 1, max: 3 },
+      { id: "minecraft:gold_nugget", chance: 20, min: 2, max: 4 },
+      { id: "minecraft:glowstone_dust", chance: 10, min: 1, max: 3 },
+      { id: "minecraft:gold_ingot", chance: 3, min: 1, max: 1 },
+    ],
+  },
+  {
+    id: "aln:ancient_debris_geode",
+    ores: ["minecraft:ancient_debris"],
+    vanillaDrops: ["minecraft:ancient_debris"],
+    loot: [
+      { id: "minecraft:ancient_debris", chance: 100, min: 1, max: 1 },
+      { id: "minecraft:gold_ingot", chance: 15, min: 1, max: 2 },
+      { id: "minecraft:diamond", chance: 4, min: 1, max: 1 },
+      { id: "minecraft:netherite_scrap", chance: 2, min: 1, max: 1 },
+    ],
+  },
+];
+
+const BY_ORE = new Map<string, GeodeDef>();
+const BY_ID = new Map<string, GeodeDef>();
+for (const geode of GEODES) {
+  BY_ID.set(geode.id, geode);
+  for (const ore of geode.ores) {
+    BY_ORE.set(ore, geode);
+  }
+}
+
+export function geodeForOre(blockTypeId: string): GeodeDef | undefined {
+  return BY_ORE.get(blockTypeId);
+}
+
+export function geodeById(typeId: string): GeodeDef | undefined {
+  return BY_ID.get(typeId);
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/loot_table.ts (32 lines, 781 bytes)
+
+```
 export interface LootEntry {
   readonly id: string;
-  readonly weight: number;
+  readonly chance: number;
   readonly min: number;
   readonly max: number;
 }
@@ -1100,46 +1978,16 @@ export interface LootDrop {
   readonly count: number;
 }
 
-export const LOOT_TABLE: readonly LootEntry[] = [
-  { id: "minecraft:coal", weight: 20, min: 2, max: 4 },
-  { id: "minecraft:raw_copper", weight: 16, min: 2, max: 4 },
-  { id: "minecraft:raw_iron", weight: 14, min: 1, max: 3 },
-  { id: "minecraft:redstone", weight: 10, min: 2, max: 5 },
-  { id: "minecraft:lapis_lazuli", weight: 10, min: 2, max: 5 },
-  { id: "minecraft:copper_ingot", weight: 8, min: 1, max: 3 },
-  { id: "minecraft:iron_ingot", weight: 7, min: 1, max: 2 },
-  { id: "minecraft:raw_gold", weight: 6, min: 1, max: 2 },
-  { id: "minecraft:amethyst_shard", weight: 5, min: 1, max: 3 },
-  { id: "minecraft:gold_ingot", weight: 4, min: 1, max: 2 },
-  { id: "minecraft:emerald", weight: 2.5, min: 1, max: 1 },
-  { id: "minecraft:diamond", weight: 2, min: 1, max: 1 },
-  { id: "minecraft:netherite_scrap", weight: 0.5, min: 1, max: 1 },
-];
-
 function randomInt(min: number, max: number): number {
   return min + Math.floor(Math.random() * (max - min + 1));
 }
 
-function pickEntry(table: readonly LootEntry[]): LootEntry {
-  let total = 0;
-  for (const entry of table) {
-    total += entry.weight;
-  }
-  let roll = Math.random() * total;
-  for (const entry of table) {
-    roll -= entry.weight;
-    if (roll < 0) {
-      return entry;
-    }
-  }
-  return table[table.length - 1];
-}
-
-export function rollLoot(table: readonly LootEntry[] = LOOT_TABLE): LootDrop[] {
-  const rolls = randomInt(LOOT_ROLLS_MIN, LOOT_ROLLS_MAX);
+export function rollLoot(table: readonly LootEntry[]): LootDrop[] {
   const merged = new Map<string, number>();
-  for (let i = 0; i < rolls; i++) {
-    const entry = pickEntry(table);
+  for (const entry of table) {
+    if (Math.random() * 100 >= entry.chance) {
+      continue;
+    }
     const count = randomInt(entry.min, entry.max);
     merged.set(entry.id, (merged.get(entry.id) ?? 0) + count);
   }
@@ -1151,7 +1999,7 @@ export function rollLoot(table: readonly LootEntry[] = LOOT_TABLE): LootDrop[] {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/README.md (25 lines, 2102 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/README.md (29 lines, 2883 bytes)
 
 ```
 # ALN:OreGeode scripts
@@ -1161,22 +2009,26 @@ Entry: `scripts/main.js`, compiled from `main.ts`. Every `.ts` file is compiled 
 ## Files
 
 - `main.ts`: registers both handlers inside `world.afterEvents.worldLoad`. Depends on the two handler files below.
-- `lib/config.ts`: constants only: geode item id, drop chance (0.15), sound id, particle id, cleanup radius, loot roll counts, ore detection ids.
-- `lib/loot_table.ts`: exports `LOOT_TABLE` (weighted ores, ingots, gems) and `rollLoot()` which makes 2 to 4 weighted rolls and merges equal items.
-- `lib/geode_drop_handler.ts`: exports `registerGeodeDropHandler()` and `isOreBlock()`. On `world.afterEvents.playerBreakBlock` it rolls the drop chance for ore blocks, removes vanilla item drops next tick and spawns `aln:ore_geode`.
-- `lib/geode_shatter.ts`: exports `registerGeodeShatter()`. On `world.afterEvents.projectileHitBlock` and `projectileHitEntity` for the `aln:ore_geode` projectile it plays `aln.geode.smash`, spawns the `aln:geode_shards` particle and spawns the rolled loot.
+- `lib/config.ts`: constants only: sound id, particle id, cleanup radius, silk touch and item component ids.
+- `lib/geodes.ts`: exports `GEODES` (10 geodes: item id, ore block ids, vanilla drop ids, loot list), `geodeForOre()` and `geodeById()`. Edit loot chances and counts here. `chance` is a percent from 0 to 100.
+- `lib/loot_table.ts`: exports `rollLoot()`. Every loot entry is rolled on its own against its percent chance, then equal items merge.
+- `lib/geode_drop_handler.ts`: exports `registerGeodeDropHandler()`. On `world.afterEvents.playerBreakBlock` for a mapped ore it removes the ore's own vanilla drop items within 1 block next tick and spawns that ore's geode. No vanilla drop found: no geode.
+- `lib/geode_shatter.ts`: exports `registerGeodeShatter()`. On `world.afterEvents.projectileHitBlock` and `projectileHitEntity` for a geode projectile it plays `aln.geode.smash`, spawns the `aln:geode_shards` particle and spawns that geode's rolled loot.
 
 ## Ids used
 
-- Item and projectile entity: `aln:ore_geode`.
+- Item and projectile entity per geode: `aln:coal_geode`, `aln:iron_geode`, `aln:copper_geode`, `aln:gold_geode`, `aln:redstone_geode`, `aln:lapis_geode`, `aln:diamond_geode`, `aln:emerald_geode`, `aln:quartz_geode`, `aln:ancient_debris_geode`.
 - Sound event: `aln.geode.smash`. Particle: `aln:geode_shards`.
 
 ## Known limits
 
-- The break event fires after vanilla drops spawn, so every `minecraft:item` entity within 1 block of the broken ore is removed next tick. A different item lying right next to a mined ore can be removed too.
-- Verified against the module reference: `worldLoad`, `playerBreakBlock` fields, `projectileHitBlock` fields, `projectileHitEntity` signal, `spawnItem`, `spawnParticle`, `playSound`, `hasEnchantment`, the `maxDistance` query option.
-- Not verified: the hit-entity event fields (`dimension`, `location`, `projectile`), `getEntities`, `Entity.remove`, `Entity.typeId`, `ItemStack.getComponent`, the `silk_touch` enchantment id, `getGameMode`, `BlockPermutation.type.id` and `Block.location`. Each call is wrapped so a failure skips the effect instead of stopping the script.
-- Vanilla ore and loot item ids were not verified against vanilla data. An unknown loot id is skipped.
+- Creative mode and Silk Touch are skipped, so the normal ore drop stays.
+- The geode is only given when one of that ore's own vanilla drop items is found next tick. A tool too weak for the ore drops nothing, so no geode is given.
+- Only the ore's own vanilla drop ids are removed, so other items next to the ore stay.
+- Verified against the module reference in an earlier update: `worldLoad`, `playerBreakBlock` fields, `projectileHitBlock` fields, `projectileHitEntity` signal, `spawnItem`, `spawnParticle`, `playSound`, `hasEnchantment`, the `maxDistance` query option.
+- Not verified: the hit-entity event fields (`dimension`, `location`, `projectile`), `getEntities`, `Entity.remove`, `Entity.typeId`, `Entity.getComponent` with the item component and `EntityItemComponent.itemStack`, `ItemStack.getComponent`, the `silk_touch` enchantment id, `getGameMode`, `BlockPermutation.type.id` and `Block.location`. Each call is wrapped so a failure skips the effect instead of stopping the script.
+- Vanilla ore block ids, vanilla drop ids and loot item ids were not verified against vanilla data. An unknown loot id is skipped. An unknown ore or drop id leaves that ore on its normal drop.
+- The sound file for `aln.geode.smash` is not in the pack folder, so the smash sound may be silent.
 - Not tested in game.
 ```
 
@@ -1193,12 +2045,26 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/CHANGELOG.md (11 lines, 436 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/CHANGELOG.md (25 lines, 1433 bytes)
 
 ```
 # Changelog — ALN:OreGeode
 
 ---
+
+## [v2] - 2026-12-06 - Ore Geodes
+
+### Added
+- **Ten ore Geodes**: Coal, Iron, Copper, Gold, Redstone, Lapis Lazuli, Diamond, Emerald, Quartz, and Ancient Debris each have their own Geode with its own icon.
+- **Ore-specific loot**: Each Geode always drops its own resource and has a percentage chance of other ores, ingots, and gems. A Coal Geode always drops Coal and has a 10% chance of Raw Iron.
+
+### Improved & Balanced
+- **Ores always give a Geode**: Mining an ore in survival mode now gives its Geode every time instead of a 15% chance, and the normal ore drop is replaced. Silk Touch and creative mode keep the normal behavior.
+- **New Geode artwork**: Geode icons and the thrown Geode use Minecraft-style 16x16 pixel art.
+- **Ore Geode replaced**: The single Ore Geode and its shared random loot are removed in favor of the ten ore Geodes.
+
+### Fixed
+- **Items next to ores**: Mining an ore no longer removes unrelated items lying next to it. Only that ore's own normal drop is replaced.
 
 ## [1.0.0] - 2026-12-02 - First Release
 
@@ -1208,51 +2074,92 @@ world.afterEvents.worldLoad.subscribe(() => {
 - **Random loot**: Each geode rolls 2 to 4 times on a weighted table of ores, ingots, and rare gems.
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/DESCRIPTION.md (76 lines, 4152 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/DESCRIPTION.md (117 lines, 6216 bytes)
 
 ```
-# ALN:OreGeode — Throwable Mining Geodes and Random Loot
+# ALN:OreGeode — Ore-Specific Throwable Geodes and Loot
 
 **By ALNStudios**
 
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Mined ores have a 15% chance to drop a throwable Ore Geode that shatters into random ores and ingots.**
+**Every ore you mine drops its own Geode, and each of the 10 Geodes shatters into its own loot.**
 
-> Ore Geodes replace the normal drop of a mined ore and cannot be crafted. Throw one like a snowball and the loot is a surprise every time.
+> Mining an ore gives its Geode instead of the normal drop. Throw it like a snowball and it shatters into the ore it came from, plus a chance at other ores, ingots, and gems.
 
 ## Overview
 
-Mine any ore as usual. Sometimes the ore turns into an Ore Geode instead of its normal drop. Pick it up, stack it, and throw it at a block or a mob. It shatters with a crystal smash sound and crystal shards, and scatters a random mix of ores, ingots, and the occasional gem on the spot.
+Mine an ore in survival mode and you get that ore's Geode: a Coal Geode from Coal Ore, a Diamond Geode from Diamond Ore, and so on. Pick it up, stack it, and throw it at a block or a mob. It shatters into crystal shards and scatters its loot on the spot. Each Geode always drops its own resource and has a percentage chance of extra items.
 
 ## Key Features
 
 ### Ore Geode Drops
-- **What Happens**: Every ore block you mine has a 15% chance to give an Ore Geode instead of its normal drop.
-- **How It Works**: Mine a Coal Ore, Iron Ore, Diamond Ore, or any other ore. About 3 in 20 breaks give a geode.
-- **Good To Know**: Creative mode and Silk Touch mining do not roll for geodes. Ore Geodes stack up to 64.
+- **What Happens**: Mining an ore in survival mode gives that ore's Geode instead of the normal drop.
+- **How It Works**: Coal Ore, Iron Ore, Copper Ore, Gold Ore, Redstone Ore, Lapis Lazuli Ore, Diamond Ore, and Emerald Ore each give their matching Geode. Nether Quartz Ore gives a Quartz Geode and Ancient Debris gives an Ancient Debris Geode.
+- **Good To Know**: Deepslate ores give the same Geode as the normal ore, and Nether Gold Ore gives a Gold Geode. Creative mode and Silk Touch mining keep the normal behavior. Geodes stack up to 64.
 
 ### Throw and Shatter
-- **What Happens**: An Ore Geode is thrown like a snowball and shatters where it lands, with a crystal smash sound and flying shards.
-- **How It Works**: Hold the geode and use it. It breaks on the first block or mob it hits.
-- **Good To Know**: A geode that hits a mob also deals 1 point of damage.
+- **What Happens**: A Geode is thrown like a snowball and shatters where it lands, with flying crystal shards.
+- **How It Works**: Hold the Geode and use it. It breaks on the first block or mob it hits.
+- **Good To Know**: A Geode that hits a mob also deals 1 point of damage.
 
-### Random Loot
-- **What Happens**: Each geode rolls 2 to 4 times on a weighted loot table, so common finds are frequent and gems are rare.
-- **How It Works**: Common: Coal, Raw Copper, Raw Iron, Redstone Dust, Lapis Lazuli. Mid: Copper Ingot, Iron Ingot, Raw Gold, Amethyst Shard, Gold Ingot. Rare: Emerald, Diamond, and very rarely Netherite Scrap.
-- **Good To Know**: Repeated rolls of the same item merge into one larger stack.
+### Ore-Specific Loot
+- **What Happens**: Each Geode has its own loot list. Its main item always drops and every other item has its own percentage chance.
+- **How It Works**: A Coal Geode always drops Coal and has a 10% chance of Raw Iron. The lists for all 10 Geodes are below.
+- **Good To Know**: Items rolled more than once merge into one larger stack.
+
+### Coal Geode
+- **What Happens**: Always drops 1 to 3 Coal.
+- **How It Works**: Also drops 10% Raw Iron (1 to 2), 6% Raw Copper (1 to 2), 2% Raw Gold (1).
+
+### Iron Geode
+- **What Happens**: Always drops 1 to 2 Raw Iron.
+- **How It Works**: Also drops 25% Coal (1 to 3), 12% Raw Copper (1 to 2), 8% Iron Ingot (1 to 2), 3% Raw Gold (1).
+
+### Copper Geode
+- **What Happens**: Always drops 2 to 4 Raw Copper.
+- **How It Works**: Also drops 20% Coal (1 to 2), 10% Raw Iron (1 to 2), 8% Copper Ingot (1 to 2), 4% Amethyst Shard (1 to 2).
+
+### Gold Geode
+- **What Happens**: Always drops 1 to 2 Raw Gold.
+- **How It Works**: Also drops 30% Gold Nugget (2 to 5), 12% Raw Iron (1 to 2), 8% Redstone Dust (2 to 4), 6% Gold Ingot (1), 2% Emerald (1).
+
+### Redstone Geode
+- **What Happens**: Always drops 4 to 6 Redstone Dust.
+- **How It Works**: Also drops 10% Glowstone Dust (1 to 3), 10% Lapis Lazuli (2 to 4), 4% Raw Gold (1).
+
+### Lapis Lazuli Geode
+- **What Happens**: Always drops 4 to 8 Lapis Lazuli.
+- **How It Works**: Also drops 12% Redstone Dust (2 to 4), 6% Amethyst Shard (1 to 2), 4% Raw Gold (1).
+
+### Diamond Geode
+- **What Happens**: Always drops 1 Diamond.
+- **How It Works**: Also drops 12% Gold Ingot (1 to 2), 10% Lapis Lazuli (2 to 4), 4% Emerald (1), 4% Diamond (1).
+
+### Emerald Geode
+- **What Happens**: Always drops 1 Emerald.
+- **How It Works**: Also drops 10% Gold Ingot (1 to 2), 8% Amethyst Shard (1 to 3), 3% Diamond (1).
+
+### Quartz Geode
+- **What Happens**: Always drops 1 to 3 Nether Quartz.
+- **How It Works**: Also drops 20% Gold Nugget (2 to 4), 10% Glowstone Dust (1 to 3), 3% Gold Ingot (1).
+
+### Ancient Debris Geode
+- **What Happens**: Always drops 1 Ancient Debris.
+- **How It Works**: Also drops 15% Gold Ingot (1 to 2), 4% Diamond (1), 2% Netherite Scrap (1).
 
 ## How to Use
 
-1. Mine ore blocks in survival mode until an Ore Geode drops.
-2. Pick up the Ore Geode and hold it in your hand.
-3. Use the item to throw it, and watch it shatter into loot where it lands.
+1. Mine an ore with a pickaxe in survival mode and pick up the Geode.
+2. Hold the Geode in your hand and use it to throw it.
+3. Collect the loot that spills where the Geode shatters.
 
 ## Common Questions
 
-- **Can I craft Ore Geodes?**: No. They only come from mining ore blocks.
-- **Do geodes replace every ore drop?**: No. Only 15% of ore breaks give a geode. The rest drop normally.
+- **Can I craft Geodes?**: No. They only come from mining ores.
+- **Do Geodes replace every ore drop?**: In survival mode, yes. Silk Touch still gives the ore block.
+- **Does Nether Gold Ore give a Geode?**: Yes, it gives a Gold Geode.
 
 ## Compatibility
 
@@ -1284,7 +2191,7 @@ Mine any ore as usual. Sometimes the ore turns into an Ore Geode instead of its 
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, ALN:OreGeode Bedrock mod, throwable geode, ore drops, random loot, mining geodes, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, ALN:OreGeode Bedrock mod, ore geodes, Coal Geode, Diamond Geode, throwable geode, ore drops, geode loot, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 ```
 
 ## FILE: MCPEDL/Addons/ALNOreGeode/project.json (5 lines, 48 bytes)
@@ -1310,7 +2217,7 @@ Download the current release of **ALNOreGeode** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNOreGeode (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V1.mcaddon)
+- **Direct download:** [Download ALNOreGeode (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V2.mcaddon)
 
 ## Installation
 
@@ -1323,24 +2230,251 @@ Download the current release of **ALNOreGeode** for Minecraft Bedrock Edition.
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNOreGeode/DESCRIPTION.md).
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/ore_geode_projectile.entity.json (19 lines, 413 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/ancient_debris_geode.entity.json (21 lines, 451 bytes)
 
 ```
 {
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "aln:ore_geode",
+      "identifier": "aln:ancient_debris_geode",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/items/ore_geode"
+        "default": "textures/items/ancient_debris_geode"
       },
       "geometry": {
         "default": "geometry.aln_ore_geode"
       },
-      "render_controllers": ["controller.render.aln_ore_geode"]
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/coal_geode.entity.json (21 lines, 431 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:coal_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/coal_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/copper_geode.entity.json (21 lines, 435 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:copper_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/copper_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/diamond_geode.entity.json (21 lines, 437 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:diamond_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/diamond_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/emerald_geode.entity.json (21 lines, 437 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:emerald_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/emerald_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/gold_geode.entity.json (21 lines, 431 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:gold_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/gold_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/iron_geode.entity.json (21 lines, 431 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:iron_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/iron_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/lapis_geode.entity.json (21 lines, 433 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:lapis_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/lapis_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/quartz_geode.entity.json (21 lines, 435 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:quartz_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/quartz_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/entity/redstone_geode.entity.json (21 lines, 439 bytes)
+
+```
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:redstone_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/redstone_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
     }
   }
 }
@@ -1352,11 +2486,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:OreGeode (v1)",
+    "name": "ALN:OreGeode (v2)",
     "description": "Geode texture, shatter sound and crystal particles for ALN:OreGeode. by ALNStudios",
     "uuid": "64d4ddb4-5e0c-473d-9cbf-f78e9a857452",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -1371,7 +2505,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "9785acbd-1e7c-4156-a96c-a30ccf7f6c1d",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -1382,7 +2516,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }
 ```
@@ -1396,8 +2530,8 @@ For gameplay features, usage details, compatibility notes, and other project inf
     {
       "description": {
         "identifier": "geometry.aln_ore_geode",
-        "texture_width": 32,
-        "texture_height": 32
+        "texture_width": 16,
+        "texture_height": 16
       },
       "bones": [
         {
@@ -1408,12 +2542,12 @@ For gameplay features, usage details, compatibility notes, and other project inf
               "origin": [-3, -1, -3],
               "size": [6, 6, 6],
               "uv": {
-                "north": { "uv": [0, 0], "uv_size": [32, 32] },
-                "south": { "uv": [0, 0], "uv_size": [32, 32] },
-                "east": { "uv": [0, 0], "uv_size": [32, 32] },
-                "west": { "uv": [0, 0], "uv_size": [32, 32] },
-                "up": { "uv": [0, 0], "uv_size": [32, 32] },
-                "down": { "uv": [0, 0], "uv_size": [32, 32] }
+                "north": { "uv": [0, 0], "uv_size": [16, 16] },
+                "south": { "uv": [0, 0], "uv_size": [16, 16] },
+                "east": { "uv": [0, 0], "uv_size": [16, 16] },
+                "west": { "uv": [0, 0], "uv_size": [16, 16] },
+                "up": { "uv": [0, 0], "uv_size": [16, 16] },
+                "down": { "uv": [0, 0], "uv_size": [16, 16] }
               }
             }
           ]
@@ -1514,22 +2648,293 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/textures/item_texture.json (10 lines, 171 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/resource_pack/textures/item_texture.json (37 lines, 880 bytes)
 
 ```
 {
   "resource_pack_name": "ALN OreGeode",
   "texture_name": "atlas.items",
   "texture_data": {
-    "ore_geode": {
-      "textures": "textures/items/ore_geode"
+    "coal_geode": {
+      "textures": "textures/items/coal_geode"
+    },
+    "iron_geode": {
+      "textures": "textures/items/iron_geode"
+    },
+    "copper_geode": {
+      "textures": "textures/items/copper_geode"
+    },
+    "gold_geode": {
+      "textures": "textures/items/gold_geode"
+    },
+    "redstone_geode": {
+      "textures": "textures/items/redstone_geode"
+    },
+    "lapis_geode": {
+      "textures": "textures/items/lapis_geode"
+    },
+    "diamond_geode": {
+      "textures": "textures/items/diamond_geode"
+    },
+    "emerald_geode": {
+      "textures": "textures/items/emerald_geode"
+    },
+    "quartz_geode": {
+      "textures": "textures/items/quartz_geode"
+    },
+    "ancient_debris_geode": {
+      "textures": "textures/items/ancient_debris_geode"
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/ore_geode.json (1 lines, 2424 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/ancient_debris_geode.json (21 lines, 843 bytes)
 
 ```
-[{"name":"ore_geode","size":32,"folder":"items","palette":{"0":"#00000000","1":"#17141f","2":"#4b4a58","3":"#6f6e7c","4":"#9897a6","5":"#c4c3cf","6":"#241a40","7":"#5f38b0","8":"#9b69ea","9":"#2fc7bb","10":"#93f3e6","11":"#f4fffd"},"pixels":[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,1,1,5,5,5,4,1,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,1,5,5,5,5,5,4,4,1,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,1,5,5,5,5,5,1,2,2,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,1,5,5,5,5,5,1,6,6,6,6,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,1,5,5,4,4,3,4,2,6,6,6,6,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,5,5,5,4,4,4,2,6,6,11,6,11,6,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,5,5,5,4,5,11,4,2,6,6,6,11,11,11,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,1,5,5,4,4,5,10,9,6,6,6,8,11,7,6,6,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,5,4,4,4,4,4,10,11,9,6,8,8,11,7,7,6,6,10,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,4,4,5,4,4,2,10,11,9,6,8,8,11,11,7,6,6,10,10,11,0,0,0,0,0,0],[0,0,0,0,0,1,5,4,4,4,4,4,10,11,9,6,8,8,11,11,7,6,10,10,11,11,9,0,0,0,0,0],[0,0,0,0,0,0,1,4,4,4,4,4,10,10,9,9,8,11,10,11,9,6,10,10,11,8,8,1,0,0,0,0],[0,0,0,0,0,0,1,4,4,4,4,4,3,10,10,9,8,11,10,11,9,10,10,11,8,8,11,11,1,0,0,0],[0,0,0,0,0,0,1,4,4,4,4,3,3,10,10,9,8,11,10,11,9,10,10,8,8,8,7,7,1,0,0,0],[0,0,0,0,0,0,1,4,2,3,3,3,3,10,10,8,8,8,10,11,9,10,10,10,8,7,7,2,1,0,0,0],[0,0,0,0,0,1,3,3,3,3,3,3,3,2,6,8,8,8,10,10,9,10,10,9,9,7,2,1,0,0,0,0],[0,0,0,0,1,3,2,3,4,3,3,3,3,3,1,8,8,8,10,10,9,10,9,9,9,2,2,1,0,0,0,0],[0,0,0,0,1,2,3,3,3,3,3,3,2,3,2,2,1,8,10,10,6,2,9,9,2,2,1,0,0,0,0,0],[0,0,0,1,3,3,3,3,3,3,3,2,4,2,2,2,2,2,1,2,2,2,2,2,2,1,0,0,0,0,0,0],[0,0,0,1,3,3,3,3,3,3,3,2,2,2,2,4,2,2,2,2,2,2,4,2,1,0,0,0,0,0,0,0],[0,0,0,1,3,4,3,3,3,2,2,3,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0,0,0,0],[0,0,0,1,3,3,3,2,3,2,3,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0,0,0,0],[0,0,0,1,3,3,3,3,2,2,4,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0,0,0,0,0],[0,0,0,1,2,3,2,2,2,2,2,2,2,2,4,2,2,2,2,2,2,1,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,1,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]]}]
+[{"name":"ancient_debris_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1b1412","2":"#3f322e","3":"#56463f","4":"#6f5c53","5":"#8b766b","6":"#c9b6a2","7":"#1d1411","8":"#725a50","9":"#957a6d","10":"#e6bd5e"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,9,7,7,9,6,6,4,1,0,0],
+  [0,1,5,5,6,7,9,9,7,8,7,6,3,3,1,0],
+  [0,1,5,6,9,8,7,10,7,8,9,7,6,3,1,0],
+  [0,1,5,6,7,10,7,8,9,7,9,9,6,3,1,0],
+  [0,1,5,4,6,9,9,7,8,7,10,6,3,3,1,0],
+  [0,1,4,4,6,9,7,9,9,8,7,6,3,2,1,0],
+  [0,1,4,4,4,6,10,7,7,8,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/coal_geode.json (21 lines, 861 bytes)
+
+```
+[{"name":"coal_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#3b3b43","8":"#0c0c0f","9":"#202026","10":"#3c3c46","11":"#8a8a98"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,7,11,10,7,6,6,4,1,0,0],
+  [0,1,5,5,6,7,11,10,10,9,7,6,3,3,1,0],
+  [0,1,5,6,7,11,10,10,9,7,11,10,6,3,1,0],
+  [0,1,5,6,7,10,10,9,8,11,10,9,6,3,1,0],
+  [0,1,5,4,6,10,9,9,8,10,9,6,3,3,1,0],
+  [0,1,4,4,6,10,9,8,8,9,9,6,3,2,1,0],
+  [0,1,4,4,4,6,7,8,8,7,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/copper_geode.json (21 lines, 863 bytes)
+
+```
+[{"name":"copper_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#2b1710","8":"#a4482a","9":"#cf6a3e","10":"#ee8a5e","11":"#58c4a6"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,7,11,10,7,6,6,4,1,0,0],
+  [0,1,5,5,6,7,11,10,10,9,7,6,3,3,1,0],
+  [0,1,5,6,7,11,10,10,9,7,11,10,6,3,1,0],
+  [0,1,5,6,7,10,10,9,8,11,10,9,6,3,1,0],
+  [0,1,5,4,6,10,9,9,8,10,9,6,3,3,1,0],
+  [0,1,4,4,6,10,9,8,8,9,9,6,3,2,1,0],
+  [0,1,4,4,4,6,7,8,8,7,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/diamond_geode.json (21 lines, 860 bytes)
+
+```
+[{"name":"diamond_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#082a30","8":"#168680","9":"#2ccabd","10":"#6ff1e1","11":"#e8fffb"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,10,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,9,11,8,7,6,6,4,1,0,0],
+  [0,1,5,5,6,7,9,11,8,7,10,6,3,3,1,0],
+  [0,1,5,6,7,10,9,10,8,9,11,8,6,3,1,0],
+  [0,1,5,6,9,11,9,10,8,9,10,8,6,3,1,0],
+  [0,1,5,4,6,10,9,10,8,9,10,6,3,3,1,0],
+  [0,1,4,4,6,9,9,9,8,9,9,6,3,2,1,0],
+  [0,1,4,4,4,6,7,8,8,8,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/emerald_geode.json (21 lines, 860 bytes)
+
+```
+[{"name":"emerald_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#07260f","8":"#0b8c3a","9":"#13c44f","10":"#52ea86","11":"#d4ffe2"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,10,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,9,11,8,7,6,6,4,1,0,0],
+  [0,1,5,5,6,7,9,11,8,7,10,6,3,3,1,0],
+  [0,1,5,6,7,10,9,10,8,9,11,8,6,3,1,0],
+  [0,1,5,6,9,11,9,10,8,9,10,8,6,3,1,0],
+  [0,1,5,4,6,10,9,10,8,9,10,6,3,3,1,0],
+  [0,1,4,4,6,9,9,9,8,9,9,6,3,2,1,0],
+  [0,1,4,4,4,6,7,8,8,8,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/gold_geode.json (21 lines, 861 bytes)
+
+```
+[{"name":"gold_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#2c2307","8":"#b6790f","9":"#e3a91b","10":"#f8d73a","11":"#fff7a6"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,7,11,10,7,6,6,4,1,0,0],
+  [0,1,5,5,6,7,11,10,10,9,7,6,3,3,1,0],
+  [0,1,5,6,7,11,10,10,9,7,11,10,6,3,1,0],
+  [0,1,5,6,7,10,10,9,8,11,10,9,6,3,1,0],
+  [0,1,5,4,6,10,9,9,8,10,9,6,3,3,1,0],
+  [0,1,4,4,6,10,9,8,8,9,9,6,3,2,1,0],
+  [0,1,4,4,4,6,7,8,8,7,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/iron_geode.json (21 lines, 861 bytes)
+
+```
+[{"name":"iron_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#2a201b","8":"#8c6c58","9":"#b78f77","10":"#d8af93","11":"#f3d8c4"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,7,11,10,7,6,6,4,1,0,0],
+  [0,1,5,5,6,7,11,10,10,9,7,6,3,3,1,0],
+  [0,1,5,6,7,11,10,10,9,7,11,10,6,3,1,0],
+  [0,1,5,6,7,10,10,9,8,11,10,9,6,3,1,0],
+  [0,1,5,4,6,10,9,9,8,10,9,6,3,3,1,0],
+  [0,1,4,4,6,10,9,8,8,9,9,6,3,2,1,0],
+  [0,1,4,4,4,6,7,8,8,7,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/lapis_geode.json (21 lines, 834 bytes)
+
+```
+[{"name":"lapis_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#0e1436","8":"#3159cc","9":"#5d85ea","10":"#e3ebff"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,9,7,7,9,6,6,4,1,0,0],
+  [0,1,5,5,6,7,9,9,7,8,7,6,3,3,1,0],
+  [0,1,5,6,9,8,7,10,7,8,9,7,6,3,1,0],
+  [0,1,5,6,7,10,7,8,9,7,9,9,6,3,1,0],
+  [0,1,5,4,6,9,9,7,8,7,10,6,3,3,1,0],
+  [0,1,4,4,6,9,7,9,9,8,7,6,3,2,1,0],
+  [0,1,4,4,4,6,10,7,7,8,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/quartz_geode.json (21 lines, 859 bytes)
+
+```
+[{"name":"quartz_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#210c0e","2":"#52211f","3":"#6e2e2b","4":"#8a3b37","5":"#a64c46","6":"#d58f66","7":"#1f0a0b","8":"#948a82","9":"#cbc2b9","10":"#ece6df","11":"#ffffff"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,10,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,9,11,8,7,6,6,4,1,0,0],
+  [0,1,5,5,6,7,9,11,8,7,10,6,3,3,1,0],
+  [0,1,5,6,7,10,9,10,8,9,11,8,6,3,1,0],
+  [0,1,5,6,9,11,9,10,8,9,10,8,6,3,1,0],
+  [0,1,5,4,6,10,9,10,8,9,10,6,3,3,1,0],
+  [0,1,4,4,6,9,9,9,8,9,9,6,3,2,1,0],
+  [0,1,4,4,4,6,7,8,8,8,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
+```
+
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/redstone_geode.json (21 lines, 837 bytes)
+
+```
+[{"name":"redstone_geode","size":16,"folder":"items",
+ "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#2a0808","8":"#c41313","9":"#f0302a","10":"#ff9585"},
+ "pixels":[
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
+  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
+  [0,0,1,5,6,6,9,7,7,9,6,6,4,1,0,0],
+  [0,1,5,5,6,7,9,9,7,8,7,6,3,3,1,0],
+  [0,1,5,6,9,8,7,10,7,8,9,7,6,3,1,0],
+  [0,1,5,6,7,10,7,8,9,7,9,9,6,3,1,0],
+  [0,1,5,4,6,9,9,7,8,7,10,6,3,3,1,0],
+  [0,1,4,4,6,9,7,9,9,8,7,6,3,2,1,0],
+  [0,1,4,4,4,6,10,7,7,8,6,4,2,1,0,0],
+  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
+  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
+  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+ ]}]
 ```

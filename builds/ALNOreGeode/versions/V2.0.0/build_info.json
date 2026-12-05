@@ -1,0 +1,8 @@
+{
+  "changelog_version": "2.0.0",
+  "manifest_version": "2.0.0",
+  "packages": {
+    "ALNOreGeode V2.mcaddon": "801369ca383642a097debc1fbffdceb640d839697ef65a6925b548f8163ce0f7"
+  },
+  "source_sha256": "4ca1ce9e5a4d1f5acaefeac558a8f02cb1ad5700abfb5b8905dddea738fae024"
+}
