@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "aln:copper_geode",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/items/copper_geode"
+      },
+      "geometry": {
+        "default": "geometry.aln_ore_geode"
+      },
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
+    }
+  }
+}

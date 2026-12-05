@@ -1,18 +1,20 @@
 import { ItemStack, world } from "@minecraft/server";
 import type { Dimension, Entity, ProjectileHitBlockAfterEvent, ProjectileHitEntityAfterEvent, Vector3 } from "@minecraft/server";
-import { GEODE_ITEM_ID, SHARD_PARTICLE_ID, SMASH_SOUND_ID } from "./config.js";
+import { SHARD_PARTICLE_ID, SMASH_SOUND_ID } from "./config.js";
+import { geodeById } from "./geodes.js";
+import type { GeodeDef } from "./geodes.js";
 import { rollLoot } from "./loot_table.js";
 
-function isGeode(projectile: Entity): boolean {
+function geodeOf(projectile: Entity): GeodeDef | undefined {
   try {
-    return projectile.typeId === GEODE_ITEM_ID;
+    return geodeById(projectile.typeId);
   } catch {
-    return false;
+    return undefined;
   }
 }
 
-function spawnLoot(dimension: Dimension, location: Vector3): void {
-  for (const drop of rollLoot()) {
+function spawnLoot(dimension: Dimension, location: Vector3, geode: GeodeDef): void {
+  for (const drop of rollLoot(geode.loot)) {
     try {
       const offset = {
         x: location.x + (Math.random() - 0.5) * 0.6,
@@ -34,24 +36,26 @@ function attempt(action: () => void): void {
   }
 }
 
-function shatterAt(dimension: Dimension, location: Vector3): void {
+function shatterAt(dimension: Dimension, location: Vector3, geode: GeodeDef): void {
   attempt(() => dimension.playSound(SMASH_SOUND_ID, location));
   attempt(() => dimension.spawnParticle(SHARD_PARTICLE_ID, location));
-  spawnLoot(dimension, location);
+  spawnLoot(dimension, location, geode);
 }
 
 function onHitBlock(event: ProjectileHitBlockAfterEvent): void {
-  if (!isGeode(event.projectile)) {
+  const geode = geodeOf(event.projectile);
+  if (!geode) {
     return;
   }
-  shatterAt(event.dimension, event.location);
+  shatterAt(event.dimension, event.location, geode);
 }
 
 function onHitEntity(event: ProjectileHitEntityAfterEvent): void {
-  if (!isGeode(event.projectile)) {
+  const geode = geodeOf(event.projectile);
+  if (!geode) {
     return;
   }
-  shatterAt(event.dimension, event.location);
+  shatterAt(event.dimension, event.location, geode);
 }
 
 export function registerGeodeShatter(): void {

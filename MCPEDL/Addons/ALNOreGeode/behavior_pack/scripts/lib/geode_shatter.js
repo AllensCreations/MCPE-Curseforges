@@ -1,16 +1,17 @@
 import { ItemStack, world } from "@minecraft/server";
-import { GEODE_ITEM_ID, SHARD_PARTICLE_ID, SMASH_SOUND_ID } from "./config.js";
+import { SHARD_PARTICLE_ID, SMASH_SOUND_ID } from "./config.js";
+import { geodeById } from "./geodes.js";
 import { rollLoot } from "./loot_table.js";
-function isGeode(projectile) {
+function geodeOf(projectile) {
     try {
-        return projectile.typeId === GEODE_ITEM_ID;
+        return geodeById(projectile.typeId);
     }
     catch {
-        return false;
+        return undefined;
     }
 }
-function spawnLoot(dimension, location) {
-    for (const drop of rollLoot()) {
+function spawnLoot(dimension, location, geode) {
+    for (const drop of rollLoot(geode.loot)) {
         try {
             const offset = {
                 x: location.x + (Math.random() - 0.5) * 0.6,
@@ -32,22 +33,24 @@ function attempt(action) {
         return;
     }
 }
-function shatterAt(dimension, location) {
+function shatterAt(dimension, location, geode) {
     attempt(() => dimension.playSound(SMASH_SOUND_ID, location));
     attempt(() => dimension.spawnParticle(SHARD_PARTICLE_ID, location));
-    spawnLoot(dimension, location);
+    spawnLoot(dimension, location, geode);
 }
 function onHitBlock(event) {
-    if (!isGeode(event.projectile)) {
+    const geode = geodeOf(event.projectile);
+    if (!geode) {
         return;
     }
-    shatterAt(event.dimension, event.location);
+    shatterAt(event.dimension, event.location, geode);
 }
 function onHitEntity(event) {
-    if (!isGeode(event.projectile)) {
+    const geode = geodeOf(event.projectile);
+    if (!geode) {
         return;
     }
-    shatterAt(event.dimension, event.location);
+    shatterAt(event.dimension, event.location, geode);
 }
 export function registerGeodeShatter() {
     world.afterEvents.projectileHitBlock.subscribe(onHitBlock);

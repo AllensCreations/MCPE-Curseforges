@@ -2,8 +2,35 @@
   "resource_pack_name": "ALN OreGeode",
   "texture_name": "atlas.items",
   "texture_data": {
-    "ore_geode": {
-      "textures": "textures/items/ore_geode"
+    "coal_geode": {
+      "textures": "textures/items/coal_geode"
+    },
+    "iron_geode": {
+      "textures": "textures/items/iron_geode"
+    },
+    "copper_geode": {
+      "textures": "textures/items/copper_geode"
+    },
+    "gold_geode": {
+      "textures": "textures/items/gold_geode"
+    },
+    "redstone_geode": {
+      "textures": "textures/items/redstone_geode"
+    },
+    "lapis_geode": {
+      "textures": "textures/items/lapis_geode"
+    },
+    "diamond_geode": {
+      "textures": "textures/items/diamond_geode"
+    },
+    "emerald_geode": {
+      "textures": "textures/items/emerald_geode"
+    },
+    "quartz_geode": {
+      "textures": "textures/items/quartz_geode"
+    },
+    "ancient_debris_geode": {
+      "textures": "textures/items/ancient_debris_geode"
     }
   }
 }

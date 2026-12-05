@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:OreGeode (v1)",
-    "description": "Mined ores can turn into throwable Ore Geodes that shatter into random ores and ingots. by ALNStudios",
+    "name": "ALN:OreGeode (v2)",
+    "description": "Mined ores drop their own throwable Geode that shatters into ores, ingots and gems. by ALNStudios",
     "uuid": "4521599e-c877-4e16-961f-e223884548cf",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -22,7 +22,7 @@
       "entry": "scripts/main.js",
       "uuid": "c517482b-2659-4374-b2f2-9619124f3054",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -32,7 +32,7 @@
     {
       "uuid": "64d4ddb4-5e0c-473d-9cbf-f78e9a857452",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -47,6 +47,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }

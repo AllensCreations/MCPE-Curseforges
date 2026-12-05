@@ -1,12 +1,7 @@
-export const GEODE_ITEM_ID = "aln:ore_geode";
-export const GEODE_DROP_CHANCE = 0.15;
 export const SMASH_SOUND_ID = "aln.geode.smash";
 export const SHARD_PARTICLE_ID = "aln:geode_shards";
 export const DROP_CLEANUP_RADIUS = 1.0;
-export const LOOT_ROLLS_MIN = 2;
-export const LOOT_ROLLS_MAX = 4;
 export const SILK_TOUCH_ENCHANTMENT_ID = "minecraft:silk_touch";
 export const ENCHANTABLE_COMPONENT_ID = "minecraft:enchantable";
+export const ITEM_COMPONENT_ID = "minecraft:item";
 export const ITEM_ENTITY_TYPE_ID = "minecraft:item";
-export const ANCIENT_DEBRIS_ID = "minecraft:ancient_debris";
-export const ORE_SUFFIX = "_ore";

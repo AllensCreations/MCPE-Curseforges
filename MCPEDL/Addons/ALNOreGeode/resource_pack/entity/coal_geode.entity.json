@@ -2,17 +2,19 @@
   "format_version": "1.10.0",
   "minecraft:client_entity": {
     "description": {
-      "identifier": "aln:ore_geode",
+      "identifier": "aln:coal_geode",
       "materials": {
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/items/ore_geode"
+        "default": "textures/items/coal_geode"
       },
       "geometry": {
         "default": "geometry.aln_ore_geode"
       },
-      "render_controllers": ["controller.render.aln_ore_geode"]
+      "render_controllers": [
+        "controller.render.aln_ore_geode"
+      ]
     }
   }
 }
