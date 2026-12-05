@@ -7,7 +7,7 @@
 - **CURRENT VERSION: v13 / NEXT UPDATE: v14**  (`MCPEDL/Addons/Monster-Companions/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 57
-- **Skipped binary:** 25
+- **Skipped binary:** 24
 - **Paths not found:** 0
 
 ### Files in this export
@@ -73,7 +73,7 @@
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager.json` (37471 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager_v2.json` (53931 bytes)
 
-### Skipped (binary): 25 file(s)
+### Skipped (binary): 24 file(s)
 
 - `MCPEDL/Addons/Monster-Companions/1791889944961.jpg`
 - `MCPEDL/Addons/Monster-Companions/1791889996745.jpg`
@@ -89,7 +89,6 @@
 - `MCPEDL/Addons/Monster-Companions/assets/recipes/beast_biscuit_recipe_label.png`
 - `MCPEDL/Addons/Monster-Companions/assets/recipes/golden_beast_biscuit_recipe.png`
 - `MCPEDL/Addons/Monster-Companions/assets/recipes/golden_beast_biscuit_recipe_label.png`
-- `MCPEDL/Addons/Monster-Companions/assets/snapshots/beast_biscuit_preview.png`
 - `MCPEDL/Addons/Monster-Companions/banner.jpg`
 - `MCPEDL/Addons/Monster-Companions/beast_biscuit_preview.png`
 - `MCPEDL/Addons/Monster-Companions/beast_biscuit_recipe.png`
