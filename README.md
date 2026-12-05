@@ -55,7 +55,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 
 ## CurseForge Live Status
 <!-- CURSEFORGE-STATUS:START -->
-### Published Packs on CurseForge (47)
+### Published Packs on CurseForge (48)
 
 | Pack | Category | CurseForge Project | Version | Status |
 | :--- | :--- | :---: | :---: | :---: |
@@ -63,6 +63,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**ALN Bow Aimbot**](MCPEDL/Addons/ALN-Bow-Aimbot/README.md) | Add-ons | [1822973](https://www.curseforge.com/projects/1822973) | `v1.0.1` | 🟢 Published |
 | [**ALN ChestLog**](MCPEDL/Addons/ALN-ChestLog/README.md) | Add-ons | [1835099](https://www.curseforge.com/projects/1835099) | `v5` | 🟢 Published |
 | [**ALN MoreDiscs**](MCPEDL/Addons/ALN-MoreDiscs/README.md) | Add-ons | [1821812](https://www.curseforge.com/projects/1821812) | `v7` | 🟢 Published |
+| [**ALN Wireless Headphones**](MCPEDL/Addons/ALN-Wireless-Headphones/README.md) | Add-ons | [1813989](https://www.curseforge.com/projects/1813989) | `v11` | 🟢 Published |
 | [**ALN Wireless Hopper**](MCPEDL/Addons/ALN-Wireless-Hopper/README.md) | Add-ons | [1841743](https://www.curseforge.com/projects/1841743) | `v2.0.5` | 🟢 Published |
 | [**ALN-GlobalMarket**](MCPEDL/Addons/ALN-GlobalMarket/README.md) | Add-ons | [1826201](https://www.curseforge.com/projects/1826201) | `v1.0.2` | 🟢 Published |
 | [**ALN:CamouflageDoors**](MCPEDL/Addons/ALNCamouflageDoors/README.md) | Add-ons | [1844112](https://www.curseforge.com/projects/1844112) | `v18` | 🟢 Published |

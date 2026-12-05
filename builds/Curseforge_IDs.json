@@ -30,7 +30,9 @@
     "last_release_version": "2"
   },
   "MCPEDL/Addons/ALN-Wireless-Headphones": {
-    "project_id": "1813989"
+    "project_id": "1813989",
+    "last_published_version": "11",
+    "last_release_version": "10"
   },
   "MCPEDL/Addons/ALN-Wireless-Hopper": {
     "project_id": "1841743",
