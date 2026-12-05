@@ -3,7 +3,7 @@ import { startTimeLapse } from "./time_engine.js";
 
 const isBed = (block) => {
   const id = block?.typeId;
-  return typeof id === "string" && id.startsWith("minecraft:") && id.endsWith("_bed");
+  return typeof id === "string" && (id === "minecraft:bed" || id.endsWith("_bed"));
 };
 
 export function initChronoBed() {

@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Chrono-Bed (v2)",
+    "name": "Chrono-Bed (v3)",
     "description": "Replaces instant sleep with an accelerating night time-lapse. by ALNStudios",
     "uuid": "6be89c03-ec4a-412b-8419-f9c36ea529cb",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -21,7 +21,7 @@
       "language": "javascript",
       "uuid": "1bc1a9a8-291d-43b1-b0db-7b631fef8e99",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -38,7 +38,7 @@
     "authors": [
       "ALNStudios"
     ],
-    "version": "2.0.0",
+    "version": "3.0.0",
     "product_type": "addon"
   }
 }

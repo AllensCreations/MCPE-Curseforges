@@ -92,7 +92,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | Pack Name | Type | Download Link | Build Folder |
 | :--- | :--- | :--- | :--- |
 | *No standalone Script packs currently published.* | | | |
-| **Chrono-Bed** | Script Pack (.mcpack) | [Download (.mcpack)](Chrono-Bed/ChronoBed%20V2.mcpack) | [`Chrono-Bed/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Chrono-Bed/) |
+| **Chrono-Bed** | Script Pack (.mcpack) | [Download (.mcpack)](Chrono-Bed/ChronoBed%20V3.mcpack) | [`Chrono-Bed/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Chrono-Bed/) |
 | **Target HUD Entity Inspector** | Script Pack (.mcpack) | [Download (.mcpack)](Target-HUD-Entity-Inspector/TargetHUD%20V2.mcpack) | [`Target-HUD-Entity-Inspector/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Target-HUD-Entity-Inspector/) |
 | **Waypoint Helper** | Add-on (.mcaddon) | [Download (.mcaddon)](Waypoint-Helper/WaypointHelper%20V3.mcaddon) | [`Waypoint-Helper/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Waypoint-Helper/) |
 | **Always Critical** | Script Pack (.mcpack) | [Download (.mcpack)](Always-Critical/AlwaysCritical%20V2.mcpack) | [`Always-Critical/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/Always-Critical/) |

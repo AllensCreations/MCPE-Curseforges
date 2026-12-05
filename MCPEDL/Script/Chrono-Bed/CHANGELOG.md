@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-05
+
+### Fixed
+
+- **Bed Detection Fix**: Fixed an issue where beds were not detected when interacted with, allowing the night time-lapse to start reliably.
+
 ## [v2] - 2026-11-04
 
 ### Added

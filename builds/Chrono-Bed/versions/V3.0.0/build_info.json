@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "ChronoBed V3.mcpack": "bfb367af37dfe81bd9475dae4eb96dc09a22ce2509dc7337349088ebea9eba7b"
+  },
+  "source_sha256": "df126870a43ae778d8e31e206dad131ff496b9495a878e1526a8d5d26552ff17"
+}
