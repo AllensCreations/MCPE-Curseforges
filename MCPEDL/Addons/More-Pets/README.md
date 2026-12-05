@@ -1,11 +1,15 @@
 # More Pets
 
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
+
 Download the current release of **More Pets** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download More Pets (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/README.md#available-add-ons)
+- **Direct download:** [Download More Pets (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/More-Pets/MorePets%20V1.mcaddon)
 
 ## Installation
 

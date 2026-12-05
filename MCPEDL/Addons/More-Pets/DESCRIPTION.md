@@ -118,3 +118,4 @@
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, More Pets Bedrock mod, Biscuit taming, tameable pig, tameable cow, tameable sheep, tameable chicken, tameable rabbit, tameable goat, tameable panda, tameable armadillo, tameable axolotl, tameable frog, tameable turtle, pet attack patterns, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+

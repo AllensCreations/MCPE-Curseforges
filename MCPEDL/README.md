@@ -2,7 +2,7 @@
 
 Generated file. Do not edit by hand: it is rebuilt with every build.
 
-55 Add-ons · 6 Maps · 12 Scripts · 6 Minigames
+56 Add-ons · 6 Maps · 12 Scripts · 6 Minigames
 
 ## AI Review Kits
 
@@ -59,6 +59,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **Melody Figurine** | v2 | ⚪ Not Published | [Source](Addons/Melody-Figurine) | [Package](../Package/Melody-Figurine.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Melody-Figurine-v2.zip) |
 | **Mining Helmet** | v2 | 🟢 Published ([v2](https://www.curseforge.com/projects/1744147)) | [Source](Addons/Mining-Helmet) | [Package](../Package/Mining-Helmet.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Mining-Helmet-v2.zip) |
 | **Monster Companions** | v12 | 🟢 Published ([v12](https://www.curseforge.com/projects/1742867)) | [Source](Addons/Monster-Companions) | [Package](../Package/Monster-Companions.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Monster-Companions-v12.zip) |
+| **More Pets** | 1.0.0 | ⚪ Not Published | [Source](Addons/More-Pets) | [Package](../Package/More-Pets.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/More-Pets-1.0.0.zip) |
 | **OP Sponge** | v9 | ⚪ Not Published | [Source](Addons/OP-Sponge) | [Package](../Package/OP-Sponge.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/OP-Sponge-v9.zip) |
 | **Padlock & Key** | v3 | 🟢 Published ([v3](https://www.curseforge.com/projects/1809473)) | [Source](Addons/Padlock-and-Key) | [Package](../Package/Padlock-and-Key.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Padlock-and-Key-v3.zip) |
 | **Passive Auto-Switch Tools** | v2 | ⚪ Not Published | [Source](Addons/Passive-Auto-Switch-Tools) | [Package](../Package/Passive-Auto-Switch-Tools.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Passive-Auto-Switch-Tools-v2.zip) |
@@ -93,7 +94,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **ALN:MobStacker** | v5 | 🟢 Published ([v5](https://www.curseforge.com/projects/1821753)) | [Source](Script/ALN-MobStacker) | [Package](../Package/ALN-MobStacker.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALN-MobStacker-v5.zip) |
 | **ALN:SpawnControl** | 3.0.3 | 🟢 Published ([3.0.3](https://www.curseforge.com/projects/1812574)) | [Source](Script/ALNSpawnControl) | [Package](../Package/ALNSpawnControl.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNSpawnControl-3.0.3.zip) |
 | **Always Critical** | v2 | 🟢 Published ([v2](https://www.curseforge.com/projects/1804718)) | [Source](Script/Always-Critical) | [Package](../Package/Always-Critical.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Always-Critical-v2.zip) |
-| **Chrono-Bed** | v2 | ⚪ Not Published | [Source](Script/Chrono-Bed) | [Package](../Package/Chrono-Bed.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Chrono-Bed-v2.zip) |
+| **Chrono-Bed** | v3 | ⚪ Not Published | [Source](Script/Chrono-Bed) | [Package](../Package/Chrono-Bed.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Chrono-Bed-v3.zip) |
 | **Command Vault** | v6 | 🟢 Published ([v6](https://www.curseforge.com/projects/1813175)) | [Source](Script/Command-Vault) | [Package](../Package/Command-Vault.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Command-Vault-v6.zip) |
 | **Confetti Creeper** | 1.0.0 | ⚪ Not Published | [Source](Script/Confetti-Creeper) | [Package](../Package/Confetti-Creeper.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Confetti-Creeper-1.0.0.zip) |
 | **Gameplay Optimizer** | v2 | ⚪ Not Published | [Source](Script/Gameplay-Optimizer) | [Package](../Package/Gameplay-Optimizer.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Gameplay-Optimizer-v2.zip) |

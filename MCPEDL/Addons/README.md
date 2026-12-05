@@ -61,6 +61,7 @@ Source files for established Minecraft Bedrock add-ons by ALNStudios.
 | ALNStructurePlacer | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNStructurePlacer/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNStructurePlacer/ALNStructurePlacer%20V1.mcaddon) |
 | ALNMobCapturePods | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNMobCapturePods/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMobCapturePods/ALNMobCapturePods%20V9.mcaddon) |
 | ALNHarderEnderEye | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALNHarderEnderEye/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNHarderEnderEye/ALNHarderEnderEye%20V2.mcaddon) |
+| More Pets | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/More-Pets/) | [MCADDON](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/More-Pets/MorePets%20V1.mcaddon) |
 
 Download links point to the currently published package files.
 
