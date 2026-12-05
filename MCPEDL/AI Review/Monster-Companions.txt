@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/Monster-Companions`
 - **Destination:** `MCPEDL/Addons/Monster-Companions`
-- **CURRENT VERSION: v12 / NEXT UPDATE: v13**  (`MCPEDL/Addons/Monster-Companions/CHANGELOG.md`)
+- **CURRENT VERSION: v13 / NEXT UPDATE: v14**  (`MCPEDL/Addons/Monster-Companions/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 57
 - **Skipped binary:** 25
@@ -46,32 +46,32 @@
 
 ### Not inlined: 26 larger file(s), ask the user for the exact paths you need
 
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/bogged.json` (25466 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/breeze.json` (18247 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/cave_spider.json` (25412 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/creeper.json` (15293 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/drowned.json` (30964 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/enderman.json` (15130 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/bogged.json` (25502 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/breeze.json` (18308 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/cave_spider.json` (25087 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/creeper.json` (15655 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/drowned.json` (31000 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/enderman.json` (15166 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/evocation_illager.json` (20987 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/hoglin.json` (22813 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/husk.json` (32356 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/iron_golem.json` (22121 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/parched.json` (23543 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/piglin.json` (43395 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/piglin_brute.json` (16971 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/pillager.json` (20723 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/ravager.json` (24308 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/skeleton.json` (27870 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/spider.json` (20312 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/stray.json` (25907 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/vindicator.json` (23089 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/witch.json` (24742 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/wither_skeleton.json` (22365 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zoglin.json` (16195 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie.json` (32852 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_pigman.json` (22445 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager.json` (37435 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager_v2.json` (53895 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/hoglin.json` (22488 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/husk.json` (32392 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/iron_golem.json` (21856 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/parched.json` (23579 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/piglin.json` (43431 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/piglin_brute.json` (17007 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/pillager.json` (20759 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/ravager.json` (23984 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/skeleton.json` (27906 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/spider.json` (19987 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/stray.json` (25943 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/vindicator.json` (23125 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/witch.json` (24778 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/wither_skeleton.json` (22378 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zoglin.json` (15870 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie.json` (32888 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_pigman.json` (22481 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager.json` (37471 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager_v2.json` (53931 bytes)
 
 ### Skipped (binary): 25 file(s)
 
@@ -247,7 +247,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v12 / NEXT UPDATE: v13).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v13 / NEXT UPDATE: v14).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -842,7 +842,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/blaze.json (445 lines, 11432 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/blaze.json (450 lines, 11563 bytes)
 
 ```
 {
@@ -1006,6 +1006,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       },
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "blaze",
@@ -1086,6 +1087,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
                   ]
                 }
               },
+              "deals_damage": "no"
+            },
+            {
+              "cause": "fall",
               "deals_damage": "no"
             }
           ]
@@ -1291,7 +1296,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/ghast.json (393 lines, 10412 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/ghast.json (385 lines, 10182 bytes)
 
 ```
 {
@@ -1451,6 +1456,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "component_groups": {
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "ghast",
@@ -1531,6 +1537,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
                   ]
                 }
               },
+              "deals_damage": "no"
+            },
+            {
+              "cause": "fall",
               "deals_damage": "no"
             }
           ]
@@ -1620,19 +1630,6 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
               "max_dist": 16
             }
           ]
-        },
-        "minecraft:sittable": {
-          "sit_event": {
-            "event": "allenscreations:stay_on",
-            "target": "self"
-          },
-          "stand_event": {
-            "event": "allenscreations:stay_off",
-            "target": "self"
-          }
-        },
-        "minecraft:behavior.stay_while_sitting": {
-          "priority": 2
         },
         "minecraft:rideable": {
           "seat_count": 1,
@@ -1755,7 +1752,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/magma_cube.json (552 lines, 14181 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/magma_cube.json (557 lines, 14312 bytes)
 
 ```
 {
@@ -2010,6 +2007,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       },
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "magma_cube",
@@ -2090,6 +2088,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
                   ]
                 }
               },
+              "deals_damage": "no"
+            },
+            {
+              "cause": "fall",
               "deals_damage": "no"
             }
           ]
@@ -2311,7 +2313,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/phantom.json (427 lines, 11215 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/phantom.json (415 lines, 10890 bytes)
 
 ```
 {
@@ -2504,6 +2506,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "component_groups": {
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "phantom",
@@ -2674,19 +2677,6 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
             }
           ]
         },
-        "minecraft:sittable": {
-          "sit_event": {
-            "event": "allenscreations:stay_on",
-            "target": "self"
-          },
-          "stand_event": {
-            "event": "allenscreations:stay_off",
-            "target": "self"
-          }
-        },
-        "minecraft:behavior.stay_while_sitting": {
-          "priority": 2
-        },
         "minecraft:rideable": {
           "seat_count": 1,
           "crouching_skip_interact": true,
@@ -2806,7 +2796,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/slime.json (555 lines, 14162 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/slime.json (556 lines, 14198 bytes)
 
 ```
 {
@@ -3064,6 +3054,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       },
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "slime",
@@ -3365,7 +3356,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/snow_golem.json (451 lines, 11953 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/snow_golem.json (455 lines, 12048 bytes)
 
 ```
 {
@@ -3649,6 +3640,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
                   ]
                 }
               },
+              "deals_damage": "no"
+            },
+            {
+              "cause": "fall",
               "deals_damage": "no"
             }
           ]
@@ -4159,11 +4154,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "Monster Companions (v12)",
+    "name": "Monster Companions (v13)",
     "description": "Tame hostile monsters into loyal bodyguards and rideable mounts with Beast Biscuits!. by ALNStudios",
     "uuid": "51f090e5-374b-42c6-a122-bcef2a0f0356",
     "version": [
-      12,
+      13,
       0,
       0
     ],
@@ -4179,7 +4174,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "8c424ffd-8631-4a9b-a7f0-505af3fa6823",
       "version": [
-        12,
+        13,
         0,
         0
       ]
@@ -4189,7 +4184,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "7216d2ae-eb79-49ec-ba4f-25fab6d1f65d",
       "version": [
-        12,
+        13,
         0,
         0
       ]
@@ -4200,7 +4195,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "12.0.0"
+    "version": "13.0.0"
   },
   "subpacks": [
     {
@@ -4300,7 +4295,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 Default subpack: the Warden and the Wither stay vanilla.
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/subpacks/with_bosses/entities/warden.json (522 lines, 14010 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/subpacks/with_bosses/entities/warden.json (508 lines, 13627 bytes)
 
 ```
 {
@@ -4542,7 +4537,7 @@ Default subpack: the Warden and the Wither stay vanilla.
             },
             {
               "item": "allenscreations:golden_beast_biscuit",
-              "heal_amount": 40,
+              "heal_amount": 500,
               "effects": [
                 {
                   "name": "regeneration",
@@ -4597,23 +4592,9 @@ Default subpack: the Warden and the Wither stay vanilla.
             }
           ]
         },
-        "minecraft:sittable": {
-          "sit_event": {
-            "event": "allenscreations:stay_on",
-            "target": "self"
-          },
-          "stand_event": {
-            "event": "allenscreations:stay_off",
-            "target": "self"
-          }
-        },
-        "minecraft:behavior.stay_while_sitting": {
-          "priority": 2
-        },
         "minecraft:type_family": {
           "family": [
             "warden",
-            "monster",
             "mob",
             "monster_companion"
           ]
@@ -4826,7 +4807,7 @@ Default subpack: the Warden and the Wither stay vanilla.
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/subpacks/with_bosses/entities/wither.json (435 lines, 11472 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/subpacks/with_bosses/entities/wither.json (431 lines, 11359 bytes)
 
 ```
 {
@@ -5115,6 +5096,16 @@ Default subpack: the Warden and the Wither stay vanilla.
                 }
               },
               "deals_damage": "no"
+            },
+            {
+              "deals_damage": "no",
+              "on_damage": {
+                "filters": {
+                  "subject": "other",
+                  "test": "is_family",
+                  "value": "undead"
+                }
+              }
             }
           ]
         },
@@ -5126,7 +5117,7 @@ Default subpack: the Warden and the Wither stay vanilla.
             },
             {
               "item": "allenscreations:golden_beast_biscuit",
-              "heal_amount": 40,
+              "heal_amount": 600,
               "effects": [
                 {
                   "name": "regeneration",
@@ -5181,24 +5172,10 @@ Default subpack: the Warden and the Wither stay vanilla.
             }
           ]
         },
-        "minecraft:sittable": {
-          "sit_event": {
-            "event": "allenscreations:stay_on",
-            "target": "self"
-          },
-          "stand_event": {
-            "event": "allenscreations:stay_off",
-            "target": "self"
-          }
-        },
-        "minecraft:behavior.stay_while_sitting": {
-          "priority": 2
-        },
         "minecraft:type_family": {
           "family": [
             "wither",
             "skeleton",
-            "monster",
             "undead",
             "mob",
             "monster_companion"
@@ -5265,12 +5242,27 @@ Default subpack: the Warden and the Wither stay vanilla.
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/CHANGELOG.md (62 lines, 2573 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/CHANGELOG.md (62 lines, 2761 bytes)
 
 ```
 # Changelog — Monster Companions
 
 ---
+
+## [v13] - 2026-12-06 - Companion Stability Fixes
+
+### Fixed
+
+- **Companions no longer vanish**: Tamed mobs that could disappear when you traveled far away now stay in the world until they are defeated.
+- **Fall damage**: Tamed Blazes, Ghasts, Magma Cubes, Snow Golems, Iron Golems and Breezes take no fall damage again, like their wild versions.
+- **Tamed Creeper and Wither**: A tamed Creeper again reacts to lightning instead of being hurt by it, and a tamed Wither again ignores damage from undead mobs.
+- **Golden Beast Biscuit**: It now fully heals every companion, including the Piglin Brute, Iron Golem, Ravager, Warden and Wither.
+- **Sit and stay**: Rideable and flying companions always follow you, as described, and no longer switch to sitting.
+- **Companion family**: A tamed Breeze, Wither Skeleton, Warden and Wither are now classed as companions like every other tamed mob, so they are no longer counted as wild monsters.
+
+### Improved & Balanced
+
+- **Taming note**: The description now says that mobs already in a world before the pack was added may not be tameable.
 
 ## [v12] - 2026-11-19 - Mount Hint Text Fix
 
@@ -5314,25 +5306,10 @@ Default subpack: the Warden and the Wither stay vanilla.
 
 ### Fixed
 
-- **Taming feedback**: Taming a mob now plays the level-up sound and shows the totem particles instead of failing to load.
-- **Companion protection**: Companions are protected from damage by you and other companions, and the Behavior Pack no longer reports loading errors for it.
-- **Loyal Vex**: Summoned loyal Vexes now show the totem particles without a loading error.
-
-## [v5] - 2026-11-19 - Equal Taming Chances
-
-### Improved & Balanced
-
-- **Taming chances**: Every mob is now tamed with a 50% chance per Primal Beast Biscuit, including the Warden and the Wither.
-- **Tamed Warden**: Melee damage is halved from 30 to 15 once tamed.
-- **Taming protection**: A newly tamed Warden or Wither gets 10 seconds of Resistance.
-- **Wither mount**: The rider sits higher above the Wither's heads, and the Wither flies a little faster when ridden.
-
-## [v4] - 2026-11-19 - Warden and Wither Companions
-
 (older entries omitted; ask for the full file if needed)
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/DESCRIPTION.md (201 lines, 9886 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/DESCRIPTION.md (201 lines, 10001 bytes)
 
 ```
 # Monster Companions
@@ -5367,7 +5344,7 @@ The add-on lets players tame selected hostile mobs and use supported creatures a
 ## Features and Mechanics
 
 ### Taming Chances
-Taming is no longer guaranteed. Each Primal Beast Biscuit you feed a wild hostile mob has a 50% chance to make it your companion, the same for every mob, and a biscuit is used up on every attempt. Mobs do not need to be wounded first, so you can try at full health.
+Taming is no longer guaranteed. Each Primal Beast Biscuit you feed a wild hostile mob has a 50% chance to make it your companion, the same for every mob, and a biscuit is used up on every attempt. Mobs do not need to be wounded first, so you can try at full health. Mobs that were already in your world before you added the pack may not be tameable, while mobs that spawn afterwards are.
 
 ### Automatic Bodyguard
 Companions now protect you on their own. When a hostile mob that is already angry at something comes within range of you, nearby companions step in and attack it without waiting for you to be hit first. They also keep defending you when you are hurt and join any fight you start. Companions never attack you, other players, or one another.
@@ -5480,7 +5457,7 @@ Equipping a Saddle onto supported large companions enables manual mounting and d
 - **Specification**: 64
 
 ### Golden Beast Biscuit
-- **Effect**: Fully heals an injured companion (40 HP, 20 hearts). It does not tame wild mobs.
+- **Effect**: Fully heals an injured companion of any size. It does not tame wild mobs.
 - **Bonus**: The companion also gains Regeneration III for 30 seconds.
 - **Crafting**: Put 1 Primal Beast Biscuit in the middle of a crafting table and surround it with 8 Gold Ingots.
 - **How to Use**: Feed it to an injured companion. It cannot be used to tame wild mobs.
@@ -5608,7 +5585,7 @@ Download the current release of **Monster Companions** for Minecraft Bedrock Edi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Monster Companions (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Monster-Companions/MonsterCompanions%20V12.mcaddon)
+- **Direct download:** [Download Monster Companions (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Monster-Companions/MonsterCompanions%20V13.mcaddon)
 
 ## Installation
 
@@ -5917,11 +5894,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "Monster Companions (v12)",
+    "name": "Monster Companions (v13)",
     "description": "Custom textures, icons, and language definitions for Monster Companions. by ALNStudios",
     "uuid": "7216d2ae-eb79-49ec-ba4f-25fab6d1f65d",
     "version": [
-      12,
+      13,
       0,
       0
     ],
@@ -5937,7 +5914,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "a7052966-2e1a-4eb4-a6fb-1a0d2c4175f5",
       "version": [
-        12,
+        13,
         0,
         0
       ]
@@ -5948,7 +5925,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "12.0.0"
+    "version": "13.0.0"
   }
 }
 ```
