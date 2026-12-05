@@ -88,7 +88,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**Padlock & Key**](MCPEDL/Addons/Padlock-and-Key/README.md) | Add-ons | [1809473](https://www.curseforge.com/projects/1809473) | `v3` | 🟢 Published |
 | [**Smart Tool Hub**](MCPEDL/Addons/Smart-Tool-Hub/README.md) | Add-ons | [1832328](https://www.curseforge.com/projects/1832328) | `v1.0.2` | 🟢 Published |
 | [**Talking Pirate Parrots**](MCPEDL/Addons/Talking-Pirate-Parrots_payload/README.md) | Add-ons | [1826163](https://www.curseforge.com/projects/1826163) | `v2` | 🟢 Published |
-| [**Tameable Companion Fox**](MCPEDL/Addons/Tameable-Companion-Fox/README.md) | Add-ons | [1807465](https://www.curseforge.com/projects/1807465) | `v2` | 🟢 Published |
+| [**Tameable Companion Fox**](MCPEDL/Addons/Tameable-Companion-Fox/README.md) | Add-ons | [1807465](https://www.curseforge.com/projects/1807465) | `v5` | 🟢 Published |
 | [**Universal Leash**](MCPEDL/Addons/Universal-Leash/README.md) | Add-ons | [1795874](https://www.curseforge.com/projects/1795874) | `v3` | 🟢 Published |
 | [**Vanilla Quality of Life**](MCPEDL/Addons/Vanilla-Quality-of-Life/README.md) | Add-ons | [1742470](https://www.curseforge.com/projects/1742470) | `v12` | 🟢 Published |
 | [**Waypoint Helper**](MCPEDL/Addons/Waypoint-Helper/README.md) | Add-ons | [1799752](https://www.curseforge.com/projects/1799752) | `v2` | 🟢 Published |

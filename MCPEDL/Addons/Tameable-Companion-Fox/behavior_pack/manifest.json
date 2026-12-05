@@ -29,7 +29,11 @@
   "dependencies": [
     {
       "uuid": "996c09c4-1460-4a46-b37c-3a164534b33f",
-      "version": "5.0.0"
+      "version": [
+        5,
+        0,
+        0
+      ]
     }
   ],
   "metadata": {
