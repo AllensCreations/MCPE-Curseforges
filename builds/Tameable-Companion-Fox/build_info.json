@@ -2,7 +2,7 @@
   "changelog_version": "5.0.0",
   "manifest_version": "5.0.0",
   "packages": {
-    "CompanionFox V5.mcaddon": "99df0e5db9f51a89abf551c15cd702a4fcc029e059797376edd184371a8506d8"
+    "CompanionFox V5.mcaddon": "0cc9b5e107c61d290fc426ec5aaa43a3dcdd729214a6794d42cde60ac4d610f4"
   },
   "source_sha256": "77332315e650234c348ea0d992cceac894e5d686a6b78af4c6ceccd1b95fba6b"
 }
