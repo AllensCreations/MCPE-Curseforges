@@ -2,6 +2,12 @@
 
 ---
 
+## [v5] - 2026-12-06 - Button Names Fix
+
+### Fixed
+
+- **Button Names**: The Give Tool, Take Tool, Pet and Play buttons showed raw text like "action.interact.fox_pet". The Behavior Pack now requires its Resource Pack, so the button names always load.
+
 ## [v4] - 2026-12-04 - Fox Care and Balance
 
 ### Added

@@ -4,6 +4,14 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v372] - 2026-12-06 - Button Names Fix
+
+**Spec**: spec_v372.txt | **Target**: MCPEDL/Addons/Tameable-Companion-Fox | **Files edited**: 2
+
+### Fixed
+
+- **Button Names**: The Give Tool, Take Tool, Pet and Play buttons showed raw text like "action.interact.fox_pet". The Behavior Pack now requires its Resource Pack, so the button names always load.
+
 ## [v371] - 2026-12-06 - Companion Stability Fixes
 
 **Spec**: spec_v371.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 35

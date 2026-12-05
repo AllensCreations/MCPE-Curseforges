@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Tameable Companion Fox (v4)",
+    "name": "Tameable Companion Fox (v5)",
     "description": "Tameable foxes you can pet, play with, sit and arm with tools. by ALNStudios",
     "uuid": "d34a1439-f03d-4e88-b31e-982a2fc4a347",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -20,10 +20,16 @@
       "type": "data",
       "uuid": "e868e811-abc0-44a8-a4f2-bae3143f138d",
       "version": [
-        4,
+        5,
         0,
         0
       ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "996c09c4-1460-4a46-b37c-3a164534b33f",
+      "version": "5.0.0"
     }
   ],
   "metadata": {
@@ -31,6 +37,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
 }
