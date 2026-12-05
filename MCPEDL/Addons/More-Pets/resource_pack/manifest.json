@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "More Pets (v1)",
+    "description": "Biscuit texture and prompts for More Pets. by ALNStudios",
+    "uuid": "2d6116fe-b655-4d88-8f27-f26ab927c6aa",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f0550a12-934d-49eb-8320-536048263696",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "1.0.0"
+  }
+}

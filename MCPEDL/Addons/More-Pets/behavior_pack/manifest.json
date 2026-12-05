@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "More Pets (v1)",
+    "description": "Tame pigs, cows, sheep, chickens, rabbits, goats, pandas, armadillos, axolotls, frogs and turtles with a Biscuit. by ALNStudios",
+    "uuid": "f0dab70f-796f-4f08-9683-ee417578e430",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ecd88c52-6822-42cb-a830-7bdf3ec05cb1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2d6116fe-b655-4d88-8f27-f26ab927c6aa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "1.0.0"
+  }
+}

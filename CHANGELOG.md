@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-12-06 - New Script ALNSneakKillAura
+
+### Added
+- **ALNSneakKillAura**: New script project created from a pack script.
+
 ## 2026-12-04 - New Addon More Pets
 
 ### Added

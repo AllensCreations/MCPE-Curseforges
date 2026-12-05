@@ -1,0 +1,8 @@
+{
+  "resource_pack_name": "More Pets",
+  "texture_data": {
+    "allenscreations:biscuit": {
+      "textures": "textures/items/biscuit"
+    }
+  }
+}
