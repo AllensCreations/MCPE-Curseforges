@@ -2,7 +2,7 @@
   "changelog_version": "11.0.0",
   "manifest_version": "11.0.0",
   "packages": {
-    "ALNWirelessHeadphones V11.mcaddon": "b5f7b9b1db6cbeea08c9bf983acbe5b58751cefb3de7853358f940c5066e168c"
+    "ALNWirelessHeadphones V11.mcaddon": "078e2bc3b625fbe5b1a650edca575307571ca867b8b4286e8e12bf03d2adcbf8"
   },
-  "source_sha256": "a997a6461c8d2c620c2f9ebf52c47b0c65d4fe04be9944c28934b6b6a99c8dda"
+  "source_sha256": "7e508041946cedd336483aaa0c641ce6196c61192085d1fef98e94966b08140c"
 }
