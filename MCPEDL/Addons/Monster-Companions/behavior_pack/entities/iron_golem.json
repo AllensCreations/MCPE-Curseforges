@@ -575,6 +575,10 @@
                 }
               },
               "deals_damage": "no"
+            },
+            {
+              "cause": "fall",
+              "deals_damage": "no"
             }
           ]
         },
@@ -589,7 +593,7 @@
             },
             {
               "item": "allenscreations:golden_beast_biscuit",
-              "heal_amount": 40,
+              "heal_amount": 100,
               "effects": [
                 {
                   "name": "regeneration",
@@ -683,19 +687,6 @@
               "max_dist": 16
             }
           ]
-        },
-        "minecraft:sittable": {
-          "sit_event": {
-            "event": "allenscreations:stay_on",
-            "target": "self"
-          },
-          "stand_event": {
-            "event": "allenscreations:stay_off",
-            "target": "self"
-          }
-        },
-        "minecraft:behavior.stay_while_sitting": {
-          "priority": 2
         }
       },
       "allenscreations:wild": {

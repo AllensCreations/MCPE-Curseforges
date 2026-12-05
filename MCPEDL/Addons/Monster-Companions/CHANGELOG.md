@@ -2,6 +2,21 @@
 
 ---
 
+## [v13] - 2026-12-06 - Companion Stability Fixes
+
+### Fixed
+
+- **Companions no longer vanish**: Tamed mobs that could disappear when you traveled far away now stay in the world until they are defeated.
+- **Fall damage**: Tamed Blazes, Ghasts, Magma Cubes, Snow Golems, Iron Golems and Breezes take no fall damage again, like their wild versions.
+- **Tamed Creeper and Wither**: A tamed Creeper again reacts to lightning instead of being hurt by it, and a tamed Wither again ignores damage from undead mobs.
+- **Golden Beast Biscuit**: It now fully heals every companion, including the Piglin Brute, Iron Golem, Ravager, Warden and Wither.
+- **Sit and stay**: Rideable and flying companions always follow you, as described, and no longer switch to sitting.
+- **Companion family**: A tamed Breeze, Wither Skeleton, Warden and Wither are now classed as companions like every other tamed mob, so they are no longer counted as wild monsters.
+
+### Improved & Balanced
+
+- **Taming note**: The description now says that mobs already in a world before the pack was added may not be tameable.
+
 ## [v12] - 2026-11-19 - Mount Hint Text Fix
 
 ### Fixed

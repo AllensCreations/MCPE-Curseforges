@@ -638,12 +638,12 @@
     "component_groups": {
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "undead",
             "monster_companion",
             "skeleton",
-            "monster",
             "wither",
             "mob"
           ]

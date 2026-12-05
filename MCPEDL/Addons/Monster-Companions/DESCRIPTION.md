@@ -30,7 +30,7 @@ The add-on lets players tame selected hostile mobs and use supported creatures a
 ## Features and Mechanics
 
 ### Taming Chances
-Taming is no longer guaranteed. Each Primal Beast Biscuit you feed a wild hostile mob has a 50% chance to make it your companion, the same for every mob, and a biscuit is used up on every attempt. Mobs do not need to be wounded first, so you can try at full health.
+Taming is no longer guaranteed. Each Primal Beast Biscuit you feed a wild hostile mob has a 50% chance to make it your companion, the same for every mob, and a biscuit is used up on every attempt. Mobs do not need to be wounded first, so you can try at full health. Mobs that were already in your world before you added the pack may not be tameable, while mobs that spawn afterwards are.
 
 ### Automatic Bodyguard
 Companions now protect you on their own. When a hostile mob that is already angry at something comes within range of you, nearby companions step in and attack it without waiting for you to be hit first. They also keep defending you when you are hurt and join any fight you start. Companions never attack you, other players, or one another.
@@ -143,7 +143,7 @@ Equipping a Saddle onto supported large companions enables manual mounting and d
 - **Specification**: 64
 
 ### Golden Beast Biscuit
-- **Effect**: Fully heals an injured companion (40 HP, 20 hearts). It does not tame wild mobs.
+- **Effect**: Fully heals an injured companion of any size. It does not tame wild mobs.
 - **Bonus**: The companion also gains Regeneration III for 30 seconds.
 - **Crafting**: Put 1 Primal Beast Biscuit in the middle of a crafting table and surround it with 8 Gold Ingots.
 - **How to Use**: Feed it to an injured companion. It cannot be used to tame wild mobs.

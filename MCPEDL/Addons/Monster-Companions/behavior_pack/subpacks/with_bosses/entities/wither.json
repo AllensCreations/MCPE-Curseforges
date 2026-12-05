@@ -284,6 +284,16 @@
                 }
               },
               "deals_damage": "no"
+            },
+            {
+              "deals_damage": "no",
+              "on_damage": {
+                "filters": {
+                  "subject": "other",
+                  "test": "is_family",
+                  "value": "undead"
+                }
+              }
             }
           ]
         },
@@ -295,7 +305,7 @@
             },
             {
               "item": "allenscreations:golden_beast_biscuit",
-              "heal_amount": 40,
+              "heal_amount": 600,
               "effects": [
                 {
                   "name": "regeneration",
@@ -350,24 +360,10 @@
             }
           ]
         },
-        "minecraft:sittable": {
-          "sit_event": {
-            "event": "allenscreations:stay_on",
-            "target": "self"
-          },
-          "stand_event": {
-            "event": "allenscreations:stay_off",
-            "target": "self"
-          }
-        },
-        "minecraft:behavior.stay_while_sitting": {
-          "priority": 2
-        },
         "minecraft:type_family": {
           "family": [
             "wither",
             "skeleton",
-            "monster",
             "undead",
             "mob",
             "monster_companion"

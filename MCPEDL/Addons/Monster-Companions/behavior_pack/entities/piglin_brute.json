@@ -287,6 +287,7 @@
       },
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "piglin_brute",
@@ -382,7 +383,7 @@
             },
             {
               "item": "allenscreations:golden_beast_biscuit",
-              "heal_amount": 40,
+              "heal_amount": 50,
               "effects": [
                 {
                   "name": "regeneration",

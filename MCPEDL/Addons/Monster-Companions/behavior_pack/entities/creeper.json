@@ -262,6 +262,7 @@
       },
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "creeper",
@@ -343,6 +344,17 @@
                 }
               },
               "deals_damage": "no"
+            },
+            {
+              "deals_damage": "no",
+              "on_damage": {
+                "event": "minecraft:become_charged",
+                "filters": {
+                  "subject": "other",
+                  "test": "is_family",
+                  "value": "lightning"
+                }
+              }
             }
           ]
         },

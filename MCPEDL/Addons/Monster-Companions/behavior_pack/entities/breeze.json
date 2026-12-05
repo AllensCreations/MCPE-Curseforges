@@ -471,7 +471,6 @@
         "minecraft:type_family": {
           "family": [
             "mob",
-            "monster",
             "breeze",
             "monster_companion"
           ]
@@ -573,6 +572,22 @@
                 }
               },
               "deals_damage": "no"
+            },
+            {
+              "cause": "fall",
+              "deals_damage": "no"
+            },
+            {
+              "cause": "projectile",
+              "on_damage": {
+                "filters": {
+                  "operator": "!=",
+                  "test": "is_family",
+                  "subject": "damager",
+                  "value": "wind_charge"
+                }
+              },
+              "deals_damage": "no"
             }
           ]
         },
@@ -638,19 +653,6 @@
               "max_dist": 16
             }
           ]
-        },
-        "minecraft:sittable": {
-          "sit_event": {
-            "event": "allenscreations:stay_on",
-            "target": "self"
-          },
-          "stand_event": {
-            "event": "allenscreations:stay_off",
-            "target": "self"
-          }
-        },
-        "minecraft:behavior.stay_while_sitting": {
-          "priority": 2
         },
         "minecraft:rideable": {
           "seat_count": 1,

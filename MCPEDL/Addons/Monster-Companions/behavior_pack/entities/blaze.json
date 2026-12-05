@@ -159,6 +159,7 @@
       },
       "allenscreations:companion": {
         "minecraft:is_tamed": {},
+        "minecraft:persistent": {},
         "minecraft:type_family": {
           "family": [
             "blaze",
@@ -239,6 +240,10 @@
                   ]
                 }
               },
+              "deals_damage": "no"
+            },
+            {
+              "cause": "fall",
               "deals_damage": "no"
             }
           ]
