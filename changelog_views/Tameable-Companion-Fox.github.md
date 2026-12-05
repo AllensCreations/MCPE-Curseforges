@@ -1,14 +1,24 @@
 # Changelog — Tameable Companion Fox
 
-## [v4] - 2026-12-04 - Fox Care and Balance
+## [v5] - 2026-12-06 - Button Names Fix
 
-### Added
+### Fixed
+- **Button Names**: The Give Tool, Take Tool, Pet and Play buttons showed raw text like "action.interact.fox_pet". The Behavior Pack now requires its Resource Pack, so the button names always load.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [v4] - 2026-12-04 - Fox Care and Balance
+
+#### Added
 - **More Toys**: Feathers and string now work for playing with your fox, as well as sticks.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Axe Damage**: A fox holding an axe now deals 6 to 10 damage, down from 7 to 11, so axes no longer outclass swords.
 - **Pet and Take Tool**: Petting now works only on a fox with no tool, and sneaking with an empty hand on an armed fox always takes its tool back.
 - **Pack Description**: The Behavior Pack description now mentions petting and play.
+
+</details>
 
 <details>
 <summary><b>3.0.x</b> (1 release)</summary>

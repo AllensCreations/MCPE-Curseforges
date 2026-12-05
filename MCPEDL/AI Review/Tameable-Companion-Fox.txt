@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/Tameable-Companion-Fox`
 - **Destination:** `MCPEDL/Addons/Tameable-Companion-Fox`
-- **CURRENT VERSION: v4 / NEXT UPDATE: v5**  (`MCPEDL/Addons/Tameable-Companion-Fox/CHANGELOG.md`)
+- **CURRENT VERSION: v5 / NEXT UPDATE: v6**  (`MCPEDL/Addons/Tameable-Companion-Fox/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 9
 - **Skipped binary:** 5
@@ -176,7 +176,7 @@ Use Context7 to query this repository's documentation (`docs/`) for project scri
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v4 / NEXT UPDATE: v5).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v5 / NEXT UPDATE: v6).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -2286,17 +2286,17 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Tameable-Companion-Fox/behavior_pack/manifest.json (37 lines, 633 bytes)
+## FILE: MCPEDL/Addons/Tameable-Companion-Fox/behavior_pack/manifest.json (43 lines, 749 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "Tameable Companion Fox (v4)",
+    "name": "Tameable Companion Fox (v5)",
     "description": "Tameable foxes you can pet, play with, sit and arm with tools. by ALNStudios",
     "uuid": "d34a1439-f03d-4e88-b31e-982a2fc4a347",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -2311,10 +2311,16 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "e868e811-abc0-44a8-a4f2-bae3143f138d",
       "version": [
-        4,
+        5,
         0,
         0
       ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "996c09c4-1460-4a46-b37c-3a164534b33f",
+      "version": "5.0.0"
     }
   ],
   "metadata": {
@@ -2322,17 +2328,23 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/Tameable-Companion-Fox/CHANGELOG.md (95 lines, 4073 bytes)
+## FILE: MCPEDL/Addons/Tameable-Companion-Fox/CHANGELOG.md (101 lines, 4324 bytes)
 
 ```
 # Changelog — Tameable Companion Fox
 
 ---
+
+## [v5] - 2026-12-06 - Button Names Fix
+
+### Fixed
+
+- **Button Names**: The Give Tool, Take Tool, Pet and Play buttons showed raw text like "action.interact.fox_pet". The Behavior Pack now requires its Resource Pack, so the button names always load.
 
 ## [v4] - 2026-12-04 - Fox Care and Balance
 
@@ -2548,7 +2560,7 @@ Download the current release of **Tameable Companion Fox** for Minecraft Bedrock
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Tameable Companion Fox (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Tameable-Companion-Fox/CompanionFox%20V4.mcaddon)
+- **Direct download:** [Download Tameable Companion Fox (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Tameable-Companion-Fox/CompanionFox%20V5.mcaddon)
 
 ## Installation
 
@@ -2597,11 +2609,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "Tameable Companion Fox (v4)",
+    "name": "Tameable Companion Fox (v5)",
     "description": "Resource pack for Tameable Companion Fox. by ALNStudios",
     "uuid": "996c09c4-1460-4a46-b37c-3a164534b33f",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -2616,7 +2628,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "e9c739ea-d2b3-4984-aab2-f995b137ce69",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -2627,7 +2639,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
 }
 ```

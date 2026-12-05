@@ -1,8 +1,8 @@
 {
-  "changelog_version": "4.0.0",
-  "manifest_version": "4.0.0",
+  "changelog_version": "5.0.0",
+  "manifest_version": "5.0.0",
   "packages": {
-    "CompanionFox V4.mcaddon": "429a8fca359a4f5c5c2e8248139fb5543ea5cb13c94159d9b53fb7471b6d49f2"
+    "CompanionFox V5.mcaddon": "99df0e5db9f51a89abf551c15cd702a4fcc029e059797376edd184371a8506d8"
   },
-  "source_sha256": "f05211cf29e37210f0a338d3af62088295f059ef89c834ef298124c938336d32"
+  "source_sha256": "77332315e650234c348ea0d992cceac894e5d686a6b78af4c6ceccd1b95fba6b"
 }
