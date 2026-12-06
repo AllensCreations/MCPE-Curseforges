@@ -906,13 +906,6 @@
             "minecraft:spawned_by_creaking_heart"
           ]
         },
-        "queue_command": {
-          "command": [
-            "particle minecraft:totem_particle ~ ~1 ~",
-            "playsound random.levelup @a ~ ~ ~",
-            "particle minecraft:heart_particle ~ ~1.5 ~"
-          ]
-        },
         "set_property": {
           "minecraft:creaking_state": "neutral"
         }

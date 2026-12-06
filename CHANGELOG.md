@@ -4,6 +4,14 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v385] - 2026-12-07 - Vanilla Taming Effect
+
+**Spec**: spec_v385.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 36
+
+### Improved & Balanced
+
+- **Taming effect**: Taming a mob now uses the normal Minecraft taming effect. The extra totem sparkle and level-up sound are gone.
+
 ## [v384] - 2026-12-07 - Helmet Interaction Fix
 
 **Spec**: spec_v384.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 6

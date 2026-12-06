@@ -162,9 +162,6 @@
         },
         "queue_command": {
           "command": [
-            "particle minecraft:totem_particle ~ ~1 ~",
-            "playsound random.levelup @a ~ ~ ~",
-            "particle minecraft:heart_particle ~ ~1.5 ~",
             "effect @s resistance 10 5 true"
           ]
         }

@@ -2,6 +2,12 @@
 
 ---
 
+## [v17] - 2026-12-07 - Vanilla Taming Effect
+
+### Improved & Balanced
+
+- **Taming effect**: Taming a mob now uses the normal Minecraft taming effect. The extra totem sparkle and level-up sound are gone.
+
 ## [v16] - 2026-12-07 - Helmet Interaction Fix
 
 ### Fixed

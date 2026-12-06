@@ -626,13 +626,6 @@
           "component_groups": [
             "allenscreations:wild"
           ]
-        },
-        "queue_command": {
-          "command": [
-            "particle minecraft:totem_particle ~ ~1 ~",
-            "playsound random.levelup @a ~ ~ ~",
-            "particle minecraft:heart_particle ~ ~1.5 ~"
-          ]
         }
       },
       "allenscreations:sit_down": {
