@@ -75,7 +75,9 @@
     "last_release_version": "1"
   },
   "MCPEDL/Addons/ALNSideTrapdoors": {
-    "project_id": "1856035"
+    "project_id": "1856035",
+    "last_published_version": "10",
+    "last_release_version": "9"
   },
   "MCPEDL/Addons/ALNSpiritSphere": {
     "project_id": "1831969",
