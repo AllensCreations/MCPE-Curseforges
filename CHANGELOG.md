@@ -4,6 +4,15 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v386] - 2026-12-07 - Mount Jump and Step Height
+
+**Spec**: spec_v386.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 10
+
+### Added
+
+- **Jumping on mounts**: Pressing jump while riding a tamed Spider, Cave Spider, Ravager, Iron Golem, Hoglin, Zoglin, Breeze or Warden now makes it jump instead of dismounting you.
+- **Step height**: Ridden ground mounts now walk up a full block without needing to jump.
+
 ## [v385] - 2026-12-07 - Vanilla Taming Effect
 
 **Spec**: spec_v385.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 36

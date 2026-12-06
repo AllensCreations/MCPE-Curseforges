@@ -2,6 +2,13 @@
 
 ---
 
+## [v18] - 2026-12-07 - Mount Jump and Step Height
+
+### Added
+
+- **Jumping on mounts**: Pressing jump while riding a tamed Spider, Cave Spider, Ravager, Iron Golem, Hoglin, Zoglin, Breeze or Warden now makes it jump instead of dismounting you.
+- **Step height**: Ridden ground mounts now walk up a full block without needing to jump.
+
 ## [v17] - 2026-12-07 - Vanilla Taming Effect
 
 ### Improved & Balanced

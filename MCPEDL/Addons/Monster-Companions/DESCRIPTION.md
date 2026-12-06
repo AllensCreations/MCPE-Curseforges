@@ -66,6 +66,7 @@ Equipping a Saddle onto supported large companions enables manual mounting and d
 - Mount prompt: Uses Minecraft's normal mount prompt on touch controls, controllers, and keyboard/mouse.
 - Sneak-to-interact: Crouching allows players to feed, heal, lead, or rename mounts without accidentally mounting.
 - Manual steering: Autonomous wandering and head-turning are disabled while mounted.
+- Jumping and stepping: Ground mounts jump when you press jump instead of dismounting you, and walk up one block without jumping.
 - Wall climbing: Tamed Spiders and Cave Spiders can scale vertical surfaces and cliffs while mounted.
 - Supported mounts: Spider, Cave Spider, Ravager, Iron Golem, Hoglin, Zoglin, Breeze, Ghast, and Phantom. The With Bosses subpack adds Warden and Wither.
 - Flying mounts: Tamed Ghasts and Phantoms can be steered through the air while mounted. A tamed Wither can too on the With Bosses subpack.

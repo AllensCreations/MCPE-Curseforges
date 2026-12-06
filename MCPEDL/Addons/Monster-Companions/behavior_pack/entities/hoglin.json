@@ -429,6 +429,18 @@
           ]
         },
         "minecraft:input_ground_controlled": {},
+        "minecraft:can_power_jump": {},
+        "minecraft:horse.jump_strength": {
+          "value": {
+            "range_min": 0.4,
+            "range_max": 1.0
+          }
+        },
+        "minecraft:variable_max_auto_step": {
+          "base_value": 0.5625,
+          "controlled_value": 1.0625,
+          "jump_prevented_value": 0.5625
+        },
         "minecraft:behavior.player_ride_tamed": {},
         "minecraft:behavior.nearest_attackable_target": {
           "priority": 2,
