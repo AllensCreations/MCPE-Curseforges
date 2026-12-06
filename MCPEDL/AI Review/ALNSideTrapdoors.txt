@@ -4,10 +4,10 @@
 
 - **Export request:** `MCPEDL/Addons/ALNSideTrapdoors`
 - **Destination:** `MCPEDL/Addons/ALNSideTrapdoors`
-- **CURRENT VERSION: v9 / NEXT UPDATE: v10**  (`MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md`)
+- **CURRENT VERSION: v10 / NEXT UPDATE: v11**  (`MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 39
-- **Skipped binary:** 2
+- **Skipped binary:** 4
 - **Paths not found:** 0
 
 ### Files in this export
@@ -54,12 +54,14 @@
 
 ### Script / Function TOC
 
-- `MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts`: `isPanel` (L14), `stateOf` (L23), `neighbor` (L31), `setState` (L39), `partnerOf` (L47), `toggle` (L61), `applyPower` (L68), `takeClick` (L88), `clickedRight` (L103), `chooseHinge` (L119), `register` (L138)
+- `MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts`: `isPanel` (L14), `hasBlock` (L23), `stateOf` (L32), `neighbor` (L40), `setState` (L48), `partnerOf` (L56), `toggle` (L70), `applyPower` (L77), `takeClick` (L97), `clickedRight` (L112), `chooseHinge` (L128), `register` (L155)
 
-### Skipped (binary): 2 file(s)
+### Skipped (binary): 4 file(s)
 
 - `MCPEDL/Addons/ALNSideTrapdoors/assets/banner.png`
 - `MCPEDL/Addons/ALNSideTrapdoors/assets/snapshots/Screenshot_20261206_221955_com.mojang.v126661xxxx.jpg`
+- `MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/pack_icon.png`
+- `MCPEDL/Addons/ALNSideTrapdoors/resource_pack/pack_icon.png`
 
 ---
 
@@ -208,7 +210,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v9 / NEXT UPDATE: v10).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v10 / NEXT UPDATE: v11).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -920,17 +922,17 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/manifest.json (62 lines, 1089 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/manifest.json (62 lines, 1095 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SideTrapdoors (v9)",
+    "name": "ALN:SideTrapdoors (v10)",
     "description": "Door-style wooden side trapdoors with hinge, open and double-door behavior. by ALNStudios",
     "uuid": "3b465d43-56ec-407f-a1cd-51ebff16acb9",
     "version": [
-      9,
+      10,
       0,
       0
     ],
@@ -945,7 +947,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "c0b45649-8b93-4467-a8c7-dd59b7885c46",
       "version": [
-        9,
+        10,
         0,
         0
       ]
@@ -956,7 +958,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "entry": "scripts/main.js",
       "uuid": "3d8706f2-6fcb-422c-847c-7488ba8d39b3",
       "version": [
-        9,
+        10,
         0,
         0
       ]
@@ -966,7 +968,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "ee9c2465-a8e1-4dd9-8f2b-c9491e108cfe",
       "version": [
-        9,
+        10,
         0,
         0
       ]
@@ -981,7 +983,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "9.0.0"
+    "version": "10.0.0"
   }
 }
 ```
@@ -1389,7 +1391,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/lib/README.md (10 lines, 1071 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/lib/README.md (10 lines, 1284 bytes)
 
 ```
 # ALN:SideTrapdoors script notes
@@ -1400,10 +1402,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 Events used: `system.beforeEvents.startup` (component registration), `world.beforeEvents.playerInteractWithBlock` (click position), `world.afterEvents.playerPlaceBlock` (hinge choice).
 
-Known limits: hinge choice follows the vanilla door rule: a neighbor panel decides first, otherwise the clicked half of the block face; the click position is read from the interaction before placement. Solid neighbor blocks are not checked. Redstone hook falls back to no redstone support if the game rejects it. Not tested in game.
+Known limits: hinge choice follows the vanilla door rule: a neighbor panel decides first, then a side that has a block (not air, not liquid) while the other side has none, otherwise the clicked half of the block face; the click position is read from the interaction before placement. The block check uses `isAir` and `isLiquid`, not `isSolid` (pre-release only, not verified for the stable module), so plants and other non-solid blocks count as a block. Redstone hook falls back to no redstone support if the game rejects it. Not tested in game.
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts (172 lines, 5305 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts (189 lines, 5742 bytes)
 
 ```
 import { world, system, Block, BlockComponentRegistry, BlockComponentPlayerInteractEvent, BlockComponentRedstoneUpdateEvent } from "@minecraft/server";
@@ -1423,6 +1425,15 @@ function isPanel(block: Block | undefined): block is Block {
   if (!block) return false;
   try {
     return IDS.has(block.typeId);
+  } catch {
+    return false;
+  }
+}
+
+function hasBlock(block: Block | undefined): boolean {
+  if (!block) return false;
+  try {
+    return !block.isAir && !block.isLiquid;
   } catch {
     return false;
   }
@@ -1530,13 +1541,21 @@ function chooseHinge(block: Block): void {
   if (typeof direction !== "string") return;
   const left = LEFT[direction];
   if (!left) return;
-  const hasLeft = isPanel(neighbor(block, left.x, left.z));
-  const hasRight = isPanel(neighbor(block, -left.x, -left.z));
+  const leftSide = neighbor(block, left.x, left.z);
+  const rightSide = neighbor(block, -left.x, -left.z);
+  const hasLeft = isPanel(leftSide);
+  const hasRight = isPanel(rightSide);
+  const blockLeft = hasBlock(leftSide);
+  const blockRight = hasBlock(rightSide);
   let hinge = "left";
   if (hasLeft && !hasRight) {
     hinge = "right";
   } else if (hasRight && !hasLeft) {
     hinge = "left";
+  } else if (blockLeft && !blockRight) {
+    hinge = "left";
+  } else if (blockRight && !blockLeft) {
+    hinge = "right";
   } else if (clickedRight(direction, point)) {
     hinge = "right";
   }
@@ -1579,12 +1598,17 @@ world.afterEvents.playerPlaceBlock.subscribe((event) => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md (55 lines, 3052 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md (60 lines, 3455 bytes)
 
 ```
 # Changelog — ALN:SideTrapdoors
 
 ---
+
+## [v10] - 2026-12-06 - Hinge Attaches to Blocks
+
+### Fixed
+- **Hinge placement**: The hinge of a side trapdoor now attaches to a block beside it instead of empty space. When only one side has a block, the hinge goes on that side. With a block on both sides or on neither, the half of the block face you click still decides. A neighboring side trapdoor still gives the opposite hinge for double doors.
 
 ## [v9] - 2026-12-06 - North and South Placement Facing
 
@@ -1638,7 +1662,7 @@ world.afterEvents.playerPlaceBlock.subscribe((event) => {
 - **Redstone and Crafting**: Redstone opens and closes them, and one vanilla wooden trapdoor crafts one side trapdoor of the same wood.
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/DESCRIPTION.md (83 lines, 4848 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/DESCRIPTION.md (83 lines, 5033 bytes)
 
 ```
 # ALN:SideTrapdoors — Door-Style Wooden Side Trapdoors
@@ -1665,8 +1689,8 @@ Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it 
 
 ### Door Hinges and Opening
 - **What Happens**: Right-click a panel to swing it 90 degrees around its hinge, then right-click again to close it.
-- **How It Works**: The panel faces the way you face. Its hinge follows where you click, left or right half, like a vanilla door. Place a panel next to another panel you face the same way and it takes the opposite hinge, so the two open apart like a double door.
-- **Good To Know**: With no panel next to it, click the right half of the block face to put the hinge on the right.
+- **How It Works**: The panel faces the way you face. Its hinge goes on the side that has a block, so it never hangs on empty space when the other side is covered; otherwise it follows where you click, left or right half, like a vanilla door. Place a panel next to another panel you face the same way and it takes the opposite hinge, so the two open apart like a double door.
+- **Good To Know**: With a block on both sides or on neither, click the right half of the block face to put the hinge on the right. Flowers, grass and other small plants count as a block.
 
 ### Double Door Linking
 - **What Happens**: Two side-by-side panels with opposite hinges open and close together when you use either one.
@@ -1733,7 +1757,7 @@ Minecraft Bedrock add-on, ALN:SideTrapdoors Bedrock mod, wooden side trapdoor, v
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/README.md (23 lines, 1046 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/README.md (23 lines, 1047 bytes)
 
 ```
 # ALNSideTrapdoors
@@ -1747,7 +1771,7 @@ Download the current release of **ALNSideTrapdoors** for Minecraft Bedrock Editi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V9.mcaddon)
+- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V10.mcaddon)
 
 ## Installation
 
@@ -1760,17 +1784,17 @@ Download the current release of **ALNSideTrapdoors** for Minecraft Bedrock Editi
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNSideTrapdoors/DESCRIPTION.md).
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/resource_pack/manifest.json (37 lines, 608 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/resource_pack/manifest.json (37 lines, 612 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SideTrapdoors (v9)",
+    "name": "ALN:SideTrapdoors (v10)",
     "description": "Door textures for ALN:SideTrapdoors. by ALNStudios",
     "uuid": "ee9c2465-a8e1-4dd9-8f2b-c9491e108cfe",
     "version": [
-      9,
+      10,
       0,
       0
     ],
@@ -1785,7 +1809,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "d652b621-727d-49a0-80d9-400f461dce77",
       "version": [
-        9,
+        10,
         0,
         0
       ]
@@ -1796,7 +1820,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "9.0.0"
+    "version": "10.0.0"
   }
 }
 ```

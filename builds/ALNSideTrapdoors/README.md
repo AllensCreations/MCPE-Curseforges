@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNSideTrapdoors** by ALNSt
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNSideTrapdoors V9.mcaddon`** | `.mcaddon` | ~211 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V9.mcaddon) |
+| **`ALNSideTrapdoors V10.mcaddon`** | `.mcaddon` | ~211 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V10.mcaddon) |
 
 ---
 

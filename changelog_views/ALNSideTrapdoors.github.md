@@ -1,9 +1,19 @@
 # Changelog — ALN:SideTrapdoors
 
-## [v9] - 2026-12-06 - North and South Placement Facing
+## [v10] - 2026-12-06 - Hinge Attaches to Blocks
 
 ### Fixed
+- **Hinge placement**: The hinge of a side trapdoor now attaches to a block beside it instead of empty space. When only one side has a block, the hinge goes on that side. With a block on both sides or on neither, the half of the block face you click still decides. A neighboring side trapdoor still gives the opposite hinge for double doors.
+
+<details>
+<summary><b>9.0.x</b> (1 release)</summary>
+
+### [v9] - 2026-12-06 - North and South Placement Facing
+
+#### Fixed
 - **North and south placement**: Side trapdoors placed facing north or south now sit on the same edge of the block as the east and west ones, with the hinge on the same side. Open panels and their hitboxes follow. East and west are unchanged.
+
+</details>
 
 <details>
 <summary><b>8.0.x</b> (1 release)</summary>
