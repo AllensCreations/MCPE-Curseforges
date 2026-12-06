@@ -1,0 +1,8 @@
+{
+  "changelog_version": "4.0.0",
+  "manifest_version": "4.0.0",
+  "packages": {
+    "ALNSpawnControl V4.mcpack": "c22411ccc09e816b29c91fe1800030fc998a1aedf2597e2e8e8dda1d8e542186"
+  },
+  "source_sha256": "0800c48bc308da9e84533b5ec9646ab87ad4ec1480abc00fb64a2e27c3788cdf"
+}

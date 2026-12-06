@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Script/ALNSpawnControl`
 - **Destination:** `MCPEDL/Script/ALNSpawnControl`
-- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Script/ALNSpawnControl/CHANGELOG.md`)
+- **CURRENT VERSION: v4 / NEXT UPDATE: v5**  (`MCPEDL/Script/ALNSpawnControl/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 10
+- **Text files:** 11
 - **Skipped binary:** 7
 - **Paths not found:** 0
 
@@ -15,6 +15,7 @@
 - `MCPEDL/Script/ALNSpawnControl/behavior_pack/manifest.json`
 - `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/lib/README.md`
 - `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/main.js`
+- `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_boost.js`
 - `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_filter.js`
 - `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_registry.js`
 - `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_ui.js`
@@ -25,9 +26,10 @@
 
 ### Script / Function TOC
 
-- `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_filter.js`: `getBlockedCount` (L6), `resetBlockedCount` (L10), `registerSpawnFilter` (L44)
-- `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_registry.js`: `getSpawnRules` (L86), `saveSpawnRules` (L107), `getSpawnConfig` (L111), `saveSpawnConfig` (L130), `getAllMobIds` (L134)
-- `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_ui.js`: `hasAdminPermission` (L15), `registerSpawnUI` (L30), `openMainMenu` (L60), `openCategoryMenu` (L128), `openPresetsMenu` (L167), `openGlobalSettingsMenu` (L220), `isTamedEntity` (L251), `isNameTaggedEntity` (L268), `isLeashedEntity` (L276), `isRiddenEntity` (L285), `isChestedEntity` (L294), `getMobNameMap` (L310), `getGroupMobIds` (L320), `loadPurgeOptions` (L328), `savePurgeOptions` (L361), `scanPurge` (L368), `describeKept` (L418), `countDisabledLoaded` (L428), `openPurgeMenu` (L448), `openPurgeMobPicker` (L481), `openPurgeConfirm` (L518), `runPurge` (L554), `showPurgeResult` (L580)
+- `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_boost.js`: `getBoostedCount` (L12), `takeBudget` (L16), `rollExtra` (L31), `countNearby` (L37), `applySpawnBoost` (L51)
+- `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_filter.js`: `getBlockedCount` (L7), `resetBlockedCount` (L11), `registerSpawnFilter` (L45)
+- `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_registry.js`: `getSpawnRules` (L86), `saveSpawnRules` (L107), `getSpawnConfig` (L111), `saveSpawnConfig` (L130), `getAllMobIds` (L134), `isBoostable` (L178), `clampMultiplier` (L182), `clampCap` (L191), `normalizeBoost` (L200), `getSpawnBoost` (L217), `saveSpawnBoost` (L233), `getMobMultiplier` (L238)
+- `MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_ui.js`: `hasAdminPermission` (L28), `registerSpawnUI` (L43), `openMainMenu` (L73), `openCategoryMenu` (L148), `openPresetsMenu` (L187), `openGlobalSettingsMenu` (L240), `isTamedEntity` (L271), `isNameTaggedEntity` (L288), `isLeashedEntity` (L296), `isRiddenEntity` (L305), `isChestedEntity` (L314), `getMobNameMap` (L330), `getGroupMobIds` (L340), `loadPurgeOptions` (L348), `savePurgeOptions` (L381), `scanPurge` (L388), `describeKept` (L438), `countDisabledLoaded` (L448), `openPurgeMenu` (L468), `openPurgeMobPicker` (L501), `openPurgeConfirm` (L538), `runPurge` (L574), `showPurgeResult` (L600), `openBoostMenu` (L615), `openBoostSettingsMenu` (L651), `openBoostCategoryMenu` (L677)
 
 ### Skipped (binary): 7 file(s)
 
@@ -186,7 +188,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v4 / NEXT UPDATE: v5).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -618,7 +620,7 @@ Single source for every doc rule and template (2.1 to 2.5), the `/checkrm` audit
 - ALWAYS follow exactly: same headings, text, order, labels, bullet format. NEVER add/remove/rename/merge/reorder sections. NEVER boilerplate or text outside the template.
 - Only optional sections, in this order directly after How to Use: `## Commands` (lines `- `/command options`: what it does`; only for packs with real player commands) then `## Common Questions` (engaging hook Q&A connected to the pack's best highlights, features, or player benefits; lines `- **Question**: answer`). Omit a whole section without verified content. The CurseForge view shows Commands in its own box with a cheats note, and renders Common Questions as minimal collapsible spoilers.
 - ALWAYS replace every `[placeholder]` and `verified-...` marker. NEVER leave one.
-- `.mcworld` installs may vary; multiple verified world variants may be listed. 
+- `.mcworld` installs may vary; multiple verified world variants may be listed.
 
 README.md (exactly 11 non-empty lines). Direct package URL if it exists, else official category catalog. Format = real (`.mcaddon`/`.mcpack`/`.mcworld`). `.mcworld` step 3 = `3. Find the imported world in your Worlds list and open it.` Preserve all verified world links.
 
@@ -782,19 +784,19 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/manifest.json (49 lines, 888 bytes)
+## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/manifest.json (49 lines, 897 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SpawnControl (v3.0.3)",
-    "description": "Custom mob spawn whitelist and categorized form control panel. by ALNStudios",
+    "name": "ALN:SpawnControl (v4)",
+    "description": "Custom mob spawn whitelist, spawn boost and categorized form control panel. by ALNStudios",
     "uuid": "698a7800-3ede-4b9b-8cab-e61eaa1c17c8",
     "version": [
-      3,
+      4,
       0,
-      3
+      0
     ],
     "min_engine_version": [
       1,
@@ -808,9 +810,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "23b82696-046f-45bf-a630-6e5de0e46dee",
       "version": [
-        3,
+        4,
         0,
-        3
+        0
       ],
       "entry": "scripts/main.js"
     }
@@ -830,12 +832,12 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "3.0.3"
+    "version": "4.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/lib/README.md (44 lines, 1172 bytes)
+## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/lib/README.md (50 lines, 2368 bytes)
 
 ```
 # ALN:SpawnControl: script notes (scripts/lib)
@@ -848,16 +850,18 @@ Extracted from the script files; nothing here was run in game.
 | File | Lines | Purpose |
 | :-- | --: | :-- |
 | `scripts/main.js` | 9 | (no header comment) |
-| `scripts/spawn_filter.js` | 80 | (no header comment) |
-| `scripts/spawn_registry.js` | 143 | (no header comment) |
-| `scripts/spawn_ui.js` | 595 | (no header comment) |
+| `scripts/spawn_boost.js` | 101 | (no header comment) |
+| `scripts/spawn_filter.js` | 82 | (no header comment) |
+| `scripts/spawn_registry.js` | 242 | (no header comment) |
+| `scripts/spawn_ui.js` | 718 | (no header comment) |
 
 ## Imports
 
-- `@minecraft/server` (in `main.js`, `spawn_filter.js`, `spawn_ui.js`)
+- `@minecraft/server` (in `main.js`, `spawn_boost.js`, `spawn_filter.js`, `spawn_ui.js`)
 - `@minecraft/server-ui` (in `spawn_ui.js`)
 - `./spawn_filter.js` (in `main.js`, `spawn_ui.js`)
-- `./spawn_registry.js` (in `spawn_filter.js`, `spawn_ui.js`)
+- `./spawn_boost.js` (in `spawn_filter.js`, `spawn_ui.js`)
+- `./spawn_registry.js` (in `spawn_boost.js`, `spawn_filter.js`, `spawn_ui.js`)
 - `./spawn_ui.js` (in `main.js`)
 
 ## Events
@@ -877,10 +881,14 @@ Extracted from the script files; nothing here was run in game.
 - MessageFormData
 - ModalFormData
 - dynamic properties (saved data)
+- ModalFormData sliders (Spawn Boost multipliers)
 
 ## Notes (AI review)
 
-Known limits, design decisions and things to check on the next update go here. Not filled in yet.
+- Spawn Boost (v4): `applySpawnBoost` runs from the `entitySpawn` handler for allowed mobs when `cause` is `Spawned` and spawns extra copies at the source entity's own location with `initialPersistence: false`. Copies get the tag `aln_sc_boost` and are never boosted again. Limits: nearby cap per type within 32 blocks, 16 extra spawns per tick. No block checks are made.
+- Not verified in game: whether Spawn Eggs, spawners and summon commands arrive with the same cause as natural spawns (they may be boosted), and whether copies stack above the vanilla mob cap.
+- Docs queried (2026-12-07): `/microsoftdocs/minecraft-creator`. Verified: `Dimension.spawnEntity`, `SpawnEntityOptions`, `EntityQueryOptions.maxDistance`, `ModalFormData` slider, dropdown, toggle, `@minecraft/server` 2.11.0 and `@minecraft/server-ui` 2.3.0 as latest stable.
+- Not verified against docs: `EntityInitializationCause` members, `EntitySpawnAfterEvent.cause`, `Entity.location`, `Entity.dimension`, `Entity.hasTag`/`addTag`, `EntityQueryOptions.type`/`location`, `Entity.remove`. Re-check on the next module bump.
 ```
 
 ## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/main.js (9 lines, 246 bytes)
@@ -896,11 +904,117 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_filter.js (80 lines, 1870 bytes)
+## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_boost.js (101 lines, 2198 bytes)
+
+```
+import { world, system, EntityInitializationCause } from "@minecraft/server";
+import { getSpawnBoost, getMobMultiplier, isBoostable } from "./spawn_registry.js";
+
+const BOOST_TAG = "aln_sc_boost";
+const NEARBY_RADIUS = 32;
+const MAX_EXTRA_PER_TICK = 16;
+
+let boostedCount = 0;
+let extraThisTick = 0;
+let resetQueued = false;
+
+export function getBoostedCount() {
+  return boostedCount;
+}
+
+function takeBudget() {
+  if (extraThisTick >= MAX_EXTRA_PER_TICK) {
+    return false;
+  }
+  extraThisTick++;
+  if (!resetQueued) {
+    resetQueued = true;
+    system.run(() => {
+      extraThisTick = 0;
+      resetQueued = false;
+    });
+  }
+  return true;
+}
+
+function rollExtra(multiplier) {
+  const extra = multiplier - 1;
+  const whole = Math.floor(extra);
+  return Math.random() < extra - whole ? whole + 1 : whole;
+}
+
+function countNearby(dimension, location, typeId) {
+  let count = 0;
+  try {
+    const found = dimension.getEntities({ location: location, maxDistance: NEARBY_RADIUS, type: typeId });
+    for (const other of found) {
+      if (other.typeId === typeId) {
+        count++;
+      }
+    }
+  } catch (e) {
+  }
+  return count;
+}
+
+export function applySpawnBoost(event) {
+  if (event.cause !== EntityInitializationCause.Spawned) {
+    return;
+  }
+
+  const entity = event.entity;
+  try {
+    const typeId = entity.typeId;
+    if (!isBoostable(typeId)) {
+      return;
+    }
+
+    const boost = getSpawnBoost(world);
+    if (!boost.enabled) {
+      return;
+    }
+
+    if (entity.hasTag(BOOST_TAG)) {
+      return;
+    }
+
+    const extra = rollExtra(getMobMultiplier(boost, typeId));
+    if (extra <= 0) {
+      return;
+    }
+
+    const dimension = entity.dimension;
+    const location = entity.location;
+    let nearby = countNearby(dimension, location, typeId);
+
+    for (let i = 0; i < extra && nearby < boost.nearbyCap; i++) {
+      if (!takeBudget()) {
+        break;
+      }
+      const copy = dimension.spawnEntity(typeId, location, { initialPersistence: false });
+      try {
+        copy.addTag(BOOST_TAG);
+      } catch (e) {
+        try {
+          copy.remove();
+        } catch (e2) {
+        }
+        break;
+      }
+      nearby++;
+      boostedCount++;
+    }
+  } catch (e) {
+  }
+}
+```
+
+## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_filter.js (82 lines, 1952 bytes)
 
 ```
 import { world, EntityInitializationCause } from "@minecraft/server";
 import { getSpawnRules, getSpawnConfig } from "./spawn_registry.js";
+import { applySpawnBoost } from "./spawn_boost.js";
 
 let blockedCount = 0;
 
@@ -956,6 +1070,7 @@ export function registerSpawnFilter() {
 
     const rules = getSpawnRules(world);
     if (rules[typeId] !== false) {
+      applySpawnBoost(event);
       return;
     }
 
@@ -980,7 +1095,7 @@ export function registerSpawnFilter() {
 }
 ```
 
-## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_registry.js (143 lines, 4971 bytes)
+## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_registry.js (242 lines, 7517 bytes)
 
 ```
 export const MOB_CATEGORIES = {
@@ -1125,9 +1240,108 @@ export function getAllMobIds() {
   }
   return ids;
 }
+const BOOST_KEY = "aln_spawn_boost";
+
+export const BOOST_MIN = 1;
+export const BOOST_MAX = 6;
+export const BOOST_STEP = 0.5;
+export const BOOST_DEFAULT = 2;
+export const CAP_MIN = 4;
+export const CAP_MAX = 40;
+export const CAP_STEP = 2;
+export const CAP_DEFAULT = 16;
+
+const BOOST_EXCLUDED = new Set([
+  "minecraft:warden",
+  "minecraft:elder_guardian",
+  "minecraft:wither",
+  "minecraft:ender_dragon",
+  "minecraft:villager",
+  "minecraft:iron_golem",
+  "minecraft:snow_golem",
+  "minecraft:allay",
+  "minecraft:pillager",
+  "minecraft:vindicator",
+  "minecraft:evoker",
+  "minecraft:ravager",
+  "minecraft:shulker",
+  "minecraft:creaking",
+  "minecraft:bee",
+  "minecraft:slime",
+  "minecraft:magma_cube"
+]);
+
+const MOB_ID_SET = new Set(getAllMobIds());
+
+let boostCache = null;
+
+export function isBoostable(id) {
+  return MOB_ID_SET.has(id) && !BOOST_EXCLUDED.has(id);
+}
+
+export function clampMultiplier(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) {
+    return BOOST_DEFAULT;
+  }
+  const stepped = Math.round(n / BOOST_STEP) * BOOST_STEP;
+  return Math.min(BOOST_MAX, Math.max(BOOST_MIN, stepped));
+}
+
+export function clampCap(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) {
+    return CAP_DEFAULT;
+  }
+  const stepped = Math.round(n / CAP_STEP) * CAP_STEP;
+  return Math.min(CAP_MAX, Math.max(CAP_MIN, stepped));
+}
+
+function normalizeBoost(raw) {
+  const source = raw && typeof raw === "object" ? raw : {};
+  const rawMobs = source.mobs && typeof source.mobs === "object" ? source.mobs : {};
+  const mobs = {};
+  for (const id of Object.keys(rawMobs)) {
+    if (isBoostable(id)) {
+      mobs[id] = clampMultiplier(rawMobs[id]);
+    }
+  }
+  return {
+    enabled: Boolean(source.enabled),
+    multiplier: source.multiplier === undefined ? BOOST_DEFAULT : clampMultiplier(source.multiplier),
+    nearbyCap: source.nearbyCap === undefined ? CAP_DEFAULT : clampCap(source.nearbyCap),
+    mobs
+  };
+}
+
+export function getSpawnBoost(world) {
+  if (boostCache) {
+    return boostCache;
+  }
+  let parsed = null;
+  try {
+    const raw = world.getDynamicProperty(BOOST_KEY);
+    if (typeof raw === "string") {
+      parsed = JSON.parse(raw);
+    }
+  } catch (e) {
+  }
+  boostCache = normalizeBoost(parsed);
+  return boostCache;
+}
+
+export function saveSpawnBoost(world, boost) {
+  boostCache = normalizeBoost(boost);
+  world.setDynamicProperty(BOOST_KEY, JSON.stringify(boostCache));
+}
+
+export function getMobMultiplier(boost, id) {
+  const own = boost.mobs[id];
+  return own === undefined ? boost.multiplier : own;
+}
 ```
 
-## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_ui.js (595 lines, 16772 bytes)
+## FILE: MCPEDL/Script/ALNSpawnControl/behavior_pack/scripts/spawn_ui.js (718 lines, 20758 bytes)
 
 ```
 import { world, system } from "@minecraft/server";
@@ -1138,9 +1352,22 @@ import {
   saveSpawnRules,
   getSpawnConfig,
   saveSpawnConfig,
-  getAllMobIds
+  getAllMobIds,
+  getSpawnBoost,
+  saveSpawnBoost,
+  isBoostable,
+  getMobMultiplier,
+  clampMultiplier,
+  clampCap,
+  BOOST_MIN,
+  BOOST_MAX,
+  BOOST_STEP,
+  CAP_MIN,
+  CAP_MAX,
+  CAP_STEP
 } from "./spawn_registry.js";
 import { getBlockedCount } from "./spawn_filter.js";
+import { getBoostedCount } from "./spawn_boost.js";
 
 const ADMIN_TAG = "aln_admin";
 
@@ -1192,6 +1419,7 @@ export function registerSpawnUI() {
 function openMainMenu(player) {
   const rules = getSpawnRules(world);
   const config = getSpawnConfig(world);
+  const boost = getSpawnBoost(world);
   const allIds = getAllMobIds();
 
   let allowedCount = 0;
@@ -1215,6 +1443,8 @@ function openMainMenu(player) {
     `§eBlocked Spawns This Session: §f${getBlockedCount()}\n` +
     `§bFilter Mode: §f${config.blockSpawnEggs ? "All Sources (Inc. Eggs)" : "Natural Only"}\n` +
     `§dAdmin Tag Lock: §f${config.adminOnly ? "Enabled" : "Disabled"}\n` +
+    `§6Spawn Boost: §f${boost.enabled ? "On, x" + boost.multiplier : "Off"}\n` +
+    `§6Extra Spawns This Session: §f${getBoostedCount()}\n` +
     `§cDisabled Mobs Loaded Now: §f${countDisabledLoaded()}`
   );
 
@@ -1225,6 +1455,7 @@ function openMainMenu(player) {
   form.button("§6Quick Presets\n§8Enable/Disable Groups");
   form.button("§3Global Filter Settings\n§8Mode & Admin Lock");
   form.button("§cPurge Disabled Mobs\n§8Choose what gets removed");
+  form.button("§6Spawn Boost\n§8Multiply enabled mob spawns");
 
   form.show(player).then((response) => {
     if (response.canceled) {
@@ -1252,6 +1483,9 @@ function openMainMenu(player) {
         break;
       case 6:
         openPurgeMenu(player);
+        break;
+      case 7:
+        openBoostMenu(player);
         break;
     }
   });
@@ -1724,14 +1958,128 @@ function showPurgeResult(player, purged, kept, removed, note) {
   form.show(player).then(() => {
   });
 }
+function openBoostMenu(player) {
+  const boost = getSpawnBoost(world);
+  const keys = Object.keys(MOB_CATEGORIES);
+
+  const form = new ActionFormData();
+  form.title("§6Spawn Boost");
+  form.body(
+    `§7Extra copies of enabled mobs appear next to each normal spawn.\n\n` +
+    `§fStatus: ${boost.enabled ? "§aOn" : "§cOff"}\n` +
+    `§bDefault Multiplier: §fx${boost.multiplier}\n` +
+    `§bNearby Limit: §f${boost.nearbyCap} per mob type\n` +
+    `§bMob Overrides: §f${Object.keys(boost.mobs).length}`
+  );
+
+  form.button("§3Boost Settings\n§8Switch, multiplier, limit");
+  for (const key of keys) {
+    form.button(`§2${MOB_CATEGORIES[key].name}\n§8Set a multiplier per mob`);
+  }
+
+  form.show(player).then((response) => {
+    if (response.canceled) {
+      return;
+    }
+
+    if (response.selection === 0) {
+      openBoostSettingsMenu(player);
+      return;
+    }
+
+    const key = keys[response.selection - 1];
+    if (key) {
+      openBoostCategoryMenu(player, key);
+    }
+  });
+}
+
+function openBoostSettingsMenu(player) {
+  const boost = getSpawnBoost(world);
+  const form = new ModalFormData();
+  form.title("§3Spawn Boost Settings");
+
+  form.toggle("Enable Spawn Boost", { defaultValue: boost.enabled });
+  form.slider("Default Multiplier", BOOST_MIN, BOOST_MAX, { valueStep: BOOST_STEP, defaultValue: boost.multiplier });
+  form.slider("Nearby Limit Per Mob Type", CAP_MIN, CAP_MAX, { valueStep: CAP_STEP, defaultValue: boost.nearbyCap });
+  form.dropdown("Mob Overrides", ["Keep", "Reset All"], { defaultValueIndex: 0 });
+
+  form.show(player).then((response) => {
+    if (response.canceled || !response.formValues) {
+      return;
+    }
+
+    const current = getSpawnBoost(world);
+    saveSpawnBoost(world, {
+      enabled: Boolean(response.formValues[0]),
+      multiplier: clampMultiplier(response.formValues[1]),
+      nearbyCap: clampCap(response.formValues[2]),
+      mobs: Number(response.formValues[3]) === 1 ? {} : current.mobs
+    });
+    player.onScreenDisplay.setActionBar("§a[SpawnControl] §fSaved Spawn Boost settings!");
+  });
+}
+
+function openBoostCategoryMenu(player, categoryKey) {
+  const category = MOB_CATEGORIES[categoryKey];
+  if (!category) {
+    return;
+  }
+
+  const rules = getSpawnRules(world);
+  const boost = getSpawnBoost(world);
+  const mobs = category.mobs.filter((mob) => isBoostable(mob.id) && rules[mob.id] !== false);
+
+  if (mobs.length === 0) {
+    player.onScreenDisplay.setActionBar(`§e[SpawnControl] §fNo enabled mobs in ${category.name} can be boosted.`);
+    return;
+  }
+
+  const form = new ModalFormData();
+  form.title(`§6Boost: ${category.name}`);
+  for (const mob of mobs) {
+    form.slider(mob.name, BOOST_MIN, BOOST_MAX, { valueStep: BOOST_STEP, defaultValue: getMobMultiplier(boost, mob.id) });
+  }
+
+  form.show(player).then((response) => {
+    if (response.canceled || !response.formValues) {
+      return;
+    }
+
+    const current = getSpawnBoost(world);
+    const next = { enabled: current.enabled, multiplier: current.multiplier, nearbyCap: current.nearbyCap, mobs: { ...current.mobs } };
+    mobs.forEach((mob, index) => {
+      const value = clampMultiplier(response.formValues[index]);
+      if (value === next.multiplier) {
+        delete next.mobs[mob.id];
+      } else {
+        next.mobs[mob.id] = value;
+      }
+    });
+
+    saveSpawnBoost(world, next);
+    player.onScreenDisplay.setActionBar(`§a[SpawnControl] §fUpdated ${category.name} boost!`);
+  });
+}
 ```
 
-## FILE: MCPEDL/Script/ALNSpawnControl/CHANGELOG.md (52 lines, 3077 bytes)
+## FILE: MCPEDL/Script/ALNSpawnControl/CHANGELOG.md (63 lines, 3911 bytes)
 
 ```
 # Changelog — ALN:SpawnControl
 
 ---
+
+## [v4] - 2026-12-07 - Improved Spawn Rates
+
+### Added
+- **Spawn Boost**: A new Spawn Boost menu multiplies enabled mobs. Each time an enabled mob spawns, extra copies appear at the same spot. Pick a default multiplier from x1 to x6.
+- **Per-Mob Multipliers**: Every mob group has its own boost screen to give single mobs a different multiplier. Disabled mobs are hidden there.
+- **Nearby Limit**: Choose how many of the same mob may be within 32 blocks before the boost stops adding copies (4 to 40).
+- **Boost Dashboard Lines**: The dashboard shows whether Spawn Boost is on, its default multiplier and how many extra mobs it added this session.
+
+### Improved & Balanced
+- **Safe Defaults**: Spawn Boost is off by default. Bosses, Villager, golems, raid mobs, Allay, Bee, Shulker, Creaking, Slime and Magma Cube are never boosted.
 
 ## [v3.0.3] - 2026-11-20 - Safer and Smarter Purge
 
@@ -1781,7 +2129,7 @@ function showPurgeResult(player, purged, kept, removed, note) {
 - **Global Filter Settings**: Configure whether rules affect natural spawns only or all spawn causes including Spawn Eggs, enable an Admin Tag Lock, and trigger an immediate entity purge.
 ```
 
-## FILE: MCPEDL/Script/ALNSpawnControl/DESCRIPTION.md (90 lines, 6828 bytes)
+## FILE: MCPEDL/Script/ALNSpawnControl/DESCRIPTION.md (95 lines, 7735 bytes)
 
 ```
 # ALN:SpawnControl — Custom Mob Spawn Whitelist & Toggle UI
@@ -1791,13 +2139,13 @@ function showPurgeResult(player, purged, kept, removed, note) {
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Control world mob spawns with individual switches for 58 creatures, presets, and filter rules opened from a Spawn Control book.**
+**Control spawns for 58 creatures with switches, presets, filters and a spawn multiplier of up to x6, all from a Spawn Control book.**
 
 > ALN:SpawnControl adds an interactive in-game control panel to configure individual mob spawning rules across 4 categorized rosters. It suits world builders, realm administrators, and survival players wanting a fine-tuned environment without custom entities.
 
 ## Overview
 
-Rename a vanilla Book to "Spawn Control" on an Anvil and use it to open the control panel. From the dashboard, players can inspect active mob counts, configure 4 categorized mob rosters with individual toggles, apply one-tap presets, see how many disabled mobs are currently loaded, configure global filter modes, or open the separate purge menu to remove existing disabled mobs. All preferences are saved persistently to world storage.
+Rename a vanilla Book to "Spawn Control" on an Anvil and use it to open the control panel. From the dashboard, players can inspect active mob counts, configure 4 categorized mob rosters with individual toggles, apply one-tap presets, see how many disabled mobs are currently loaded, configure global filter modes, boost how many enabled mobs appear, or open the separate purge menu to remove existing disabled mobs. All preferences are saved persistently to world storage.
 
 ## Key Features
 
@@ -1818,6 +2166,11 @@ Rename a vanilla Book to "Spawn Control" on an Anvil and use it to open the cont
 ### Global Filter Rules
 - **What Happens**: Global settings let you choose whether spawn restrictions apply only to natural world-gen spawns or also block Spawn Eggs and summon commands.
 - **How It Works**: Leaving natural spawn mode active allows administrators to test mobs using Spawn Eggs while preventing wild spawns.
+
+### Spawn Boost
+- **What Happens**: Every time an enabled mob spawns, extra copies of it appear at the same spot. The default multiplier is x2 and can be set from x1 to x6 in steps of 0.5.
+- **How It Works**: Open Spawn Boost from the dashboard, switch it on and set a default multiplier. Open a mob group to give single mobs their own multiplier, for example x4 for Zombie and x1 for Creeper. Mobs that are switched off stay blocked and are not boosted.
+- **Good To Know**: Spawn Boost is off by default. No copies are added while 16 or more of the same mob are within 32 blocks; the limit can be set from 4 to 40. Bosses, Villager, Iron Golem, Snow Golem, Allay, Bee, Pillager, Vindicator, Evoker, Ravager, Shulker, Creaking, Slime and Magma Cube are never boosted. It has not been tested with Spawn Eggs or summon commands.
 
 ### Entity Purge
 - **What Happens**: A dedicated Purge Disabled Mobs menu scans loaded chunks and removes mobs whose toggles are currently disabled.
@@ -1871,7 +2224,7 @@ Rename a vanilla Book to "Spawn Control" on an Anvil and use it to open the cont
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, ALN:SpawnControl Bedrock mod, mob spawn whitelist, custom mob toggle, spawn control book, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, ALN:SpawnControl Bedrock mod, mob spawn whitelist, custom mob toggle, spawn rate boost, mob spawn multiplier, spawn control book, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 ```
 
 ## FILE: MCPEDL/Script/ALNSpawnControl/project.json (6 lines, 76 bytes)
@@ -1884,7 +2237,7 @@ Minecraft Bedrock add-on, ALN:SpawnControl Bedrock mod, mob spawn whitelist, cus
 }
 ```
 
-## FILE: MCPEDL/Script/ALNSpawnControl/README.md (23 lines, 1013 bytes)
+## FILE: MCPEDL/Script/ALNSpawnControl/README.md (23 lines, 1009 bytes)
 
 ```
 # ALNSpawnControl
@@ -1898,7 +2251,7 @@ Download the current release of **ALNSpawnControl** for Minecraft Bedrock Editio
 ## Download
 
 - **Package format:** `.mcpack`
-- **Direct download:** [Download ALNSpawnControl (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSpawnControl/ALNSpawnControl%20V3.0.3.mcpack)
+- **Direct download:** [Download ALNSpawnControl (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSpawnControl/ALNSpawnControl%20V4.mcpack)
 
 ## Installation
 

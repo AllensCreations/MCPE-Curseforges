@@ -1,8 +1,8 @@
 {
-  "changelog_version": "3.0.3",
-  "manifest_version": "3.0.3",
+  "changelog_version": "4.0.0",
+  "manifest_version": "4.0.0",
   "packages": {
-    "ALNSpawnControl V3.0.3.mcpack": "494678d7ff35a5f00a004c298f819b4e9e60e42a692496847616b344adf97835"
+    "ALNSpawnControl V4.mcpack": "c22411ccc09e816b29c91fe1800030fc998a1aedf2597e2e8e8dda1d8e542186"
   },
-  "source_sha256": "f6a4c49803657d460786930517d89fde24a7ae3e140bbda088330f5a57d65665"
+  "source_sha256": "0800c48bc308da9e84533b5ec9646ab87ad4ec1480abc00fb64a2e27c3788cdf"
 }
