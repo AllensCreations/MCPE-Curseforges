@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v377] - 2026-12-06 - Door Placement Facing
+
+**Spec**: spec_v377.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 15
+
+### Fixed
+- **Placement facing**: The closed panel now sits on the opposite edge of the block from before, matching where a vanilla door sits. Hinge side, double doors and opening are unchanged.
+
 ## [v376] - 2026-12-06 - Door Placement and Trapdoor Textures
 
 **Spec**: spec_v376.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 5

@@ -2,6 +2,11 @@
 
 ---
 
+## [v6] - 2026-12-06 - Door Placement Facing
+
+### Fixed
+- **Placement facing**: The closed panel now sits on the opposite edge of the block from before, matching where a vanilla door sits. Hinge side, double doors and opening are unchanged.
+
 ## [v5] - 2026-12-06 - Door Placement and Trapdoor Textures
 
 ### Improved & Balanced

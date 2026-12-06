@@ -11,13 +11,13 @@
 
 ## Overview
 
-Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it facing a wall. The panel stands on the near edge of the block and swings open around its hinge when you right-click it. Vanilla trapdoors stay unchanged.
+Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it facing a wall. The panel stands on the far edge of the block, like a vanilla door, and swings open around its hinge when you right-click it. Vanilla trapdoors stay unchanged.
 
 ## Key Features
 
 ### Door-Style Side Trapdoors
 - **What Happens**: 13 wooden side trapdoors (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Poplar, Crimson, Warped) look like the matching vanilla trapdoor and stand upright against a block side.
-- **How It Works**: Place one while facing a wall and the panel sits on the near edge of the block, like a door.
+- **How It Works**: Place one while facing a wall and the panel sits on the far edge of the block, like a door.
 - **Good To Know**: Each panel fills one block and uses the vanilla trapdoor texture of its wood.
 
 ### Door Hinges and Opening
