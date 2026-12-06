@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v379] - 2026-12-06 - North and South Hinge Texture
+
+**Spec**: spec_v379.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 2
+
+### Fixed
+- **Hinge texture direction**: Side trapdoors that run east to west, closed when facing north or south and open when facing east or west, now show the hinge pieces on the correct end. Panels that run north to south are unchanged.
+
 ## [v378] - 2026-12-06 - Hinge Texture Direction
 
 **Spec**: spec_v378.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 15
