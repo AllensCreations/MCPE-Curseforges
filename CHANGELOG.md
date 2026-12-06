@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v380] - 2026-12-06 - North and South Placement Facing
+
+**Spec**: spec_v380.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 14
+
+### Fixed
+- **North and south placement**: Side trapdoors placed facing north or south now sit on the same edge of the block as the east and west ones, with the hinge on the same side. Open panels and their hitboxes follow. East and west are unchanged.
+
 ## [v379] - 2026-12-06 - North and South Hinge Texture
 
 **Spec**: spec_v379.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 2

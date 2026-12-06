@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SideTrapdoors (v8)",
+    "name": "ALN:SideTrapdoors (v9)",
     "description": "Door textures for ALN:SideTrapdoors. by ALNStudios",
     "uuid": "ee9c2465-a8e1-4dd9-8f2b-c9491e108cfe",
     "version": [
-      8,
+      9,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "resources",
       "uuid": "d652b621-727d-49a0-80d9-400f461dce77",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -31,6 +31,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "8.0.0"
+    "version": "9.0.0"
   }
 }

@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SideTrapdoors (v8)",
+    "name": "ALN:SideTrapdoors (v9)",
     "description": "Door-style wooden side trapdoors with hinge, open and double-door behavior. by ALNStudios",
     "uuid": "3b465d43-56ec-407f-a1cd-51ebff16acb9",
     "version": [
-      8,
+      9,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "data",
       "uuid": "c0b45649-8b93-4467-a8c7-dd59b7885c46",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -31,7 +31,7 @@
       "entry": "scripts/main.js",
       "uuid": "3d8706f2-6fcb-422c-847c-7488ba8d39b3",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -41,7 +41,7 @@
     {
       "uuid": "ee9c2465-a8e1-4dd9-8f2b-c9491e108cfe",
       "version": [
-        8,
+        9,
         0,
         0
       ]
@@ -56,6 +56,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "8.0.0"
+    "version": "9.0.0"
   }
 }

@@ -2,6 +2,11 @@
 
 ---
 
+## [v9] - 2026-12-06 - North and South Placement Facing
+
+### Fixed
+- **North and south placement**: Side trapdoors placed facing north or south now sit on the same edge of the block as the east and west ones, with the hinge on the same side. Open panels and their hitboxes follow. East and west are unchanged.
+
 ## [v8] - 2026-12-06 - North and South Hinge Texture
 
 ### Fixed
