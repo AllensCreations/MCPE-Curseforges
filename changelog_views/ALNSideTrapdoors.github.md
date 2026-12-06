@@ -1,12 +1,23 @@
 # Changelog — ALN:SideTrapdoors
 
-## [v4] - 2026-12-06 - Side Trapdoor Group
+## [v5] - 2026-12-06 - Door Placement and Trapdoor Textures
 
-### Added
+### Improved & Balanced
+- **Door-style hinge**: The hinge now follows where you click, left or right half of the block face, like a vanilla door. A neighboring side trapdoor still gives the opposite hinge for double doors. Sneaking no longer changes the hinge.
+- **Trapdoor textures**: The 13 side trapdoors now use the vanilla trapdoor texture of their wood instead of the door textures.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [v4] - 2026-12-06 - Side Trapdoor Group
+
+#### Added
 - **Side Trapdoors group**: The 13 side trapdoors now sit together in their own expandable group in the Construction tab. Vanilla trapdoors are not touched or moved.
 
-### Fixed
+#### Fixed
 - **Side trapdoor loading**: Collision boxes now use the `origin`/`size` form, so the blocks no longer need the Upcoming Creator Features experiment and load with their crafting recipes.
+
+</details>
 
 <details>
 <summary><b>3.0.x</b> (1 release)</summary>

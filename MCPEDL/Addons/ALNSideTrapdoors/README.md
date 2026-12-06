@@ -9,7 +9,7 @@ Download the current release of **ALNSideTrapdoors** for Minecraft Bedrock Editi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V4.mcaddon)
+- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V5.mcaddon)
 
 ## Installation
 

@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/ALNSideTrapdoors`
 - **Destination:** `MCPEDL/Addons/ALNSideTrapdoors`
-- **CURRENT VERSION: v4 / NEXT UPDATE: v5**  (`MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md`)
+- **CURRENT VERSION: v5 / NEXT UPDATE: v6**  (`MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 39
 - **Skipped binary:** 1
@@ -54,7 +54,7 @@
 
 ### Script / Function TOC
 
-- `MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts`: `isPanel` (L14), `stateOf` (L23), `neighbor` (L31), `setState` (L39), `partnerOf` (L47), `toggle` (L61), `applyPower` (L68), `chooseHinge` (L78), `register` (L94)
+- `MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts`: `isPanel` (L14), `stateOf` (L23), `neighbor` (L31), `setState` (L39), `partnerOf` (L47), `toggle` (L61), `applyPower` (L68), `takeClick` (L88), `clickedRight` (L103), `chooseHinge` (L119), `register` (L138)
 
 ### Skipped (binary): 1 file(s)
 
@@ -207,7 +207,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v4 / NEXT UPDATE: v5).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v5 / NEXT UPDATE: v6).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -925,11 +925,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SideTrapdoors (v4)",
+    "name": "ALN:SideTrapdoors (v5)",
     "description": "Door-style wooden side trapdoors with hinge, open and double-door behavior. by ALNStudios",
     "uuid": "3b465d43-56ec-407f-a1cd-51ebff16acb9",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -944,7 +944,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "c0b45649-8b93-4467-a8c7-dd59b7885c46",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -955,7 +955,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "entry": "scripts/main.js",
       "uuid": "3d8706f2-6fcb-422c-847c-7488ba8d39b3",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -965,7 +965,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "ee9c2465-a8e1-4dd9-8f2b-c9491e108cfe",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -980,7 +980,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
 }
 ```
@@ -1388,7 +1388,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/lib/README.md (10 lines, 853 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/lib/README.md (10 lines, 1071 bytes)
 
 ```
 # ALN:SideTrapdoors script notes
@@ -1397,12 +1397,12 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 - `main.ts`: TypeScript source compiled to `main.js`.
 - `lib/`: no helper modules yet.
 
-Events used: `system.beforeEvents.startup` (component registration), `world.afterEvents.playerPlaceBlock` (hinge choice).
+Events used: `system.beforeEvents.startup` (component registration), `world.beforeEvents.playerInteractWithBlock` (click position), `world.afterEvents.playerPlaceBlock` (hinge choice).
 
-Known limits: hinge choice uses neighbors and sneaking, not the exact click position. Redstone hook falls back to no redstone support if the game rejects it. Not tested in game.
+Known limits: hinge choice follows the vanilla door rule: a neighbor panel decides first, otherwise the clicked half of the block face; the click position is read from the interaction before placement. Solid neighbor blocks are not checked. Redstone hook falls back to no redstone support if the game rejects it. Not tested in game.
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts (123 lines, 4248 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts (172 lines, 5305 bytes)
 
 ```
 import { world, system, Block, BlockComponentRegistry, BlockComponentPlayerInteractEvent, BlockComponentRedstoneUpdateEvent } from "@minecraft/server";
@@ -1482,18 +1482,62 @@ function applyPower(block: Block, level: number): void {
   }
 }
 
-function chooseHinge(block: Block, sneaking: boolean): void {
+interface ClickPoint {
+  x: number;
+  y: number;
+  z: number;
+  fx: number;
+  fz: number;
+}
+
+let pendingClick: ClickPoint | undefined;
+
+function takeClick(block: Block): { x: number; z: number } | undefined {
+  const click = pendingClick;
+  pendingClick = undefined;
+  if (!click) return undefined;
+  const dx = block.x - click.x;
+  const dy = block.y - click.y;
+  const dz = block.z - click.z;
+  if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 1) return undefined;
+  let x = click.fx - dx;
+  let z = click.fz - dz;
+  if (x < -0.001 || x > 1.001) x = click.fx;
+  if (z < -0.001 || z > 1.001) z = click.fz;
+  return { x, z };
+}
+
+function clickedRight(direction: string, point: { x: number; z: number } | undefined): boolean {
+  if (!point) return false;
+  switch (direction) {
+    case "east":
+      return point.z > 0.5;
+    case "west":
+      return point.z < 0.5;
+    case "north":
+      return point.x > 0.5;
+    case "south":
+      return point.x < 0.5;
+    default:
+      return false;
+  }
+}
+
+function chooseHinge(block: Block): void {
+  const point = takeClick(block);
   const direction = stateOf(block, DIRECTION);
   if (typeof direction !== "string") return;
   const left = LEFT[direction];
   if (!left) return;
-  const leftNeighbor = neighbor(block, left.x, left.z);
-  const rightNeighbor = neighbor(block, -left.x, -left.z);
-  let hinge = sneaking ? "right" : "left";
-  if (isPanel(leftNeighbor) && stateOf(leftNeighbor, DIRECTION) === direction && stateOf(leftNeighbor, "aln:hinge") === "left") {
+  const hasLeft = isPanel(neighbor(block, left.x, left.z));
+  const hasRight = isPanel(neighbor(block, -left.x, -left.z));
+  let hinge = "left";
+  if (hasLeft && !hasRight) {
     hinge = "right";
-  } else if (isPanel(rightNeighbor) && stateOf(rightNeighbor, DIRECTION) === direction && stateOf(rightNeighbor, "aln:hinge") === "right") {
+  } else if (hasRight && !hasLeft) {
     hinge = "left";
+  } else if (clickedRight(direction, point)) {
+    hinge = "right";
   }
   if (stateOf(block, "aln:hinge") !== hinge) setState(block, "aln:hinge", hinge);
 }
@@ -1523,18 +1567,29 @@ system.beforeEvents.startup.subscribe((init) => {
   register(init.blockComponentRegistry);
 });
 
+world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
+  const location = event.faceLocation;
+  pendingClick = { x: event.block.x, y: event.block.y, z: event.block.z, fx: location.x, fz: location.z };
+});
+
 world.afterEvents.playerPlaceBlock.subscribe((event) => {
   if (!isPanel(event.block)) return;
-  chooseHinge(event.block, event.player.isSneaking);
+  chooseHinge(event.block);
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md (29 lines, 1407 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md (35 lines, 1858 bytes)
 
 ```
 # Changelog — ALN:SideTrapdoors
 
 ---
+
+## [v5] - 2026-12-06 - Door Placement and Trapdoor Textures
+
+### Improved & Balanced
+- **Door-style hinge**: The hinge now follows where you click, left or right half of the block face, like a vanilla door. A neighboring side trapdoor still gives the opposite hinge for double doors. Sneaking no longer changes the hinge.
+- **Trapdoor textures**: The 13 side trapdoors now use the vanilla trapdoor texture of their wood instead of the door textures.
 
 ## [v4] - 2026-12-06 - Side Trapdoor Group
 
@@ -1562,7 +1617,7 @@ world.afterEvents.playerPlaceBlock.subscribe((event) => {
 - **Redstone and Crafting**: Redstone opens and closes them, and one vanilla wooden trapdoor crafts one side trapdoor of the same wood.
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/DESCRIPTION.md (83 lines, 4720 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/DESCRIPTION.md (83 lines, 4828 bytes)
 
 ```
 # ALN:SideTrapdoors — Door-Style Wooden Side Trapdoors
@@ -1572,9 +1627,9 @@ world.afterEvents.playerPlaceBlock.subscribe((event) => {
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**13 wooden side trapdoors that use door textures and open and close like doors.**
+**13 wooden side trapdoors that use the vanilla trapdoor textures and open and close like doors.**
 
-> Adds 13 side trapdoors, from Oak to Warped, textured like the upper half of each vanilla wooden door. They hinge, open and link into double doors, and suit builders who want door looks in trapdoor spaces.
+> Adds 13 side trapdoors, from Oak to Warped, textured like the vanilla trapdoor of the same wood. They hinge, open and link into double doors, and suit builders who want door behavior in trapdoor spaces.
 
 ## Overview
 
@@ -1583,14 +1638,14 @@ Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it 
 ## Key Features
 
 ### Door-Style Side Trapdoors
-- **What Happens**: 13 wooden side trapdoors (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Poplar, Crimson, Warped) look like the upper half of the matching vanilla door and stand upright against a block side.
+- **What Happens**: 13 wooden side trapdoors (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Poplar, Crimson, Warped) look like the matching vanilla trapdoor and stand upright against a block side.
 - **How It Works**: Place one while facing a wall and the panel sits on the near edge of the block, like a door.
-- **Good To Know**: Each panel fills one block and uses its own door texture, not the vanilla trapdoor texture.
+- **Good To Know**: Each panel fills one block and uses the vanilla trapdoor texture of its wood.
 
 ### Door Hinges and Opening
 - **What Happens**: Right-click a panel to swing it 90 degrees around its hinge, then right-click again to close it.
-- **How It Works**: Place a panel on the right of another panel you face the same way and it takes the opposite hinge, so the two open apart like a double door.
-- **Good To Know**: Sneak while placing to put the hinge on the right when no panel is next to it.
+- **How It Works**: The panel faces the way you face. Its hinge follows where you click, left or right half, like a vanilla door. Place a panel next to another panel you face the same way and it takes the opposite hinge, so the two open apart like a double door.
+- **Good To Know**: With no panel next to it, click the right half of the block face to put the hinge on the right.
 
 ### Double Door Linking
 - **What Happens**: Two side-by-side panels with opposite hinges open and close together when you use either one.
@@ -1645,7 +1700,7 @@ Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it 
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, ALN:SideTrapdoors Bedrock mod, wooden side trapdoor, door texture trapdoor, double door hinge, Minecraft PE building, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, ALN:SideTrapdoors Bedrock mod, wooden side trapdoor, vanilla trapdoor texture, double door hinge, Minecraft PE building, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 ```
 
 ## FILE: MCPEDL/Addons/ALNSideTrapdoors/project.json (5 lines, 53 bytes)
@@ -1671,7 +1726,7 @@ Download the current release of **ALNSideTrapdoors** for Minecraft Bedrock Editi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V4.mcaddon)
+- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V5.mcaddon)
 
 ## Installation
 
@@ -1690,11 +1745,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SideTrapdoors (v4)",
+    "name": "ALN:SideTrapdoors (v5)",
     "description": "Door textures for ALN:SideTrapdoors. by ALNStudios",
     "uuid": "ee9c2465-a8e1-4dd9-8f2b-c9491e108cfe",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -1709,7 +1764,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "d652b621-727d-49a0-80d9-400f461dce77",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -1720,7 +1775,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
 }
 ```
@@ -1758,7 +1813,7 @@ aln:itemGroup.name.side_trapdoors=Side Trapdoors
 ]
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/resource_pack/textures/terrain_texture.json (48 lines, 1398 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/resource_pack/textures/terrain_texture.json (48 lines, 1381 bytes)
 
 ```
 {
@@ -1768,43 +1823,43 @@ aln:itemGroup.name.side_trapdoors=Side Trapdoors
   "num_mip_levels": 4,
   "texture_data": {
     "aln_side_trapdoor_oak": {
-      "textures": "textures/blocks/door_wood_upper"
+      "textures": "textures/blocks/trapdoor"
     },
     "aln_side_trapdoor_spruce": {
-      "textures": "textures/blocks/door_spruce_upper"
+      "textures": "textures/blocks/spruce_trapdoor"
     },
     "aln_side_trapdoor_birch": {
-      "textures": "textures/blocks/door_birch_upper"
+      "textures": "textures/blocks/birch_trapdoor"
     },
     "aln_side_trapdoor_jungle": {
-      "textures": "textures/blocks/door_jungle_upper"
+      "textures": "textures/blocks/jungle_trapdoor"
     },
     "aln_side_trapdoor_acacia": {
-      "textures": "textures/blocks/door_acacia_upper"
+      "textures": "textures/blocks/acacia_trapdoor"
     },
     "aln_side_trapdoor_dark_oak": {
-      "textures": "textures/blocks/door_dark_oak_upper"
+      "textures": "textures/blocks/dark_oak_trapdoor"
     },
     "aln_side_trapdoor_mangrove": {
-      "textures": "textures/blocks/mangrove_door_top"
+      "textures": "textures/blocks/mangrove_trapdoor"
     },
     "aln_side_trapdoor_cherry": {
-      "textures": "textures/blocks/cherry_door_top"
+      "textures": "textures/blocks/cherry_trapdoor"
     },
     "aln_side_trapdoor_pale_oak": {
-      "textures": "textures/blocks/pale_oak_door_top"
+      "textures": "textures/blocks/pale_oak_trapdoor"
     },
     "aln_side_trapdoor_bamboo": {
-      "textures": "textures/blocks/bamboo_door_top"
+      "textures": "textures/blocks/bamboo_trapdoor"
     },
     "aln_side_trapdoor_poplar": {
-      "textures": "textures/blocks/poplar_door_top"
+      "textures": "textures/blocks/poplar_trapdoor"
     },
     "aln_side_trapdoor_crimson": {
-      "textures": "textures/blocks/huge_fungus/crimson_door_top"
+      "textures": "textures/blocks/huge_fungus/crimson_trapdoor"
     },
     "aln_side_trapdoor_warped": {
-      "textures": "textures/blocks/huge_fungus/warped_door_top"
+      "textures": "textures/blocks/huge_fungus/warped_trapdoor"
     }
   }
 }
