@@ -75,18 +75,62 @@ function applyPower(block: Block, level: number): void {
   }
 }
 
-function chooseHinge(block: Block, sneaking: boolean): void {
+interface ClickPoint {
+  x: number;
+  y: number;
+  z: number;
+  fx: number;
+  fz: number;
+}
+
+let pendingClick: ClickPoint | undefined;
+
+function takeClick(block: Block): { x: number; z: number } | undefined {
+  const click = pendingClick;
+  pendingClick = undefined;
+  if (!click) return undefined;
+  const dx = block.x - click.x;
+  const dy = block.y - click.y;
+  const dz = block.z - click.z;
+  if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) > 1) return undefined;
+  let x = click.fx - dx;
+  let z = click.fz - dz;
+  if (x < -0.001 || x > 1.001) x = click.fx;
+  if (z < -0.001 || z > 1.001) z = click.fz;
+  return { x, z };
+}
+
+function clickedRight(direction: string, point: { x: number; z: number } | undefined): boolean {
+  if (!point) return false;
+  switch (direction) {
+    case "east":
+      return point.z > 0.5;
+    case "west":
+      return point.z < 0.5;
+    case "north":
+      return point.x > 0.5;
+    case "south":
+      return point.x < 0.5;
+    default:
+      return false;
+  }
+}
+
+function chooseHinge(block: Block): void {
+  const point = takeClick(block);
   const direction = stateOf(block, DIRECTION);
   if (typeof direction !== "string") return;
   const left = LEFT[direction];
   if (!left) return;
-  const leftNeighbor = neighbor(block, left.x, left.z);
-  const rightNeighbor = neighbor(block, -left.x, -left.z);
-  let hinge = sneaking ? "right" : "left";
-  if (isPanel(leftNeighbor) && stateOf(leftNeighbor, DIRECTION) === direction && stateOf(leftNeighbor, "aln:hinge") === "left") {
+  const hasLeft = isPanel(neighbor(block, left.x, left.z));
+  const hasRight = isPanel(neighbor(block, -left.x, -left.z));
+  let hinge = "left";
+  if (hasLeft && !hasRight) {
     hinge = "right";
-  } else if (isPanel(rightNeighbor) && stateOf(rightNeighbor, DIRECTION) === direction && stateOf(rightNeighbor, "aln:hinge") === "right") {
+  } else if (hasRight && !hasLeft) {
     hinge = "left";
+  } else if (clickedRight(direction, point)) {
+    hinge = "right";
   }
   if (stateOf(block, "aln:hinge") !== hinge) setState(block, "aln:hinge", hinge);
 }
@@ -116,7 +160,12 @@ system.beforeEvents.startup.subscribe((init) => {
   register(init.blockComponentRegistry);
 });
 
+world.beforeEvents.playerInteractWithBlock.subscribe((event) => {
+  const location = event.faceLocation;
+  pendingClick = { x: event.block.x, y: event.block.y, z: event.block.z, fx: location.x, fz: location.z };
+});
+
 world.afterEvents.playerPlaceBlock.subscribe((event) => {
   if (!isPanel(event.block)) return;
-  chooseHinge(event.block, event.player.isSneaking);
+  chooseHinge(event.block);
 });

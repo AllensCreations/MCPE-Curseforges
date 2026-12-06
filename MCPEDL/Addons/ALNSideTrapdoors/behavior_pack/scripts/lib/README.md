@@ -4,6 +4,6 @@
 - `main.ts`: TypeScript source compiled to `main.js`.
 - `lib/`: no helper modules yet.
 
-Events used: `system.beforeEvents.startup` (component registration), `world.afterEvents.playerPlaceBlock` (hinge choice).
+Events used: `system.beforeEvents.startup` (component registration), `world.beforeEvents.playerInteractWithBlock` (click position), `world.afterEvents.playerPlaceBlock` (hinge choice).
 
-Known limits: hinge choice uses neighbors and sneaking, not the exact click position. Redstone hook falls back to no redstone support if the game rejects it. Not tested in game.
+Known limits: hinge choice follows the vanilla door rule: a neighbor panel decides first, otherwise the clicked half of the block face; the click position is read from the interaction before placement. Solid neighbor blocks are not checked. Redstone hook falls back to no redstone support if the game rejects it. Not tested in game.

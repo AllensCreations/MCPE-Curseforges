@@ -4,6 +4,14 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v376] - 2026-12-06 - Door Placement and Trapdoor Textures
+
+**Spec**: spec_v376.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 5
+
+### Improved & Balanced
+- **Door-style hinge**: The hinge now follows where you click, left or right half of the block face, like a vanilla door. A neighboring side trapdoor still gives the opposite hinge for double doors. Sneaking no longer changes the hinge.
+- **Trapdoor textures**: The 13 side trapdoors now use the vanilla trapdoor texture of their wood instead of the door textures.
+
 ## [v375] - 2026-12-06 - Side Trapdoor Group
 
 **Spec**: spec_v375.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 16

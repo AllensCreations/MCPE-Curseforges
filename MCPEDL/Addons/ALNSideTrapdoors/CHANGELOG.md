@@ -2,6 +2,12 @@
 
 ---
 
+## [v5] - 2026-12-06 - Door Placement and Trapdoor Textures
+
+### Improved & Balanced
+- **Door-style hinge**: The hinge now follows where you click, left or right half of the block face, like a vanilla door. A neighboring side trapdoor still gives the opposite hinge for double doors. Sneaking no longer changes the hinge.
+- **Trapdoor textures**: The 13 side trapdoors now use the vanilla trapdoor texture of their wood instead of the door textures.
+
 ## [v4] - 2026-12-06 - Side Trapdoor Group
 
 ### Added

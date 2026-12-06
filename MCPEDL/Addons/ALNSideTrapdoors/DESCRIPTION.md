@@ -5,9 +5,9 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**13 wooden side trapdoors that use door textures and open and close like doors.**
+**13 wooden side trapdoors that use the vanilla trapdoor textures and open and close like doors.**
 
-> Adds 13 side trapdoors, from Oak to Warped, textured like the upper half of each vanilla wooden door. They hinge, open and link into double doors, and suit builders who want door looks in trapdoor spaces.
+> Adds 13 side trapdoors, from Oak to Warped, textured like the vanilla trapdoor of the same wood. They hinge, open and link into double doors, and suit builders who want door behavior in trapdoor spaces.
 
 ## Overview
 
@@ -16,14 +16,14 @@ Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it 
 ## Key Features
 
 ### Door-Style Side Trapdoors
-- **What Happens**: 13 wooden side trapdoors (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Poplar, Crimson, Warped) look like the upper half of the matching vanilla door and stand upright against a block side.
+- **What Happens**: 13 wooden side trapdoors (Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry, Pale Oak, Bamboo, Poplar, Crimson, Warped) look like the matching vanilla trapdoor and stand upright against a block side.
 - **How It Works**: Place one while facing a wall and the panel sits on the near edge of the block, like a door.
-- **Good To Know**: Each panel fills one block and uses its own door texture, not the vanilla trapdoor texture.
+- **Good To Know**: Each panel fills one block and uses the vanilla trapdoor texture of its wood.
 
 ### Door Hinges and Opening
 - **What Happens**: Right-click a panel to swing it 90 degrees around its hinge, then right-click again to close it.
-- **How It Works**: Place a panel on the right of another panel you face the same way and it takes the opposite hinge, so the two open apart like a double door.
-- **Good To Know**: Sneak while placing to put the hinge on the right when no panel is next to it.
+- **How It Works**: The panel faces the way you face. Its hinge follows where you click, left or right half, like a vanilla door. Place a panel next to another panel you face the same way and it takes the opposite hinge, so the two open apart like a double door.
+- **Good To Know**: With no panel next to it, click the right half of the block face to put the hinge on the right.
 
 ### Double Door Linking
 - **What Happens**: Two side-by-side panels with opposite hinges open and close together when you use either one.
@@ -78,5 +78,5 @@ Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it 
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, ALN:SideTrapdoors Bedrock mod, wooden side trapdoor, door texture trapdoor, double door hinge, Minecraft PE building, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, ALN:SideTrapdoors Bedrock mod, wooden side trapdoor, vanilla trapdoor texture, double door hinge, Minecraft PE building, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 
