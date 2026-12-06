@@ -1,9 +1,22 @@
 # Changelog — ALN:SideTrapdoors
 
-## [v3] - 2026-12-06 - Side Trapdoor Component Fix
+## [v4] - 2026-12-06 - Side Trapdoor Group
+
+### Added
+- **Side Trapdoors group**: The 13 side trapdoors now sit together in their own expandable group in the Construction tab. Vanilla trapdoors are not touched or moved.
 
 ### Fixed
+- **Side trapdoor loading**: Collision boxes now use the `origin`/`size` form, so the blocks no longer need the Upcoming Creator Features experiment and load with their crafting recipes.
+
+<details>
+<summary><b>3.0.x</b> (1 release)</summary>
+
+### [v3] - 2026-12-06 - Side Trapdoor Component Fix
+
+#### Fixed
 - **Side trapdoor loading**: The `aln:side_trapdoor` script component is now listed directly in each block's `components`, the form block format 1.21.90 and newer expects, so the 13 side trapdoors and their crafting recipes can load again.
+
+</details>
 
 <details>
 <summary><b>2.0.x</b> (1 release)</summary>
