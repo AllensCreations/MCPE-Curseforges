@@ -2,6 +2,11 @@
 
 ---
 
+## [v3] - 2026-12-06 - Side Trapdoor Component Fix
+
+### Fixed
+- **Side trapdoor loading**: The `aln:side_trapdoor` script component is now listed directly in each block's `components`, the form block format 1.21.90 and newer expects, so the 13 side trapdoors and their crafting recipes can load again.
+
 ## [v2] - 2026-12-06 - Side Trapdoor Loading Fix
 
 ### Fixed

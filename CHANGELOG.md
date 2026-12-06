@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v374] - 2026-12-06 - Side Trapdoor Component Fix
+
+**Spec**: spec_v374.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 14
+
+### Fixed
+- **Side trapdoor loading**: The `aln:side_trapdoor` script component is now listed directly in each block's `components`, the form block format 1.21.90 and newer expects, so the 13 side trapdoors and their crafting recipes can load again.
+
 ## 2026-12-06 - New Addon ALNSideTrapdoors
 
 ### Added
