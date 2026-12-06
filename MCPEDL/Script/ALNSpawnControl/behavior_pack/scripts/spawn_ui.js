@@ -6,9 +6,22 @@ import {
   saveSpawnRules,
   getSpawnConfig,
   saveSpawnConfig,
-  getAllMobIds
+  getAllMobIds,
+  getSpawnBoost,
+  saveSpawnBoost,
+  isBoostable,
+  getMobMultiplier,
+  clampMultiplier,
+  clampCap,
+  BOOST_MIN,
+  BOOST_MAX,
+  BOOST_STEP,
+  CAP_MIN,
+  CAP_MAX,
+  CAP_STEP
 } from "./spawn_registry.js";
 import { getBlockedCount } from "./spawn_filter.js";
+import { getBoostedCount } from "./spawn_boost.js";
 
 const ADMIN_TAG = "aln_admin";
 
@@ -60,6 +73,7 @@ export function registerSpawnUI() {
 function openMainMenu(player) {
   const rules = getSpawnRules(world);
   const config = getSpawnConfig(world);
+  const boost = getSpawnBoost(world);
   const allIds = getAllMobIds();
 
   let allowedCount = 0;
@@ -83,6 +97,8 @@ function openMainMenu(player) {
     `§eBlocked Spawns This Session: §f${getBlockedCount()}\n` +
     `§bFilter Mode: §f${config.blockSpawnEggs ? "All Sources (Inc. Eggs)" : "Natural Only"}\n` +
     `§dAdmin Tag Lock: §f${config.adminOnly ? "Enabled" : "Disabled"}\n` +
+    `§6Spawn Boost: §f${boost.enabled ? "On, x" + boost.multiplier : "Off"}\n` +
+    `§6Extra Spawns This Session: §f${getBoostedCount()}\n` +
     `§cDisabled Mobs Loaded Now: §f${countDisabledLoaded()}`
   );
 
@@ -93,6 +109,7 @@ function openMainMenu(player) {
   form.button("§6Quick Presets\n§8Enable/Disable Groups");
   form.button("§3Global Filter Settings\n§8Mode & Admin Lock");
   form.button("§cPurge Disabled Mobs\n§8Choose what gets removed");
+  form.button("§6Spawn Boost\n§8Multiply enabled mob spawns");
 
   form.show(player).then((response) => {
     if (response.canceled) {
@@ -120,6 +137,9 @@ function openMainMenu(player) {
         break;
       case 6:
         openPurgeMenu(player);
+        break;
+      case 7:
+        openBoostMenu(player);
         break;
     }
   });
@@ -590,5 +610,108 @@ function showPurgeResult(player, purged, kept, removed, note) {
   form.body(body);
   form.button("Close");
   form.show(player).then(() => {
+  });
+}
+function openBoostMenu(player) {
+  const boost = getSpawnBoost(world);
+  const keys = Object.keys(MOB_CATEGORIES);
+
+  const form = new ActionFormData();
+  form.title("§6Spawn Boost");
+  form.body(
+    `§7Extra copies of enabled mobs appear next to each normal spawn.\n\n` +
+    `§fStatus: ${boost.enabled ? "§aOn" : "§cOff"}\n` +
+    `§bDefault Multiplier: §fx${boost.multiplier}\n` +
+    `§bNearby Limit: §f${boost.nearbyCap} per mob type\n` +
+    `§bMob Overrides: §f${Object.keys(boost.mobs).length}`
+  );
+
+  form.button("§3Boost Settings\n§8Switch, multiplier, limit");
+  for (const key of keys) {
+    form.button(`§2${MOB_CATEGORIES[key].name}\n§8Set a multiplier per mob`);
+  }
+
+  form.show(player).then((response) => {
+    if (response.canceled) {
+      return;
+    }
+
+    if (response.selection === 0) {
+      openBoostSettingsMenu(player);
+      return;
+    }
+
+    const key = keys[response.selection - 1];
+    if (key) {
+      openBoostCategoryMenu(player, key);
+    }
+  });
+}
+
+function openBoostSettingsMenu(player) {
+  const boost = getSpawnBoost(world);
+  const form = new ModalFormData();
+  form.title("§3Spawn Boost Settings");
+
+  form.toggle("Enable Spawn Boost", { defaultValue: boost.enabled });
+  form.slider("Default Multiplier", BOOST_MIN, BOOST_MAX, { valueStep: BOOST_STEP, defaultValue: boost.multiplier });
+  form.slider("Nearby Limit Per Mob Type", CAP_MIN, CAP_MAX, { valueStep: CAP_STEP, defaultValue: boost.nearbyCap });
+  form.dropdown("Mob Overrides", ["Keep", "Reset All"], { defaultValueIndex: 0 });
+
+  form.show(player).then((response) => {
+    if (response.canceled || !response.formValues) {
+      return;
+    }
+
+    const current = getSpawnBoost(world);
+    saveSpawnBoost(world, {
+      enabled: Boolean(response.formValues[0]),
+      multiplier: clampMultiplier(response.formValues[1]),
+      nearbyCap: clampCap(response.formValues[2]),
+      mobs: Number(response.formValues[3]) === 1 ? {} : current.mobs
+    });
+    player.onScreenDisplay.setActionBar("§a[SpawnControl] §fSaved Spawn Boost settings!");
+  });
+}
+
+function openBoostCategoryMenu(player, categoryKey) {
+  const category = MOB_CATEGORIES[categoryKey];
+  if (!category) {
+    return;
+  }
+
+  const rules = getSpawnRules(world);
+  const boost = getSpawnBoost(world);
+  const mobs = category.mobs.filter((mob) => isBoostable(mob.id) && rules[mob.id] !== false);
+
+  if (mobs.length === 0) {
+    player.onScreenDisplay.setActionBar(`§e[SpawnControl] §fNo enabled mobs in ${category.name} can be boosted.`);
+    return;
+  }
+
+  const form = new ModalFormData();
+  form.title(`§6Boost: ${category.name}`);
+  for (const mob of mobs) {
+    form.slider(mob.name, BOOST_MIN, BOOST_MAX, { valueStep: BOOST_STEP, defaultValue: getMobMultiplier(boost, mob.id) });
+  }
+
+  form.show(player).then((response) => {
+    if (response.canceled || !response.formValues) {
+      return;
+    }
+
+    const current = getSpawnBoost(world);
+    const next = { enabled: current.enabled, multiplier: current.multiplier, nearbyCap: current.nearbyCap, mobs: { ...current.mobs } };
+    mobs.forEach((mob, index) => {
+      const value = clampMultiplier(response.formValues[index]);
+      if (value === next.multiplier) {
+        delete next.mobs[mob.id];
+      } else {
+        next.mobs[mob.id] = value;
+      }
+    });
+
+    saveSpawnBoost(world, next);
+    player.onScreenDisplay.setActionBar(`§a[SpawnControl] §fUpdated ${category.name} boost!`);
   });
 }

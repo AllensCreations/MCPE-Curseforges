@@ -140,3 +140,102 @@ export function getAllMobIds() {
   }
   return ids;
 }
+const BOOST_KEY = "aln_spawn_boost";
+
+export const BOOST_MIN = 1;
+export const BOOST_MAX = 6;
+export const BOOST_STEP = 0.5;
+export const BOOST_DEFAULT = 2;
+export const CAP_MIN = 4;
+export const CAP_MAX = 40;
+export const CAP_STEP = 2;
+export const CAP_DEFAULT = 16;
+
+const BOOST_EXCLUDED = new Set([
+  "minecraft:warden",
+  "minecraft:elder_guardian",
+  "minecraft:wither",
+  "minecraft:ender_dragon",
+  "minecraft:villager",
+  "minecraft:iron_golem",
+  "minecraft:snow_golem",
+  "minecraft:allay",
+  "minecraft:pillager",
+  "minecraft:vindicator",
+  "minecraft:evoker",
+  "minecraft:ravager",
+  "minecraft:shulker",
+  "minecraft:creaking",
+  "minecraft:bee",
+  "minecraft:slime",
+  "minecraft:magma_cube"
+]);
+
+const MOB_ID_SET = new Set(getAllMobIds());
+
+let boostCache = null;
+
+export function isBoostable(id) {
+  return MOB_ID_SET.has(id) && !BOOST_EXCLUDED.has(id);
+}
+
+export function clampMultiplier(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) {
+    return BOOST_DEFAULT;
+  }
+  const stepped = Math.round(n / BOOST_STEP) * BOOST_STEP;
+  return Math.min(BOOST_MAX, Math.max(BOOST_MIN, stepped));
+}
+
+export function clampCap(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) {
+    return CAP_DEFAULT;
+  }
+  const stepped = Math.round(n / CAP_STEP) * CAP_STEP;
+  return Math.min(CAP_MAX, Math.max(CAP_MIN, stepped));
+}
+
+function normalizeBoost(raw) {
+  const source = raw && typeof raw === "object" ? raw : {};
+  const rawMobs = source.mobs && typeof source.mobs === "object" ? source.mobs : {};
+  const mobs = {};
+  for (const id of Object.keys(rawMobs)) {
+    if (isBoostable(id)) {
+      mobs[id] = clampMultiplier(rawMobs[id]);
+    }
+  }
+  return {
+    enabled: Boolean(source.enabled),
+    multiplier: source.multiplier === undefined ? BOOST_DEFAULT : clampMultiplier(source.multiplier),
+    nearbyCap: source.nearbyCap === undefined ? CAP_DEFAULT : clampCap(source.nearbyCap),
+    mobs
+  };
+}
+
+export function getSpawnBoost(world) {
+  if (boostCache) {
+    return boostCache;
+  }
+  let parsed = null;
+  try {
+    const raw = world.getDynamicProperty(BOOST_KEY);
+    if (typeof raw === "string") {
+      parsed = JSON.parse(raw);
+    }
+  } catch (e) {
+  }
+  boostCache = normalizeBoost(parsed);
+  return boostCache;
+}
+
+export function saveSpawnBoost(world, boost) {
+  boostCache = normalizeBoost(boost);
+  world.setDynamicProperty(BOOST_KEY, JSON.stringify(boostCache));
+}
+
+export function getMobMultiplier(boost, id) {
+  const own = boost.mobs[id];
+  return own === undefined ? boost.multiplier : own;
+}

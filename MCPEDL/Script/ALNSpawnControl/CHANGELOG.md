@@ -2,6 +2,17 @@
 
 ---
 
+## [v4] - 2026-12-07 - Improved Spawn Rates
+
+### Added
+- **Spawn Boost**: A new Spawn Boost menu multiplies enabled mobs. Each time an enabled mob spawns, extra copies appear at the same spot. Pick a default multiplier from x1 to x6.
+- **Per-Mob Multipliers**: Every mob group has its own boost screen to give single mobs a different multiplier. Disabled mobs are hidden there.
+- **Nearby Limit**: Choose how many of the same mob may be within 32 blocks before the boost stops adding copies (4 to 40).
+- **Boost Dashboard Lines**: The dashboard shows whether Spawn Boost is on, its default multiplier and how many extra mobs it added this session.
+
+### Improved & Balanced
+- **Safe Defaults**: Spawn Boost is off by default. Bosses, Villager, golems, raid mobs, Allay, Bee, Shulker, Creaking, Slime and Magma Cube are never boosted.
+
 ## [v3.0.3] - 2026-11-20 - Safer and Smarter Purge
 
 ### Added

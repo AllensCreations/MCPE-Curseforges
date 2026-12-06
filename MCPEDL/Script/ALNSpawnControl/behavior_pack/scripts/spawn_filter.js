@@ -1,5 +1,6 @@
 import { world, EntityInitializationCause } from "@minecraft/server";
 import { getSpawnRules, getSpawnConfig } from "./spawn_registry.js";
+import { applySpawnBoost } from "./spawn_boost.js";
 
 let blockedCount = 0;
 
@@ -55,6 +56,7 @@ export function registerSpawnFilter() {
 
     const rules = getSpawnRules(world);
     if (rules[typeId] !== false) {
+      applySpawnBoost(event);
       return;
     }
 

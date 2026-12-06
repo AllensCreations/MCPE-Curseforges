@@ -5,13 +5,13 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Control world mob spawns with individual switches for 58 creatures, presets, and filter rules opened from a Spawn Control book.**
+**Control spawns for 58 creatures with switches, presets, filters and a spawn multiplier of up to x6, all from a Spawn Control book.**
 
 > ALN:SpawnControl adds an interactive in-game control panel to configure individual mob spawning rules across 4 categorized rosters. It suits world builders, realm administrators, and survival players wanting a fine-tuned environment without custom entities.
 
 ## Overview
 
-Rename a vanilla Book to "Spawn Control" on an Anvil and use it to open the control panel. From the dashboard, players can inspect active mob counts, configure 4 categorized mob rosters with individual toggles, apply one-tap presets, see how many disabled mobs are currently loaded, configure global filter modes, or open the separate purge menu to remove existing disabled mobs. All preferences are saved persistently to world storage.
+Rename a vanilla Book to "Spawn Control" on an Anvil and use it to open the control panel. From the dashboard, players can inspect active mob counts, configure 4 categorized mob rosters with individual toggles, apply one-tap presets, see how many disabled mobs are currently loaded, configure global filter modes, boost how many enabled mobs appear, or open the separate purge menu to remove existing disabled mobs. All preferences are saved persistently to world storage.
 
 ## Key Features
 
@@ -32,6 +32,11 @@ Rename a vanilla Book to "Spawn Control" on an Anvil and use it to open the cont
 ### Global Filter Rules
 - **What Happens**: Global settings let you choose whether spawn restrictions apply only to natural world-gen spawns or also block Spawn Eggs and summon commands.
 - **How It Works**: Leaving natural spawn mode active allows administrators to test mobs using Spawn Eggs while preventing wild spawns.
+
+### Spawn Boost
+- **What Happens**: Every time an enabled mob spawns, extra copies of it appear at the same spot. The default multiplier is x2 and can be set from x1 to x6 in steps of 0.5.
+- **How It Works**: Open Spawn Boost from the dashboard, switch it on and set a default multiplier. Open a mob group to give single mobs their own multiplier, for example x4 for Zombie and x1 for Creeper. Mobs that are switched off stay blocked and are not boosted.
+- **Good To Know**: Spawn Boost is off by default. No copies are added while 16 or more of the same mob are within 32 blocks; the limit can be set from 4 to 40. Bosses, Villager, Iron Golem, Snow Golem, Allay, Bee, Pillager, Vindicator, Evoker, Ravager, Shulker, Creaking, Slime and Magma Cube are never boosted. It has not been tested with Spawn Eggs or summon commands.
 
 ### Entity Purge
 - **What Happens**: A dedicated Purge Disabled Mobs menu scans loaded chunks and removes mobs whose toggles are currently disabled.
@@ -85,5 +90,5 @@ Rename a vanilla Book to "Spawn Control" on an Anvil and use it to open the cont
 
 ## Search & Discovery Keywords
 
-Minecraft Bedrock add-on, ALN:SpawnControl Bedrock mod, mob spawn whitelist, custom mob toggle, spawn control book, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+Minecraft Bedrock add-on, ALN:SpawnControl Bedrock mod, mob spawn whitelist, custom mob toggle, spawn rate boost, mob spawn multiplier, spawn control book, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
 
