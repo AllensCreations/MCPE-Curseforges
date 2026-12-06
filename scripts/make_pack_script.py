@@ -13,9 +13,7 @@ Output: <Project-Name>_<Version>_<Rand>.sh  (Version = the Behavior Pack version
 
 Run the .sh:
   bash <file>.sh          Termux: creates the project, builds worlds, commits and pushes
-  bash <file>.sh stage    Termux: only copies the .sh into MCPEDL/incoming/ and pushes, then run the GitHub
-                          workflow "Create Project from Base64" with payload_file = <file>.sh
-The workflow only READS the payload block of a .sh. It never executes the file.
+The script imports its own payload directly; no staging folder or extra package file is needed.
 Exit codes: 0 ok, 1 checks failed, 2 packaging or round-trip failed.
 """
 import argparse
@@ -42,8 +40,6 @@ REPO_URL = "https://github.com/AllensCreations/MCPE-Curseforges.git"
 TEMPLATE = r'''#!/data/data/com.termux/files/usr/bin/bash
 # ALNStudios pack script: creates @@DEST@@ from the payload stored at the end of this file.
 #   bash @@SCRIPT@@          create the project here (Termux), build worlds, commit and push
-#   bash @@SCRIPT@@ stage    copy this file to MCPEDL/incoming/ and push, then run the GitHub workflow
-#                            "Create Project from Base64" with payload_file = @@SCRIPT@@
 set -e
 SELF="$(readlink -f -- "$0")"
 SCRIPT_NAME="@@SCRIPT@@"
@@ -52,8 +48,7 @@ DISPLAY_NAME='@@DISPLAY@@'
 VERSION="@@VERSION@@"
 PTYPE="@@PTYPE@@"
 REPO="@@REPO@@"
-ACTION="${1:-create}"
-case "$ACTION" in create|stage) ;; *) echo "Usage: bash $SCRIPT_NAME [create|stage]"; exit 1 ;; esac
+if [ "$#" -ne 0 ]; then echo "Usage: bash $SCRIPT_NAME"; exit 1; fi
 
 ensure_dependencies() {
   local missing=0
@@ -100,21 +95,7 @@ if git ls-tree -r --name-only HEAD | grep -q "^MCPEDL/[^/]*/$NAME/"; then
   exit 0
 fi
 
-if [ "$ACTION" = "stage" ]; then
-  grep -q "ALN PAYLOAD BEGIN" scripts/import_project_payload.py \
-    || { echo "ERROR: the repo importer cannot read .sh files yet. Update the repo first."; exit 1; }
-  mkdir -p MCPEDL/incoming
-  cp -- "$SELF" "MCPEDL/incoming/$SCRIPT_NAME"
-  git add -- "MCPEDL/incoming/$SCRIPT_NAME"
-  git diff --cached --quiet || git commit -m "chore(incoming): stage $NAME pack script"
-  git push
-  echo "Staged. Now: GitHub > Actions > Create Project from Base64 > Run workflow > payload_file = $SCRIPT_NAME"
-  rm -f -- "$SELF"
-  exit 0
-fi
-
-mkdir -p MCPEDL/incoming
-TMPB64="MCPEDL/incoming/$NAME.b64"
+TMPB64="$(mktemp "$PWD/.pack-payload.XXXXXX.b64")"
 GO="$(mktemp)"
 DONE=0
 CREATED=0
@@ -123,7 +104,6 @@ cleanup() {
   rc=$?
   rm -f -- "$TMPB64" "$GO"
   if [ "$rc" -ne 0 ] && [ "$DONE" != "1" ]; then
-    git checkout -q -- . 2>/dev/null || true
     [ "$CREATED" = "1" ] && rm -rf -- "$DEST_REAL"
     echo "Failed. Nothing was pushed."
   fi
@@ -133,10 +113,10 @@ trap cleanup EXIT
 sed -n '/^#--- ALN PAYLOAD BEGIN ---$/,/^#--- ALN PAYLOAD END ---$/p' "$SELF" | sed '1d;$d' | sed 's/^#//' | tr -d ' \r\n' > "$TMPB64"
 [ -s "$TMPB64" ] || { echo "ERROR: the payload block is missing from this file."; exit 1; }
 
-CREATED=1
-python3 scripts/import_project_payload.py --mode create --payload-file "$NAME.b64" --github-output "$GO"
+python3 scripts/import_project_payload.py --mode create --payload-file "$TMPB64" --github-output "$GO"
 TYPE="$(sed -n 's/^type=//p' "$GO")"
 DEST_REAL="$(sed -n 's/^dest=//p' "$GO")"
+CREATED=1
 
 if [ "$TYPE" = "map" ]; then
   for m in Creative Survival Hardcore; do

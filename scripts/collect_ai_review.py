@@ -21,7 +21,7 @@ A kit is two files:
 Generated views (changelog_views/, Package/*.listing.md) are never exported: they are rebuilt from CHANGELOG.md
 and DESCRIPTION.md and must not be hand-edited.
 """
-import os, re, pathlib, zipfile
+import ast, os, re, pathlib, zipfile
 
 EXPORT_MODE = os.environ.get("EXPORT_MODE", "update_pack").strip().lower()
 
@@ -33,6 +33,7 @@ KIT_SKILLS = {
 KIT_FILES = {
     "NEW": [
         "scripts/make_pack_script.py", "scripts/build_payload.py", "scripts/import_project_payload.py",
+        "scripts/fetch_ai_review_files.sh",
         "scripts/compile_typescript.py", "scripts/doc_template.py", "scripts/pixel_json_to_png.py",
         "docs/mcicons-index.md",
         "INSTRUCTIONS.md", "DOCS_RULES.md", "PACK_GENERATOR_INSTRUCTIONS.md",
@@ -41,12 +42,14 @@ KIT_FILES = {
     ],
     "UPDATE": [
         "scripts/make_update_script.py", "scripts/apply_update.py", "scripts/compile_typescript.py",
+        "scripts/fetch_ai_review_files.sh",
         "scripts/pixel_json_to_png.py",
         "docs/mcicons-index.md",
         "INSTRUCTIONS.md", "DOCS_RULES.md", "PACK_GENERATOR_INSTRUCTIONS.md",
     ],
     "REPO": [
         "scripts/make_update_script.py", "scripts/apply_update.py", "scripts/compile_typescript.py",
+        "scripts/fetch_ai_review_files.sh",
         "scripts/check_instruction_files.py",
         "docs/mcicons-index.md",
         "INSTRUCTIONS.md", "DOCS_RULES.md", "PACK_GENERATOR_INSTRUCTIONS.md",
@@ -134,6 +137,38 @@ def _fence(data):
     return "`" * max(3, max((len(r) for r in runs), default=0) + 1)
 
 
+def script_toc(files, selected):
+    entries = []
+    js_patterns = (
+        re.compile(r"^\s*(?:export\s+)?(?:default\s+)?(?:async\s+)?function\s*\*?\s*([\w$]+)\s*\(", re.M),
+        re.compile(r"^\s*(?:export\s+)?(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s*)?(?:\([^;\n]*?\)|[\w$]+)\s*=>", re.M),
+    )
+    for rel in files:
+        suffix = pathlib.PurePosixPath(rel).suffix.lower()
+        text = selected[rel].read_text(encoding="utf-8", errors="replace")
+        if suffix == ".mcfunction":
+            entries.append(f"- `{rel}`: command function (L1-L{text.count(chr(10)) + 1})")
+            continue
+        symbols = []
+        if suffix == ".py":
+            try:
+                tree = ast.parse(text)
+            except SyntaxError:
+                continue
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                    end = getattr(node, "end_lineno", node.lineno)
+                    symbols.append((node.lineno, f"`{node.name}` (L{node.lineno}-{end})"))
+        elif suffix in (".js", ".ts"):
+            for pattern in js_patterns:
+                symbols.extend((m.start(1), f"`{m.group(1)}` (L{text.count(chr(10), 0, m.start(1)) + 1})")
+                               for m in pattern.finditer(text))
+        if symbols:
+            parts = [label for _, label in sorted(set(symbols))]
+            entries.append(f"- `{rel}`: " + ", ".join(parts))
+    return entries
+
+
 def build_kit(root, kit, out, label):
     """Write <label>_tools.txt (and SKILL.md) and, when the kit has files, <label>_files.zip. Returns names written."""
     skills, missing = [], []
@@ -182,6 +217,7 @@ AI_PROMPT = r'''# AI Instructions & Review Notes
 Repo: https://github.com/AllensCreations/MCPE-Curseforges.git (branch main)
 Use Context7 to query this repository's documentation (`docs/`) for project scripts, coding instructions, and Bedrock conventions before reviewing the pack changes. Batch your lookup into a single Context7 query.
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
+Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: __ACTION_NOTE_TYPE__
 __ACTION_NOTES__
@@ -391,8 +427,11 @@ index += [f"- **{v.split('  (')[0]}**  (`{v.split('  (')[1].rstrip(')')}`)" for 
 index.append("- **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.")
 index += [f"- **Text files:** {len(files)}", f"- **Skipped binary:** {len(skipped)}", f"- **Paths not found:** {len(missing)}", "", "### Files in this export", ""]
 index += [f"- `{r}`" for r in inline]
+toc = script_toc(files, selected)
+if toc:
+    index += ["", "### Script / Function TOC", ""] + toc
 if not_inlined:
-    index += ["", f"### Not inlined: {len(not_inlined)} larger file(s), ask the user for the exact paths you need", ""]
+    index += ["", f"### Not inlined: {len(not_inlined)} larger file(s); request exact paths, then run `bash files/scripts/fetch_ai_review_files.sh <path> [...]` and attach its ZIP", ""]
     index += [f"- `{r}` ({s} bytes)" for r, s in sorted(not_inlined, key=lambda x: x[0].lower())]
 if missing:
     index += ["", "### Not found", ""] + [f"- `{m}`" for m in missing]

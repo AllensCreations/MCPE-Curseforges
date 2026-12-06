@@ -47,7 +47,29 @@
 - `MCPEDL/Maps/ALNMultiIslandOneBlock/resource_pack/textures/item_texture.json`
 - `MCPEDL/Maps/ALNMultiIslandOneBlock/texture_sources/pirate_ledger.json`
 
-### Not inlined: 1 larger file(s), ask the user for the exact paths you need
+### Script / Function TOC
+
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/functions/oneblock_setup.mcfunction`: command function (L1-L3)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/functions/oneblock_tick.mcfunction`: command function (L1-L2)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/functions/void_cleaner.mcfunction`: command function (L1-L6)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/board.js`: `ensureObjective` (L6), `refresh` (L16), `startCoinBoard` (L25)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/claim.js`: `hasIsland` (L11), `goHome` (L15), `welcomeToIsland` (L31), `claimIsland` (L46), `returnToIsland` (L71), `joinCoopIsland` (L78)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/island.js`: `legacyBreaks` (L7), `islandBreaks` (L12), `addIslandBreak` (L17), `placeIsland` (L23), `ensureIsland` (L35), `report` (L42), `step` (L47), `regenerate` (L65)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/keeper.js`: `isOwed` (L11), `setOwed` (L15), `holdsLedger` (L19), `settleLedger` (L29), `ledgerStackOf` (L46), `sweepDrops` (L52), `ensureLedger` (L70), `nearestPlayer` (L79), `catchDrop` (L94), `watch` (L120), `startLedgerKeeper` (L140)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/ledger.js`: `show` (L30), `sellerTrait` (L47), `offerText` (L52), `matches` (L56), `screenMain` (L62), `screenBrowse` (L90), `screenSearch` (L114), `screenConfirm` (L122), `screenCreate` (L145), `screenSell` (L173), `screenMine` (L195), `screenCancel` (L208), `screenCollect` (L225), `screenIsland` (L233), `screenHome` (L261), `screenTop` (L276), `openLedger` (L301)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/lobby.js`: `setupLobby` (L5), `teleportToLobby` (L12)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/market.js`: `listingKey` (L33), `payoutKey` (L34), `coinKey` (L35), `coinsOf` (L37), `addCoins` (L42), `earnedKey` (L46), `addEarned` (L48), `takeEarned` (L53), `readIds` (L60), `writeIds` (L64), `addPayout` (L68), `getListing` (L74), `allListings` (L79), `listingsOf` (L114), `dropListing` (L118), `nextId` (L123), `fail` (L130), `done` (L131), `createListing` (L133), `cancelListing` (L177), `payoutSummary` (L186), `collectPayout` (L191), `awardTradeBonus` (L203), `buyListing` (L220), `sellToServer` (L244)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/oneblock.js`: `announcePhase` (L11), `dropBonus` (L22), `handleBreak` (L38), `guardIslands` (L82), `startOneBlock` (L97)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/phases.js`: `pickWeighted` (L4), `classifyBlock` (L44), `phaseIndexFor` (L111), `phaseLabel` (L119), `breaksToNextPhase` (L124), `nextBlockId` (L134), `rollBonus` (L155)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/prices.js`: `priceInfo` (L66), `recommendedTotal` (L72), `serverPayout` (L75)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/slots.js`: `gcd` (L40), `spreadRing` (L44), `cellOf` (L62), `slotCoords` (L75), `slotAt` (L81), `readSlots` (L92), `saveSlots` (L97), `recordOf` (L101), `recordOfPlayerId` (L105), `firstFreeSlot` (L116), `randomFreeSlot` (L126), `assignSlot` (L140), `markBuilt` (L149), `slotOf` (L156), `traitOf` (L169), `usedSlotCount` (L174), `coopMembers` (L178), `setCoopMembers` (L182), `isMemberOf` (L186), `addCoopMember` (L190), `trustedOf` (L198), `setTrusted` (L202), `islandMemberIds` (L206), `canBuild` (L211), `slotNear` (L218), `inviteFor` (L225), `setInvite` (L231), `clearInvite` (L235)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/social.js`: `ask` (L60), `say` (L77), `notify` (L83), `deliver` (L89), `labelOf` (L95), `islandPeople` (L99), `warnDenied` (L115), `guard` (L127), `startProtection` (L137), `teleportVisit` (L150), `requestVisit` (L157), `screenVisit` (L198), `addTrusted` (L222), `removeTrusted` (L244), `screenTrust` (L260), `dropMember` (L284), `invitePlayer` (L294), `removeMember` (L314), `leaveCoop` (L330), `screenCoop` (L342), `giftCoins` (L371), `giftItem` (L392), `screenGift` (L419), `reqKey` (L434), `readReqIds` (L436), `writeReqIds` (L440), `nextReqId` (L444), `dropRequest` (L451), `allRequests` (L456), `createRequest` (L479), `fillRequest` (L530), `screenFill` (L549), `screenBrowse` (L569), `screenMine` (L586), `screenRequests` (L613), `screenMenu` (L632), `openSocial` (L647)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/traits.js`: `traitInfo` (L118), `traitLabel` (L122), `pickTrait` (L127)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/util.js`: `overworld` (L4), `readJson` (L8), `writeJson` (L19), `findPlayer` (L23), `later` (L30), `wait` (L38), `niceName` (L42), `normalizeId` (L50), `isValidItem` (L60), `stackLimit` (L70), `containerOf` (L78), `quiet` (L82), `isPlain` (L90), `plainInventory` (L101), `countPlain` (L115), `removePlain` (L127), `giveItem` (L146), `pickWeighted` (L159), `isLoaded` (L171), `blockIdAt` (L179), `runCmd` (L187), `addArea` (L196), `dropArea` (L200), `isCreative` (L204)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/welcome.js`: `lock` (L10), `unlock` (L16), `startWelcomeGuard` (L22), `showRules` (L31), `promptWelcome` (L38)
+- `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/main.js`: `readyPlayer` (L16)
+
+### Not inlined: 1 larger file(s); request exact paths, then run `bash files/scripts/fetch_ai_review_files.sh <path> [...]` and attach its ZIP
 
 - `MCPEDL/Maps/ALNMultiIslandOneBlock/behavior_pack/scripts/lib/Oneblock_Progression.js` (67529 bytes)
 
@@ -212,6 +234,7 @@ bash ~/storage/downloads/<PackName>_v<Version>_*.sh
 Repo: https://github.com/AllensCreations/MCPE-Curseforges.git (branch main)
 Use Context7 to query this repository's documentation (`docs/`) for project scripts, coding instructions, and Bedrock conventions before reviewing the pack changes. Batch your lookup into a single Context7 query.
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
+Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
 - **Mode**: UPDATE existing package (CURRENT VERSION: v12 / NEXT UPDATE: v13).
@@ -417,9 +440,10 @@ General:
 - Map README: download-focused. Link only compiled `.mcworld` that exist. NEVER claim an archive matches source unless checked. Same for `MCPEDL/Maps/README.md`.
 
 Payload import:
-- `PACK_GENERATOR_INSTRUCTIONS.md` is the generator file. Agent asks type (addon|map|script|minigame), conducts ~90% research on latest stable Bedrock APIs, presents the Plan for user confirmation, and returns single-line base64 ZIP made by running code, NEVER by hand. `project.json` = `{"type": "...", "name": "..."}`.
-- Auto-run staged `.sh` pack scripts / base64: when a `.sh` file with a base64 payload block (or raw base64) is given or staged in `MCPEDL/incoming/`, agents must automatically execute the payload import locally via `scripts/import_project_payload.py` directly on the `main` branch, run manifest/listing kit/changelog view tools, update `CHANGELOG.md`, delete the incoming script from `MCPEDL/incoming/`, commit, and push straight to `main` without requiring manual execution of the GitHub Actions workflow.
-- `create-project-from-base64.yml`: folder name + base64 (or `.b64` under `MCPEDL/incoming/`) -> `scripts/import_project_payload.py` -> imports `scripts/build_payload.py` (same checks agent-side and repo-side).
+- `PACK_GENERATOR_INSTRUCTIONS.md` is the generator file. Agent asks type (addon|map|script|minigame), conducts ~90% research on latest stable Bedrock APIs, presents the Plan for user confirmation, then returns one `.sh` generated by `scripts/make_pack_script.py`; the script contains the validated ZIP payload. `project.json` = `{"type": "...", "name": "..."}`.
+- New-pack delivery: return one generated `.sh`; running it imports its embedded payload directly, creates the project, builds map worlds when applicable, commits and pushes. Never stage generated scripts or payload files in a repository `incoming/` folder.
+- Importing a provided payload into the repository: use `scripts/import_project_payload.py` with a repository-relative payload path or pasted base64. Read `.sh` payload blocks only; never execute an untrusted `.sh`.
+- `create-project-from-base64.yml`: project metadata + base64 (or a repository-relative payload file) -> `scripts/import_project_payload.py` -> imports `scripts/build_payload.py` (same checks agent-side and repo-side).
 - Destinations: addon `MCPEDL/Addons/<Name>/` (`.mcaddon`, importer writes `LOCK`); map `MCPEDL/Maps/<Name>/` (`.mcworld`, importer writes `oneblock.json`, installs `scripts/lib/Oneblock_Progression.js`, builds 3 worlds); script `MCPEDL/Script/<Name>/` (`.mcpack`, no Controller); minigame `MCPEDL/Minigame/<Name>/` (`.mcaddon`, Controller).
 - Importer creates `assets/snapshots/`, `assets/recipes/` and `assets/items/` (each with `.gitkeep`) in every imported project when missing, never touching existing files. Payloads NEVER ship `assets/`.
 - Importer validates BEFORE writing. Rejects unsafe paths, symlinks, world data (`db/`, `level.dat`), nested archives, shipped link files, disallowed types, bad manifests, recipes without unlock, per-type misses. Icons MUST match repo copies in `Mcpeworlds/assets/resources_pack/textures/items/` byte for byte. Payload size capped; duplicate/case-colliding ZIP entries and control chars rejected; folder names differing only by case or existing under another type refused unless `overwrite` (lists deleted files); count actual bytes while extracting (declared ZIP sizes can be forged).
@@ -451,7 +475,7 @@ MCPE-Curseforges/
 ├── INSTRUCTIONS.md  PACK_GENERATOR_INSTRUCTIONS.md  README.md
 ├── scripts/  .github/workflows/  tests/
 ├── Mcpeworlds/{Creative,Survival,Hardcore}/
-├── MCPEDL/{Addons,Maps,Script,Minigame}/<Name>/  MCPEDL/incoming/
+├── MCPEDL/{Addons,Maps,Script,Minigame}/<Name>/
 └── builds/<Name>/ build_info.json  versions/V<X.Y.Z>/
 ```
 
@@ -512,7 +536,7 @@ Placeholders `<PackName>`, `<MainAction>`, `<version>`. NEVER hardcode one pack.
 
 ### 1.16 Bedrock Developer Role and Trusted Sources
 - Role: expert Minecraft Bedrock Add-on and Script API developer. Build and maintain complete Behavior Packs, Resource Packs and Script API modules. Official NPM packages first (`@minecraft/server`, `@minecraft/server-ui`, `@minecraft/math`); on any error, deprecated API or version mismatch verify through the Context7 libraries below (1.17).
-- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under behavior_pack/scripts/ (`scripts/compile_typescript.py` automatically type-checks and compiles them to comment-free .js for Minecraft Bedrock runtime compatibility). Existing packs may keep their clean JavaScript. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
+- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under `<pack>/src/` (`src/main.ts` and `src/lib/`), using `tsconfig.json` and `esbuild` in `package.json` with matching `@minecraft/server` / `@minecraft/server-ui` types to bundle into `behavior_pack/scripts/main.js` (marking `@minecraft/server` and `@minecraft/server-ui` as `--external`), or under `behavior_pack/scripts/` for legacy `scripts/compile_typescript.py` compilation. When refactoring or migrating a pack to TypeScript, move all scripts into `<pack>/src/` (`src/main.ts` and `src/lib/`), migrate existing `.js` files to typed `.ts` files, and bundle into `behavior_pack/scripts/main.js`; existing untouched packs may keep their clean JavaScript until updated. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
 - Assets: binary PNGs live in the Resource Pack `textures/` folder, registered by JSON (`textures/item_texture.json`, `textures/terrain_texture.json`), NEVER mixed with the registration files. Recipes reference vanilla item identifiers directly. NEVER duplicate vanilla PNGs unless needed as templates.
 - Trusted sources (rely strictly and exclusively on these four Context7 libraries, queried per 1.17; NEVER invent API methods, outdated syntax or item ids): `/microsoftdocs/minecraft-creator` (Script API, `@minecraft/server`, `@minecraft/server-ui`, JSON schemas, versions); `/mojang/bedrock-samples` (vanilla textures, recipes, entities, definitions, formats); `/websites/wiki_bedrock_dev` (manifest structure, techniques); `/allenscreations/mcpe-curseforges` (this repo's rules and scripts). No other library, site or package page is a source. Priority and disagreements follow 1.1: report, NEVER choose silently.
 - Failure (script does not load, texture does not render, syntax changed in a newer update): query the Context7 libraries above (1.17) for the exact updated syntax, manifest dependency versions, valid vanilla identifiers and working patterns BEFORE rewriting code.

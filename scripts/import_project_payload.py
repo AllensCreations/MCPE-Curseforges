@@ -25,10 +25,9 @@ A legacy payload with only oneblock.json and no project.json is treated as a map
 Usage:
   python scripts/import_project_payload.py [--name My-Project] [--mode auto|create|update|overwrite]
       [--payload-file my-project.b64] [--root DIR] [--github-output FILE]
-Payload source, in this order: env PROJECT_PAYLOAD (or ONEBLOCK_PAYLOAD) when --payload-file is empty,
-else --payload-file (a bare file name is looked up in MCPEDL/incoming/), else the only .b64 file in
-MCPEDL/incoming/. When --name is empty it is taken from the name in the payload's project.json (Monster-Companions.b64 ->
-Monster-Companions).
+Payload source: env PROJECT_PAYLOAD (or ONEBLOCK_PAYLOAD) when --payload-file is empty, otherwise a file
+inside the repository. When --name is empty it is taken from project.json in the payload
+(Monster-Companions.b64 -> Monster-Companions).
 """
 from __future__ import annotations
 
@@ -88,12 +87,12 @@ def payload_from_text(text: str, name: str = "") -> str:
 
 def resolve_payload(root: Path, payload_file: str | None) -> tuple[str, str | None]:
     """Return (base64 text, repo-relative payload path or None when the text came from the environment)."""
-    incoming = (root / "MCPEDL" / "incoming").resolve()
+    root = root.resolve()
     env_text = os.environ.get("PROJECT_PAYLOAD") or os.environ.get("ONEBLOCK_PAYLOAD", "")
     path: Path | None = None
     if payload_file:
         given = Path(payload_file.strip())
-        path = (incoming / given.name) if len(given.parts) == 1 else (root / given).resolve()
+        path = given.resolve() if given.is_absolute() else (root / given).resolve()
         if not path.is_file() and not path.suffix:
             # The extension is optional: "Monster-Companions" finds Monster-Companions.b64 (or .txt).
             for ext in (".b64", ".txt", ".sh"):
@@ -101,22 +100,13 @@ def resolve_payload(root: Path, payload_file: str | None) -> tuple[str, str | No
                     path = path.with_name(path.name + ext)
                     break
         try:
-            path.relative_to(incoming)
+            path.relative_to(root)
         except ValueError:
-            fail(f"--payload-file must be inside MCPEDL/incoming/ (got {payload_file})")
+            fail(f"--payload-file must be inside the repository (got {payload_file})")
         if not path.is_file():
             fail(f"Payload file not found: {path.relative_to(root).as_posix()}")
     elif not env_text.strip():
-        # .b64, .txt, or no extension at all; dotfiles and READMEs are ignored.
-        found = sorted(f for f in incoming.iterdir()
-                       if f.is_file() and not f.name.startswith(".") and f.suffix.lower() in (".b64", ".txt", ".sh", "")
-                       and f.stem.lower() != "readme") if incoming.is_dir() else []
-        if not found:
-            fail("No payload: commit a payload file (.b64, .txt, or no extension) to MCPEDL/incoming/ or paste base64 into the workflow.")
-        if len(found) > 1:
-            fail("Several payload files in MCPEDL/incoming/: " + ", ".join(f.name for f in found)
-                 + ". Enter the file name in payload_file.")
-        path = found[0]
+        fail("No payload: provide --payload-file inside the repository or paste base64 into the workflow.")
     if path is not None:
         text = path.read_text(encoding="utf-8")
         rel = path.resolve().relative_to(root).as_posix()

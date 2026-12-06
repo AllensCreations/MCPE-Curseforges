@@ -138,13 +138,13 @@ def sample(root: Path, ptype: str, name: str, **kw) -> Path:
 
 
 def build_payload(root: Path, d: Path):
-    out = root / "MCPEDL" / "incoming" / f"{d.name}.b64"
-    out.parent.mkdir(parents=True, exist_ok=True)
+    out = root / f".payload-{d.name}.b64"
     return run([str(root / "scripts/build_payload.py"), str(d), "--out", str(out)], root), out
 
 
 def do_import(root: Path, d: Path, out: Path, overwrite=False):
-    args = [str(root / "scripts/import_project_payload.py"), "--name", d.name, "--payload-file", f"MCPEDL/incoming/{out.name}"]
+    args = [str(root / "scripts/import_project_payload.py"), "--name", d.name,
+            "--payload-file", out.relative_to(root).as_posix()]
     return run(args + (["--overwrite"] if overwrite else []), root)
 
 
@@ -393,14 +393,14 @@ def main() -> int:
         write(d / "project.json", json.dumps({"type": "map", "name": "Legacy Map"}))
         (r, log), out = build_payload(root, d)
         (d / "project.json").unlink()  # simulate an old agent that never wrote it
-        import_zip = root / "MCPEDL/incoming/legacy.b64"
+        import_zip = root / ".legacy.b64"
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w") as zz:
             for p in sorted(d.rglob("*")):
                 if p.is_file():
                     zz.write(p, p.relative_to(d).as_posix())
         import_zip.write_text(base64.b64encode(buf.getvalue()).decode())
-        r, log = run([str(root / "scripts/import_project_payload.py"), "--name", "Legacy-Map", "--payload-file", "MCPEDL/incoming/legacy.b64"], root)
+        r, log = run([str(root / "scripts/import_project_payload.py"), "--name", "Legacy-Map", "--payload-file", ".legacy.b64"], root)
         ok(r == 0 and "Legacy payload" in log, "legacy: oneblock.json-only payload still imports as a map")
 
         # 6. rejections
@@ -408,14 +408,14 @@ def main() -> int:
             d = sample(root, ptype, name, **kw)
             (rr, _), out = build_payload(root, d)
             mutate(d)
-            ZIP = root / "MCPEDL/incoming/bad.b64"
+            ZIP = root / ".bad.b64"
             buf = io.BytesIO()
             with zipfile.ZipFile(buf, "w") as zz:
                 for p in sorted(d.rglob("*")):
                     if p.is_file():
                         zz.write(p, p.relative_to(d).as_posix())
             ZIP.write_text(base64.b64encode(buf.getvalue()).decode())
-            r, log = run([str(root / "scripts/import_project_payload.py"), "--name", "Bad", "--payload-file", "MCPEDL/incoming/bad.b64", "--overwrite"], root)
+            r, log = run([str(root / "scripts/import_project_payload.py"), "--name", "Bad", "--payload-file", ".bad.b64", "--overwrite"], root)
             ok(r != 0 and needle in log, f"rejected: {label}")
 
         reject("add-on README that does not follow the template", lambda d: write(d / "README.md", (d / "README.md").read_text() + "\n## Features\n\n- fast\n"), "exactly 11", ptype="addon")

@@ -78,7 +78,39 @@
 - `MCPEDL/Maps/OneBlock-Void-Survival/world/levelname.txt`
 - `MCPEDL/Maps/OneBlock-Void-Survival/world/world_behavior_packs.json`
 
-### Not inlined: 26 larger file(s), ask the user for the exact paths you need
+### Script / Function TOC
+
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/admin.js`: `toggleAdminAutoBreak` (L17), `autoBreakTick` (L42), `summonNextIslandAdmin` (L83), `getIslandPhotoViewpoint` (L112), `summonAllIslandsAdmin` (L138), `setupAdminStation` (L194), `checkAdminDoubleSneak` (L223), `openAdminIslandMenu` (L246), `openIslandPhotoSubMenu` (L335), `giveAdminInspectorTool` (L404)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/config.js`: `isAdmin` (L8), `getPhaseLength` (L18), `advanceTick` (L83)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/handlers.js`: `onEntityHurt` (L13), `onPlayerBreakBlock` (L37), `onPlayerDimensionChange` (L272), `onEntitySpawn` (L333), `onPlayerSpawn` (L346), `onScriptEvent` (L423), `lockSurvivalMode` (L441), `maintenanceTick` (L448)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/helpers.js`: `rollRarityTier` (L12), `pickWeighted` (L24), `getDimKey` (L35), `getPhasesForDim` (L41), `getDimensionState` (L50), `getCardinalFromCoords` (L80), `hoverDropAboveOneBlock` (L92), `dropAtPlayer` (L103), `buildTradeStacks` (L112), `spawnOneBlockChest` (L129), `spawnScatteredLootInChest` (L176), `getNearbyIslandPlayers` (L229), `getPlayerDims` (L251)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/island-blocks.js`: `safeAirOnlySetBlock` (L5), `getRockBlock` (L28), `getOreBlock` (L92), `getSubsoilBlock` (L165), `isSolidGroundForPlant` (L226), `safePlantSetBlock` (L252), `getThemeFenceType` (L257), `getThemeLanternType` (L278), `placeLanternWithFence` (L289), `placeSurfaceVegetation` (L335), `getIslandArchetype` (L419), `getIslandBlockPool` (L444), `decorateSteppingPaths` (L493), `isPassableBlock` (L519), `isStandableBlock` (L525)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/island-builder.js`: `buildMicroCave` (L11), `buildSatelliteIslet` (L75), `buildThemedIsland` (L161), `isPostGround` (L448)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/island-core.js`: `getCoreCoords` (L14), `islandNeedsRepair` (L27), `isAirOrBedrock` (L44), `isCoreClearable` (L48), `setFloor` (L55), `finalizeIslandCore` (L59), `dropRewards` (L92), `migrateLegacyIsland` (L144), `handleIslandOneBlockBreak` (L156), `ensureIslandOneBlocks` (L281), `islandHealthTick` (L411)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/island-layout.js`: `getIslandLocation` (L3), `isIslandPhysicallyBuilt` (L72), `isIslandFootprintLoaded` (L90)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/island-spawn.js`: `islandRebuildAllowed` (L8), `materializeIsland` (L13), `attemptBuild` (L85), `checkRandomIslandSpawn` (L108), `triggerIslandRegistration` (L183), `getActiveSpawnedIslands` (L236), `islandArrivalTick` (L258)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/island-structures.js`: `findSafeSpawn` (L4), `spawnMobSafe` (L30), `placeStructureChest` (L36), `buildThemedStructure` (L63), `placePortalFrame` (L504)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/island-trees.js`: `getIslandTreePlacement` (L4), `getTreeSoilRule` (L100), `findTreeGround` (L130), `evaluateTreeSpot` (L141), `findTreeSpot` (L164), `buildIslandNaturalTree` (L183)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/oneblock.js`: `handleAutomatedBlockDestruction` (L7), `renewOneBlock` (L80), `ensureOneBlock` (L218), `clearScoreboardObjective` (L259), `oneBlockRenewTick` (L270)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/phase-events.js`: `spawnCelebrationFireworks` (L7), `spawnPhaseMiniBoss` (L26), `triggerLuckyRush` (L64), `triggerVoidSurge` (L98), `triggerJackpot` (L134), `startPhaseTransition` (L158), `incrementDimensionCount` (L246)
+- `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/shifter.js`: `displayName` (L6), `getRandomInterval` (L22), `generateRandomTrades` (L26), `clearShifterStall` (L64), `tickDimensionShifters` (L76), `openShifterTradeModal` (L168)
+- `MCPEDL/Maps/OneBlock-Void-Survival/build_worlds.py`: `main` (L12-44)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/admin.js`: `toggleAdminAutoBreak` (L17), `autoBreakTick` (L42), `summonNextIslandAdmin` (L83), `getIslandPhotoViewpoint` (L112), `summonAllIslandsAdmin` (L138), `setupAdminStation` (L194), `checkAdminDoubleSneak` (L223), `openAdminIslandMenu` (L246), `openIslandPhotoSubMenu` (L335), `giveAdminInspectorTool` (L404)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/config.js`: `isAdmin` (L8), `getPhaseLength` (L18), `advanceTick` (L83)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/handlers.js`: `onEntityHurt` (L13), `onPlayerBreakBlock` (L37), `onPlayerDimensionChange` (L272), `onEntitySpawn` (L333), `onPlayerSpawn` (L346), `onScriptEvent` (L423), `lockSurvivalMode` (L441), `maintenanceTick` (L448)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/helpers.js`: `rollRarityTier` (L12), `pickWeighted` (L24), `getDimKey` (L35), `getPhasesForDim` (L41), `getDimensionState` (L50), `getCardinalFromCoords` (L80), `hoverDropAboveOneBlock` (L92), `dropAtPlayer` (L103), `buildTradeStacks` (L112), `spawnOneBlockChest` (L129), `spawnScatteredLootInChest` (L176), `getNearbyIslandPlayers` (L229), `getPlayerDims` (L251)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/island-blocks.js`: `safeAirOnlySetBlock` (L5), `getRockBlock` (L28), `getOreBlock` (L92), `getSubsoilBlock` (L165), `isSolidGroundForPlant` (L226), `safePlantSetBlock` (L252), `getThemeFenceType` (L257), `getThemeLanternType` (L278), `placeLanternWithFence` (L289), `placeSurfaceVegetation` (L335), `getIslandArchetype` (L419), `getIslandBlockPool` (L444), `decorateSteppingPaths` (L493), `isPassableBlock` (L519), `isStandableBlock` (L525)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/island-builder.js`: `buildMicroCave` (L11), `buildSatelliteIslet` (L75), `buildThemedIsland` (L161), `isPostGround` (L448)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/island-core.js`: `getCoreCoords` (L14), `islandNeedsRepair` (L27), `isAirOrBedrock` (L44), `isCoreClearable` (L48), `setFloor` (L55), `finalizeIslandCore` (L59), `dropRewards` (L92), `migrateLegacyIsland` (L144), `handleIslandOneBlockBreak` (L156), `ensureIslandOneBlocks` (L281), `islandHealthTick` (L411)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/island-layout.js`: `getIslandLocation` (L3), `isIslandPhysicallyBuilt` (L72), `isIslandFootprintLoaded` (L90)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/island-spawn.js`: `islandRebuildAllowed` (L8), `materializeIsland` (L13), `attemptBuild` (L85), `checkRandomIslandSpawn` (L108), `triggerIslandRegistration` (L183), `getActiveSpawnedIslands` (L236), `islandArrivalTick` (L258)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/island-structures.js`: `findSafeSpawn` (L4), `spawnMobSafe` (L30), `placeStructureChest` (L36), `buildThemedStructure` (L63), `placePortalFrame` (L504)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/island-trees.js`: `getIslandTreePlacement` (L4), `getTreeSoilRule` (L100), `findTreeGround` (L130), `evaluateTreeSpot` (L141), `findTreeSpot` (L164), `buildIslandNaturalTree` (L183)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/oneblock.js`: `handleAutomatedBlockDestruction` (L7), `renewOneBlock` (L80), `ensureOneBlock` (L218), `clearScoreboardObjective` (L259), `oneBlockRenewTick` (L270)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/phase-events.js`: `spawnCelebrationFireworks` (L7), `spawnPhaseMiniBoss` (L26), `triggerLuckyRush` (L64), `triggerVoidSurge` (L98), `triggerJackpot` (L134), `startPhaseTransition` (L158), `incrementDimensionCount` (L246)
+- `MCPEDL/Maps/OneBlock-Void-Survival/world/behavior_packs/OneBlockVoid/scripts/lib/shifter.js`: `displayName` (L6), `getRandomInterval` (L22), `generateRandomTrades` (L26), `clearShifterStall` (L64), `tickDimensionShifters` (L76), `openShifterTradeModal` (L168)
+
+### Not inlined: 26 larger file(s); request exact paths, then run `bash files/scripts/fetch_ai_review_files.sh <path> [...]` and attach its ZIP
 
 - `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/admin.js` (19051 bytes)
 - `MCPEDL/Maps/OneBlock-Void-Survival/behavior_pack/scripts/lib/handlers.js` (21362 bytes)
@@ -294,6 +326,7 @@ bash ~/storage/downloads/<PackName>_v<Version>_*.sh
 Repo: https://github.com/AllensCreations/MCPE-Curseforges.git (branch main)
 Use Context7 to query this repository's documentation (`docs/`) for project scripts, coding instructions, and Bedrock conventions before reviewing the pack changes. Batch your lookup into a single Context7 query.
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
+Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
 - **Mode**: UPDATE existing package (CURRENT VERSION: v12 / NEXT UPDATE: v13).
@@ -499,9 +532,10 @@ General:
 - Map README: download-focused. Link only compiled `.mcworld` that exist. NEVER claim an archive matches source unless checked. Same for `MCPEDL/Maps/README.md`.
 
 Payload import:
-- `PACK_GENERATOR_INSTRUCTIONS.md` is the generator file. Agent asks type (addon|map|script|minigame), conducts ~90% research on latest stable Bedrock APIs, presents the Plan for user confirmation, and returns single-line base64 ZIP made by running code, NEVER by hand. `project.json` = `{"type": "...", "name": "..."}`.
-- Auto-run staged `.sh` pack scripts / base64: when a `.sh` file with a base64 payload block (or raw base64) is given or staged in `MCPEDL/incoming/`, agents must automatically execute the payload import locally via `scripts/import_project_payload.py` directly on the `main` branch, run manifest/listing kit/changelog view tools, update `CHANGELOG.md`, delete the incoming script from `MCPEDL/incoming/`, commit, and push straight to `main` without requiring manual execution of the GitHub Actions workflow.
-- `create-project-from-base64.yml`: folder name + base64 (or `.b64` under `MCPEDL/incoming/`) -> `scripts/import_project_payload.py` -> imports `scripts/build_payload.py` (same checks agent-side and repo-side).
+- `PACK_GENERATOR_INSTRUCTIONS.md` is the generator file. Agent asks type (addon|map|script|minigame), conducts ~90% research on latest stable Bedrock APIs, presents the Plan for user confirmation, then returns one `.sh` generated by `scripts/make_pack_script.py`; the script contains the validated ZIP payload. `project.json` = `{"type": "...", "name": "..."}`.
+- New-pack delivery: return one generated `.sh`; running it imports its embedded payload directly, creates the project, builds map worlds when applicable, commits and pushes. Never stage generated scripts or payload files in a repository `incoming/` folder.
+- Importing a provided payload into the repository: use `scripts/import_project_payload.py` with a repository-relative payload path or pasted base64. Read `.sh` payload blocks only; never execute an untrusted `.sh`.
+- `create-project-from-base64.yml`: project metadata + base64 (or a repository-relative payload file) -> `scripts/import_project_payload.py` -> imports `scripts/build_payload.py` (same checks agent-side and repo-side).
 - Destinations: addon `MCPEDL/Addons/<Name>/` (`.mcaddon`, importer writes `LOCK`); map `MCPEDL/Maps/<Name>/` (`.mcworld`, importer writes `oneblock.json`, installs `scripts/lib/Oneblock_Progression.js`, builds 3 worlds); script `MCPEDL/Script/<Name>/` (`.mcpack`, no Controller); minigame `MCPEDL/Minigame/<Name>/` (`.mcaddon`, Controller).
 - Importer creates `assets/snapshots/`, `assets/recipes/` and `assets/items/` (each with `.gitkeep`) in every imported project when missing, never touching existing files. Payloads NEVER ship `assets/`.
 - Importer validates BEFORE writing. Rejects unsafe paths, symlinks, world data (`db/`, `level.dat`), nested archives, shipped link files, disallowed types, bad manifests, recipes without unlock, per-type misses. Icons MUST match repo copies in `Mcpeworlds/assets/resources_pack/textures/items/` byte for byte. Payload size capped; duplicate/case-colliding ZIP entries and control chars rejected; folder names differing only by case or existing under another type refused unless `overwrite` (lists deleted files); count actual bytes while extracting (declared ZIP sizes can be forged).
@@ -533,7 +567,7 @@ MCPE-Curseforges/
 ├── INSTRUCTIONS.md  PACK_GENERATOR_INSTRUCTIONS.md  README.md
 ├── scripts/  .github/workflows/  tests/
 ├── Mcpeworlds/{Creative,Survival,Hardcore}/
-├── MCPEDL/{Addons,Maps,Script,Minigame}/<Name>/  MCPEDL/incoming/
+├── MCPEDL/{Addons,Maps,Script,Minigame}/<Name>/
 └── builds/<Name>/ build_info.json  versions/V<X.Y.Z>/
 ```
 
@@ -594,7 +628,7 @@ Placeholders `<PackName>`, `<MainAction>`, `<version>`. NEVER hardcode one pack.
 
 ### 1.16 Bedrock Developer Role and Trusted Sources
 - Role: expert Minecraft Bedrock Add-on and Script API developer. Build and maintain complete Behavior Packs, Resource Packs and Script API modules. Official NPM packages first (`@minecraft/server`, `@minecraft/server-ui`, `@minecraft/math`); on any error, deprecated API or version mismatch verify through the Context7 libraries below (1.17).
-- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under behavior_pack/scripts/ (`scripts/compile_typescript.py` automatically type-checks and compiles them to comment-free .js for Minecraft Bedrock runtime compatibility). Existing packs may keep their clean JavaScript. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
+- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under `<pack>/src/` (`src/main.ts` and `src/lib/`), using `tsconfig.json` and `esbuild` in `package.json` with matching `@minecraft/server` / `@minecraft/server-ui` types to bundle into `behavior_pack/scripts/main.js` (marking `@minecraft/server` and `@minecraft/server-ui` as `--external`), or under `behavior_pack/scripts/` for legacy `scripts/compile_typescript.py` compilation. When refactoring or migrating a pack to TypeScript, move all scripts into `<pack>/src/` (`src/main.ts` and `src/lib/`), migrate existing `.js` files to typed `.ts` files, and bundle into `behavior_pack/scripts/main.js`; existing untouched packs may keep their clean JavaScript until updated. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
 - Assets: binary PNGs live in the Resource Pack `textures/` folder, registered by JSON (`textures/item_texture.json`, `textures/terrain_texture.json`), NEVER mixed with the registration files. Recipes reference vanilla item identifiers directly. NEVER duplicate vanilla PNGs unless needed as templates.
 - Trusted sources (rely strictly and exclusively on these four Context7 libraries, queried per 1.17; NEVER invent API methods, outdated syntax or item ids): `/microsoftdocs/minecraft-creator` (Script API, `@minecraft/server`, `@minecraft/server-ui`, JSON schemas, versions); `/mojang/bedrock-samples` (vanilla textures, recipes, entities, definitions, formats); `/websites/wiki_bedrock_dev` (manifest structure, techniques); `/allenscreations/mcpe-curseforges` (this repo's rules and scripts). No other library, site or package page is a source. Priority and disagreements follow 1.1: report, NEVER choose silently.
 - Failure (script does not load, texture does not render, syntax changed in a newer update): query the Context7 libraries above (1.17) for the exact updated syntax, manifest dependency versions, valid vanilla identifiers and working patterns BEFORE rewriting code.
@@ -3078,7 +3112,7 @@ crowded, flat lighting, earth terrain, no void, distorted hands, illegible typog
 # OneBlock Void Survival
 
 <!-- CURSEFORGE-BADGE:START -->
-[![CurseForge](https://img.shields.io/badge/CurseForge-v11-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1740769)
+[![CurseForge](https://img.shields.io/badge/CurseForge-v12-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1740769)
 <!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **OneBlock Void Survival** for Minecraft Bedrock Edition.

@@ -43,6 +43,7 @@ SKIP = {".git", "node_modules", "__pycache__", LEGACY_DIR, "db", "exports"}
 TOOL_INPUTS = [".agents/skills/*/SKILL.md", "scripts/collect_ai_review.py", "scripts/make_pack_script.py", "scripts/build_payload.py",
                "scripts/compile_typescript.py",
                "scripts/import_project_payload.py", "scripts/doc_template.py", "scripts/pixel_json_to_png.py", "scripts/make_update_script.py",
+               "scripts/fetch_ai_review_files.sh",
                "scripts/apply_update.py", "scripts/check_instruction_files.py", "assets/aln-ui-redesign",
                "INSTRUCTIONS.md", "DOCS_RULES.md", "PACK_GENERATOR_INSTRUCTIONS.md"]
 
@@ -223,6 +224,7 @@ def main() -> int:
         ("files/scripts/apply_update.py", ROOT / "scripts" / "apply_update.py"),
         ("files/scripts/compile_typescript.py", ROOT / "scripts" / "compile_typescript.py"),
         ("files/scripts/pixel_json_to_png.py", ROOT / "scripts" / "pixel_json_to_png.py"),
+        ("files/scripts/fetch_ai_review_files.sh", ROOT / "scripts" / "fetch_ai_review_files.sh"),
         ("files/docs/mcicons-index.md", ROOT / "docs" / "mcicons-index.md"),
     ]
     for cat, pack in packages():

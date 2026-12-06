@@ -63,8 +63,11 @@ class KitTests(unittest.TestCase):
         self.assertIn("mcpe-new-pack/SKILL.md", new)
 
     def test_zip_has_complete_runnable_scripts(self):
-        want = {"NEW": ("New-Pack", ["scripts/build_payload.py", "scripts/make_pack_script.py"]),
-                "UPDATE": ("Update-Pack", ["scripts/make_update_script.py", "scripts/apply_update.py"])}
+        want = {"NEW": ("New-Pack", ["scripts/build_payload.py", "scripts/make_pack_script.py",
+                                     "scripts/fetch_ai_review_files.sh"]),
+                "UPDATE": ("Update-Pack", ["scripts/make_update_script.py", "scripts/apply_update.py",
+                                           "scripts/fetch_ai_review_files.sh"]),
+                "REPO": ("Repo-Maintenance", ["scripts/fetch_ai_review_files.sh"])}
         for kw, (label, rels) in want.items():
             with zipfile.ZipFile(self.kit(kw) / f"{label}_files.zip") as z:
                 for rel in rels:
@@ -75,6 +78,12 @@ class KitTests(unittest.TestCase):
         rc, log = collect("UPDATE", self.out / "again")
         self.assertEqual(rc, 0, log)
         self.assertEqual(a, (self.out / "again" / "Update-Pack_files.zip").read_bytes())
+
+    def test_fetch_helper_rejects_paths_outside_the_repository(self):
+        r = subprocess.run(["bash", str(SCRIPTS / "fetch_ai_review_files.sh"), "../README.md"],
+                          capture_output=True, text=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("unsafe repository path", r.stderr)
 
     def test_pack_export_has_no_generated_views(self):
         pack = next((p for p in sorted((REPO / "MCPEDL" / "Addons").iterdir()) if (p / "CHANGELOG.md").is_file()), None)
@@ -87,6 +96,7 @@ class KitTests(unittest.TestCase):
         self.assertNotRegex(txt, r"(?m)^## FILE: (changelog_views|Package)/")
         self.assertNotRegex(txt, r"(?m)^## FILE: .*\.curseforge\.html")
         self.assertIn("single Context7 query", txt)
+        self.assertIn("Script / Function TOC", txt)
         self.assertEqual(len(re.findall(r"(?m)^## Reply Format \(STRICT, same as INSTRUCTIONS.md", txt)), 1)
 
 

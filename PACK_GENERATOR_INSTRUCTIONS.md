@@ -140,7 +140,7 @@ Every README, DESCRIPTION and CHANGELOG rule and template: `DOCS_RULES.md` (sect
 
 ## Part 4: Pack Generator
 
-Agent builds a full project from the user's idea and returns ONE `.sh` pack script (`scripts/make_pack_script.py`). The user runs it in Termux (`bash <file>.sh` creates the project, builds worlds, pushes; `bash <file>.sh stage` only copies it to `MCPEDL/incoming/`) or runs GitHub workflow **Create Project from Base64** with `payload_file` = the `.sh` (the workflow only reads the payload block, it never runs the file).
+Agent builds a full project from the user's idea and returns ONE `.sh` pack script (`scripts/make_pack_script.py`). The user runs it in Termux (`bash <file>.sh`) to create the project, build worlds and push. The script imports its own embedded payload; no staging folder or extra package file is used. The optional GitHub workflow accepts base64 or a payload file already in the repository; it only reads a `.sh` payload block and never executes the script.
 
 Source of truth = scripts: `scripts/build_payload.py` (packager + checks), `scripts/doc_template.py`, `scripts/import_project_payload.py` from ALNStudios/MCPE-Curseforges. ALWAYS read them before building. Disagreement with this file: tell the user. Read them through Context7 `/allenscreations/mcpe-curseforges` (1.17); an attached `tools.txt` wins on any difference. Complete text not retrievable: ask the user to attach `tools.txt`, use that exact text. NEVER rewrite a script from memory. NEVER use a stale copy.
 
@@ -380,9 +380,8 @@ Every reply = exactly these three sections, this order, these headings (`INSTRUC
 **Termux Script:** ONE fenced `bash` block with ONLY the run commands, nothing else inside it:
 ```bash
 bash ~/storage/downloads/<file>.sh
-bash ~/storage/downloads/<file>.sh stage
 ```
-First line creates the project and pushes. Second line only stages it for GitHub workflow **Create Project from Base64** (`payload_file` = `<file>.sh`). Use one or both lines as the user needs.
+The command creates the project, builds map worlds when applicable, commits and pushes.
 
 Exceptions (INSTEAD of the three sections, nothing else):
 - Cannot run code: `CANNOT BUILD` and one line why. No files, no base64.

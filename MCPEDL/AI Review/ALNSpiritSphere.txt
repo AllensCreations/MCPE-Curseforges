@@ -93,7 +93,16 @@
 - `MCPEDL/Addons/ALNSpiritSphere/sound_sources/make_sounds.py`
 - `MCPEDL/Addons/ALNSpiritSphere/texture_sources/spirit_particles.json`
 
-### Not inlined: 1 larger file(s), ask the user for the exact paths you need
+### Script / Function TOC
+
+- `MCPEDL/Addons/ALNSpiritSphere/behavior_pack/scripts/charge_fx.js`: `applyZoom` (L5), `clearZoom` (L13), `chargeSound` (L19)
+- `MCPEDL/Addons/ALNSpiritSphere/behavior_pack/scripts/elements.js`: `powerOf` (L113)
+- `MCPEDL/Addons/ALNSpiritSphere/behavior_pack/scripts/main.js`: `finish` (L10)
+- `MCPEDL/Addons/ALNSpiritSphere/behavior_pack/scripts/orbs.js`: `nearby` (L8), `explode` (L16), `shove` (L22), `shoveAll` (L32), `freeze` (L44), `affect` (L65), `detonate` (L73), `pull` (L134), `anchorOrb` (L155), `tickAnchors` (L168), `startPath` (L197), `homeIn` (L217), `steerOrb` (L250), `launchOrb` (L279), `tickOrbs` (L303), `onHit` (L325), `registerHits` (L343)
+- `MCPEDL/Addons/ALNSpiritSphere/behavior_pack/scripts/visuals.js`: `puff` (L14), `sound` (L27), `cross` (L33), `basisOf` (L37), `handPoint` (L44), `ring` (L54), `shell` (L73), `phaseOf` (L87), `energyHands` (L94), `at` (L98), `renderCharge` (L116), `impactBurst` (L142), `orbTrail` (L151), `voidSwirl` (L161)
+- `MCPEDL/Addons/ALNSpiritSphere/sound_sources/make_sounds.py`: `n` (L15-16), `rng_for` (L19-20), `noise` (L23-24), `lp` (L27-35), `hp` (L38-40), `bp` (L43-44), `sweep` (L47-58), `saw` (L61-62), `tone` (L65-66), `env` (L69-80), `swell` (L83-91), `reverse_swell` (L94-95), `mul` (L98-99), `mix` (L102-108), `pad` (L111-114), `delay_line` (L117-126), `crackle` (L129-137), `finish` (L140-148), `sweep_fc` (L151-152), `aero_charge` (L155-159), `aero_burst` (L162-168), `aero_launch` (L171-176), `aero_impact` (L179-184), `blaze_charge` (L187-191), `blaze_burst` (L194-204), `blaze_launch` (L207-213), `blaze_impact` (L216-222), `frost_charge` (L225-230), `frost_burst` (L233-241), `frost_launch` (L244-249), `frost_impact` (L252-265), `storm_charge` (L268-275), `storm_burst` (L278-288), `storm_launch` (L291-296), `storm_impact` (L299-307), `void_charge` (L310-317), `void_burst` (L320-331), `void_launch` (L334-339), `void_impact` (L342-363), `bubbles` (L366-376), `clicks` (L379-386), `bell` (L389-390), `exciter` (L393-396), `terra_charge` (L399-404), `terra_burst` (L407-417), `terra_launch` (L420-426), `terra_impact` (L429-435), `toxic_charge` (L438-442), `toxic_burst` (L445-450), `toxic_launch` (L453-458), `toxic_impact` (L461-467), `gravity_charge` (L470-479), `gravity_burst` (L482-492), `gravity_launch` (L495-504), `gravity_impact` (L507-513), `life_charge` (L516-523), `life_burst` (L526-534), `life_launch` (L537-542), `life_impact` (L545-554), `chrono_charge` (L557-561), `chrono_burst` (L564-572), `chrono_launch` (L575-579), `chrono_impact` (L582-594), `write_wav` (L611-616), `main` (L619-642)
+
+### Not inlined: 1 larger file(s); request exact paths, then run `bash files/scripts/fetch_ai_review_files.sh <path> [...]` and attach its ZIP
 
 - `MCPEDL/Addons/ALNSpiritSphere/texture_sources/spirit_sphere.json` (27153 bytes)
 
@@ -285,6 +294,7 @@ bash ~/storage/downloads/<PackName>_v<Version>_*.sh
 Repo: https://github.com/AllensCreations/MCPE-Curseforges.git (branch main)
 Use Context7 to query this repository's documentation (`docs/`) for project scripts, coding instructions, and Bedrock conventions before reviewing the pack changes. Batch your lookup into a single Context7 query.
 Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
+Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
 - **Mode**: UPDATE existing package (CURRENT VERSION: v10 / NEXT UPDATE: v11).
@@ -490,9 +500,10 @@ General:
 - Map README: download-focused. Link only compiled `.mcworld` that exist. NEVER claim an archive matches source unless checked. Same for `MCPEDL/Maps/README.md`.
 
 Payload import:
-- `PACK_GENERATOR_INSTRUCTIONS.md` is the generator file. Agent asks type (addon|map|script|minigame), conducts ~90% research on latest stable Bedrock APIs, presents the Plan for user confirmation, and returns single-line base64 ZIP made by running code, NEVER by hand. `project.json` = `{"type": "...", "name": "..."}`.
-- Auto-run staged `.sh` pack scripts / base64: when a `.sh` file with a base64 payload block (or raw base64) is given or staged in `MCPEDL/incoming/`, agents must automatically execute the payload import locally via `scripts/import_project_payload.py` directly on the `main` branch, run manifest/listing kit/changelog view tools, update `CHANGELOG.md`, delete the incoming script from `MCPEDL/incoming/`, commit, and push straight to `main` without requiring manual execution of the GitHub Actions workflow.
-- `create-project-from-base64.yml`: folder name + base64 (or `.b64` under `MCPEDL/incoming/`) -> `scripts/import_project_payload.py` -> imports `scripts/build_payload.py` (same checks agent-side and repo-side).
+- `PACK_GENERATOR_INSTRUCTIONS.md` is the generator file. Agent asks type (addon|map|script|minigame), conducts ~90% research on latest stable Bedrock APIs, presents the Plan for user confirmation, then returns one `.sh` generated by `scripts/make_pack_script.py`; the script contains the validated ZIP payload. `project.json` = `{"type": "...", "name": "..."}`.
+- New-pack delivery: return one generated `.sh`; running it imports its embedded payload directly, creates the project, builds map worlds when applicable, commits and pushes. Never stage generated scripts or payload files in a repository `incoming/` folder.
+- Importing a provided payload into the repository: use `scripts/import_project_payload.py` with a repository-relative payload path or pasted base64. Read `.sh` payload blocks only; never execute an untrusted `.sh`.
+- `create-project-from-base64.yml`: project metadata + base64 (or a repository-relative payload file) -> `scripts/import_project_payload.py` -> imports `scripts/build_payload.py` (same checks agent-side and repo-side).
 - Destinations: addon `MCPEDL/Addons/<Name>/` (`.mcaddon`, importer writes `LOCK`); map `MCPEDL/Maps/<Name>/` (`.mcworld`, importer writes `oneblock.json`, installs `scripts/lib/Oneblock_Progression.js`, builds 3 worlds); script `MCPEDL/Script/<Name>/` (`.mcpack`, no Controller); minigame `MCPEDL/Minigame/<Name>/` (`.mcaddon`, Controller).
 - Importer creates `assets/snapshots/`, `assets/recipes/` and `assets/items/` (each with `.gitkeep`) in every imported project when missing, never touching existing files. Payloads NEVER ship `assets/`.
 - Importer validates BEFORE writing. Rejects unsafe paths, symlinks, world data (`db/`, `level.dat`), nested archives, shipped link files, disallowed types, bad manifests, recipes without unlock, per-type misses. Icons MUST match repo copies in `Mcpeworlds/assets/resources_pack/textures/items/` byte for byte. Payload size capped; duplicate/case-colliding ZIP entries and control chars rejected; folder names differing only by case or existing under another type refused unless `overwrite` (lists deleted files); count actual bytes while extracting (declared ZIP sizes can be forged).
@@ -524,7 +535,7 @@ MCPE-Curseforges/
 ├── INSTRUCTIONS.md  PACK_GENERATOR_INSTRUCTIONS.md  README.md
 ├── scripts/  .github/workflows/  tests/
 ├── Mcpeworlds/{Creative,Survival,Hardcore}/
-├── MCPEDL/{Addons,Maps,Script,Minigame}/<Name>/  MCPEDL/incoming/
+├── MCPEDL/{Addons,Maps,Script,Minigame}/<Name>/
 └── builds/<Name>/ build_info.json  versions/V<X.Y.Z>/
 ```
 
@@ -585,7 +596,7 @@ Placeholders `<PackName>`, `<MainAction>`, `<version>`. NEVER hardcode one pack.
 
 ### 1.16 Bedrock Developer Role and Trusted Sources
 - Role: expert Minecraft Bedrock Add-on and Script API developer. Build and maintain complete Behavior Packs, Resource Packs and Script API modules. Official NPM packages first (`@minecraft/server`, `@minecraft/server-ui`, `@minecraft/math`); on any error, deprecated API or version mismatch verify through the Context7 libraries below (1.17).
-- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under behavior_pack/scripts/ (`scripts/compile_typescript.py` automatically type-checks and compiles them to comment-free .js for Minecraft Bedrock runtime compatibility). Existing packs may keep their clean JavaScript. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
+- Structure: valid `manifest.json` (1.3), fresh v4 UUIDs for new packs only (NEVER regenerate existing ones), accurate module dependencies. TypeScript (.ts) is fully supported for all new packs and updates: write clean TypeScript under `<pack>/src/` (`src/main.ts` and `src/lib/`), using `tsconfig.json` and `esbuild` in `package.json` with matching `@minecraft/server` / `@minecraft/server-ui` types to bundle into `behavior_pack/scripts/main.js` (marking `@minecraft/server` and `@minecraft/server-ui` as `--external`), or under `behavior_pack/scripts/` for legacy `scripts/compile_typescript.py` compilation. When refactoring or migrating a pack to TypeScript, move all scripts into `<pack>/src/` (`src/main.ts` and `src/lib/`), migrate existing `.js` files to typed `.ts` files, and bundle into `behavior_pack/scripts/main.js`; existing untouched packs may keep their clean JavaScript until updated. `@minecraft/math` is NOT in `ALLOWED_MODULES` of `build_payload.py` (1.10): NEVER import or depend on it in a payload until the allow-list lists it; use plain vector math and say so in the handoff.
 - Assets: binary PNGs live in the Resource Pack `textures/` folder, registered by JSON (`textures/item_texture.json`, `textures/terrain_texture.json`), NEVER mixed with the registration files. Recipes reference vanilla item identifiers directly. NEVER duplicate vanilla PNGs unless needed as templates.
 - Trusted sources (rely strictly and exclusively on these four Context7 libraries, queried per 1.17; NEVER invent API methods, outdated syntax or item ids): `/microsoftdocs/minecraft-creator` (Script API, `@minecraft/server`, `@minecraft/server-ui`, JSON schemas, versions); `/mojang/bedrock-samples` (vanilla textures, recipes, entities, definitions, formats); `/websites/wiki_bedrock_dev` (manifest structure, techniques); `/allenscreations/mcpe-curseforges` (this repo's rules and scripts). No other library, site or package page is a source. Priority and disagreements follow 1.1: report, NEVER choose silently.
 - Failure (script does not load, texture does not render, syntax changed in a newer update): query the Context7 libraries above (1.17) for the exact updated syntax, manifest dependency versions, valid vanilla identifiers and working patterns BEFORE rewriting code.

@@ -42,17 +42,17 @@ class PackScriptTests(unittest.TestCase):
         sh = self.build()
         self.assertEqual([p.name for p in (self.root / "out").iterdir()], [sh.name])
         self.assertFalse(list(self.root.glob("*.b64")) + list(self.root.glob("*.zip")))
+        self.assertNotIn("MCPEDL/incoming", sh.read_text(encoding="utf-8"))
         self.assertEqual(subprocess.run(["bash", "-n", str(sh)]).returncode, 0)
 
     def test_importer_reads_the_sh_and_never_runs_it(self):
         sh = self.build()
-        inc = self.root / "MCPEDL" / "incoming"
-        inc.mkdir(parents=True)
-        shutil.copy(sh, inc / sh.name)
-        code, log = run(self.root, "scripts/import_project_payload.py", "--mode", "create", "--payload-file", sh.name)
+        code, log = run(self.root, "scripts/import_project_payload.py", "--mode", "create",
+                        "--payload-file", str(sh.relative_to(self.root)))
         self.assertEqual(code, 0, log)
         dest = self.root / "MCPEDL/Addons/Sample-Addon"
         self.assertTrue((dest / "project.json").is_file())
+        self.assertFalse((self.root / "MCPEDL/incoming").exists())
         for kind in ("snapshots", "recipes", "items"):
             self.assertTrue((dest / "assets" / kind / ".gitkeep").is_file(), kind)
         self.assertNotIn("has_test_world", log)

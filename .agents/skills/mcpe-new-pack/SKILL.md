@@ -32,7 +32,7 @@ If the user is asking for a **change, fix, addition or update to a pack that alr
    Icons: vanilla item and block icons from MCicons only (`mcpe-context7` skill, Icons section; no fallback); custom textures only as pixel JSON.
    Scripts: TypeScript (`.ts`) is standard for all new packs: write your scripts under `behavior_pack/scripts/` (e.g. `main.ts`, `lib/*.ts`). `scripts/make_pack_script.py` and `scripts/compile_typescript.py` automatically compile them to comment-free `.js` for Bedrock runtime compatibility.
 5. **Run `scripts/make_pack_script.py build/<Name>`.** Fix every failure, including every `DOC:` line, and rerun until SELF-TEST PASSED, PACK SCRIPT OK and BUILD OK print. Then `python3 doc_template.py --style build/<Name>`, rewrite every STYLE hint with a specific fact, rebuild.
-6. **Deliver** exactly ONE file: `<Name>_<Version>_<Rand>.sh`. Reply in the three sections of 4.11 and nothing else.
+6. **Deliver** exactly ONE file: `<Name>_<Version>_<Rand>.sh`. Running it directly imports the embedded package, builds map worlds when applicable, commits and pushes; do not stage it into the repository. Reply in the three sections of 4.11 and nothing else.
 
 ## Most often missed
 

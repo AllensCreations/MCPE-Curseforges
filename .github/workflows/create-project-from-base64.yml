@@ -7,7 +7,7 @@ name: Create Project from Base64
 #   script   -> MCPEDL/Script/<Name>/    (.mcpack)
 #   minigame -> MCPEDL/Minigame/<Name>/  (.mcaddon + Controller)
 # Every project also gets assets/snapshots, assets/recipes and assets/items (with .gitkeep) from the importer.
-# Inputs: payload_base64 OR payload_file (a file in MCPEDL/incoming/, extension optional), import_mode, commit_mode. The project name is read from
+# Inputs: payload_base64 OR payload_file (a repository-relative file path, extension optional), import_mode, commit_mode. The project name is read from
 # project.json inside the payload (spaces become hyphens).
 # import_mode:
 #   auto      -> update if the project already exists, otherwise create (default)
@@ -38,7 +38,7 @@ on:
         default: ""
         type: string
       payload_file:
-        description: "File in MCPEDL/incoming/: a pack script (.sh, only its payload block is read, never run), .b64 or .txt. Extension optional, e.g. Monster-Companions_1.0.0_k7q2x.sh. Empty = paste above, or the only file in the folder."
+        description: "Repository-relative path to a pack script (.sh, only its payload block is read, never run), .b64 or .txt. Empty = paste base64 above."
         required: false
         default: ""
         type: string

@@ -1042,8 +1042,8 @@ def pack(root, out):
         sys.exit(2)
     print(f"ZIP bytes: {len(data)}   payload.b64 chars: {out.stat().st_size}   round-trip OK ({len(names)} files)")
     if len(data) > ZIP_LIMIT:
-        print(f"ZIP is over {ZIP_LIMIT} bytes: do NOT paste it into the workflow. Deliver {out.name} as a file "
-              "(commit to MCPEDL/incoming/<n>.b64 and use payload_file).")
+        print(f"ZIP is over {ZIP_LIMIT} bytes: do NOT paste it into the workflow. Deliver a self-contained .sh "
+              "from scripts/make_pack_script.py; it imports the payload when run.")
     return len(data)
 
 
