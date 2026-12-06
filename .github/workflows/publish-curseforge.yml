@@ -46,6 +46,7 @@ on:
           - "MCPEDL/Addons/ALNOneClickSort"
           - "MCPEDL/Addons/ALNOpCodex"
           - "MCPEDL/Addons/ALNPirateTokens"
+          - "MCPEDL/Addons/ALNSideTrapdoors"
           - "MCPEDL/Addons/ALNSpiritSphere"
           - "MCPEDL/Addons/ALNStructurePlacer"
           - "MCPEDL/Addons/ALNTriviaBot"
@@ -53,7 +54,6 @@ on:
           - "MCPEDL/Addons/Cheat-Stick"
           - "MCPEDL/Addons/Enchanter"
           - "MCPEDL/Addons/Ghast-Mob-Head-Transformers"
-          - "MCPEDL/Addons/Grimoire-Relics-V2"
           # END registered
       publish_map_variant:
         description: "Maps only (default = auto, all = Creative + Survival + Hardcore). Other pack types ignore it and publish normally"
