@@ -98,7 +98,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**OneBlock Natural Market**](MCPEDL/Maps/OneBlock-Natural-Market/README.md) | Maps | [1819420](https://www.curseforge.com/projects/1819420) | `v17.0.2` | 🟢 Published |
 | [**OneBlock Void Survival**](MCPEDL/Maps/OneBlock-Void-Survival/README.md) | Maps | [1740769](https://www.curseforge.com/projects/1740769) | `v12` | 🟢 Published |
 | [**ALN:MobStacker**](MCPEDL/Script/ALN-MobStacker/README.md) | Scripts | [1821753](https://www.curseforge.com/projects/1821753) | `v5` | 🟢 Published |
-| [**ALN:SpawnControl**](MCPEDL/Script/ALNSpawnControl/README.md) | Scripts | [1812574](https://www.curseforge.com/projects/1812574) | `v3.0.3` | 🟢 Published |
+| [**ALN:SpawnControl**](MCPEDL/Script/ALNSpawnControl/README.md) | Scripts | [1812574](https://www.curseforge.com/projects/1812574) | `v4` | 🟢 Published |
 | [**Always Critical**](MCPEDL/Script/Always-Critical/README.md) | Scripts | [1804718](https://www.curseforge.com/projects/1804718) | `v2` | 🟢 Published |
 | [**Command Vault**](MCPEDL/Script/Command-Vault/README.md) | Scripts | [1813175](https://www.curseforge.com/projects/1813175) | `v6` | 🟢 Published |
 | [**Living SMP Chat**](MCPEDL/Script/Living-SMP-Chat/README.md) | Scripts | [1806402](https://www.curseforge.com/projects/1806402) | `v3` | 🟢 Published |
