@@ -1,8 +1,0 @@
-{
-  "changelog_version": "1.5.0",
-  "manifest_version": "1.5.0",
-  "packages": {
-    "MobController V1.5.0.mcaddon": "b6180982a244c2b0b4f7ffdad9b6d51d8724a022fd41159e4bc677219324d8e6"
-  },
-  "source_sha256": "3d736c3dfcf93f8979a2ac11bb1ba2245cb32e64f101b0126c71f21620768a72"
-}

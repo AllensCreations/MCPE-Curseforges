@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "MobController V3.mcaddon": "1b44ce6e077c136517f44dd8eb231747e0731a4d39c551b07efd4b9f5eeada08"
+  },
+  "source_sha256": "068b7562c33caf2634aa4fb5fb6f649705752b8d8c14b11ab519f9bde7990ddd"
+}

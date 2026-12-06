@@ -4,6 +4,12 @@ All notable updates and improvements to the **Selective Mob Controller** add-on 
 
 ---
 
+## [v3] - 2026-12-06
+
+### Improved & Balanced
+
+- **Server API Compatibility**: Updated the script dependency to ensure full compatibility with the latest Minecraft version.
+
 ## [v2] - 2026-10-29
 
 ### Improved & Balanced

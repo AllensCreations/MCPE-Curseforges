@@ -9,7 +9,7 @@ Download the current release of **Selective Mob Controller** for Minecraft Bedro
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Selective Mob Controller (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Selective-Mob-Controller/MobController%20V2.mcaddon)
+- **Direct download:** [Download Selective Mob Controller (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Selective-Mob-Controller/MobController%20V3.mcaddon)
 
 ## Installation
 
