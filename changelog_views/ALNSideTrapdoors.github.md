@@ -1,9 +1,19 @@
 # Changelog — ALN:SideTrapdoors
 
-## [v2] - 2026-12-06 - Side Trapdoor Loading Fix
+## [v3] - 2026-12-06 - Side Trapdoor Component Fix
 
 ### Fixed
+- **Side trapdoor loading**: The `aln:side_trapdoor` script component is now listed directly in each block's `components`, the form block format 1.21.90 and newer expects, so the 13 side trapdoors and their crafting recipes can load again.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [v2] - 2026-12-06 - Side Trapdoor Loading Fix
+
+#### Fixed
 - **Side trapdoor loading**: Corrected the collision-box definitions that prevented the custom blocks and their crafting recipes from loading.
+
+</details>
 
 <details>
 <summary><b>1.0.x</b> (1 release)</summary>

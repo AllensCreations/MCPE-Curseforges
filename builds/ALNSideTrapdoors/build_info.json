@@ -1,8 +1,8 @@
 {
-  "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "ALNSideTrapdoors V2.mcaddon": "df9bc88ef8ab697851edd4e60b1c67defa5c72a57942d0a820a1f7f0d2c06c3e"
+    "ALNSideTrapdoors V3.mcaddon": "d115857e0e86aef87b6a4f2e083f1c33e33ff74960a71476af6dba343b96ee43"
   },
-  "source_sha256": "63ef22890967f6779211f1c1f2013f30e87249bc754437e40af9e1fd804f0f87"
+  "source_sha256": "9902589f1f3dc40292fd0c172d009fe7410b07ac196670799cadef57227a61a8"
 }
