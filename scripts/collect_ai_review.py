@@ -32,7 +32,8 @@ KIT_SKILLS = {
 }
 KIT_FILES = {
     "NEW": [
-        "scripts/make_pack_script.py", "scripts/build_payload.py", "scripts/import_project_payload.py",
+        "scripts/make_pack_script.py", "scripts/build_payload.py", "scripts/build_local_package.py",
+        "scripts/import_project_payload.py",
         "scripts/fetch_ai_review_files.sh",
         "scripts/compile_typescript.py", "scripts/doc_template.py", "scripts/pixel_json_to_png.py",
         "docs/mcicons-index.md",

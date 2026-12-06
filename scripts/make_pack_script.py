@@ -85,7 +85,7 @@ git checkout -q -- Package changelog_views 2>/dev/null || true
 git sparse-checkout set scripts "MCPEDL/@@DESTDIR@@/$NAME" Mcpeworlds 2>/dev/null || true
 git pull --rebase --autostash
 
-for f in scripts/import_project_payload.py scripts/build_payload.py scripts/manifest_tools.py; do
+for f in scripts/import_project_payload.py scripts/build_payload.py scripts/build_local_package.py scripts/manifest_tools.py; do
   [ -f "$f" ] || { echo "ERROR: $f is missing in the repo."; exit 1; }
 done
 
@@ -129,6 +129,23 @@ python3 scripts/manifest_tools.py --project "$DEST_REAL" --align
 python3 scripts/validate_manifest_titles.py --project "$DEST_REAL"
 python3 scripts/build_listing_kits.py --project "$DEST_REAL" 2>/dev/null || true
 python3 scripts/build_changelog_views.py --project "$NAME" 2>/dev/null || true
+
+if [ -d "$HOME/storage/downloads" ] && [ -w "$HOME/storage/downloads" ]; then
+  PACKAGE_DIR="$HOME/storage/downloads"
+else
+  PACKAGE_DIR="$PWD/builds/$NAME"
+fi
+mkdir -p "$PACKAGE_DIR"
+PACKAGE_EXT=mcaddon
+[ "$TYPE" = "script" ] && PACKAGE_EXT=mcpack
+[ "$TYPE" = "map" ] && PACKAGE_EXT=mcworld
+PACKAGE_PATH="$PACKAGE_DIR/$NAME V$VERSION.$PACKAGE_EXT"
+python3 scripts/build_local_package.py --project "$DEST_REAL" --out "$PACKAGE_PATH"
+if command -v termux-open >/dev/null 2>&1; then
+  termux-open "$PACKAGE_PATH" || echo "Open this package manually: $PACKAGE_PATH"
+else
+  echo "Package is ready to import: $PACKAGE_PATH"
+fi
 
 NAME="$NAME" DISPLAY_NAME="$DISPLAY_NAME" TYPE="$TYPE" python3 - <<'ALN_LOG'
 import os, pathlib, subprocess

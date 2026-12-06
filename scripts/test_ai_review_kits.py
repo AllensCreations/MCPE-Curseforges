@@ -64,6 +64,7 @@ class KitTests(unittest.TestCase):
 
     def test_zip_has_complete_runnable_scripts(self):
         want = {"NEW": ("New-Pack", ["scripts/build_payload.py", "scripts/make_pack_script.py",
+                                     "scripts/build_local_package.py",
                                      "scripts/fetch_ai_review_files.sh"]),
                 "UPDATE": ("Update-Pack", ["scripts/make_update_script.py", "scripts/apply_update.py",
                                            "scripts/fetch_ai_review_files.sh"]),

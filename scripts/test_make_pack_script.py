@@ -43,6 +43,8 @@ class PackScriptTests(unittest.TestCase):
         self.assertEqual([p.name for p in (self.root / "out").iterdir()], [sh.name])
         self.assertFalse(list(self.root.glob("*.b64")) + list(self.root.glob("*.zip")))
         self.assertNotIn("MCPEDL/incoming", sh.read_text(encoding="utf-8"))
+        self.assertIn("scripts/build_local_package.py", sh.read_text(encoding="utf-8"))
+        self.assertIn("termux-open \"$PACKAGE_PATH\"", sh.read_text(encoding="utf-8"))
         self.assertEqual(subprocess.run(["bash", "-n", str(sh)]).returncode, 0)
 
     def test_importer_reads_the_sh_and_never_runs_it(self):

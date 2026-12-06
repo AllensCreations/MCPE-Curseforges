@@ -2,6 +2,11 @@
 
 ---
 
+## [v2] - 2026-12-06 - Side Trapdoor Loading Fix
+
+### Fixed
+- **Side trapdoor loading**: Corrected the collision-box definitions that prevented the custom blocks and their crafting recipes from loading.
+
 ## [1.0.0] - 2026-12-06 - First Release
 
 ### Added
