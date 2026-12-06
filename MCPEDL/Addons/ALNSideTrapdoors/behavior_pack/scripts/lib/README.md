@@ -6,4 +6,4 @@
 
 Events used: `system.beforeEvents.startup` (component registration), `world.beforeEvents.playerInteractWithBlock` (click position), `world.afterEvents.playerPlaceBlock` (hinge choice).
 
-Known limits: hinge choice follows the vanilla door rule: a neighbor panel decides first, otherwise the clicked half of the block face; the click position is read from the interaction before placement. Solid neighbor blocks are not checked. Redstone hook falls back to no redstone support if the game rejects it. Not tested in game.
+Known limits: hinge choice follows the vanilla door rule: a neighbor panel decides first, then a side that has a block (not air, not liquid) while the other side has none, otherwise the clicked half of the block face; the click position is read from the interaction before placement. The block check uses `isAir` and `isLiquid`, not `isSolid` (pre-release only, not verified for the stable module), so plants and other non-solid blocks count as a block. Redstone hook falls back to no redstone support if the game rejects it. Not tested in game.

@@ -2,6 +2,11 @@
 
 ---
 
+## [v10] - 2026-12-06 - Hinge Attaches to Blocks
+
+### Fixed
+- **Hinge placement**: The hinge of a side trapdoor now attaches to a block beside it instead of empty space. When only one side has a block, the hinge goes on that side. With a block on both sides or on neither, the half of the block face you click still decides. A neighboring side trapdoor still gives the opposite hinge for double doors.
+
 ## [v9] - 2026-12-06 - North and South Placement Facing
 
 ### Fixed

@@ -20,6 +20,15 @@ function isPanel(block: Block | undefined): block is Block {
   }
 }
 
+function hasBlock(block: Block | undefined): boolean {
+  if (!block) return false;
+  try {
+    return !block.isAir && !block.isLiquid;
+  } catch {
+    return false;
+  }
+}
+
 function stateOf(block: Block, name: string): string | number | boolean | undefined {
   try {
     return block.permutation.getState(name as never);
@@ -122,13 +131,21 @@ function chooseHinge(block: Block): void {
   if (typeof direction !== "string") return;
   const left = LEFT[direction];
   if (!left) return;
-  const hasLeft = isPanel(neighbor(block, left.x, left.z));
-  const hasRight = isPanel(neighbor(block, -left.x, -left.z));
+  const leftSide = neighbor(block, left.x, left.z);
+  const rightSide = neighbor(block, -left.x, -left.z);
+  const hasLeft = isPanel(leftSide);
+  const hasRight = isPanel(rightSide);
+  const blockLeft = hasBlock(leftSide);
+  const blockRight = hasBlock(rightSide);
   let hinge = "left";
   if (hasLeft && !hasRight) {
     hinge = "right";
   } else if (hasRight && !hasLeft) {
     hinge = "left";
+  } else if (blockLeft && !blockRight) {
+    hinge = "left";
+  } else if (blockRight && !blockLeft) {
+    hinge = "right";
   } else if (clickedRight(direction, point)) {
     hinge = "right";
   }

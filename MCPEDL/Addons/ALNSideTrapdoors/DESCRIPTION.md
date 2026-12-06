@@ -22,8 +22,8 @@ Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it 
 
 ### Door Hinges and Opening
 - **What Happens**: Right-click a panel to swing it 90 degrees around its hinge, then right-click again to close it.
-- **How It Works**: The panel faces the way you face. Its hinge follows where you click, left or right half, like a vanilla door. Place a panel next to another panel you face the same way and it takes the opposite hinge, so the two open apart like a double door.
-- **Good To Know**: With no panel next to it, click the right half of the block face to put the hinge on the right.
+- **How It Works**: The panel faces the way you face. Its hinge goes on the side that has a block, so it never hangs on empty space when the other side is covered; otherwise it follows where you click, left or right half, like a vanilla door. Place a panel next to another panel you face the same way and it takes the opposite hinge, so the two open apart like a double door.
+- **Good To Know**: With a block on both sides or on neither, click the right half of the block face to put the hinge on the right. Flowers, grass and other small plants count as a block.
 
 ### Double Door Linking
 - **What Happens**: Two side-by-side panels with opposite hinges open and close together when you use either one.
