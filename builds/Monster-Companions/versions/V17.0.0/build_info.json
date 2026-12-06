@@ -1,0 +1,8 @@
+{
+  "changelog_version": "17.0.0",
+  "manifest_version": "17.0.0",
+  "packages": {
+    "MonsterCompanions V17.mcaddon": "2b10097f5af4374bc1640717fb1b89b975dc3df0dc1ae31a1711b8c307c6def6"
+  },
+  "source_sha256": "e132114c77e79ac53a44361f9127e47e3295e7014336af8e22d8b7795476d534"
+}

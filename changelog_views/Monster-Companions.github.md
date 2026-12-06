@@ -1,9 +1,19 @@
 # Changelog — Monster Companions
 
-## [v16] - 2026-12-07 - Helmet Interaction Fix
+## [v17] - 2026-12-07 - Vanilla Taming Effect
 
-### Fixed
+### Improved & Balanced
+- **Taming effect**: Taming a mob now uses the normal Minecraft taming effect. The extra totem sparkle and level-up sound are gone.
+
+<details>
+<summary><b>16.0.x</b> (1 release)</summary>
+
+### [v16] - 2026-12-07 - Helmet Interaction Fix
+
+#### Fixed
 - **Tamed undead companions**: Tamed Zombies, Drowned, Husks, Skeletons and Strays now load correctly, and tapping them with a helmet puts it on as described.
+
+</details>
 
 <details>
 <summary><b>15.0.x</b> (1 release)</summary>
