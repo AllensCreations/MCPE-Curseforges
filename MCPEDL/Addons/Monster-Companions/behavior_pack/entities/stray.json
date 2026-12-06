@@ -794,7 +794,9 @@
                 "target": "self"
               },
               "equip_item_slot": "slot.armor.head",
-              "play_sounds": "armor.equip_generic",
+              "play_sounds": [
+                "armor.equip_generic"
+              ],
               "interact_text": "action.interact.allenscreations.wear_helmet"
             }
           ]

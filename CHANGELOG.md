@@ -4,6 +4,14 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v384] - 2026-12-07 - Helmet Interaction Fix
+
+**Spec**: spec_v384.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 6
+
+### Fixed
+
+- **Tamed undead companions**: Tamed Zombies, Drowned, Husks, Skeletons and Strays now load correctly, and tapping them with a helmet puts it on as described.
+
 ## [v383] - 2026-12-07 - Improved Spawn Rates
 
 **Spec**: spec_v383.txt | **Target**: MCPEDL/Script/ALNSpawnControl | **Files edited**: 8

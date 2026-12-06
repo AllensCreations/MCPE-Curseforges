@@ -2,6 +2,12 @@
 
 ---
 
+## [v16] - 2026-12-07 - Helmet Interaction Fix
+
+### Fixed
+
+- **Tamed undead companions**: Tamed Zombies, Drowned, Husks, Skeletons and Strays now load correctly, and tapping them with a helmet puts it on as described.
+
 ## [v15] - 2026-12-07 - Helmets, Slimes and Creaking
 
 ### Added
