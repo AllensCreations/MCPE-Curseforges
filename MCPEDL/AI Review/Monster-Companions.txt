@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/Monster-Companions`
 - **Destination:** `MCPEDL/Addons/Monster-Companions`
-- **CURRENT VERSION: v17 / NEXT UPDATE: v18**  (`MCPEDL/Addons/Monster-Companions/CHANGELOG.md`)
+- **CURRENT VERSION: v18 / NEXT UPDATE: v19**  (`MCPEDL/Addons/Monster-Companions/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 58
 - **Skipped binary:** 24
@@ -47,28 +47,28 @@
 ### Not inlined: 27 larger file(s); request exact paths, then run `bash files/scripts/fetch_ai_review_files.sh <path> [...]` and attach its ZIP
 
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/bogged.json` (25267 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/breeze.json` (18073 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/cave_spider.json` (24852 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/breeze.json` (18427 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/cave_spider.json` (25206 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/creaking.json` (26088 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/creeper.json` (15420 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/drowned.json` (34932 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/enderman.json` (14931 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/evocation_illager.json` (20752 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/hoglin.json` (22253 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/hoglin.json` (22607 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/husk.json` (36324 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/iron_golem.json` (21621 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/iron_golem.json` (21975 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/parched.json` (23344 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/piglin.json` (43196 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/piglin_brute.json` (16772 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/pillager.json` (20524 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/ravager.json` (23749 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/ravager.json` (24103 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/skeleton.json` (31838 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/spider.json` (19752 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/spider.json` (20106 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/stray.json` (29875 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/vindicator.json` (22890 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/witch.json` (24543 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/wither_skeleton.json` (22143 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zoglin.json` (15635 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zoglin.json` (15989 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie.json` (36820 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_pigman.json` (22246 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager.json` (37236 bytes)
@@ -248,7 +248,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v17 / NEXT UPDATE: v18).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v18 / NEXT UPDATE: v19).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -4156,11 +4156,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "Monster Companions (v17)",
+    "name": "Monster Companions (v18)",
     "description": "Tame hostile monsters into loyal bodyguards and rideable mounts with Beast Biscuits!. by ALNStudios",
     "uuid": "51f090e5-374b-42c6-a122-bcef2a0f0356",
     "version": [
-      17,
+      18,
       0,
       0
     ],
@@ -4176,7 +4176,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "8c424ffd-8631-4a9b-a7f0-505af3fa6823",
       "version": [
-        17,
+        18,
         0,
         0
       ]
@@ -4186,7 +4186,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "7216d2ae-eb79-49ec-ba4f-25fab6d1f65d",
       "version": [
-        17,
+        18,
         0,
         0
       ]
@@ -4197,7 +4197,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "17.0.0"
+    "version": "18.0.0"
   },
   "subpacks": [
     {
@@ -4297,7 +4297,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 Default subpack: the Warden and the Wither stay vanilla.
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/subpacks/with_bosses/entities/warden.json (505 lines, 13464 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/subpacks/with_bosses/entities/warden.json (517 lines, 13818 bytes)
 
 ```
 {
@@ -4632,6 +4632,18 @@ Default subpack: the Warden and the Wither stay vanilla.
           ]
         },
         "minecraft:input_ground_controlled": {},
+        "minecraft:can_power_jump": {},
+        "minecraft:horse.jump_strength": {
+          "value": {
+            "range_min": 0.4,
+            "range_max": 1.0
+          }
+        },
+        "minecraft:variable_max_auto_step": {
+          "base_value": 0.5625,
+          "controlled_value": 1.0625,
+          "jump_prevented_value": 0.5625
+        },
         "minecraft:behavior.player_ride_tamed": {}
       },
       "allenscreations:wild": {
@@ -5238,12 +5250,19 @@ Default subpack: the Warden and the Wither stay vanilla.
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/CHANGELOG.md (62 lines, 2866 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/CHANGELOG.md (62 lines, 2941 bytes)
 
 ```
 # Changelog — Monster Companions
 
 ---
+
+## [v18] - 2026-12-07 - Mount Jump and Step Height
+
+### Added
+
+- **Jumping on mounts**: Pressing jump while riding a tamed Spider, Cave Spider, Ravager, Iron Golem, Hoglin, Zoglin, Breeze or Warden now makes it jump instead of dismounting you.
+- **Step height**: Ridden ground mounts now walk up a full block without needing to jump.
 
 ## [v17] - 2026-12-07 - Vanilla Taming Effect
 
@@ -5295,17 +5314,10 @@ Default subpack: the Warden and the Wither stay vanilla.
 
 - **Riding hint text**: Riding a companion such as the Warden now shows a readable dismount hint instead of raw text.
 
-## [v11] - 2026-11-19 - Primal Beast Biscuit Recipe
-
-### Fixed
-
-- **Primal Beast Biscuit recipe**: The recipe now loads without errors. Place Rotten Flesh and a Bone on the top row and Sweet Berries and a Honey Bottle on the bottom row of the crafting grid.
-
-
 (older entries omitted; ask for the full file if needed)
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/DESCRIPTION.md (207 lines, 10414 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/DESCRIPTION.md (208 lines, 10544 bytes)
 
 ```
 # Monster Companions
@@ -5376,6 +5388,7 @@ Equipping a Saddle onto supported large companions enables manual mounting and d
 - Mount prompt: Uses Minecraft's normal mount prompt on touch controls, controllers, and keyboard/mouse.
 - Sneak-to-interact: Crouching allows players to feed, heal, lead, or rename mounts without accidentally mounting.
 - Manual steering: Autonomous wandering and head-turning are disabled while mounted.
+- Jumping and stepping: Ground mounts jump when you press jump instead of dismounting you, and walk up one block without jumping.
 - Wall climbing: Tamed Spiders and Cave Spiders can scale vertical surfaces and cliffs while mounted.
 - Supported mounts: Spider, Cave Spider, Ravager, Iron Golem, Hoglin, Zoglin, Breeze, Ghast, and Phantom. The With Bosses subpack adds Warden and Wither.
 - Flying mounts: Tamed Ghasts and Phantoms can be steered through the air while mounted. A tamed Wither can too on the With Bosses subpack.
@@ -5587,7 +5600,7 @@ Download the current release of **Monster Companions** for Minecraft Bedrock Edi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Monster Companions (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Monster-Companions/MonsterCompanions%20V17.mcaddon)
+- **Direct download:** [Download Monster Companions (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Monster-Companions/MonsterCompanions%20V18.mcaddon)
 
 ## Installation
 
@@ -5896,11 +5909,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "Monster Companions (v17)",
+    "name": "Monster Companions (v18)",
     "description": "Custom textures, icons, and language definitions for Monster Companions. by ALNStudios",
     "uuid": "7216d2ae-eb79-49ec-ba4f-25fab6d1f65d",
     "version": [
-      17,
+      18,
       0,
       0
     ],
@@ -5916,7 +5929,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "a7052966-2e1a-4eb4-a6fb-1a0d2c4175f5",
       "version": [
-        17,
+        18,
         0,
         0
       ]
@@ -5927,7 +5940,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "17.0.0"
+    "version": "18.0.0"
   }
 }
 ```

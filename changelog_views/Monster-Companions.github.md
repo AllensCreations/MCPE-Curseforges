@@ -1,9 +1,20 @@
 # Changelog — Monster Companions
 
-## [v17] - 2026-12-07 - Vanilla Taming Effect
+## [v18] - 2026-12-07 - Mount Jump and Step Height
 
-### Improved & Balanced
+### Added
+- **Jumping on mounts**: Pressing jump while riding a tamed Spider, Cave Spider, Ravager, Iron Golem, Hoglin, Zoglin, Breeze or Warden now makes it jump instead of dismounting you.
+- **Step height**: Ridden ground mounts now walk up a full block without needing to jump.
+
+<details>
+<summary><b>17.0.x</b> (1 release)</summary>
+
+### [v17] - 2026-12-07 - Vanilla Taming Effect
+
+#### Improved & Balanced
 - **Taming effect**: Taming a mob now uses the normal Minecraft taming effect. The extra totem sparkle and level-up sound are gone.
+
+</details>
 
 <details>
 <summary><b>16.0.x</b> (1 release)</summary>
