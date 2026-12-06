@@ -1,8 +1,0 @@
-{
-  "changelog_version": "13.0.0",
-  "manifest_version": "13.0.0",
-  "packages": {
-    "MonsterCompanions V13.mcaddon": "66dc565a8882fbb9af8d1f4e6130988af6bd241cfc8b663d9944c91cf6f2305c"
-  },
-  "source_sha256": "f7ba1571dd785ebe91deb5dba3636cf2aeca4ff0a15e362d4fc1630370e8c2f9"
-}

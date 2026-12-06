@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Addons/Monster-Companions`
 - **Destination:** `MCPEDL/Addons/Monster-Companions`
-- **CURRENT VERSION: v14 / NEXT UPDATE: v15**  (`MCPEDL/Addons/Monster-Companions/CHANGELOG.md`)
+- **CURRENT VERSION: v15 / NEXT UPDATE: v16**  (`MCPEDL/Addons/Monster-Companions/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 57
+- **Text files:** 58
 - **Skipped binary:** 24
 - **Paths not found:** 0
 
@@ -44,31 +44,32 @@
 - `MCPEDL/Addons/Monster-Companions/resource_pack/texts/languages.json`
 - `MCPEDL/Addons/Monster-Companions/resource_pack/textures/item_texture.json`
 
-### Not inlined: 26 larger file(s); request exact paths, then run `bash files/scripts/fetch_ai_review_files.sh <path> [...]` and attach its ZIP
+### Not inlined: 27 larger file(s); request exact paths, then run `bash files/scripts/fetch_ai_review_files.sh <path> [...]` and attach its ZIP
 
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/bogged.json` (25502 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/breeze.json` (18308 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/cave_spider.json` (25087 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/creaking.json` (26323 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/creeper.json` (15655 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/drowned.json` (31000 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/drowned.json` (35133 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/enderman.json` (15166 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/evocation_illager.json` (20987 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/hoglin.json` (22488 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/husk.json` (32392 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/husk.json` (36525 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/iron_golem.json` (21856 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/parched.json` (23579 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/piglin.json` (43431 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/piglin_brute.json` (17007 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/pillager.json` (20759 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/ravager.json` (23984 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/skeleton.json` (27906 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/skeleton.json` (32039 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/spider.json` (19987 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/stray.json` (25943 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/stray.json` (30076 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/vindicator.json` (23125 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/witch.json` (24778 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/wither_skeleton.json` (22378 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zoglin.json` (15870 bytes)
-- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie.json` (32888 bytes)
+- `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie.json` (37021 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_pigman.json` (22481 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager.json` (37471 bytes)
 - `MCPEDL/Addons/Monster-Companions/behavior_pack/entities/zombie_villager_v2.json` (53931 bytes)
@@ -247,7 +248,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v14 / NEXT UPDATE: v15).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v15 / NEXT UPDATE: v16).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -679,7 +680,7 @@ Single source for every doc rule and template (2.1 to 2.5), the `/checkrm` audit
 - ALWAYS follow exactly: same headings, text, order, labels, bullet format. NEVER add/remove/rename/merge/reorder sections. NEVER boilerplate or text outside the template.
 - Only optional sections, in this order directly after How to Use: `## Commands` (lines `- `/command options`: what it does`; only for packs with real player commands) then `## Common Questions` (engaging hook Q&A connected to the pack's best highlights, features, or player benefits; lines `- **Question**: answer`). Omit a whole section without verified content. The CurseForge view shows Commands in its own box with a cheats note, and renders Common Questions as minimal collapsible spoilers.
 - ALWAYS replace every `[placeholder]` and `verified-...` marker. NEVER leave one.
-- `.mcworld` installs may vary; multiple verified world variants may be listed. 
+- `.mcworld` installs may vary; multiple verified world variants may be listed.
 
 README.md (exactly 11 non-empty lines). Direct package URL if it exists, else official category catalog. Format = real (`.mcaddon`/`.mcpack`/`.mcworld`). `.mcworld` step 3 = `3. Find the imported world in your Worlds list and open it.` Preserve all verified world links.
 
@@ -1753,7 +1754,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/magma_cube.json (557 lines, 14312 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/magma_cube.json (578 lines, 14896 bytes)
 
 ```
 {
@@ -2099,6 +2100,27 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         },
         "minecraft:loot": {
           "table": "loot_tables/empty.json"
+        },
+        "minecraft:area_attack": {
+          "cause": "entity_attack",
+          "damage_cooldown": 0.5,
+          "damage_per_tick": 6,
+          "damage_range": 0.15,
+          "entity_filter": {
+            "all_of": [
+              {
+                "subject": "other",
+                "test": "is_family",
+                "value": "monster"
+              },
+              {
+                "subject": "other",
+                "test": "is_family",
+                "operator": "!=",
+                "value": "monster_companion"
+              }
+            ]
+          }
         },
         "minecraft:healable": {
           "items": [
@@ -2797,7 +2819,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/slime.json (556 lines, 14198 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/behavior_pack/entities/slime.json (577 lines, 14782 bytes)
 
 ```
 {
@@ -3142,6 +3164,27 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         },
         "minecraft:loot": {
           "table": "loot_tables/empty.json"
+        },
+        "minecraft:area_attack": {
+          "cause": "entity_attack",
+          "damage_cooldown": 0.5,
+          "damage_per_tick": 4,
+          "damage_range": 0.15,
+          "entity_filter": {
+            "all_of": [
+              {
+                "subject": "other",
+                "test": "is_family",
+                "value": "monster"
+              },
+              {
+                "subject": "other",
+                "test": "is_family",
+                "operator": "!=",
+                "value": "monster_companion"
+              }
+            ]
+          }
         },
         "minecraft:healable": {
           "items": [
@@ -4155,11 +4198,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "Monster Companions (v14)",
+    "name": "Monster Companions (v15)",
     "description": "Tame hostile monsters into loyal bodyguards and rideable mounts with Beast Biscuits!. by ALNStudios",
     "uuid": "51f090e5-374b-42c6-a122-bcef2a0f0356",
     "version": [
-      14,
+      15,
       0,
       0
     ],
@@ -4175,7 +4218,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "8c424ffd-8631-4a9b-a7f0-505af3fa6823",
       "version": [
-        14,
+        15,
         0,
         0
       ]
@@ -4185,7 +4228,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "7216d2ae-eb79-49ec-ba4f-25fab6d1f65d",
       "version": [
-        14,
+        15,
         0,
         0
       ]
@@ -4196,7 +4239,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "14.0.0"
+    "version": "15.0.0"
   },
   "subpacks": [
     {
@@ -5243,12 +5286,23 @@ Default subpack: the Warden and the Wither stay vanilla.
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/CHANGELOG.md (62 lines, 2716 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/CHANGELOG.md (62 lines, 2879 bytes)
 
 ```
 # Changelog — Monster Companions
 
 ---
+
+## [v15] - 2026-12-07 - Helmets, Slimes and Creaking
+
+### Added
+
+- **Helmets for undead companions**: Hold a helmet and tap your tamed Zombie, Drowned, Husk, Skeleton or Stray to put it on. Touch controls show a Put on helmet button.
+- **Tameable Creaking**: Feed a Creaking a Primal Beast Biscuit for a 50% chance to tame it. A tamed Creaking follows and defends you, keeps moving when you look at it, and has 20 health.
+
+### Fixed
+
+- **Tamed Slimes and Magma Cubes**: They now damage hostile mobs. Before, they only hit players and golems, so they never hurt the monsters they fought.
 
 ## [v14] - 2026-12-06 - Biscuit Recipe Unlock Fix
 
@@ -5295,22 +5349,11 @@ Default subpack: the Warden and the Wither stay vanilla.
 
 - **Biscuit recipes**: The Primal Beast Biscuit and Golden Beast Biscuit recipes now use a newer recipe format to stop loading errors.
 
-## [v8] - 2026-11-19 - Biscuit Recipe Fix
-
-### Fixed
-
-- **Biscuit recipes**: The Primal Beast Biscuit and Golden Beast Biscuit recipes no longer report loading errors and are available from the start.
-
-## [v7] - 2026-11-19 - Recipe and Hoglin Load Fixes
-
-### Fixed
-
-- **Biscuit recipes**: The Primal Beast Biscuit and Golden Beast Biscuit recipes now load without errors and unlock when you pick up one of their ingredients.
 
 (older entries omitted; ask for the full file if needed)
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/DESCRIPTION.md (201 lines, 10001 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/DESCRIPTION.md (207 lines, 10414 bytes)
 
 ```
 # Monster Companions
@@ -5322,13 +5365,13 @@ Default subpack: the Warden and the Wither stay vanilla.
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-Tame 31 hostile monsters into defensive bodyguards and controllable mounts.
+Tame 32 hostile monsters into defensive bodyguards and controllable mounts.
 
 ---
 
 ## Overview
 
-Monster Companions is a Minecraft Bedrock add-on that enables players to pacify and tame 31 hostile mob types into defensive bodyguards and controllable mounts.
+Monster Companions is a Minecraft Bedrock add-on that enables players to pacify and tame 32 hostile mob types into defensive bodyguards and controllable mounts.
 
 The add-on lets players tame selected hostile mobs and use supported creatures as mounts.
 
@@ -5365,6 +5408,8 @@ Tap a companion with an empty hand to make it sit and hold its position, and tap
 - In-combat healing: Feeding a wounded companion a Primal Beast Biscuit restores 10 HP (5 hearts).
 - Witch healing: A tamed Witch throws a Regeneration splash potion at you every 25 to 40 seconds, which also heals companions standing next to you.
 - Sunlight protection: Tamed Zombies, Skeletons, and Phantoms can wear helmets to prevent burning in direct sunlight.
+- Helmets for undead: Hold a helmet and tap your tamed Zombie, Drowned, Husk, Skeleton or Stray to put it on. Touch controls show a Put on helmet button. A companion that already wears a helmet does not take another one.
+- Creaking companion: A tamed Creaking follows and defends you, and it keeps moving when you look at it.
 - Kamikaze Creepers: Tamed Creepers will rush enemy threats that damage the player and detonate on the target as a single-use explosive bodyguard.
 - Spirit Vexes: Tamed Evokers summon Spirit Vexes that attack hostiles and despawn naturally when their lifespan ends without turning on players.
 
@@ -5385,7 +5430,7 @@ Equipping a Saddle onto supported large companions enables manual mounting and d
 
 ---
 
-## Tameable Mob Roster (31 Mobs)
+## Tameable Mob Roster (32 Mobs)
 
 ### Undead
 - **Supported Mobs**: Zombie, Drowned, Husk, Zombie Villager, Zombified Pigman
@@ -5434,6 +5479,10 @@ Equipping a Saddle onto supported large companions enables manual mounting and d
 ### Golems
 - **Supported Mobs**: Iron Golem, Snow Golem
 - **Special Abilities**: Frontline defense, rideable mount
+
+### Pale Garden
+- **Supported Mobs**: Creaking
+- **Special Abilities**: Melee defense
 
 ### Bosses (With Bosses Subpack)
 - **Supported Mobs**: Warden, Wither
@@ -5586,7 +5635,7 @@ Download the current release of **Monster Companions** for Minecraft Bedrock Edi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Monster Companions (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Monster-Companions/MonsterCompanions%20V14.mcaddon)
+- **Direct download:** [Download Monster Companions (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Monster-Companions/MonsterCompanions%20V15.mcaddon)
 
 ## Installation
 
@@ -5895,11 +5944,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "Monster Companions (v14)",
+    "name": "Monster Companions (v15)",
     "description": "Custom textures, icons, and language definitions for Monster Companions. by ALNStudios",
     "uuid": "7216d2ae-eb79-49ec-ba4f-25fab6d1f65d",
     "version": [
-      14,
+      15,
       0,
       0
     ],
@@ -5915,7 +5964,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "a7052966-2e1a-4eb4-a6fb-1a0d2c4175f5",
       "version": [
-        14,
+        15,
         0,
         0
       ]
@@ -5926,7 +5975,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "14.0.0"
+    "version": "15.0.0"
   }
 }
 ```
@@ -5963,7 +6012,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/Monster-Companions/resource_pack/texts/en_US.lang (20 lines, 881 bytes)
+## FILE: MCPEDL/Addons/Monster-Companions/resource_pack/texts/en_US.lang (21 lines, 939 bytes)
 
 ```
 ## Monster Companions - en_US Language File
@@ -5985,6 +6034,7 @@ action.hint.exit.zombie=Sneak to dismount
 action.hint.exit.zombie_pigman=Sneak to dismount
 action.hint.exit.zombie_villager=Sneak to dismount
 action.hint.exit.zombie_villager_v2=Sneak to dismount
+action.interact.allenscreations.wear_helmet=Put on helmet
 ```
 
 ## FILE: MCPEDL/Addons/Monster-Companions/resource_pack/texts/languages.json (4 lines, 14 bytes)

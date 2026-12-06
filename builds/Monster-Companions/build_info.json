@@ -1,8 +1,8 @@
 {
-  "changelog_version": "14.0.0",
-  "manifest_version": "14.0.0",
+  "changelog_version": "15.0.0",
+  "manifest_version": "15.0.0",
   "packages": {
-    "MonsterCompanions V14.mcaddon": "97a86d712c8ef5ac77bff307723a3c47a81db38f69be4dea58f2444cbe9d1c8d"
+    "MonsterCompanions V15.mcaddon": "9981acc21d95a7a53bb6b777525a9ceaff914f21cd077e902b739bd9f79fa04d"
   },
-  "source_sha256": "3a5d40613497d540c3903ca2ecbc33dc5093ef2fd983d83b6500fafa529314a4"
+  "source_sha256": "45f87f5386bb4554f83e1bf7a31ed646323c1ef03e3dc0bc6a85032565f98855"
 }
