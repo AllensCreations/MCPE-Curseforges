@@ -7,7 +7,7 @@
 - **CURRENT VERSION: v6 / NEXT UPDATE: v7**  (`MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 39
-- **Skipped binary:** 1
+- **Skipped binary:** 2
 - **Paths not found:** 0
 
 ### Files in this export
@@ -56,9 +56,10 @@
 
 - `MCPEDL/Addons/ALNSideTrapdoors/behavior_pack/scripts/main.ts`: `isPanel` (L14), `stateOf` (L23), `neighbor` (L31), `setState` (L39), `partnerOf` (L47), `toggle` (L61), `applyPower` (L68), `takeClick` (L88), `clickedRight` (L103), `chooseHinge` (L119), `register` (L138)
 
-### Skipped (binary): 1 file(s)
+### Skipped (binary): 2 file(s)
 
 - `MCPEDL/Addons/ALNSideTrapdoors/assets/banner.png`
+- `MCPEDL/Addons/ALNSideTrapdoors/assets/snapshots/Screenshot_20261206_221955_com.mojang.v126661xxxx.jpg`
 
 ---
 
