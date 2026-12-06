@@ -85,7 +85,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**Grimoire Relics V2**](MCPEDL/Addons/Grimoire-Relics-V2/README.md) | Add-ons | [1747867](https://www.curseforge.com/projects/1747867) | `v3` | 🟢 Published |
 | [**Immortal Pets**](MCPEDL/Addons/Immortal-Pets/README.md) | Add-ons | [1745909](https://www.curseforge.com/projects/1745909) | `v2` | 🟢 Published |
 | [**Mining Helmet**](MCPEDL/Addons/Mining-Helmet/README.md) | Add-ons | [1744147](https://www.curseforge.com/projects/1744147) | `v2` | 🟢 Published |
-| [**Monster Companions**](MCPEDL/Addons/Monster-Companions/README.md) | Add-ons | [1742867](https://www.curseforge.com/projects/1742867) | `v14` | 🟢 Published |
+| [**Monster Companions**](MCPEDL/Addons/Monster-Companions/README.md) | Add-ons | [1742867](https://www.curseforge.com/projects/1742867) | `v18` | 🟢 Published |
 | [**Padlock & Key**](MCPEDL/Addons/Padlock-and-Key/README.md) | Add-ons | [1809473](https://www.curseforge.com/projects/1809473) | `v3` | 🟢 Published |
 | [**Smart Tool Hub**](MCPEDL/Addons/Smart-Tool-Hub/README.md) | Add-ons | [1832328](https://www.curseforge.com/projects/1832328) | `v1.0.2` | 🟢 Published |
 | [**Talking Pirate Parrots**](MCPEDL/Addons/Talking-Pirate-Parrots_payload/README.md) | Add-ons | [1826163](https://www.curseforge.com/projects/1826163) | `v2` | 🟢 Published |
