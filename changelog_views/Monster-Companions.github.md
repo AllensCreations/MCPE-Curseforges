@@ -1,8 +1,16 @@
 # Changelog — Monster Companions
 
-## [v13] - 2026-12-06 - Companion Stability Fixes
+## [v14] - 2026-12-06 - Biscuit Recipe Unlock Fix
 
 ### Fixed
+- **Biscuit recipes**: The Primal Beast Biscuit and Golden Beast Biscuit recipes now use the current recipe format, so the game accepts them and unlocks them from the start.
+
+<details>
+<summary><b>13.0.x</b> (1 release)</summary>
+
+### [v13] - 2026-12-06 - Companion Stability Fixes
+
+#### Fixed
 - **Companions no longer vanish**: Tamed mobs that could disappear when you traveled far away now stay in the world until they are defeated.
 - **Fall damage**: Tamed Blazes, Ghasts, Magma Cubes, Snow Golems, Iron Golems and Breezes take no fall damage again, like their wild versions.
 - **Tamed Creeper and Wither**: A tamed Creeper again reacts to lightning instead of being hurt by it, and a tamed Wither again ignores damage from undead mobs.
@@ -10,8 +18,10 @@
 - **Sit and stay**: Rideable and flying companions always follow you, as described, and no longer switch to sitting.
 - **Companion family**: A tamed Breeze, Wither Skeleton, Warden and Wither are now classed as companions like every other tamed mob, so they are no longer counted as wild monsters.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Taming note**: The description now says that mobs already in a world before the pack was added may not be tameable.
+
+</details>
 
 <details>
 <summary><b>12.0.x</b> (1 release)</summary>
