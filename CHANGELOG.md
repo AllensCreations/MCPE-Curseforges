@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-12-06 - New Addon ALNSideTrapdoors
+
+### Added
+- **ALNSideTrapdoors**: New addon project created from a pack script.
+
 ## [v373] - 2026-12-06 - Biscuit Recipe Unlock Fix
 
 **Spec**: spec_v373.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 3
