@@ -1505,7 +1505,7 @@ world.afterEvents.playerPlaceBlock.subscribe((event) => {
 - **Redstone and Crafting**: Redstone opens and closes them, and one vanilla wooden trapdoor crafts one side trapdoor of the same wood.
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/DESCRIPTION.md (82 lines, 4719 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/DESCRIPTION.md (83 lines, 4720 bytes)
 
 ```
 # ALN:SideTrapdoors — Door-Style Wooden Side Trapdoors
@@ -1600,17 +1600,17 @@ Minecraft Bedrock add-on, ALN:SideTrapdoors Bedrock mod, wooden side trapdoor, d
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/README.md (19 lines, 780 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/README.md (19 lines, 805 bytes)
 
 ```
-# ALN:SideTrapdoors
+# ALNSideTrapdoors
 
-Download the current release of **ALN:SideTrapdoors** for Minecraft Bedrock Edition.
+Download the current release of **ALNSideTrapdoors** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALN:SideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/README.md)
+- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V1.mcaddon)
 
 ## Installation
 
@@ -1620,7 +1620,7 @@ Download the current release of **ALN:SideTrapdoors** for Minecraft Bedrock Edit
 
 ## Pack Information
 
-For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Addons/ALN-SideTrapdoors/DESCRIPTION.md).
+For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNSideTrapdoors/DESCRIPTION.md).
 ```
 
 ## FILE: MCPEDL/Addons/ALNSideTrapdoors/resource_pack/manifest.json (37 lines, 608 bytes)

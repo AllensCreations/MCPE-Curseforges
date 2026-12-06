@@ -2,7 +2,7 @@
 
 Generated file. Do not edit by hand: it is rebuilt with every build.
 
-56 Add-ons · 6 Maps · 12 Scripts · 6 Minigames
+57 Add-ons · 6 Maps · 12 Scripts · 6 Minigames
 
 ## AI Review Kits
 
@@ -39,6 +39,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **ALN:OpCodex** | v8 | 🟢 Published ([v8](https://www.curseforge.com/projects/1834372)) | [Source](Addons/ALNOpCodex) | [Package](../Package/ALNOpCodex.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNOpCodex-v8.zip) |
 | **ALN:OreGeode** | v2 | ⚪ Not Published | [Source](Addons/ALNOreGeode) | [Package](../Package/ALNOreGeode.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNOreGeode-v2.zip) |
 | **ALN:PirateTokens** | 1.0.4 | 🟢 Published ([1.0.4](https://www.curseforge.com/projects/1824277)) | [Source](Addons/ALNPirateTokens) | [Package](../Package/ALNPirateTokens.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNPirateTokens-1.0.4.zip) |
+| **ALN:SideTrapdoors** | 1.0.0 | ⚪ Not Published | [Source](Addons/ALNSideTrapdoors) | [Package](../Package/ALNSideTrapdoors.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNSideTrapdoors-1.0.0.zip) |
 | **ALN:SpiritSphere** | 10.0.0 | 🟢 Published ([v10](https://www.curseforge.com/projects/1831969)) | [Source](Addons/ALNSpiritSphere) | [Package](../Package/ALNSpiritSphere.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNSpiritSphere-10.0.0.zip) |
 | **ALN:StructurePlacer** | 1.0.0 | 🟢 Published ([v1](https://www.curseforge.com/projects/1849650)) | [Source](Addons/ALNStructurePlacer) | [Package](../Package/ALNStructurePlacer.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNStructurePlacer-1.0.0.zip) |
 | **ALN:TriviaBot** | v6 | 🟢 Published ([v6](https://www.curseforge.com/projects/1841611)) | [Source](Addons/ALNTriviaBot) | [Package](../Package/ALNTriviaBot.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/ALNTriviaBot-v6.zip) |

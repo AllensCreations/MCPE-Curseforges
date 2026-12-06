@@ -1,0 +1,8 @@
+{
+  "changelog_version": "1.0.0",
+  "manifest_version": "1.0.0",
+  "packages": {
+    "ALNSideTrapdoors V1.mcaddon": "4f4402ba6dc8e63ae4192bc9dc3ffe7abc390843c1ef5e1570688881bc3c690b"
+  },
+  "source_sha256": "b57de30e87b3ddad07666b305866ac1ca9a0271ea3f43723eb8dbb8794bd8806"
+}

@@ -79,3 +79,4 @@ Craft a side trapdoor from the vanilla trapdoor of the same wood, then place it 
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:SideTrapdoors Bedrock mod, wooden side trapdoor, door texture trapdoor, double door hinge, Minecraft PE building, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
