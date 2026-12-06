@@ -342,6 +342,27 @@
         "minecraft:loot": {
           "table": "loot_tables/empty.json"
         },
+        "minecraft:area_attack": {
+          "cause": "entity_attack",
+          "damage_cooldown": 0.5,
+          "damage_per_tick": 6,
+          "damage_range": 0.15,
+          "entity_filter": {
+            "all_of": [
+              {
+                "subject": "other",
+                "test": "is_family",
+                "value": "monster"
+              },
+              {
+                "subject": "other",
+                "test": "is_family",
+                "operator": "!=",
+                "value": "monster_companion"
+              }
+            ]
+          }
+        },
         "minecraft:healable": {
           "items": [
             {

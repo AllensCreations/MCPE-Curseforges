@@ -7,13 +7,13 @@
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-Tame 31 hostile monsters into defensive bodyguards and controllable mounts.
+Tame 32 hostile monsters into defensive bodyguards and controllable mounts.
 
 ---
 
 ## Overview
 
-Monster Companions is a Minecraft Bedrock add-on that enables players to pacify and tame 31 hostile mob types into defensive bodyguards and controllable mounts.
+Monster Companions is a Minecraft Bedrock add-on that enables players to pacify and tame 32 hostile mob types into defensive bodyguards and controllable mounts.
 
 The add-on lets players tame selected hostile mobs and use supported creatures as mounts.
 
@@ -50,6 +50,8 @@ Tap a companion with an empty hand to make it sit and hold its position, and tap
 - In-combat healing: Feeding a wounded companion a Primal Beast Biscuit restores 10 HP (5 hearts).
 - Witch healing: A tamed Witch throws a Regeneration splash potion at you every 25 to 40 seconds, which also heals companions standing next to you.
 - Sunlight protection: Tamed Zombies, Skeletons, and Phantoms can wear helmets to prevent burning in direct sunlight.
+- Helmets for undead: Hold a helmet and tap your tamed Zombie, Drowned, Husk, Skeleton or Stray to put it on. Touch controls show a Put on helmet button. A companion that already wears a helmet does not take another one.
+- Creaking companion: A tamed Creaking follows and defends you, and it keeps moving when you look at it.
 - Kamikaze Creepers: Tamed Creepers will rush enemy threats that damage the player and detonate on the target as a single-use explosive bodyguard.
 - Spirit Vexes: Tamed Evokers summon Spirit Vexes that attack hostiles and despawn naturally when their lifespan ends without turning on players.
 
@@ -70,7 +72,7 @@ Equipping a Saddle onto supported large companions enables manual mounting and d
 
 ---
 
-## Tameable Mob Roster (31 Mobs)
+## Tameable Mob Roster (32 Mobs)
 
 ### Undead
 - **Supported Mobs**: Zombie, Drowned, Husk, Zombie Villager, Zombified Pigman
@@ -119,6 +121,10 @@ Equipping a Saddle onto supported large companions enables manual mounting and d
 ### Golems
 - **Supported Mobs**: Iron Golem, Snow Golem
 - **Special Abilities**: Frontline defense, rideable mount
+
+### Pale Garden
+- **Supported Mobs**: Creaking
+- **Special Abilities**: Melee defense
 
 ### Bosses (With Bosses Subpack)
 - **Supported Mobs**: Warden, Wither

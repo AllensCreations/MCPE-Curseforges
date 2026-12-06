@@ -2,6 +2,17 @@
 
 ---
 
+## [v15] - 2026-12-07 - Helmets, Slimes and Creaking
+
+### Added
+
+- **Helmets for undead companions**: Hold a helmet and tap your tamed Zombie, Drowned, Husk, Skeleton or Stray to put it on. Touch controls show a Put on helmet button.
+- **Tameable Creaking**: Feed a Creaking a Primal Beast Biscuit for a 50% chance to tame it. A tamed Creaking follows and defends you, keeps moving when you look at it, and has 20 health.
+
+### Fixed
+
+- **Tamed Slimes and Magma Cubes**: They now damage hostile mobs. Before, they only hit players and golems, so they never hurt the monsters they fought.
+
 ## [v14] - 2026-12-06 - Biscuit Recipe Unlock Fix
 
 ### Fixed

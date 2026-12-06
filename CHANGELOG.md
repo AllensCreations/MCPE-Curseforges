@@ -4,6 +4,19 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v382] - 2026-12-07 - Helmets, Slimes and Creaking
+
+**Spec**: spec_v382.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 11
+
+### Added
+
+- **Helmets for undead companions**: Hold a helmet and tap your tamed Zombie, Drowned, Husk, Skeleton or Stray to put it on. Touch controls show a Put on helmet button.
+- **Tameable Creaking**: Feed a Creaking a Primal Beast Biscuit for a 50% chance to tame it. A tamed Creaking follows and defends you, keeps moving when you look at it, and has 20 health.
+
+### Fixed
+
+- **Tamed Slimes and Magma Cubes**: They now damage hostile mobs. Before, they only hit players and golems, so they never hurt the monsters they fought.
+
 ## [v381] - 2026-12-06 - Hinge Attaches to Blocks
 
 **Spec**: spec_v381.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 4

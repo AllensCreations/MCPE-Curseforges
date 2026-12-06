@@ -688,6 +688,117 @@
         "minecraft:loot": {
           "table": "loot_tables/empty.json"
         },
+        "minecraft:interact": {
+          "interactions": [
+            {
+              "on_interact": {
+                "filters": {
+                  "all_of": [
+                    {
+                      "any_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "leather_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "chainmail_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "iron_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "golden_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "diamond_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "other",
+                          "domain": "hand",
+                          "value": "netherite_helmet"
+                        }
+                      ]
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "player"
+                    },
+                    {
+                      "test": "is_owner",
+                      "subject": "other",
+                      "value": true
+                    },
+                    {
+                      "test": "is_sneak_held",
+                      "subject": "other",
+                      "value": false
+                    },
+                    {
+                      "none_of": [
+                        {
+                          "test": "has_equipment",
+                          "subject": "self",
+                          "domain": "armor",
+                          "value": "leather_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "self",
+                          "domain": "armor",
+                          "value": "chainmail_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "self",
+                          "domain": "armor",
+                          "value": "iron_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "self",
+                          "domain": "armor",
+                          "value": "golden_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "self",
+                          "domain": "armor",
+                          "value": "diamond_helmet"
+                        },
+                        {
+                          "test": "has_equipment",
+                          "subject": "self",
+                          "domain": "armor",
+                          "value": "netherite_helmet"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "target": "self"
+              },
+              "equip_item_slot": "slot.armor.head",
+              "play_sounds": "armor.equip_generic",
+              "interact_text": "action.interact.allenscreations.wear_helmet"
+            }
+          ]
+        },
         "minecraft:healable": {
           "items": [
             {
