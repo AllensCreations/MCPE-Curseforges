@@ -2,6 +2,11 @@
 
 ---
 
+## [v7] - 2026-12-06 - Hinge Texture Direction
+
+### Fixed
+- **Hinge texture**: The hinge pieces of the vanilla trapdoor texture now sit on the hinge edge of each side trapdoor, the edge that touches the neighboring block or the other panel of a double door, closed or open and for both hinge sides. Opening, hitboxes and redstone are unchanged.
+
 ## [v6] - 2026-12-06 - Door Placement Facing
 
 ### Fixed

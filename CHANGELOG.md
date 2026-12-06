@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v378] - 2026-12-06 - Hinge Texture Direction
+
+**Spec**: spec_v378.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 15
+
+### Fixed
+- **Hinge texture**: The hinge pieces of the vanilla trapdoor texture now sit on the hinge edge of each side trapdoor, the edge that touches the neighboring block or the other panel of a double door, closed or open and for both hinge sides. Opening, hitboxes and redstone are unchanged.
+
 ## [v377] - 2026-12-06 - Door Placement Facing
 
 **Spec**: spec_v377.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 15
