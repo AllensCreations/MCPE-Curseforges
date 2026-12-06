@@ -4,6 +4,16 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v375] - 2026-12-06 - Side Trapdoor Group
+
+**Spec**: spec_v375.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 16
+
+### Added
+- **Side Trapdoors group**: The 13 side trapdoors now sit together in their own expandable group in the Construction tab. Vanilla trapdoors are not touched or moved.
+
+### Fixed
+- **Side trapdoor loading**: Collision boxes now use the `origin`/`size` form, so the blocks no longer need the Upcoming Creator Features experiment and load with their crafting recipes.
+
 ## [v374] - 2026-12-06 - Side Trapdoor Component Fix
 
 **Spec**: spec_v374.txt | **Target**: MCPEDL/Addons/ALNSideTrapdoors | **Files edited**: 14

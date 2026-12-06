@@ -11,3 +11,4 @@ tile.aln:bamboo_side_trapdoor.name=Bamboo Side Trapdoor
 tile.aln:poplar_side_trapdoor.name=Poplar Side Trapdoor
 tile.aln:crimson_side_trapdoor.name=Crimson Side Trapdoor
 tile.aln:warped_side_trapdoor.name=Warped Side Trapdoor
+aln:itemGroup.name.side_trapdoors=Side Trapdoors
