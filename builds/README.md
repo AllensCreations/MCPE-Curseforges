@@ -65,7 +65,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **ALNMobCapturePods** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNMobCapturePods/ALNMobCapturePods%20V9.mcaddon) | [`ALNMobCapturePods/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNMobCapturePods/) |
 | **ALNHarderEnderEye** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNHarderEnderEye/ALNHarderEnderEye%20V2.mcaddon) | [`ALNHarderEnderEye/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNHarderEnderEye/) |
 | **More Pets** | Add-on (.mcaddon) | [Download (.mcaddon)](More-Pets/MorePets%20V1.mcaddon) | [`More-Pets/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/More-Pets/) |
-| **ALNSideTrapdoors** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNSideTrapdoors/ALNSideTrapdoors%20V8.mcaddon) | [`ALNSideTrapdoors/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNSideTrapdoors/) |
+| **ALNSideTrapdoors** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNSideTrapdoors/ALNSideTrapdoors%20V9.mcaddon) | [`ALNSideTrapdoors/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNSideTrapdoors/) |
 
 ### Worlds and Maps
 
