@@ -4,6 +4,14 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v373] - 2026-12-06 - Biscuit Recipe Unlock Fix
+
+**Spec**: spec_v373.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 3
+
+### Fixed
+
+- **Biscuit recipes**: The Primal Beast Biscuit and Golden Beast Biscuit recipes now use the current recipe format, so the game accepts them and unlocks them from the start.
+
 ## [v372] - 2026-12-06 - Button Names Fix
 
 **Spec**: spec_v372.txt | **Target**: MCPEDL/Addons/Tameable-Companion-Fox | **Files edited**: 2

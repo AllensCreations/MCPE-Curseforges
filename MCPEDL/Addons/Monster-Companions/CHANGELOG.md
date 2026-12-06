@@ -2,6 +2,12 @@
 
 ---
 
+## [v14] - 2026-12-06 - Biscuit Recipe Unlock Fix
+
+### Fixed
+
+- **Biscuit recipes**: The Primal Beast Biscuit and Golden Beast Biscuit recipes now use the current recipe format, so the game accepts them and unlocks them from the start.
+
 ## [v13] - 2026-12-06 - Companion Stability Fixes
 
 ### Fixed
