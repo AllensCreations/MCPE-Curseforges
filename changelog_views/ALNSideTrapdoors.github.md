@@ -1,9 +1,19 @@
 # Changelog — ALN:SideTrapdoors
 
-## [v7] - 2026-12-06 - Hinge Texture Direction
+## [v8] - 2026-12-06 - North and South Hinge Texture
 
 ### Fixed
+- **Hinge texture direction**: Side trapdoors that run east to west, closed when facing north or south and open when facing east or west, now show the hinge pieces on the correct end. Panels that run north to south are unchanged.
+
+<details>
+<summary><b>7.0.x</b> (1 release)</summary>
+
+### [v7] - 2026-12-06 - Hinge Texture Direction
+
+#### Fixed
 - **Hinge texture**: The hinge pieces of the vanilla trapdoor texture now sit on the hinge edge of each side trapdoor, the edge that touches the neighboring block or the other panel of a double door, closed or open and for both hinge sides. Opening, hitboxes and redstone are unchanged.
+
+</details>
 
 <details>
 <summary><b>6.0.x</b> (1 release)</summary>

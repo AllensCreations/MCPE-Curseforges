@@ -1,0 +1,8 @@
+{
+  "changelog_version": "8.0.0",
+  "manifest_version": "8.0.0",
+  "packages": {
+    "ALNSideTrapdoors V8.mcaddon": "b8a0834a5bf5f3074e1c4069691b202a189b0557e7cbaac09a842f0a7cc87272"
+  },
+  "source_sha256": "ba05ff920aa0c04cbf2eb1a4ba9dd42bdbac6bd7145b13b99ffccf24584e4af2"
+}

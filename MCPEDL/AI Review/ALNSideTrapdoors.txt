@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/ALNSideTrapdoors`
 - **Destination:** `MCPEDL/Addons/ALNSideTrapdoors`
-- **CURRENT VERSION: v7 / NEXT UPDATE: v8**  (`MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md`)
+- **CURRENT VERSION: v8 / NEXT UPDATE: v9**  (`MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 39
 - **Skipped binary:** 2
@@ -208,7 +208,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v7 / NEXT UPDATE: v8).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v8 / NEXT UPDATE: v9).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -926,11 +926,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SideTrapdoors (v7)",
+    "name": "ALN:SideTrapdoors (v8)",
     "description": "Door-style wooden side trapdoors with hinge, open and double-door behavior. by ALNStudios",
     "uuid": "3b465d43-56ec-407f-a1cd-51ebff16acb9",
     "version": [
-      7,
+      8,
       0,
       0
     ],
@@ -945,7 +945,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "c0b45649-8b93-4467-a8c7-dd59b7885c46",
       "version": [
-        7,
+        8,
         0,
         0
       ]
@@ -956,7 +956,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "entry": "scripts/main.js",
       "uuid": "3d8706f2-6fcb-422c-847c-7488ba8d39b3",
       "version": [
-        7,
+        8,
         0,
         0
       ]
@@ -966,7 +966,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "ee9c2465-a8e1-4dd9-8f2b-c9491e108cfe",
       "version": [
-        7,
+        8,
         0,
         0
       ]
@@ -981,7 +981,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "7.0.0"
+    "version": "8.0.0"
   }
 }
 ```
@@ -1579,12 +1579,17 @@ world.afterEvents.playerPlaceBlock.subscribe((event) => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md (45 lines, 2446 bytes)
+## FILE: MCPEDL/Addons/ALNSideTrapdoors/CHANGELOG.md (50 lines, 2741 bytes)
 
 ```
 # Changelog — ALN:SideTrapdoors
 
 ---
+
+## [v8] - 2026-12-06 - North and South Hinge Texture
+
+### Fixed
+- **Hinge texture direction**: Side trapdoors that run east to west, closed when facing north or south and open when facing east or west, now show the hinge pieces on the correct end. Panels that run north to south are unchanged.
 
 ## [v7] - 2026-12-06 - Hinge Texture Direction
 
@@ -1737,7 +1742,7 @@ Download the current release of **ALNSideTrapdoors** for Minecraft Bedrock Editi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V7.mcaddon)
+- **Direct download:** [Download ALNSideTrapdoors (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNSideTrapdoors/ALNSideTrapdoors%20V8.mcaddon)
 
 ## Installation
 
@@ -1756,11 +1761,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:SideTrapdoors (v7)",
+    "name": "ALN:SideTrapdoors (v8)",
     "description": "Door textures for ALN:SideTrapdoors. by ALNStudios",
     "uuid": "ee9c2465-a8e1-4dd9-8f2b-c9491e108cfe",
     "version": [
-      7,
+      8,
       0,
       0
     ],
@@ -1775,7 +1780,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "d652b621-727d-49a0-80d9-400f461dce77",
       "version": [
-        7,
+        8,
         0,
         0
       ]
@@ -1786,7 +1791,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "7.0.0"
+    "version": "8.0.0"
   }
 }
 ```
@@ -1794,7 +1799,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
 ## FILE: MCPEDL/Addons/ALNSideTrapdoors/resource_pack/models/blocks/side_trapdoor.geo.json (2 lines, 4337 bytes)
 
 ```
-{"format_version": "1.21.0", "minecraft:geometry": [{"description": {"identifier": "geometry.aln_side_trapdoor_edge_n_hw", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, -8], "size": [16, 16, 3], "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "south": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "east": {"uv": [0, 0], "uv_size": [3, 16]}, "west": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [16, 3]}, "down": {"uv": [0, 0], "uv_size": [16, 3]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_n_he", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, -8], "size": [16, 16, 3], "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "south": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "east": {"uv": [0, 0], "uv_size": [3, 16]}, "west": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [16, 3]}, "down": {"uv": [0, 0], "uv_size": [16, 3]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_s_hw", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, 5], "size": [16, 16, 3], "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "south": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "east": {"uv": [0, 0], "uv_size": [3, 16]}, "west": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [16, 3]}, "down": {"uv": [0, 0], "uv_size": [16, 3]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_s_he", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, 5], "size": [16, 16, 3], "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "south": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "east": {"uv": [0, 0], "uv_size": [3, 16]}, "west": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [16, 3]}, "down": {"uv": [0, 0], "uv_size": [16, 3]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_e_hn", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [5, 0, -8], "size": [3, 16, 16], "uv": {"east": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "west": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "north": {"uv": [0, 0], "uv_size": [3, 16]}, "south": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [3, 16]}, "down": {"uv": [0, 0], "uv_size": [3, 16]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_e_hs", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [5, 0, -8], "size": [3, 16, 16], "uv": {"east": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "west": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "north": {"uv": [0, 0], "uv_size": [3, 16]}, "south": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [3, 16]}, "down": {"uv": [0, 0], "uv_size": [3, 16]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_w_hn", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, -8], "size": [3, 16, 16], "uv": {"east": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "west": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "north": {"uv": [0, 0], "uv_size": [3, 16]}, "south": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [3, 16]}, "down": {"uv": [0, 0], "uv_size": [3, 16]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_w_hs", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, -8], "size": [3, 16, 16], "uv": {"east": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "west": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "north": {"uv": [0, 0], "uv_size": [3, 16]}, "south": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [3, 16]}, "down": {"uv": [0, 0], "uv_size": [3, 16]}}}]}]}]}
+{"format_version": "1.21.0", "minecraft:geometry": [{"description": {"identifier": "geometry.aln_side_trapdoor_edge_n_hw", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, -8], "size": [16, 16, 3], "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "south": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "east": {"uv": [0, 0], "uv_size": [3, 16]}, "west": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [16, 3]}, "down": {"uv": [0, 0], "uv_size": [16, 3]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_n_he", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, -8], "size": [16, 16, 3], "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "south": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "east": {"uv": [0, 0], "uv_size": [3, 16]}, "west": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [16, 3]}, "down": {"uv": [0, 0], "uv_size": [16, 3]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_s_hw", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, 5], "size": [16, 16, 3], "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "south": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "east": {"uv": [0, 0], "uv_size": [3, 16]}, "west": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [16, 3]}, "down": {"uv": [0, 0], "uv_size": [16, 3]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_s_he", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, 5], "size": [16, 16, 3], "uv": {"north": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "south": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "east": {"uv": [0, 0], "uv_size": [3, 16]}, "west": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [16, 3]}, "down": {"uv": [0, 0], "uv_size": [16, 3]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_e_hn", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [5, 0, -8], "size": [3, 16, 16], "uv": {"east": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "west": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "north": {"uv": [0, 0], "uv_size": [3, 16]}, "south": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [3, 16]}, "down": {"uv": [0, 0], "uv_size": [3, 16]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_e_hs", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [5, 0, -8], "size": [3, 16, 16], "uv": {"east": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "west": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "north": {"uv": [0, 0], "uv_size": [3, 16]}, "south": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [3, 16]}, "down": {"uv": [0, 0], "uv_size": [3, 16]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_w_hn", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, -8], "size": [3, 16, 16], "uv": {"east": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "west": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "north": {"uv": [0, 0], "uv_size": [3, 16]}, "south": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [3, 16]}, "down": {"uv": [0, 0], "uv_size": [3, 16]}}}]}]}, {"description": {"identifier": "geometry.aln_side_trapdoor_edge_w_hs", "texture_width": 16, "texture_height": 16}, "bones": [{"name": "panel", "pivot": [0, 8, 0], "cubes": [{"origin": [-8, 0, -8], "size": [3, 16, 16], "uv": {"east": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 270}, "west": {"uv": [0, 0], "uv_size": [16, 16], "uv_rotation": 90}, "north": {"uv": [0, 0], "uv_size": [3, 16]}, "south": {"uv": [0, 0], "uv_size": [3, 16]}, "up": {"uv": [0, 0], "uv_size": [3, 16]}, "down": {"uv": [0, 0], "uv_size": [3, 16]}}}]}]}]}
 ```
 
 ## FILE: MCPEDL/Addons/ALNSideTrapdoors/resource_pack/texts/en_US.lang (15 lines, 783 bytes)
