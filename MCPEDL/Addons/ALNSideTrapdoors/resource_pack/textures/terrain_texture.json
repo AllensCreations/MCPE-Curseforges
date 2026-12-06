@@ -1,0 +1,47 @@
+{
+  "resource_pack_name": "aln_sidetrapdoors",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "aln_side_trapdoor_oak": {
+      "textures": "textures/blocks/door_wood_upper"
+    },
+    "aln_side_trapdoor_spruce": {
+      "textures": "textures/blocks/door_spruce_upper"
+    },
+    "aln_side_trapdoor_birch": {
+      "textures": "textures/blocks/door_birch_upper"
+    },
+    "aln_side_trapdoor_jungle": {
+      "textures": "textures/blocks/door_jungle_upper"
+    },
+    "aln_side_trapdoor_acacia": {
+      "textures": "textures/blocks/door_acacia_upper"
+    },
+    "aln_side_trapdoor_dark_oak": {
+      "textures": "textures/blocks/door_dark_oak_upper"
+    },
+    "aln_side_trapdoor_mangrove": {
+      "textures": "textures/blocks/mangrove_door_top"
+    },
+    "aln_side_trapdoor_cherry": {
+      "textures": "textures/blocks/cherry_door_top"
+    },
+    "aln_side_trapdoor_pale_oak": {
+      "textures": "textures/blocks/pale_oak_door_top"
+    },
+    "aln_side_trapdoor_bamboo": {
+      "textures": "textures/blocks/bamboo_door_top"
+    },
+    "aln_side_trapdoor_poplar": {
+      "textures": "textures/blocks/poplar_door_top"
+    },
+    "aln_side_trapdoor_crimson": {
+      "textures": "textures/blocks/huge_fungus/crimson_door_top"
+    },
+    "aln_side_trapdoor_warped": {
+      "textures": "textures/blocks/huge_fungus/warped_door_top"
+    }
+  }
+}

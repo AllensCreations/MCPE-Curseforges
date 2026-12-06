@@ -1,0 +1,26 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "aln:cherry_side_trapdoor"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "T"
+    ],
+    "key": {
+      "T": {
+        "item": "minecraft:cherry_trapdoor"
+      }
+    },
+    "result": {
+      "item": "aln:cherry_side_trapdoor",
+      "count": 1
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    }
+  }
+}
