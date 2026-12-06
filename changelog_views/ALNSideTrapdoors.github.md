@@ -1,10 +1,20 @@
 # Changelog — ALN:SideTrapdoors
 
-## [v5] - 2026-12-06 - Door Placement and Trapdoor Textures
+## [v6] - 2026-12-06 - Door Placement Facing
 
-### Improved & Balanced
+### Fixed
+- **Placement facing**: The closed panel now sits on the opposite edge of the block from before, matching where a vanilla door sits. Hinge side, double doors and opening are unchanged.
+
+<details>
+<summary><b>5.0.x</b> (1 release)</summary>
+
+### [v5] - 2026-12-06 - Door Placement and Trapdoor Textures
+
+#### Improved & Balanced
 - **Door-style hinge**: The hinge now follows where you click, left or right half of the block face, like a vanilla door. A neighboring side trapdoor still gives the opposite hinge for double doors. Sneaking no longer changes the hinge.
 - **Trapdoor textures**: The 13 side trapdoors now use the vanilla trapdoor texture of their wood instead of the door textures.
+
+</details>
 
 <details>
 <summary><b>4.0.x</b> (1 release)</summary>
