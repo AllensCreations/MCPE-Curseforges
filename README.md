@@ -55,7 +55,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 
 ## CurseForge Live Status
 <!-- CURSEFORGE-STATUS:START -->
-### Published Packs on CurseForge (49)
+### Published Packs on CurseForge (50)
 
 | Pack | Category | CurseForge Project | Version | Status |
 | :--- | :--- | :---: | :---: | :---: |
@@ -73,6 +73,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**ALN:OneClickSort**](MCPEDL/Addons/ALNOneClickSort/README.md) | Add-ons | [1818338](https://www.curseforge.com/projects/1818338) | `v12` | 🟢 Published |
 | [**ALN:OpCodex**](MCPEDL/Addons/ALNOpCodex/README.md) | Add-ons | [1834372](https://www.curseforge.com/projects/1834372) | `v8` | 🟢 Published |
 | [**ALN:PirateTokens**](MCPEDL/Addons/ALNPirateTokens/README.md) | Add-ons | [1824277](https://www.curseforge.com/projects/1824277) | `v1.0.4` | 🟢 Published |
+| [**ALN:PlantableOres**](MCPEDL/Addons/ALNPlantableOres/README.md) | Add-ons | [1857956](https://www.curseforge.com/projects/1857956) | `v2.0.2` | 🟢 Published |
 | [**ALN:SideTrapdoors**](MCPEDL/Addons/ALNSideTrapdoors/README.md) | Add-ons | [1856035](https://www.curseforge.com/projects/1856035) | `v10` | 🟢 Published |
 | [**ALN:SpiritSphere**](MCPEDL/Addons/ALNSpiritSphere/README.md) | Add-ons | [1831969](https://www.curseforge.com/projects/1831969) | `v10` | 🟢 Published |
 | [**ALN:StructurePlacer**](MCPEDL/Addons/ALNStructurePlacer/README.md) | Add-ons | [1849650](https://www.curseforge.com/projects/1849650) | `v1` | 🟢 Published |
