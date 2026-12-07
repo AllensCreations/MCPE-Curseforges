@@ -1,16 +1,25 @@
 # Changelog — ALN:PlantableOres
 
-## [2.0.1] - 2026-12-07 - Double Harvest And Light Needs
+## [2.0.2] - 2026-12-07 - Normal Plant Behavior And Texture Fix
 
-### Added
+### Fixed
+- **Overlapping textures**: Ore crops now use the single sided alpha test render method with no ambient occlusion or face dimming, which is what the cross model needs. This removes the flickering and overlapping look.
+
+### Changed
+- **Normal plant behavior**: Ore crops now carry the vanilla crop tag and only stay on farmland. Farmland with a crop is kept from drying into dirt, and the crop breaks and drops its loot when the farmland is trampled or removed.
+- **Block format**: Ore crop blocks use format version 1.26.60, the pack's minimum game version, and the range form of block states.
+
+<details>
+<summary><b>2.0.x</b> (2 releases)</summary>
+
+### [2.0.1] - 2026-12-07 - Double Harvest And Light Needs
+
+#### Added
 - **Double harvest**: The first shears harvest of each planted crop has a 10% chance to give double yield. Later harvests of the same crop are normal.
 - **Light needs**: Every crop now has its own minimum and ideal light level (Coal 7/10, Iron 9/12, Gold 12/14, Redstone 4/8, Diamond 10/13, Emerald 12/14) on top of its own growth speed.
 
-### Changed
+#### Changed
 - **Block state**: Ore crop blocks gain an `aln:regrown` state that remembers whether a crop was already harvested.
-
-<details>
-<summary><b>2.0.x</b> (1 release)</summary>
 
 ### [2.0.0] - 2026-12-07 - Farmland And Shears
 

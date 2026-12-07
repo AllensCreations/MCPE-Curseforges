@@ -7,7 +7,7 @@
 - **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNPlantableOres/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 52
-- **Skipped binary:** 63
+- **Skipped binary:** 65
 - **Paths not found:** 0
 
 ### Files in this export
@@ -75,7 +75,7 @@
 - `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_crop_data.ts`: `def` (L24), `randomInt` (L82)
 - `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_seed_drop.ts`: `initOreSeedDrops` (L6)
 
-### Skipped (binary): 63 file(s)
+### Skipped (binary): 65 file(s)
 
 - `MCPEDL/Addons/ALNPlantableOres/assets/banner.png`
 - `MCPEDL/Addons/ALNPlantableOres/assets/items/aln_seed_coal.png`
@@ -102,6 +102,8 @@
 - `MCPEDL/Addons/ALNPlantableOres/assets/items/seed_iron_label.png`
 - `MCPEDL/Addons/ALNPlantableOres/assets/items/seed_redstone.png`
 - `MCPEDL/Addons/ALNPlantableOres/assets/items/seed_redstone_label.png`
+- `MCPEDL/Addons/ALNPlantableOres/behavior_pack/pack_icon.png`
+- `MCPEDL/Addons/ALNPlantableOres/resource_pack/pack_icon.png`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/sounds/aln/crop_growth_1.ogg`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/sounds/aln/crop_growth_2.ogg`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/sounds/aln/crop_harvest_1.ogg`
@@ -115,9 +117,7 @@
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_diamond_0.png`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_diamond_1.png`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_diamond_2.png`
-- `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_diamond_3.png`
-- `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_emerald_0.png`
-- ... and 23 more
+- ... and 25 more
 
 ---
 
@@ -862,11 +862,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_coal.json (131 lines, 2823 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_coal.json (156 lines, 3553 bytes)
 
 ```
 {
-  "format_version": "1.21.100",
+  "format_version": "1.26.60",
   "minecraft:block": {
     "description": {
       "identifier": "aln:crop_coal",
@@ -874,24 +874,43 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "category": "none"
       },
       "states": {
-        "aln:growth": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "aln:regrown": [
-          0,
-          1
-        ]
+        "aln:growth": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "aln:regrown": {
+          "values": {
+            "min": 0,
+            "max": 1
+          }
+        }
       }
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:tags": [
+        "minecraft:crop"
+      ],
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "aln_crop_coal_0",
-          "render_method": "alpha_test"
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
         }
       },
       "minecraft:collision_box": false,
@@ -928,7 +947,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_coal_1",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -951,7 +972,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_coal_2",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -974,7 +997,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_coal_3",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -997,11 +1022,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_diamond.json (131 lines, 2844 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_diamond.json (156 lines, 3574 bytes)
 
 ```
 {
-  "format_version": "1.21.100",
+  "format_version": "1.26.60",
   "minecraft:block": {
     "description": {
       "identifier": "aln:crop_diamond",
@@ -1009,24 +1034,43 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "category": "none"
       },
       "states": {
-        "aln:growth": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "aln:regrown": [
-          0,
-          1
-        ]
+        "aln:growth": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "aln:regrown": {
+          "values": {
+            "min": 0,
+            "max": 1
+          }
+        }
       }
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:tags": [
+        "minecraft:crop"
+      ],
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "aln_crop_diamond_0",
-          "render_method": "alpha_test"
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
         }
       },
       "minecraft:collision_box": false,
@@ -1063,7 +1107,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_diamond_1",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1086,7 +1132,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_diamond_2",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1109,7 +1157,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_diamond_3",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1132,11 +1182,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_emerald.json (131 lines, 2844 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_emerald.json (156 lines, 3574 bytes)
 
 ```
 {
-  "format_version": "1.21.100",
+  "format_version": "1.26.60",
   "minecraft:block": {
     "description": {
       "identifier": "aln:crop_emerald",
@@ -1144,24 +1194,43 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "category": "none"
       },
       "states": {
-        "aln:growth": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "aln:regrown": [
-          0,
-          1
-        ]
+        "aln:growth": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "aln:regrown": {
+          "values": {
+            "min": 0,
+            "max": 1
+          }
+        }
       }
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:tags": [
+        "minecraft:crop"
+      ],
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "aln_crop_emerald_0",
-          "render_method": "alpha_test"
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
         }
       },
       "minecraft:collision_box": false,
@@ -1198,7 +1267,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_emerald_1",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1221,7 +1292,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_emerald_2",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1244,7 +1317,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_emerald_3",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1267,11 +1342,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_gold.json (131 lines, 2823 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_gold.json (156 lines, 3553 bytes)
 
 ```
 {
-  "format_version": "1.21.100",
+  "format_version": "1.26.60",
   "minecraft:block": {
     "description": {
       "identifier": "aln:crop_gold",
@@ -1279,24 +1354,43 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "category": "none"
       },
       "states": {
-        "aln:growth": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "aln:regrown": [
-          0,
-          1
-        ]
+        "aln:growth": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "aln:regrown": {
+          "values": {
+            "min": 0,
+            "max": 1
+          }
+        }
       }
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:tags": [
+        "minecraft:crop"
+      ],
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "aln_crop_gold_0",
-          "render_method": "alpha_test"
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
         }
       },
       "minecraft:collision_box": false,
@@ -1333,7 +1427,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_gold_1",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1356,7 +1452,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_gold_2",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1379,7 +1477,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_gold_3",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1402,11 +1502,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_iron.json (131 lines, 2823 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_iron.json (156 lines, 3553 bytes)
 
 ```
 {
-  "format_version": "1.21.100",
+  "format_version": "1.26.60",
   "minecraft:block": {
     "description": {
       "identifier": "aln:crop_iron",
@@ -1414,24 +1514,43 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "category": "none"
       },
       "states": {
-        "aln:growth": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "aln:regrown": [
-          0,
-          1
-        ]
+        "aln:growth": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "aln:regrown": {
+          "values": {
+            "min": 0,
+            "max": 1
+          }
+        }
       }
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:tags": [
+        "minecraft:crop"
+      ],
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "aln_crop_iron_0",
-          "render_method": "alpha_test"
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
         }
       },
       "minecraft:collision_box": false,
@@ -1468,7 +1587,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_iron_1",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1491,7 +1612,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_iron_2",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1514,7 +1637,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_iron_3",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1537,11 +1662,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_redstone.json (131 lines, 2851 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_redstone.json (156 lines, 3581 bytes)
 
 ```
 {
-  "format_version": "1.21.100",
+  "format_version": "1.26.60",
   "minecraft:block": {
     "description": {
       "identifier": "aln:crop_redstone",
@@ -1549,24 +1674,43 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         "category": "none"
       },
       "states": {
-        "aln:growth": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "aln:regrown": [
-          0,
-          1
-        ]
+        "aln:growth": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "aln:regrown": {
+          "values": {
+            "min": 0,
+            "max": 1
+          }
+        }
       }
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:tags": [
+        "minecraft:crop"
+      ],
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "aln_crop_redstone_0",
-          "render_method": "alpha_test"
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
         }
       },
       "minecraft:collision_box": false,
@@ -1603,7 +1747,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_redstone_1",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1626,7 +1772,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_redstone_2",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -1649,7 +1797,9 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_redstone_3",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -2182,13 +2332,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:PlantableOres (v2.0.1)",
+    "name": "ALN:PlantableOres (v2.0.2)",
     "description": "Cultivatable mineral flora: plant ore seeds on farmland and shear raw ores. by ALNStudios",
     "uuid": "6197c444-bf36-4b8a-b585-588584db2cac",
     "version": [
       2,
       0,
-      1
+      2
     ],
     "min_engine_version": [
       1,
@@ -2205,7 +2355,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        1
+        2
       ]
     }
   ],
@@ -2215,7 +2365,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        1
+        2
       ]
     },
     {
@@ -2228,7 +2378,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.1"
+    "version": "2.0.2"
   }
 }
 ```
@@ -2676,7 +2826,7 @@ export function initOreSeedDrops(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/README.md (18 lines, 2340 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/README.md (18 lines, 2423 bytes)
 
 ```
 # Script library
@@ -2695,7 +2845,7 @@ TypeScript source (`.ts`) is compiled in place to `.js`; the manifest entry is `
 Script events used: `system.beforeEvents.startup`, `world.afterEvents.worldLoad`, `world.afterEvents.playerBreakBlock`.
 Custom ids: blocks `aln:crop_coal|iron|gold|redstone|diamond|emerald`; items `aln:seed_<ore>`.
 
-Known limits: light uses the engine light level when the block exposes it, otherwise sky exposure and time of day; crops outside loaded chunks do not grow; shears are the only harvest tool; whether dry farmland under a custom crop turns back to dirt is not verified; at most 2048 crops are tracked at once.
+Known limits: light uses the engine light level when the block exposes it, otherwise sky exposure and time of day; crops outside loaded chunks do not grow; shears are the only harvest tool; the crop blocks carry the `minecraft:crop` tag and a farmland placement filter, so they pop off (dropping their loot) when the farmland is trampled or removed; at most 2048 crops are tracked at once.
 ```
 
 ## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/main.ts (22 lines, 755 bytes)
@@ -2724,12 +2874,21 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/CHANGELOG.md (39 lines, 2598 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/CHANGELOG.md (48 lines, 3268 bytes)
 
 ```
 # Changelog — ALN:PlantableOres
 
 ---
+
+## [2.0.2] - 2026-12-07 - Normal Plant Behavior And Texture Fix
+
+### Fixed
+- **Overlapping textures**: Ore crops now use the single sided alpha test render method with no ambient occlusion or face dimming, which is what the cross model needs. This removes the flickering and overlapping look.
+
+### Changed
+- **Normal plant behavior**: Ore crops now carry the vanilla crop tag and only stay on farmland. Farmland with a crop is kept from drying into dirt, and the crop breaks and drops its loot when the farmland is trampled or removed.
+- **Block format**: Ore crop blocks use format version 1.26.60, the pack's minimum game version, and the range form of block states.
 
 ## [2.0.1] - 2026-12-07 - Double Harvest And Light Needs
 
@@ -2767,7 +2926,7 @@ world.afterEvents.worldLoad.subscribe(() => {
 - **Crop Sounds**: Custom planting, growing and harvesting sounds. Restart Minecraft fully once so the new sounds load.
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/DESCRIPTION.md (88 lines, 5780 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/DESCRIPTION.md (88 lines, 5919 bytes)
 
 ```
 # ALN:PlantableOres — Cultivatable Mineral Flora
@@ -2794,7 +2953,7 @@ Mine any of the six vanilla ores with a pickaxe and you may find a seed. Plant t
 ### Farmland
 - **What Happens**: Seeds are planted on normal farmland. There is no extra block to craft.
 - **How It Works**: Till dirt with a hoe, then right-click the top face of the farmland with a seed.
-- **Good To Know**: If the farmland is trampled or turns to dirt, the crop turns back into a seed.
+- **Good To Know**: Crops are treated like normal plants. They carry the vanilla crop tag so farmland keeps its crop even without water, and the crop breaks and drops its seed if the farmland is trampled (for example by jumping on it) or removed.
 
 ### Four Growth Stages
 - **What Happens**: Every ore has its own plant: a feathered Coal fern, slim Iron reeds, a Gold bloom, a thorny Redstone vine, Diamond crystal spikes and an Emerald clover. Each one grows through a sprout, a young plant, a budding plant and a mature plant.
@@ -2822,7 +2981,7 @@ Mine any of the six vanilla ores with a pickaxe and you may find a seed. Plant t
 
 ## Common Questions
 
-- **Why did my crop turn into a seed?**: The farmland under it was trampled or turned to dirt. The seed drops so you can plant it again.
+- **Why did my crop break?**: The farmland under it was trampled or removed. The crop drops its seed so you can plant it again.
 - **Do I need to replant after harvesting?**: No. Shearing a mature crop makes it regrow from its third stage.
 
 ## Compatibility
@@ -2892,7 +3051,7 @@ Download the current release of **ALNPlantableOres** for Minecraft Bedrock Editi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNPlantableOres (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V2.0.1.mcaddon)
+- **Direct download:** [Download ALNPlantableOres (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V2.0.2.mcaddon)
 
 ## Installation
 
@@ -2911,13 +3070,13 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:PlantableOres Resources (v2.0.1)",
+    "name": "ALN:PlantableOres Resources (v2.0.2)",
     "description": "Textures, names and sounds for ALN:PlantableOres. by ALNStudios",
     "uuid": "1dbfa707-4ffd-4588-9bab-1c189a09a347",
     "version": [
       2,
       0,
-      1
+      2
     ],
     "min_engine_version": [
       1,
@@ -2932,7 +3091,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "version": [
         2,
         0,
-        1
+        2
       ]
     }
   ],
@@ -2941,7 +3100,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.1"
+    "version": "2.0.2"
   }
 }
 ```

@@ -1,0 +1,8 @@
+{
+  "changelog_version": "2.0.2",
+  "manifest_version": "2.0.2",
+  "packages": {
+    "ALNPlantableOres V2.0.2.mcaddon": "558f2cb1f1a834ad0ed2991b2adab1df714dc6f6b22ab93869636046912a1161"
+  },
+  "source_sha256": "fe86043725d75e1d64813e0d7bb93b7d19b0320b3c54f15cdf3898b653282c98"
+}
