@@ -7,7 +7,7 @@
 - **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNPlantableOres/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 52
-- **Skipped binary:** 65
+- **Skipped binary:** 63
 - **Paths not found:** 0
 
 ### Files in this export
@@ -75,7 +75,7 @@
 - `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_crop_data.ts`: `def` (L24), `randomInt` (L82)
 - `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_seed_drop.ts`: `initOreSeedDrops` (L6)
 
-### Skipped (binary): 65 file(s)
+### Skipped (binary): 63 file(s)
 
 - `MCPEDL/Addons/ALNPlantableOres/assets/banner.png`
 - `MCPEDL/Addons/ALNPlantableOres/assets/items/aln_seed_coal.png`
@@ -102,8 +102,6 @@
 - `MCPEDL/Addons/ALNPlantableOres/assets/items/seed_iron_label.png`
 - `MCPEDL/Addons/ALNPlantableOres/assets/items/seed_redstone.png`
 - `MCPEDL/Addons/ALNPlantableOres/assets/items/seed_redstone_label.png`
-- `MCPEDL/Addons/ALNPlantableOres/assets/recipes/nutrient_soil_recipe.png`
-- `MCPEDL/Addons/ALNPlantableOres/assets/recipes/nutrient_soil_recipe_label.png`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/sounds/aln/crop_growth_1.ogg`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/sounds/aln/crop_growth_2.ogg`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/sounds/aln/crop_harvest_1.ogg`
@@ -117,7 +115,9 @@
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_diamond_0.png`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_diamond_1.png`
 - `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_diamond_2.png`
-- ... and 25 more
+- `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_diamond_3.png`
+- `MCPEDL/Addons/ALNPlantableOres/resource_pack/textures/blocks/aln_crop_emerald_0.png`
+- ... and 23 more
 
 ---
 
