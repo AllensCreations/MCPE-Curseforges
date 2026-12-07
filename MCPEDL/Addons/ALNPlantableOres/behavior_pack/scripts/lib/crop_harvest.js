@@ -1,6 +1,6 @@
 import { EntityComponentTypes, EquipmentSlot, ItemComponentTypes, ItemStack } from "@minecraft/server";
-import { CROP_BY_BLOCK, MAX_GROWTH, REGROW_GROWTH, SHEARS_ID, randomInt } from "./ore_crop_data.js";
-import { blockCenter, getGrowth, setGrowth } from "./crop_state.js";
+import { CROP_BY_BLOCK, DOUBLE_HARVEST_CHANCE, MAX_GROWTH, REGROW_GROWTH, SHEARS_ID, randomInt } from "./ore_crop_data.js";
+import { blockCenter, getGrowth, hasRegrown, markRegrown } from "./crop_state.js";
 import { trackCrop } from "./crop_growth_manager.js";
 import { SOUND_HARVEST, playCropSound } from "./crop_sounds.js";
 function useShears(player) {
@@ -41,12 +41,21 @@ export function harvestMatureCrop(event) {
         return;
     const dimension = event.dimension;
     const at = blockCenter(block, 0.3);
-    const amount = randomInt(def.harvestMin, def.harvestMax);
+    const doubled = !hasRegrown(block) && Math.random() < DOUBLE_HARVEST_CHANCE;
+    const amount = randomInt(def.harvestMin, def.harvestMax) * (doubled ? 2 : 1);
     dimension.spawnItem(new ItemStack(def.harvestItemId, amount), at);
     if (Math.random() < def.harvestSeedChance) {
         dimension.spawnItem(new ItemStack(def.seedId, 1), at);
     }
-    setGrowth(block, REGROW_GROWTH);
+    markRegrown(block, REGROW_GROWTH);
     trackCrop(block);
     playCropSound(dimension, blockCenter(block), SOUND_HARVEST, 1, 0.95 + Math.random() * 0.15);
+    if (doubled) {
+        try {
+            player.onScreenDisplay.setActionBar("Double harvest!");
+        }
+        catch {
+            return;
+        }
+    }
 }

@@ -2,6 +2,15 @@
 
 ---
 
+## [2.0.1] - 2026-12-07 - Double Harvest And Light Needs
+
+### Added
+- **Double harvest**: The first shears harvest of each planted crop has a 10% chance to give double yield. Later harvests of the same crop are normal.
+- **Light needs**: Every crop now has its own minimum and ideal light level (Coal 7/10, Iron 9/12, Gold 12/14, Redstone 4/8, Diamond 10/13, Emerald 12/14) on top of its own growth speed.
+
+### Changed
+- **Block state**: Ore crop blocks gain an `aln:regrown` state that remembers whether a crop was already harvested.
+
 ## [2.0.0] - 2026-12-07 - Farmland And Shears
 
 ### Changed

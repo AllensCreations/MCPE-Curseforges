@@ -26,11 +26,16 @@ Mine any of the six vanilla ores with a pickaxe and you may find a seed. Plant t
 
 ### Four Growth Stages
 - **What Happens**: Every ore has its own plant: a feathered Coal fern, slim Iron reeds, a Gold bloom, a thorny Redstone vine, Diamond crystal spikes and an Emerald clover. Each one grows through a sprout, a young plant, a budding plant and a mature plant.
-- **Good To Know**: Crops need bright light and grow faster with water within 3 blocks of the farmland. Coal grows fastest, Emerald and Diamond slowest.
+- **Good To Know**: Crops grow faster with water within 3 blocks of the farmland. See Light And Growth Time for each crop's light needs.
+
+### Light And Growth Time
+- **What Happens**: Every crop has its own minimum light, its own ideal light and its own growth speed. Below the minimum it does not grow, below the ideal it grows slowly.
+- **How It Works**: Minimum / ideal light and a rough full growth time with water nearby and ideal light: Coal 7 / 10, about 4 min. Iron 9 / 12, about 5 min. Gold 12 / 14, about 6 min. Redstone 4 / 8, about 5 min. Diamond 10 / 13, about 9 min. Emerald 12 / 14, about 10 min.
+- **Good To Know**: Redstone grows in dim caves, Gold and Emerald want bright sun. Without water nearby, growth takes about 2.7 times longer. A regrow from the third stage takes about a third of the full time.
 
 ### Harvest
 - **What Happens**: Right-click a mature crop with shears. Yields: Coal 2-4, Raw Iron 1-3, Raw Gold 1-2, Redstone 2-4, Diamond 1, Emerald 1. Each harvest costs the shears 1 durability.
-- **How It Works**: A seed also drops with a chance of 90% (Coal), 75% (Iron), 60% (Gold), 75% (Redstone), 45% (Diamond) or 40% (Emerald). The crop then regrows from its third stage.
+- **How It Works**: A seed also drops with a chance of 90% (Coal), 75% (Iron), 60% (Gold), 75% (Redstone), 45% (Diamond) or 40% (Emerald). The crop then regrows from its third stage. The first harvest of each planted crop also has a 10% chance of double yield, shown on the action bar.
 - **Good To Know**: Breaking a mature crop gives the same drops. Breaking a young crop gives back its seed. Right-clicking a mature crop without shears does nothing.
 
 ### Custom Sounds

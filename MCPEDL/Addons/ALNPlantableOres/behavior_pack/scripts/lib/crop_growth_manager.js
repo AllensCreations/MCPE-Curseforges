@@ -7,7 +7,6 @@ const ATTEMPT_INTERVAL_TICKS = 100;
 const BATCH_SIZE = 32;
 const MAX_TRACKED = 2048;
 const BASE_CHANCE = 0.04;
-const MIN_LIGHT = 9;
 const WATER_RADIUS = 3;
 const WATER_CACHE_TICKS = 400;
 const WATER_IDS = ["minecraft:water", "minecraft:flowing_water"];
@@ -71,17 +70,17 @@ function hasWaterNearby(soil, now) {
     waterCache.set(key, { tick: now, wet });
     return wet;
 }
-function lightFactor(light) {
-    if (light < MIN_LIGHT)
+function lightFactor(def, light) {
+    if (light < def.minLight)
         return 0;
-    if (light <= 11)
+    if (light < def.idealLight)
         return 0.6;
     if (light <= 14)
         return 1;
     return 1.25;
 }
 function growthChance(def, light, wet, elapsedTicks) {
-    const perAttempt = BASE_CHANCE * def.growthRate * lightFactor(light) * (wet ? 1.6 : 0.6);
+    const perAttempt = BASE_CHANCE * def.growthRate * lightFactor(def, light) * (wet ? 1.6 : 0.6);
     const attempts = Math.max(1, elapsedTicks) / ATTEMPT_INTERVAL_TICKS;
     return 1 - Math.pow(1 - Math.min(perAttempt, 0.95), attempts);
 }
@@ -127,7 +126,7 @@ function processCrop(key, now) {
     const elapsed = now - crop.lastAttempt;
     crop.lastAttempt = now;
     const light = lightLevelAt(block);
-    if (light < MIN_LIGHT)
+    if (light < def.minLight)
         return;
     const wet = hasWaterNearby(soil, now);
     if (Math.random() >= growthChance(def, light, wet, elapsed))
