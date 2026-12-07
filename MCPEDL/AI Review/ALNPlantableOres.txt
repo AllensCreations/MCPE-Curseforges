@@ -67,12 +67,12 @@
 
 ### Script / Function TOC
 
-- `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_growth_manager.ts`: `cropKey` (L31), `trackCrop` (L35), `lightLevelAt` (L44), `hasWaterNearby` (L64), `lightFactor` (L81), `growthChance` (L88), `dropSeedAndClear` (L94), `processCrop` (L101), `runCycle` (L141), `startCropGrowthLoop` (L154)
+- `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_growth_manager.ts`: `cropKey` (L30), `trackCrop` (L34), `lightLevelAt` (L43), `hasWaterNearby` (L63), `lightFactor` (L80), `growthChance` (L87), `dropSeedAndClear` (L93), `processCrop` (L100), `runCycle` (L140), `startCropGrowthLoop` (L153)
 - `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_harvest.ts`: `useShears` (L13), `harvestMatureCrop` (L34)
 - `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_planting.ts`: `consumeHeldSeed` (L8), `plantSeed` (L21)
 - `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_sounds.ts`: `playCropSound` (L7)
-- `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_state.ts`: `custom` (L9), `getGrowth` (L13), `setGrowth` (L18), `blockCenter` (L23)
-- `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_crop_data.ts`: `def` (L20), `randomInt` (L74)
+- `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_state.ts`: `custom` (L9), `getGrowth` (L13), `setGrowth` (L18), `hasRegrown` (L23), `markRegrown` (L28), `blockCenter` (L34)
+- `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_crop_data.ts`: `def` (L24), `randomInt` (L82)
 - `MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_seed_drop.ts`: `initOreSeedDrops` (L6)
 
 ### Skipped (binary): 65 file(s)
@@ -862,7 +862,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_coal.json (127 lines, 2762 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_coal.json (131 lines, 2823 bytes)
 
 ```
 {
@@ -879,6 +879,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           1,
           2,
           3
+        ],
+        "aln:regrown": [
+          0,
+          1
         ]
       }
     },
@@ -993,7 +997,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_diamond.json (127 lines, 2783 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_diamond.json (131 lines, 2844 bytes)
 
 ```
 {
@@ -1010,6 +1014,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           1,
           2,
           3
+        ],
+        "aln:regrown": [
+          0,
+          1
         ]
       }
     },
@@ -1124,7 +1132,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_emerald.json (127 lines, 2783 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_emerald.json (131 lines, 2844 bytes)
 
 ```
 {
@@ -1141,6 +1149,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           1,
           2,
           3
+        ],
+        "aln:regrown": [
+          0,
+          1
         ]
       }
     },
@@ -1255,7 +1267,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_gold.json (127 lines, 2762 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_gold.json (131 lines, 2823 bytes)
 
 ```
 {
@@ -1272,6 +1284,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           1,
           2,
           3
+        ],
+        "aln:regrown": [
+          0,
+          1
         ]
       }
     },
@@ -1386,7 +1402,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_iron.json (127 lines, 2762 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_iron.json (131 lines, 2823 bytes)
 
 ```
 {
@@ -1403,6 +1419,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           1,
           2,
           3
+        ],
+        "aln:regrown": [
+          0,
+          1
         ]
       }
     },
@@ -1517,7 +1537,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_redstone.json (127 lines, 2790 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_redstone.json (131 lines, 2851 bytes)
 
 ```
 {
@@ -1534,6 +1554,10 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
           1,
           2,
           3
+        ],
+        "aln:regrown": [
+          0,
+          1
         ]
       }
     },
@@ -2152,19 +2176,19 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/manifest.json (53 lines, 940 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/manifest.json (53 lines, 944 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:PlantableOres (v2)",
+    "name": "ALN:PlantableOres (v2.0.1)",
     "description": "Cultivatable mineral flora: plant ore seeds on farmland and shear raw ores. by ALNStudios",
     "uuid": "6197c444-bf36-4b8a-b585-588584db2cac",
     "version": [
       2,
       0,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -2181,7 +2205,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        0
+        1
       ]
     }
   ],
@@ -2191,7 +2215,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         2,
         0,
-        0
+        1
       ]
     },
     {
@@ -2204,12 +2228,12 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "2.0.1"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_growth_manager.ts (158 lines, 5120 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_growth_manager.ts (157 lines, 5145 bytes)
 
 ```
 import { system, world, ItemStack } from "@minecraft/server";
@@ -2232,7 +2256,6 @@ const ATTEMPT_INTERVAL_TICKS = 100;
 const BATCH_SIZE = 32;
 const MAX_TRACKED = 2048;
 const BASE_CHANCE = 0.04;
-const MIN_LIGHT = 9;
 const WATER_RADIUS = 3;
 const WATER_CACHE_TICKS = 400;
 const WATER_IDS: readonly string[] = ["minecraft:water", "minecraft:flowing_water"];
@@ -2292,15 +2315,15 @@ function hasWaterNearby(soil: Block, now: number): boolean {
   return wet;
 }
 
-function lightFactor(light: number): number {
-  if (light < MIN_LIGHT) return 0;
-  if (light <= 11) return 0.6;
+function lightFactor(def: OreCropDefinition, light: number): number {
+  if (light < def.minLight) return 0;
+  if (light < def.idealLight) return 0.6;
   if (light <= 14) return 1;
   return 1.25;
 }
 
 function growthChance(def: OreCropDefinition, light: number, wet: boolean, elapsedTicks: number): number {
-  const perAttempt = BASE_CHANCE * def.growthRate * lightFactor(light) * (wet ? 1.6 : 0.6);
+  const perAttempt = BASE_CHANCE * def.growthRate * lightFactor(def, light) * (wet ? 1.6 : 0.6);
   const attempts = Math.max(1, elapsedTicks) / ATTEMPT_INTERVAL_TICKS;
   return 1 - Math.pow(1 - Math.min(perAttempt, 0.95), attempts);
 }
@@ -2344,7 +2367,7 @@ function processCrop(key: string, now: number): void {
   const elapsed = now - crop.lastAttempt;
   crop.lastAttempt = now;
   const light = lightLevelAt(block);
-  if (light < MIN_LIGHT) return;
+  if (light < def.minLight) return;
   const wet = hasWaterNearby(soil, now);
   if (Math.random() >= growthChance(def, light, wet, elapsed)) return;
   setGrowth(block, stage + 1);
@@ -2371,7 +2394,7 @@ export function startCropGrowthLoop(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_harvest.ts (55 lines, 2117 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_harvest.ts (63 lines, 2382 bytes)
 
 ```
 import { EntityComponentTypes, EquipmentSlot, ItemComponentTypes, ItemStack } from "@minecraft/server";
@@ -2381,8 +2404,8 @@ import type {
   ItemDurabilityComponent,
   Player,
 } from "@minecraft/server";
-import { CROP_BY_BLOCK, MAX_GROWTH, REGROW_GROWTH, SHEARS_ID, randomInt } from "./ore_crop_data.js";
-import { blockCenter, getGrowth, setGrowth } from "./crop_state.js";
+import { CROP_BY_BLOCK, DOUBLE_HARVEST_CHANCE, MAX_GROWTH, REGROW_GROWTH, SHEARS_ID, randomInt } from "./ore_crop_data.js";
+import { blockCenter, getGrowth, hasRegrown, markRegrown } from "./crop_state.js";
 import { trackCrop } from "./crop_growth_manager.js";
 import { SOUND_HARVEST, playCropSound } from "./crop_sounds.js";
 
@@ -2418,15 +2441,23 @@ export function harvestMatureCrop(event: BlockComponentPlayerInteractEvent): voi
 
   const dimension = event.dimension;
   const at = blockCenter(block, 0.3);
-  const amount = randomInt(def.harvestMin, def.harvestMax);
+  const doubled = !hasRegrown(block) && Math.random() < DOUBLE_HARVEST_CHANCE;
+  const amount = randomInt(def.harvestMin, def.harvestMax) * (doubled ? 2 : 1);
   dimension.spawnItem(new ItemStack(def.harvestItemId, amount), at);
   if (Math.random() < def.harvestSeedChance) {
     dimension.spawnItem(new ItemStack(def.seedId, 1), at);
   }
 
-  setGrowth(block, REGROW_GROWTH);
+  markRegrown(block, REGROW_GROWTH);
   trackCrop(block);
   playCropSound(dimension, blockCenter(block), SOUND_HARVEST, 1, 0.95 + Math.random() * 0.15);
+  if (doubled) {
+    try {
+      player.onScreenDisplay.setActionBar("Double harvest!");
+    } catch {
+      return;
+    }
+  }
 }
 ```
 
@@ -2492,11 +2523,11 @@ export function playCropSound(dimension: Dimension, location: Vector3, soundId: 
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_state.ts (26 lines, 1020 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/crop_state.ts (37 lines, 1477 bytes)
 
 ```
 import type { Block, BlockPermutation } from "@minecraft/server";
-import { GROWTH_STATE, MAX_GROWTH } from "./ore_crop_data.js";
+import { GROWTH_STATE, MAX_GROWTH, REGROWN_STATE } from "./ore_crop_data.js";
 
 interface CustomStatePermutation {
   getState(name: string): boolean | number | string | undefined;
@@ -2517,19 +2548,32 @@ export function setGrowth(block: Block, stage: number): void {
   block.setPermutation(custom(block.permutation).withState(GROWTH_STATE, clamped));
 }
 
+export function hasRegrown(block: Block): boolean {
+  const value = custom(block.permutation).getState(REGROWN_STATE);
+  return typeof value === "number" && value > 0;
+}
+
+export function markRegrown(block: Block, stage: number): void {
+  const clamped = Math.max(0, Math.min(MAX_GROWTH, stage));
+  const grown = custom(block.permutation).withState(GROWTH_STATE, clamped);
+  block.setPermutation(custom(grown).withState(REGROWN_STATE, 1));
+}
+
 export function blockCenter(block: Block, yOffset = 0.5): { x: number; y: number; z: number } {
   return { x: block.location.x + 0.5, y: block.location.y + yOffset, z: block.location.z + 0.5 };
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_crop_data.ts (77 lines, 2481 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/ore_crop_data.ts (85 lines, 2743 bytes)
 
 ```
 export const SOIL_ID = "minecraft:farmland";
 export const SHEARS_ID = "minecraft:shears";
-export const REGROW_GROWTH = 2;
 export const GROWTH_STATE = "aln:growth";
+export const REGROWN_STATE = "aln:regrown";
 export const MAX_GROWTH = 3;
+export const REGROW_GROWTH = 2;
+export const DOUBLE_HARVEST_CHANCE = 0.1;
 
 export interface OreCropDefinition {
   readonly kind: string;
@@ -2540,6 +2584,8 @@ export interface OreCropDefinition {
   readonly harvestMax: number;
   readonly harvestSeedChance: number;
   readonly growthRate: number;
+  readonly minLight: number;
+  readonly idealLight: number;
   readonly sourceOreIds: readonly string[];
   readonly seedDropChance: number;
 }
@@ -2551,6 +2597,8 @@ function def(
   harvestMax: number,
   harvestSeedChance: number,
   growthRate: number,
+  minLight: number,
+  idealLight: number,
   seedDropChance: number,
   sourceOreIds: readonly string[]
 ): OreCropDefinition {
@@ -2563,30 +2611,32 @@ function def(
     harvestMax,
     harvestSeedChance,
     growthRate,
+    minLight,
+    idealLight,
     sourceOreIds,
     seedDropChance,
   };
 }
 
 export const ORE_CROPS: readonly OreCropDefinition[] = [
-  def("coal", "minecraft:coal", 2, 4, 0.9, 1.0, 0.08, ["minecraft:coal_ore", "minecraft:deepslate_coal_ore"]),
-  def("iron", "minecraft:raw_iron", 1, 3, 0.75, 0.8, 0.06, ["minecraft:iron_ore", "minecraft:deepslate_iron_ore"]),
-  def("gold", "minecraft:raw_gold", 1, 2, 0.6, 0.65, 0.05, [
+  def("coal", "minecraft:coal", 2, 4, 0.9, 1.0, 7, 10, 0.08, ["minecraft:coal_ore", "minecraft:deepslate_coal_ore"]),
+  def("iron", "minecraft:raw_iron", 1, 3, 0.75, 0.8, 9, 12, 0.06, ["minecraft:iron_ore", "minecraft:deepslate_iron_ore"]),
+  def("gold", "minecraft:raw_gold", 1, 2, 0.6, 0.65, 12, 14, 0.05, [
     "minecraft:gold_ore",
     "minecraft:deepslate_gold_ore",
     "minecraft:nether_gold_ore",
   ]),
-  def("redstone", "minecraft:redstone", 2, 4, 0.75, 0.8, 0.06, [
+  def("redstone", "minecraft:redstone", 2, 4, 0.75, 0.8, 4, 8, 0.06, [
     "minecraft:redstone_ore",
     "minecraft:deepslate_redstone_ore",
     "minecraft:lit_redstone_ore",
     "minecraft:lit_deepslate_redstone_ore",
   ]),
-  def("diamond", "minecraft:diamond", 1, 1, 0.45, 0.45, 0.03, [
+  def("diamond", "minecraft:diamond", 1, 1, 0.45, 0.45, 10, 13, 0.03, [
     "minecraft:diamond_ore",
     "minecraft:deepslate_diamond_ore",
   ]),
-  def("emerald", "minecraft:emerald", 1, 1, 0.4, 0.4, 0.025, [
+  def("emerald", "minecraft:emerald", 1, 1, 0.4, 0.4, 12, 14, 0.025, [
     "minecraft:emerald_ore",
     "minecraft:deepslate_emerald_ore",
   ]),
@@ -2626,7 +2676,7 @@ export function initOreSeedDrops(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/README.md (18 lines, 2016 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/scripts/lib/README.md (18 lines, 2340 bytes)
 
 ```
 # Script library
@@ -2634,12 +2684,12 @@ export function initOreSeedDrops(): void {
 TypeScript source (`.ts`) is compiled in place to `.js`; the manifest entry is `scripts/main.js`.
 
 - `../main.ts`: registers the block component `aln:ore_crop` and the item component `aln:ore_seed` on startup; starts the growth loop and seed-drop listener on world load.
-- `ore_crop_data.ts`: ore crop definitions (ids, harvest yields, seed chances, growth rates), lookup maps, `randomInt`.
-- `crop_state.ts`: read and write the `aln:growth` block state (0 to 3), block center helper.
+- `ore_crop_data.ts`: ore crop definitions (ids, harvest yields, seed chances, growth rates, minimum and ideal light), farmland and shears ids, regrow stage, double harvest chance, lookup maps, `randomInt`.
+- `crop_state.ts`: read and write the `aln:growth` block state (0 to 3) and the `aln:regrown` flag (0 or 1, set on the first shears harvest), block center helper.
 - `crop_sounds.ts`: plays `aln.crop.plant`, `aln.crop.growth`, `aln.crop.harvest` with the `playsound` command.
 - `crop_planting.ts`: item component `aln:ore_seed` (`onUseOn`): plants a seed on the top face of `minecraft:farmland`, consumes one seed, plays the plant sound.
-- `crop_growth_manager.ts`: `system.runInterval` loop (every 20 ticks, 32 crops per run) that advances tracked crops; needs light 9 or more, water within 3 blocks on the soil layer speeds growth; crops are tracked on place and on block tick; a crop whose farmland is gone (trampled or dried to dirt) is cleared and drops its seed.
-- `crop_harvest.ts`: block component `onPlayerInteract`: a mature crop (stage 3) right-clicked with shears in the main hand drops the ore item and maybe a seed, costs the shears 1 durability, then regrows at stage 2. Without shears nothing happens.
+- `crop_growth_manager.ts`: `system.runInterval` loop (every 20 ticks, 32 crops per run) that advances tracked crops; needs the crop's own minimum light (Coal 7, Iron 9, Gold 12, Redstone 4, Diamond 10, Emerald 12; faster at its ideal light), water within 3 blocks on the soil layer speeds growth; crops are tracked on place and on block tick; a crop whose farmland is gone (trampled or dried to dirt) is cleared and drops its seed.
+- `crop_harvest.ts`: block component `onPlayerInteract`: a mature crop (stage 3) right-clicked with shears in the main hand drops the ore item (doubled with a 10% chance on the first harvest of each planting) and maybe a seed, costs the shears 1 durability, then regrows at stage 2. Without shears nothing happens.
 - `ore_seed_drop.ts`: `world.afterEvents.playerBreakBlock` listener: breaking a vanilla ore with a pickaxe can drop the matching seed.
 
 Script events used: `system.beforeEvents.startup`, `world.afterEvents.worldLoad`, `world.afterEvents.playerBreakBlock`.
@@ -2674,12 +2724,21 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/CHANGELOG.md (30 lines, 2062 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/CHANGELOG.md (39 lines, 2598 bytes)
 
 ```
 # Changelog — ALN:PlantableOres
 
 ---
+
+## [2.0.1] - 2026-12-07 - Double Harvest And Light Needs
+
+### Added
+- **Double harvest**: The first shears harvest of each planted crop has a 10% chance to give double yield. Later harvests of the same crop are normal.
+- **Light needs**: Every crop now has its own minimum and ideal light level (Coal 7/10, Iron 9/12, Gold 12/14, Redstone 4/8, Diamond 10/13, Emerald 12/14) on top of its own growth speed.
+
+### Changed
+- **Block state**: Ore crop blocks gain an `aln:regrown` state that remembers whether a crop was already harvested.
 
 ## [2.0.0] - 2026-12-07 - Farmland And Shears
 
@@ -2708,7 +2767,7 @@ world.afterEvents.worldLoad.subscribe(() => {
 - **Crop Sounds**: Custom planting, growing and harvesting sounds. Restart Minecraft fully once so the new sounds load.
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/DESCRIPTION.md (83 lines, 5008 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/DESCRIPTION.md (88 lines, 5780 bytes)
 
 ```
 # ALN:PlantableOres — Cultivatable Mineral Flora
@@ -2739,11 +2798,16 @@ Mine any of the six vanilla ores with a pickaxe and you may find a seed. Plant t
 
 ### Four Growth Stages
 - **What Happens**: Every ore has its own plant: a feathered Coal fern, slim Iron reeds, a Gold bloom, a thorny Redstone vine, Diamond crystal spikes and an Emerald clover. Each one grows through a sprout, a young plant, a budding plant and a mature plant.
-- **Good To Know**: Crops need bright light and grow faster with water within 3 blocks of the farmland. Coal grows fastest, Emerald and Diamond slowest.
+- **Good To Know**: Crops grow faster with water within 3 blocks of the farmland. See Light And Growth Time for each crop's light needs.
+
+### Light And Growth Time
+- **What Happens**: Every crop has its own minimum light, its own ideal light and its own growth speed. Below the minimum it does not grow, below the ideal it grows slowly.
+- **How It Works**: Minimum / ideal light and a rough full growth time with water nearby and ideal light: Coal 7 / 10, about 4 min. Iron 9 / 12, about 5 min. Gold 12 / 14, about 6 min. Redstone 4 / 8, about 5 min. Diamond 10 / 13, about 9 min. Emerald 12 / 14, about 10 min.
+- **Good To Know**: Redstone grows in dim caves, Gold and Emerald want bright sun. Without water nearby, growth takes about 2.7 times longer. A regrow from the third stage takes about a third of the full time.
 
 ### Harvest
 - **What Happens**: Right-click a mature crop with shears. Yields: Coal 2-4, Raw Iron 1-3, Raw Gold 1-2, Redstone 2-4, Diamond 1, Emerald 1. Each harvest costs the shears 1 durability.
-- **How It Works**: A seed also drops with a chance of 90% (Coal), 75% (Iron), 60% (Gold), 75% (Redstone), 45% (Diamond) or 40% (Emerald). The crop then regrows from its third stage.
+- **How It Works**: A seed also drops with a chance of 90% (Coal), 75% (Iron), 60% (Gold), 75% (Redstone), 45% (Diamond) or 40% (Emerald). The crop then regrows from its third stage. The first harvest of each planted crop also has a 10% chance of double yield, shown on the action bar.
 - **Good To Know**: Breaking a mature crop gives the same drops. Breaking a young crop gives back its seed. Right-clicking a mature crop without shears does nothing.
 
 ### Custom Sounds
@@ -2814,7 +2878,7 @@ Minecraft Bedrock add-on, ALN:PlantableOres Bedrock mod, plantable ores, ore far
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/README.md (23 lines, 1046 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/README.md (23 lines, 1050 bytes)
 
 ```
 # ALNPlantableOres
@@ -2828,7 +2892,7 @@ Download the current release of **ALNPlantableOres** for Minecraft Bedrock Editi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNPlantableOres (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V2.mcaddon)
+- **Direct download:** [Download ALNPlantableOres (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V2.0.1.mcaddon)
 
 ## Installation
 
@@ -2841,19 +2905,19 @@ Download the current release of **ALNPlantableOres** for Minecraft Bedrock Editi
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNPlantableOres/DESCRIPTION.md).
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/resource_pack/manifest.json (37 lines, 631 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/resource_pack/manifest.json (37 lines, 635 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:PlantableOres Resources (v2)",
+    "name": "ALN:PlantableOres Resources (v2.0.1)",
     "description": "Textures, names and sounds for ALN:PlantableOres. by ALNStudios",
     "uuid": "1dbfa707-4ffd-4588-9bab-1c189a09a347",
     "version": [
       2,
       0,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -2868,7 +2932,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "version": [
         2,
         0,
-        0
+        1
       ]
     }
   ],
@@ -2877,7 +2941,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "2.0.1"
   }
 }
 ```

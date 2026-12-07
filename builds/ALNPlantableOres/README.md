@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNPlantableOres** by ALNSt
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNPlantableOres V2.mcaddon`** | `.mcaddon` | ~71 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V2.mcaddon) |
+| **`ALNPlantableOres V2.0.1.mcaddon`** | `.mcaddon` | ~72 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V2.0.1.mcaddon) |
 
 ---
 
