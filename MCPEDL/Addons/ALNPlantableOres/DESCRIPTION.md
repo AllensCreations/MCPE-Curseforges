@@ -79,3 +79,4 @@ Mine any of the six vanilla ores with a pickaxe and you may find a seed. Craft N
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:PlantableOres Bedrock mod, plantable ores, ore farming, ore seeds, Nutrient Soil, Diamond crop, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
