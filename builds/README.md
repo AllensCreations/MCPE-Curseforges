@@ -66,7 +66,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **ALNHarderEnderEye** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNHarderEnderEye/ALNHarderEnderEye%20V2.mcaddon) | [`ALNHarderEnderEye/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNHarderEnderEye/) |
 | **More Pets** | Add-on (.mcaddon) | [Download (.mcaddon)](More-Pets/MorePets%20V1.mcaddon) | [`More-Pets/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/More-Pets/) |
 | **ALNSideTrapdoors** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNSideTrapdoors/ALNSideTrapdoors%20V10.mcaddon) | [`ALNSideTrapdoors/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNSideTrapdoors/) |
-| **ALNPlantableOres** | Complete Pack (`.mcaddon`) | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V1.mcaddon) | [`ALNPlantableOres/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNPlantableOres/) |
+| **ALNPlantableOres** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNPlantableOres/ALNPlantableOres%20V1.0.1.mcaddon) | [`ALNPlantableOres/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNPlantableOres/) |
 
 ### Worlds and Maps
 

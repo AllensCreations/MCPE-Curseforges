@@ -9,7 +9,7 @@ Download the current release of **ALNPlantableOres** for Minecraft Bedrock Editi
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNPlantableOres (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V1.mcaddon)
+- **Direct download:** [Download ALNPlantableOres (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V1.0.1.mcaddon)
 
 ## Installation
 

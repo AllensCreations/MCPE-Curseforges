@@ -1,11 +1,22 @@
 # Changelog — ALN:PlantableOres
 
-## [1.0.0] - 2026-12-07 - Cultivatable Mineral Flora
+## [1.0.1] - 2026-12-07 - Custom Component Fix
 
-### Added
+### Fixed
+- **Loads on current Minecraft**: Ore crops and seeds now attach the `aln:ore_crop` and `aln:ore_seed` custom components directly in `components` instead of the removed `minecraft:custom_components` list. Crops, seeds and their icons parse again.
+- **Nutrient Soil**: Added the missing geometry so the block loads, which also restores the Nutrient Soil crafting recipe.
+
+<details>
+<summary><b>1.0.x</b> (1 release)</summary>
+
+### [1.0.0] - 2026-12-07 - Cultivatable Mineral Flora
+
+#### Added
 - **Ore Seeds**: Mining Coal, Iron, Gold, Redstone, Diamond or Emerald Ore with a pickaxe can drop the matching seed. Gold Seeds also drop from Nether Gold Ore.
 - **Nutrient Soil**: Craft 2 Nutrient Soil from Dirt, Bone Meal and a Clay Ball. Seeds can only be planted on its top face.
 - **Six Ore Crops**: Each crop grows through four visible stages with its own 16x16 pixel art, from a sprout to a mature plant with a mineral cluster.
 - **Light and Water Growth**: Crops need bright light to grow and grow faster with water within 3 blocks of the soil. Diamond and Emerald crops grow slowest.
 - **Harvesting**: Right-click a mature crop to collect its ore and sometimes a seed. The crop returns to a sprout.
 - **Crop Sounds**: Custom planting, growing and harvesting sounds. Restart Minecraft fully once so the new sounds load.
+
+</details>

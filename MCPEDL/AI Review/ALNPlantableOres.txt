@@ -865,7 +865,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_coal.json (129 lines, 2807 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_coal.json (127 lines, 2762 bytes)
 
 ```
 {
@@ -918,9 +918,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         ],
         "looping": true
       },
-      "minecraft:custom_components": [
-        "aln:ore_crop"
-      ]
+      "aln:ore_crop": {}
     },
     "permutations": [
       {
@@ -998,7 +996,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_diamond.json (129 lines, 2828 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_diamond.json (127 lines, 2783 bytes)
 
 ```
 {
@@ -1051,9 +1049,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         ],
         "looping": true
       },
-      "minecraft:custom_components": [
-        "aln:ore_crop"
-      ]
+      "aln:ore_crop": {}
     },
     "permutations": [
       {
@@ -1131,7 +1127,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_emerald.json (129 lines, 2828 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_emerald.json (127 lines, 2783 bytes)
 
 ```
 {
@@ -1184,9 +1180,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         ],
         "looping": true
       },
-      "minecraft:custom_components": [
-        "aln:ore_crop"
-      ]
+      "aln:ore_crop": {}
     },
     "permutations": [
       {
@@ -1264,7 +1258,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_gold.json (129 lines, 2807 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_gold.json (127 lines, 2762 bytes)
 
 ```
 {
@@ -1317,9 +1311,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         ],
         "looping": true
       },
-      "minecraft:custom_components": [
-        "aln:ore_crop"
-      ]
+      "aln:ore_crop": {}
     },
     "permutations": [
       {
@@ -1397,7 +1389,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_iron.json (129 lines, 2807 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_iron.json (127 lines, 2762 bytes)
 
 ```
 {
@@ -1450,9 +1442,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         ],
         "looping": true
       },
-      "minecraft:custom_components": [
-        "aln:ore_crop"
-      ]
+      "aln:ore_crop": {}
     },
     "permutations": [
       {
@@ -1530,7 +1520,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_redstone.json (129 lines, 2835 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/crop_redstone.json (127 lines, 2790 bytes)
 
 ```
 {
@@ -1583,9 +1573,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
         ],
         "looping": true
       },
-      "minecraft:custom_components": [
-        "aln:ore_crop"
-      ]
+      "aln:ore_crop": {}
     },
     "permutations": [
       {
@@ -1663,7 +1651,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/nutrient_soil.json (25 lines, 498 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/blocks/ore_crops/nutrient_soil.json (26 lines, 559 bytes)
 
 ```
 {
@@ -1676,6 +1664,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       }
     },
     "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
       "minecraft:material_instances": {
         "*": {
           "texture": "aln_nutrient_soil_side"
@@ -1692,7 +1681,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_coal.json (19 lines, 364 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_coal.json (17 lines, 319 bytes)
 
 ```
 {
@@ -1707,15 +1696,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "components": {
       "minecraft:icon": "aln_seed_coal",
       "minecraft:max_stack_size": 64,
-      "minecraft:custom_components": [
-        "aln:ore_seed"
-      ]
+      "aln:ore_seed": {}
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_diamond.json (19 lines, 370 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_diamond.json (17 lines, 325 bytes)
 
 ```
 {
@@ -1730,15 +1717,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "components": {
       "minecraft:icon": "aln_seed_diamond",
       "minecraft:max_stack_size": 64,
-      "minecraft:custom_components": [
-        "aln:ore_seed"
-      ]
+      "aln:ore_seed": {}
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_emerald.json (19 lines, 370 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_emerald.json (17 lines, 325 bytes)
 
 ```
 {
@@ -1753,15 +1738,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "components": {
       "minecraft:icon": "aln_seed_emerald",
       "minecraft:max_stack_size": 64,
-      "minecraft:custom_components": [
-        "aln:ore_seed"
-      ]
+      "aln:ore_seed": {}
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_gold.json (19 lines, 364 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_gold.json (17 lines, 319 bytes)
 
 ```
 {
@@ -1776,15 +1759,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "components": {
       "minecraft:icon": "aln_seed_gold",
       "minecraft:max_stack_size": 64,
-      "minecraft:custom_components": [
-        "aln:ore_seed"
-      ]
+      "aln:ore_seed": {}
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_iron.json (19 lines, 364 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_iron.json (17 lines, 319 bytes)
 
 ```
 {
@@ -1799,15 +1780,13 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "components": {
       "minecraft:icon": "aln_seed_iron",
       "minecraft:max_stack_size": 64,
-      "minecraft:custom_components": [
-        "aln:ore_seed"
-      ]
+      "aln:ore_seed": {}
     }
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_redstone.json (19 lines, 372 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/items/seed_redstone.json (17 lines, 327 bytes)
 
 ```
 {
@@ -1822,9 +1801,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     "components": {
       "minecraft:icon": "aln_seed_redstone",
       "minecraft:max_stack_size": 64,
-      "minecraft:custom_components": [
-        "aln:ore_seed"
-      ]
+      "aln:ore_seed": {}
     }
   }
 }
@@ -2208,19 +2185,19 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/manifest.json (53 lines, 947 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/behavior_pack/manifest.json (53 lines, 951 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:PlantableOres (v1)",
+    "name": "ALN:PlantableOres (v1.0.1)",
     "description": "Cultivatable mineral flora: plant ore seeds on Nutrient Soil and harvest raw ores. by ALNStudios",
     "uuid": "6197c444-bf36-4b8a-b585-588584db2cac",
     "version": [
       1,
       0,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -2237,7 +2214,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         1,
         0,
-        0
+        1
       ]
     }
   ],
@@ -2247,7 +2224,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "version": [
         1,
         0,
-        0
+        1
       ]
     },
     {
@@ -2260,7 +2237,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "1.0.1"
   }
 }
 ```
@@ -2736,12 +2713,18 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/CHANGELOG.md (14 lines, 933 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/CHANGELOG.md (20 lines, 1362 bytes)
 
 ```
 # Changelog — ALN:PlantableOres
 
 ---
+
+## [1.0.1] - 2026-12-07 - Custom Component Fix
+
+### Fixed
+- **Loads on current Minecraft**: Ore crops and seeds now attach the `aln:ore_crop` and `aln:ore_seed` custom components directly in `components` instead of the removed `minecraft:custom_components` list. Crops, seeds and their icons parse again.
+- **Nutrient Soil**: Added the missing geometry so the block loads, which also restores the Nutrient Soil crafting recipe.
 
 ## [1.0.0] - 2026-12-07 - Cultivatable Mineral Flora
 
@@ -2860,17 +2843,21 @@ Minecraft Bedrock add-on, ALN:PlantableOres Bedrock mod, plantable ores, ore far
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/README.md (19 lines, 805 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/README.md (23 lines, 1050 bytes)
 
 ```
 # ALNPlantableOres
+
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALNPlantableOres** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNPlantableOres (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V1.mcaddon)
+- **Direct download:** [Download ALNPlantableOres (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNPlantableOres/ALNPlantableOres%20V1.0.1.mcaddon)
 
 ## Installation
 
@@ -2883,19 +2870,19 @@ Download the current release of **ALNPlantableOres** for Minecraft Bedrock Editi
 For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Addons/ALNPlantableOres/DESCRIPTION.md).
 ```
 
-## FILE: MCPEDL/Addons/ALNPlantableOres/resource_pack/manifest.json (37 lines, 631 bytes)
+## FILE: MCPEDL/Addons/ALNPlantableOres/resource_pack/manifest.json (37 lines, 635 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:PlantableOres Resources (v1)",
+    "name": "ALN:PlantableOres Resources (v1.0.1)",
     "description": "Textures, names and sounds for ALN:PlantableOres. by ALNStudios",
     "uuid": "1dbfa707-4ffd-4588-9bab-1c189a09a347",
     "version": [
       1,
       0,
-      0
+      1
     ],
     "min_engine_version": [
       1,
@@ -2910,7 +2897,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "version": [
         1,
         0,
-        0
+        1
       ]
     }
   ],
@@ -2919,7 +2906,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "1.0.1"
   }
 }
 ```
