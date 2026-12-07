@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-12-07 - New Addon ALNPlantableOres
+
+### Added
+- **ALNPlantableOres**: New addon project created from a pack script.
+
 ## [v387] - 2026-12-07 - Geode Art and Loot Chances
 
 **Spec**: spec_v387.txt | **Target**: MCPEDL/Addons/ALNOreGeode | **Files edited**: 14

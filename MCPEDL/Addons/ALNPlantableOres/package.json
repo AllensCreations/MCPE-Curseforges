@@ -1,0 +1,6 @@
+{
+  "name": "aln-plantableores",
+  "private": true,
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "devDependencies": { "typescript": "^5.5.0", "@minecraft/server": "2.7.0" }
+}

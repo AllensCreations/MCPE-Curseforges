@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "aln_plantableores",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "aln_seed_coal": {
+      "textures": "textures/items/aln_seed_coal"
+    },
+    "aln_seed_iron": {
+      "textures": "textures/items/aln_seed_iron"
+    },
+    "aln_seed_gold": {
+      "textures": "textures/items/aln_seed_gold"
+    },
+    "aln_seed_redstone": {
+      "textures": "textures/items/aln_seed_redstone"
+    },
+    "aln_seed_diamond": {
+      "textures": "textures/items/aln_seed_diamond"
+    },
+    "aln_seed_emerald": {
+      "textures": "textures/items/aln_seed_emerald"
+    }
+  }
+}

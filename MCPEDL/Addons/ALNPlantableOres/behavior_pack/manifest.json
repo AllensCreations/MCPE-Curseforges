@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:PlantableOres (v1)",
+    "description": "Cultivatable mineral flora: plant ore seeds on Nutrient Soil and harvest raw ores. by ALNStudios",
+    "uuid": "6197c444-bf36-4b8a-b585-588584db2cac",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "01935a4b-1aad-4888-bdd3-3620498ae827",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1dbfa707-4ffd-4588-9bab-1c189a09a347",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.7.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "1.0.0"
+  }
+}

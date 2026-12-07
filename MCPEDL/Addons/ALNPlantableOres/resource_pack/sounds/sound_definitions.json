@@ -1,0 +1,44 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "aln.crop.plant": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/aln/crop_plant_1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/aln/crop_plant_2",
+          "volume": 1.0
+        }
+      ]
+    },
+    "aln.crop.growth": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/aln/crop_growth_1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/aln/crop_growth_2",
+          "volume": 1.0
+        }
+      ]
+    },
+    "aln.crop.harvest": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/aln/crop_harvest_1",
+          "volume": 1.0
+        },
+        {
+          "name": "sounds/aln/crop_harvest_2",
+          "volume": 1.0
+        }
+      ]
+    }
+  }
+}

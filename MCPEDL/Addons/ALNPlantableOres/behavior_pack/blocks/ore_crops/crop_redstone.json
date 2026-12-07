@@ -1,0 +1,128 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "aln:crop_redstone",
+      "menu_category": {
+        "category": "none"
+      },
+      "states": {
+        "aln:growth": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "aln_crop_redstone_0",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          4,
+          12
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:loot": "loot_tables/ore_crops/redstone_seedling.json",
+      "minecraft:tick": {
+        "interval_range": [
+          200,
+          400
+        ],
+        "looping": true
+      },
+      "minecraft:custom_components": [
+        "aln:ore_crop"
+      ]
+    },
+    "permutations": [
+      {
+        "condition": "query.block_state('aln:growth') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "aln_crop_redstone_1",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -6,
+              0,
+              -6
+            ],
+            "size": [
+              12,
+              7,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('aln:growth') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "aln_crop_redstone_2",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -6,
+              0,
+              -6
+            ],
+            "size": [
+              12,
+              10,
+              12
+            ]
+          }
+        }
+      },
+      {
+        "condition": "query.block_state('aln:growth') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "aln_crop_redstone_3",
+              "render_method": "alpha_test"
+            }
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -6,
+              0,
+              -6
+            ],
+            "size": [
+              12,
+              13,
+              12
+            ]
+          },
+          "minecraft:loot": "loot_tables/ore_crops/redstone_mature.json"
+        }
+      }
+    ]
+  }
+}

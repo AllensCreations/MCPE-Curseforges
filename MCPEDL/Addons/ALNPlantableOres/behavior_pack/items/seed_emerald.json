@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "aln:seed_emerald",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "aln_seed_emerald",
+      "minecraft:max_stack_size": 64,
+      "minecraft:custom_components": [
+        "aln:ore_seed"
+      ]
+    }
+  }
+}

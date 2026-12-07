@@ -1,0 +1,86 @@
+{
+  "resource_pack_name": "aln_plantableores",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "aln_crop_coal_0": {
+      "textures": "textures/blocks/aln_crop_coal_0"
+    },
+    "aln_crop_coal_1": {
+      "textures": "textures/blocks/aln_crop_coal_1"
+    },
+    "aln_crop_coal_2": {
+      "textures": "textures/blocks/aln_crop_coal_2"
+    },
+    "aln_crop_coal_3": {
+      "textures": "textures/blocks/aln_crop_coal_3"
+    },
+    "aln_crop_iron_0": {
+      "textures": "textures/blocks/aln_crop_iron_0"
+    },
+    "aln_crop_iron_1": {
+      "textures": "textures/blocks/aln_crop_iron_1"
+    },
+    "aln_crop_iron_2": {
+      "textures": "textures/blocks/aln_crop_iron_2"
+    },
+    "aln_crop_iron_3": {
+      "textures": "textures/blocks/aln_crop_iron_3"
+    },
+    "aln_crop_gold_0": {
+      "textures": "textures/blocks/aln_crop_gold_0"
+    },
+    "aln_crop_gold_1": {
+      "textures": "textures/blocks/aln_crop_gold_1"
+    },
+    "aln_crop_gold_2": {
+      "textures": "textures/blocks/aln_crop_gold_2"
+    },
+    "aln_crop_gold_3": {
+      "textures": "textures/blocks/aln_crop_gold_3"
+    },
+    "aln_crop_redstone_0": {
+      "textures": "textures/blocks/aln_crop_redstone_0"
+    },
+    "aln_crop_redstone_1": {
+      "textures": "textures/blocks/aln_crop_redstone_1"
+    },
+    "aln_crop_redstone_2": {
+      "textures": "textures/blocks/aln_crop_redstone_2"
+    },
+    "aln_crop_redstone_3": {
+      "textures": "textures/blocks/aln_crop_redstone_3"
+    },
+    "aln_crop_diamond_0": {
+      "textures": "textures/blocks/aln_crop_diamond_0"
+    },
+    "aln_crop_diamond_1": {
+      "textures": "textures/blocks/aln_crop_diamond_1"
+    },
+    "aln_crop_diamond_2": {
+      "textures": "textures/blocks/aln_crop_diamond_2"
+    },
+    "aln_crop_diamond_3": {
+      "textures": "textures/blocks/aln_crop_diamond_3"
+    },
+    "aln_crop_emerald_0": {
+      "textures": "textures/blocks/aln_crop_emerald_0"
+    },
+    "aln_crop_emerald_1": {
+      "textures": "textures/blocks/aln_crop_emerald_1"
+    },
+    "aln_crop_emerald_2": {
+      "textures": "textures/blocks/aln_crop_emerald_2"
+    },
+    "aln_crop_emerald_3": {
+      "textures": "textures/blocks/aln_crop_emerald_3"
+    },
+    "aln_nutrient_soil_top": {
+      "textures": "textures/blocks/aln_nutrient_soil_top"
+    },
+    "aln_nutrient_soil_side": {
+      "textures": "textures/blocks/aln_nutrient_soil_side"
+    }
+  }
+}
