@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:PlantableOres (v2.0.1)",
+    "name": "ALN:PlantableOres (v2.0.2)",
     "description": "Cultivatable mineral flora: plant ore seeds on farmland and shear raw ores. by ALNStudios",
     "uuid": "6197c444-bf36-4b8a-b585-588584db2cac",
     "version": [
       2,
       0,
-      1
+      2
     ],
     "min_engine_version": [
       1,
@@ -24,7 +24,7 @@
       "version": [
         2,
         0,
-        1
+        2
       ]
     }
   ],
@@ -34,7 +34,7 @@
       "version": [
         2,
         0,
-        1
+        2
       ]
     },
     {
@@ -47,6 +47,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.1"
+    "version": "2.0.2"
   }
 }

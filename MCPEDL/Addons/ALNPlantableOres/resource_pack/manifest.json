@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:PlantableOres Resources (v2.0.1)",
+    "name": "ALN:PlantableOres Resources (v2.0.2)",
     "description": "Textures, names and sounds for ALN:PlantableOres. by ALNStudios",
     "uuid": "1dbfa707-4ffd-4588-9bab-1c189a09a347",
     "version": [
       2,
       0,
-      1
+      2
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         2,
         0,
-        1
+        2
       ]
     }
   ],
@@ -31,6 +31,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.1"
+    "version": "2.0.2"
   }
 }

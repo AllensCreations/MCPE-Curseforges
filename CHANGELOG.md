@@ -4,6 +4,17 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v391] - 2026-12-07 - Normal Plant Behavior And Texture Fix
+
+**Spec**: spec_v391.txt | **Target**: MCPEDL/Addons/ALNPlantableOres | **Files edited**: 9
+
+### Fixed
+- **Overlapping textures**: Ore crops now use the single sided alpha test render method with no ambient occlusion or face dimming, which is what the cross model needs. This removes the flickering and overlapping look.
+
+### Changed
+- **Normal plant behavior**: Ore crops now carry the vanilla crop tag and only stay on farmland. Farmland with a crop is kept from drying into dirt, and the crop breaks and drops its loot when the farmland is trampled or removed.
+- **Block format**: Ore crop blocks use format version 1.26.60, the pack's minimum game version, and the range form of block states.
+
 ## [v390] - 2026-12-07 - Double Harvest And Light Needs
 
 **Spec**: spec_v390.txt | **Target**: MCPEDL/Addons/ALNPlantableOres | **Files edited**: 13

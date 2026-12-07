@@ -1,5 +1,5 @@
 {
-  "format_version": "1.21.100",
+  "format_version": "1.26.60",
   "minecraft:block": {
     "description": {
       "identifier": "aln:crop_gold",
@@ -7,24 +7,43 @@
         "category": "none"
       },
       "states": {
-        "aln:growth": [
-          0,
-          1,
-          2,
-          3
-        ],
-        "aln:regrown": [
-          0,
-          1
-        ]
+        "aln:growth": {
+          "values": {
+            "min": 0,
+            "max": 3
+          }
+        },
+        "aln:regrown": {
+          "values": {
+            "min": 0,
+            "max": 1
+          }
+        }
       }
     },
     "components": {
       "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:tags": [
+        "minecraft:crop"
+      ],
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
       "minecraft:material_instances": {
         "*": {
           "texture": "aln_crop_gold_0",
-          "render_method": "alpha_test"
+          "render_method": "alpha_test_single_sided",
+          "ambient_occlusion": 0,
+          "face_dimming": false
         }
       },
       "minecraft:collision_box": false,
@@ -61,7 +80,9 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_gold_1",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -84,7 +105,9 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_gold_2",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {
@@ -107,7 +130,9 @@
           "minecraft:material_instances": {
             "*": {
               "texture": "aln_crop_gold_3",
-              "render_method": "alpha_test"
+              "render_method": "alpha_test_single_sided",
+              "ambient_occlusion": 0,
+              "face_dimming": false
             }
           },
           "minecraft:selection_box": {

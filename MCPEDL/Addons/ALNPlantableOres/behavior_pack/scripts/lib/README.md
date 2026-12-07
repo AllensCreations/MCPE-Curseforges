@@ -14,4 +14,4 @@ TypeScript source (`.ts`) is compiled in place to `.js`; the manifest entry is `
 Script events used: `system.beforeEvents.startup`, `world.afterEvents.worldLoad`, `world.afterEvents.playerBreakBlock`.
 Custom ids: blocks `aln:crop_coal|iron|gold|redstone|diamond|emerald`; items `aln:seed_<ore>`.
 
-Known limits: light uses the engine light level when the block exposes it, otherwise sky exposure and time of day; crops outside loaded chunks do not grow; shears are the only harvest tool; whether dry farmland under a custom crop turns back to dirt is not verified; at most 2048 crops are tracked at once.
+Known limits: light uses the engine light level when the block exposes it, otherwise sky exposure and time of day; crops outside loaded chunks do not grow; shears are the only harvest tool; the crop blocks carry the `minecraft:crop` tag and a farmland placement filter, so they pop off (dropping their loot) when the farmland is trampled or removed; at most 2048 crops are tracked at once.

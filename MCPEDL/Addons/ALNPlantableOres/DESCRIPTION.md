@@ -22,7 +22,7 @@ Mine any of the six vanilla ores with a pickaxe and you may find a seed. Plant t
 ### Farmland
 - **What Happens**: Seeds are planted on normal farmland. There is no extra block to craft.
 - **How It Works**: Till dirt with a hoe, then right-click the top face of the farmland with a seed.
-- **Good To Know**: If the farmland is trampled or turns to dirt, the crop turns back into a seed.
+- **Good To Know**: Crops are treated like normal plants. They carry the vanilla crop tag so farmland keeps its crop even without water, and the crop breaks and drops its seed if the farmland is trampled (for example by jumping on it) or removed.
 
 ### Four Growth Stages
 - **What Happens**: Every ore has its own plant: a feathered Coal fern, slim Iron reeds, a Gold bloom, a thorny Redstone vine, Diamond crystal spikes and an Emerald clover. Each one grows through a sprout, a young plant, a budding plant and a mature plant.
@@ -50,7 +50,7 @@ Mine any of the six vanilla ores with a pickaxe and you may find a seed. Plant t
 
 ## Common Questions
 
-- **Why did my crop turn into a seed?**: The farmland under it was trampled or turned to dirt. The seed drops so you can plant it again.
+- **Why did my crop break?**: The farmland under it was trampled or removed. The crop drops its seed so you can plant it again.
 - **Do I need to replant after harvesting?**: No. Shearing a mature crop makes it regrow from its third stage.
 
 ## Compatibility
