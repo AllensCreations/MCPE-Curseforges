@@ -75,12 +75,6 @@
     },
     "aln_crop_emerald_3": {
       "textures": "textures/blocks/aln_crop_emerald_3"
-    },
-    "aln_nutrient_soil_top": {
-      "textures": "textures/blocks/aln_nutrient_soil_top"
-    },
-    "aln_nutrient_soil_side": {
-      "textures": "textures/blocks/aln_nutrient_soil_side"
     }
   }
 }

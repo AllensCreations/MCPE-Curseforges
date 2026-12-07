@@ -2,6 +2,16 @@
 
 ---
 
+## [2.0.0] - 2026-12-07 - Farmland And Shears
+
+### Changed
+- **Plant on farmland**: Seeds are now planted on normal farmland. Nutrient Soil and its recipe are removed.
+- **Shears harvest**: Right-click a mature crop with shears to collect its ore. Each harvest uses 1 shears durability, and the crop regrows from its third stage instead of starting over.
+- **Unique plants**: Every ore crop has its own plant style with four redrawn growth stages: Coal fern, Iron reeds, Gold bloom, Redstone vine, Diamond crystals and Emerald clover.
+
+### Removed
+- **Nutrient Soil**: The block, its recipe and its textures are gone. Raising the version to 2 also drops any Nutrient Soil already placed in a world.
+
 ## [1.0.1] - 2026-12-07 - Custom Component Fix
 
 ### Fixed

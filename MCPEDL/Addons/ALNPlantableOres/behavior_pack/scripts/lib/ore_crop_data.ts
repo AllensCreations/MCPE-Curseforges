@@ -1,4 +1,6 @@
-export const SOIL_ID = "aln:nutrient_soil";
+export const SOIL_ID = "minecraft:farmland";
+export const SHEARS_ID = "minecraft:shears";
+export const REGROW_GROWTH = 2;
 export const GROWTH_STATE = "aln:growth";
 export const MAX_GROWTH = 3;
 
