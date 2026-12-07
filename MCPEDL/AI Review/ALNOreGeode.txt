@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Addons/ALNOreGeode`
 - **Destination:** `MCPEDL/Addons/ALNOreGeode`
-- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNOreGeode/CHANGELOG.md`)
+- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/ALNOreGeode/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 58
 - **Skipped binary:** 11
@@ -239,7 +239,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -671,7 +671,7 @@ Single source for every doc rule and template (2.1 to 2.5), the `/checkrm` audit
 - ALWAYS follow exactly: same headings, text, order, labels, bullet format. NEVER add/remove/rename/merge/reorder sections. NEVER boilerplate or text outside the template.
 - Only optional sections, in this order directly after How to Use: `## Commands` (lines `- `/command options`: what it does`; only for packs with real player commands) then `## Common Questions` (engaging hook Q&A connected to the pack's best highlights, features, or player benefits; lines `- **Question**: answer`). Omit a whole section without verified content. The CurseForge view shows Commands in its own box with a cheats note, and renders Common Questions as minimal collapsible spoilers.
 - ALWAYS replace every `[placeholder]` and `verified-...` marker. NEVER leave one.
-- `.mcworld` installs may vary; multiple verified world variants may be listed. 
+- `.mcworld` installs may vary; multiple verified world variants may be listed.
 
 README.md (exactly 11 non-empty lines). Direct package URL if it exists, else official category catalog. Format = real (`.mcaddon`/`.mcpack`/`.mcworld`). `.mcworld` step 3 = `3. Find the imported world in your Worlds list and open it.` Preserve all verified world links.
 
@@ -1581,11 +1581,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:OreGeode (v2)",
+    "name": "ALN:OreGeode (v3)",
     "description": "Mined ores drop their own throwable Geode that shatters into ores, ingots and gems. by ALNStudios",
     "uuid": "4521599e-c877-4e16-961f-e223884548cf",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -1602,7 +1602,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "entry": "scripts/main.js",
       "uuid": "c517482b-2659-4374-b2f2-9619124f3054",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -1612,7 +1612,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "64d4ddb4-5e0c-473d-9cbf-f78e9a857452",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -1627,7 +1627,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
@@ -1824,7 +1824,7 @@ export function registerGeodeShatter(): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geodes.ts (144 lines, 5371 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/behavior_pack/scripts/lib/geodes.ts (144 lines, 5361 bytes)
 
 ```
 import type { LootEntry } from "./loot_table.js";
@@ -1843,9 +1843,9 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:coal"],
     loot: [
       { id: "minecraft:coal", chance: 100, min: 1, max: 3 },
-      { id: "minecraft:raw_iron", chance: 10, min: 1, max: 2 },
-      { id: "minecraft:raw_copper", chance: 6, min: 1, max: 2 },
-      { id: "minecraft:raw_gold", chance: 2, min: 1, max: 1 },
+      { id: "minecraft:raw_iron", chance: 3, min: 1, max: 2 },
+      { id: "minecraft:raw_copper", chance: 2, min: 1, max: 2 },
+      { id: "minecraft:raw_gold", chance: 0.5, min: 1, max: 1 },
     ],
   },
   {
@@ -1854,10 +1854,10 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:raw_iron"],
     loot: [
       { id: "minecraft:raw_iron", chance: 100, min: 1, max: 2 },
-      { id: "minecraft:coal", chance: 25, min: 1, max: 3 },
-      { id: "minecraft:raw_copper", chance: 12, min: 1, max: 2 },
-      { id: "minecraft:iron_ingot", chance: 8, min: 1, max: 2 },
-      { id: "minecraft:raw_gold", chance: 3, min: 1, max: 1 },
+      { id: "minecraft:coal", chance: 4, min: 1, max: 3 },
+      { id: "minecraft:raw_copper", chance: 3, min: 1, max: 2 },
+      { id: "minecraft:iron_ingot", chance: 2, min: 1, max: 2 },
+      { id: "minecraft:raw_gold", chance: 1, min: 1, max: 1 },
     ],
   },
   {
@@ -1866,10 +1866,10 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:raw_copper"],
     loot: [
       { id: "minecraft:raw_copper", chance: 100, min: 2, max: 4 },
-      { id: "minecraft:coal", chance: 20, min: 1, max: 2 },
-      { id: "minecraft:raw_iron", chance: 10, min: 1, max: 2 },
-      { id: "minecraft:copper_ingot", chance: 8, min: 1, max: 2 },
-      { id: "minecraft:amethyst_shard", chance: 4, min: 1, max: 2 },
+      { id: "minecraft:coal", chance: 4, min: 1, max: 2 },
+      { id: "minecraft:raw_iron", chance: 3, min: 1, max: 2 },
+      { id: "minecraft:copper_ingot", chance: 2, min: 1, max: 2 },
+      { id: "minecraft:amethyst_shard", chance: 1, min: 1, max: 2 },
     ],
   },
   {
@@ -1878,11 +1878,11 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:raw_gold", "minecraft:gold_nugget"],
     loot: [
       { id: "minecraft:raw_gold", chance: 100, min: 1, max: 2 },
-      { id: "minecraft:gold_nugget", chance: 30, min: 2, max: 5 },
-      { id: "minecraft:raw_iron", chance: 12, min: 1, max: 2 },
-      { id: "minecraft:redstone", chance: 8, min: 2, max: 4 },
-      { id: "minecraft:gold_ingot", chance: 6, min: 1, max: 1 },
-      { id: "minecraft:emerald", chance: 2, min: 1, max: 1 },
+      { id: "minecraft:gold_nugget", chance: 4, min: 2, max: 5 },
+      { id: "minecraft:raw_iron", chance: 3, min: 1, max: 2 },
+      { id: "minecraft:redstone", chance: 2, min: 2, max: 4 },
+      { id: "minecraft:gold_ingot", chance: 2, min: 1, max: 1 },
+      { id: "minecraft:emerald", chance: 0.5, min: 1, max: 1 },
     ],
   },
   {
@@ -1891,9 +1891,9 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:redstone"],
     loot: [
       { id: "minecraft:redstone", chance: 100, min: 4, max: 6 },
-      { id: "minecraft:glowstone_dust", chance: 10, min: 1, max: 3 },
-      { id: "minecraft:lapis_lazuli", chance: 10, min: 2, max: 4 },
-      { id: "minecraft:raw_gold", chance: 4, min: 1, max: 1 },
+      { id: "minecraft:glowstone_dust", chance: 3, min: 1, max: 3 },
+      { id: "minecraft:lapis_lazuli", chance: 3, min: 2, max: 4 },
+      { id: "minecraft:raw_gold", chance: 1, min: 1, max: 1 },
     ],
   },
   {
@@ -1902,9 +1902,9 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:lapis_lazuli"],
     loot: [
       { id: "minecraft:lapis_lazuli", chance: 100, min: 4, max: 8 },
-      { id: "minecraft:redstone", chance: 12, min: 2, max: 4 },
-      { id: "minecraft:amethyst_shard", chance: 6, min: 1, max: 2 },
-      { id: "minecraft:raw_gold", chance: 4, min: 1, max: 1 },
+      { id: "minecraft:redstone", chance: 3, min: 2, max: 4 },
+      { id: "minecraft:amethyst_shard", chance: 2, min: 1, max: 2 },
+      { id: "minecraft:raw_gold", chance: 1, min: 1, max: 1 },
     ],
   },
   {
@@ -1913,10 +1913,10 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:diamond"],
     loot: [
       { id: "minecraft:diamond", chance: 100, min: 1, max: 1 },
-      { id: "minecraft:gold_ingot", chance: 12, min: 1, max: 2 },
-      { id: "minecraft:lapis_lazuli", chance: 10, min: 2, max: 4 },
-      { id: "minecraft:emerald", chance: 4, min: 1, max: 1 },
-      { id: "minecraft:diamond", chance: 4, min: 1, max: 1 },
+      { id: "minecraft:gold_ingot", chance: 3, min: 1, max: 2 },
+      { id: "minecraft:lapis_lazuli", chance: 3, min: 2, max: 4 },
+      { id: "minecraft:emerald", chance: 1, min: 1, max: 1 },
+      { id: "minecraft:diamond", chance: 1, min: 1, max: 1 },
     ],
   },
   {
@@ -1925,9 +1925,9 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:emerald"],
     loot: [
       { id: "minecraft:emerald", chance: 100, min: 1, max: 1 },
-      { id: "minecraft:gold_ingot", chance: 10, min: 1, max: 2 },
-      { id: "minecraft:amethyst_shard", chance: 8, min: 1, max: 3 },
-      { id: "minecraft:diamond", chance: 3, min: 1, max: 1 },
+      { id: "minecraft:gold_ingot", chance: 3, min: 1, max: 2 },
+      { id: "minecraft:amethyst_shard", chance: 2, min: 1, max: 3 },
+      { id: "minecraft:diamond", chance: 1, min: 1, max: 1 },
     ],
   },
   {
@@ -1936,9 +1936,9 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:quartz"],
     loot: [
       { id: "minecraft:quartz", chance: 100, min: 1, max: 3 },
-      { id: "minecraft:gold_nugget", chance: 20, min: 2, max: 4 },
-      { id: "minecraft:glowstone_dust", chance: 10, min: 1, max: 3 },
-      { id: "minecraft:gold_ingot", chance: 3, min: 1, max: 1 },
+      { id: "minecraft:gold_nugget", chance: 4, min: 2, max: 4 },
+      { id: "minecraft:glowstone_dust", chance: 3, min: 1, max: 3 },
+      { id: "minecraft:gold_ingot", chance: 1, min: 1, max: 1 },
     ],
   },
   {
@@ -1947,9 +1947,9 @@ export const GEODES: readonly GeodeDef[] = [
     vanillaDrops: ["minecraft:ancient_debris"],
     loot: [
       { id: "minecraft:ancient_debris", chance: 100, min: 1, max: 1 },
-      { id: "minecraft:gold_ingot", chance: 15, min: 1, max: 2 },
-      { id: "minecraft:diamond", chance: 4, min: 1, max: 1 },
-      { id: "minecraft:netherite_scrap", chance: 2, min: 1, max: 1 },
+      { id: "minecraft:gold_ingot", chance: 3, min: 1, max: 2 },
+      { id: "minecraft:diamond", chance: 1, min: 1, max: 1 },
+      { id: "minecraft:netherite_scrap", chance: 0.5, min: 1, max: 1 },
     ],
   },
 ];
@@ -2054,12 +2054,18 @@ world.afterEvents.worldLoad.subscribe(() => {
 });
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/CHANGELOG.md (25 lines, 1433 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/CHANGELOG.md (31 lines, 1839 bytes)
 
 ```
 # Changelog — ALN:OreGeode
 
 ---
+
+## [v3] - 2026-12-07 - Geode Art and Loot Chances
+
+### Improved & Balanced
+- **Lower bonus drops**: Every extra item in a Geode now has a chance below 5% (0.5% to 4%). Each Geode still always drops its own main resource.
+- **New Geode artwork**: All ten Geode icons and the thrown Geode are redrawn at 32x32 as a rough stone shell with a cream calcite ring and an ore-colored core, lit from the top left.
 
 ## [v2] - 2026-12-06 - Ore Geodes
 
@@ -2083,7 +2089,7 @@ world.afterEvents.worldLoad.subscribe(() => {
 - **Random loot**: Each geode rolls 2 to 4 times on a weighted table of ores, ingots, and rare gems.
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/DESCRIPTION.md (117 lines, 6216 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/DESCRIPTION.md (117 lines, 6205 bytes)
 
 ```
 # ALN:OreGeode — Ore-Specific Throwable Geodes and Loot
@@ -2115,48 +2121,48 @@ Mine an ore in survival mode and you get that ore's Geode: a Coal Geode from Coa
 
 ### Ore-Specific Loot
 - **What Happens**: Each Geode has its own loot list. Its main item always drops and every other item has its own percentage chance.
-- **How It Works**: A Coal Geode always drops Coal and has a 10% chance of Raw Iron. The lists for all 10 Geodes are below.
+- **How It Works**: A Coal Geode always drops Coal and has a 3% chance of Raw Iron. The lists for all 10 Geodes are below.
 - **Good To Know**: Items rolled more than once merge into one larger stack.
 
 ### Coal Geode
 - **What Happens**: Always drops 1 to 3 Coal.
-- **How It Works**: Also drops 10% Raw Iron (1 to 2), 6% Raw Copper (1 to 2), 2% Raw Gold (1).
+- **How It Works**: Also drops 3% Raw Iron (1 to 2), 2% Raw Copper (1 to 2), 0.5% Raw Gold (1).
 
 ### Iron Geode
 - **What Happens**: Always drops 1 to 2 Raw Iron.
-- **How It Works**: Also drops 25% Coal (1 to 3), 12% Raw Copper (1 to 2), 8% Iron Ingot (1 to 2), 3% Raw Gold (1).
+- **How It Works**: Also drops 4% Coal (1 to 3), 3% Raw Copper (1 to 2), 2% Iron Ingot (1 to 2), 1% Raw Gold (1).
 
 ### Copper Geode
 - **What Happens**: Always drops 2 to 4 Raw Copper.
-- **How It Works**: Also drops 20% Coal (1 to 2), 10% Raw Iron (1 to 2), 8% Copper Ingot (1 to 2), 4% Amethyst Shard (1 to 2).
+- **How It Works**: Also drops 4% Coal (1 to 2), 3% Raw Iron (1 to 2), 2% Copper Ingot (1 to 2), 1% Amethyst Shard (1 to 2).
 
 ### Gold Geode
 - **What Happens**: Always drops 1 to 2 Raw Gold.
-- **How It Works**: Also drops 30% Gold Nugget (2 to 5), 12% Raw Iron (1 to 2), 8% Redstone Dust (2 to 4), 6% Gold Ingot (1), 2% Emerald (1).
+- **How It Works**: Also drops 4% Gold Nugget (2 to 5), 3% Raw Iron (1 to 2), 2% Redstone Dust (2 to 4), 2% Gold Ingot (1), 0.5% Emerald (1).
 
 ### Redstone Geode
 - **What Happens**: Always drops 4 to 6 Redstone Dust.
-- **How It Works**: Also drops 10% Glowstone Dust (1 to 3), 10% Lapis Lazuli (2 to 4), 4% Raw Gold (1).
+- **How It Works**: Also drops 3% Glowstone Dust (1 to 3), 3% Lapis Lazuli (2 to 4), 1% Raw Gold (1).
 
 ### Lapis Lazuli Geode
 - **What Happens**: Always drops 4 to 8 Lapis Lazuli.
-- **How It Works**: Also drops 12% Redstone Dust (2 to 4), 6% Amethyst Shard (1 to 2), 4% Raw Gold (1).
+- **How It Works**: Also drops 3% Redstone Dust (2 to 4), 2% Amethyst Shard (1 to 2), 1% Raw Gold (1).
 
 ### Diamond Geode
 - **What Happens**: Always drops 1 Diamond.
-- **How It Works**: Also drops 12% Gold Ingot (1 to 2), 10% Lapis Lazuli (2 to 4), 4% Emerald (1), 4% Diamond (1).
+- **How It Works**: Also drops 3% Gold Ingot (1 to 2), 3% Lapis Lazuli (2 to 4), 1% Emerald (1), 1% Diamond (1).
 
 ### Emerald Geode
 - **What Happens**: Always drops 1 Emerald.
-- **How It Works**: Also drops 10% Gold Ingot (1 to 2), 8% Amethyst Shard (1 to 3), 3% Diamond (1).
+- **How It Works**: Also drops 3% Gold Ingot (1 to 2), 2% Amethyst Shard (1 to 3), 1% Diamond (1).
 
 ### Quartz Geode
 - **What Happens**: Always drops 1 to 3 Nether Quartz.
-- **How It Works**: Also drops 20% Gold Nugget (2 to 4), 10% Glowstone Dust (1 to 3), 3% Gold Ingot (1).
+- **How It Works**: Also drops 4% Gold Nugget (2 to 4), 3% Glowstone Dust (1 to 3), 1% Gold Ingot (1).
 
 ### Ancient Debris Geode
 - **What Happens**: Always drops 1 Ancient Debris.
-- **How It Works**: Also drops 15% Gold Ingot (1 to 2), 4% Diamond (1), 2% Netherite Scrap (1).
+- **How It Works**: Also drops 3% Gold Ingot (1 to 2), 1% Diamond (1), 0.5% Netherite Scrap (1).
 
 ## How to Use
 
@@ -2226,7 +2232,7 @@ Download the current release of **ALNOreGeode** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNOreGeode (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V2.mcaddon)
+- **Direct download:** [Download ALNOreGeode (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V3.mcaddon)
 
 ## Installation
 
@@ -2495,11 +2501,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:OreGeode (v2)",
+    "name": "ALN:OreGeode (v3)",
     "description": "Geode texture, shatter sound and crystal particles for ALN:OreGeode. by ALNStudios",
     "uuid": "64d4ddb4-5e0c-473d-9cbf-f78e9a857452",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -2514,7 +2520,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "9785acbd-1e7c-4156-a96c-a30ccf7f6c1d",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -2525,7 +2531,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```
@@ -2539,8 +2545,8 @@ For gameplay features, usage details, compatibility notes, and other project inf
     {
       "description": {
         "identifier": "geometry.aln_ore_geode",
-        "texture_width": 16,
-        "texture_height": 16
+        "texture_width": 32,
+        "texture_height": 32
       },
       "bones": [
         {
@@ -2551,12 +2557,12 @@ For gameplay features, usage details, compatibility notes, and other project inf
               "origin": [-3, -1, -3],
               "size": [6, 6, 6],
               "uv": {
-                "north": { "uv": [0, 0], "uv_size": [16, 16] },
-                "south": { "uv": [0, 0], "uv_size": [16, 16] },
-                "east": { "uv": [0, 0], "uv_size": [16, 16] },
-                "west": { "uv": [0, 0], "uv_size": [16, 16] },
-                "up": { "uv": [0, 0], "uv_size": [16, 16] },
-                "down": { "uv": [0, 0], "uv_size": [16, 16] }
+                "north": { "uv": [0, 0], "uv_size": [32, 32] },
+                "south": { "uv": [0, 0], "uv_size": [32, 32] },
+                "east": { "uv": [0, 0], "uv_size": [32, 32] },
+                "west": { "uv": [0, 0], "uv_size": [32, 32] },
+                "up": { "uv": [0, 0], "uv_size": [32, 32] },
+                "down": { "uv": [0, 0], "uv_size": [32, 32] }
               }
             }
           ]
@@ -2698,252 +2704,412 @@ For gameplay features, usage details, compatibility notes, and other project inf
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/ancient_debris_geode.json (21 lines, 843 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/ancient_debris_geode.json (37 lines, 2458 bytes)
 
 ```
-[{"name":"ancient_debris_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1b1412","2":"#3f322e","3":"#56463f","4":"#6f5c53","5":"#8b766b","6":"#c9b6a2","7":"#1d1411","8":"#725a50","9":"#957a6d","10":"#e6bd5e"},
+[{"name":"ancient_debris_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#0e0c11","2":"#231f29","3":"#37323f","4":"#4f4959","5":"#b2a891","6":"#e8e1cd","7":"#3b241f","8":"#6a483c","9":"#9a6a5b","10":"#d9a893"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,9,7,7,9,6,6,4,1,0,0],
-  [0,1,5,5,6,7,9,9,7,8,7,6,3,3,1,0],
-  [0,1,5,6,9,8,7,10,7,8,9,7,6,3,1,0],
-  [0,1,5,6,7,10,7,8,9,7,9,9,6,3,1,0],
-  [0,1,5,4,6,9,9,7,8,7,10,6,3,3,1,0],
-  [0,1,4,4,6,9,7,9,9,8,7,6,3,2,1,0],
-  [0,1,4,4,4,6,10,7,7,8,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,7,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,7,7,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,9,9,7,8,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,10,9,9,7,7,8,7,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,10,9,8,8,8,7,10,9,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,9,8,8,8,7,7,7,9,8,8,8,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,8,8,7,7,7,8,8,8,7,7,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,7,7,7,8,8,9,8,7,7,7,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,7,9,8,8,8,7,8,8,7,7,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,8,8,8,8,7,8,8,8,8,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,7,7,7,8,8,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,8,8,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/coal_geode.json (21 lines, 861 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/coal_geode.json (37 lines, 2448 bytes)
 
 ```
-[{"name":"coal_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#3b3b43","8":"#0c0c0f","9":"#202026","10":"#3c3c46","11":"#8a8a98"},
+[{"name":"coal_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#232327","2":"#56565b","3":"#797980","4":"#9d9da4","5":"#b2a891","6":"#e8e1cd","7":"#16171b","8":"#2d2f36","9":"#4e5360","10":"#8e98b0"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,7,11,10,7,6,6,4,1,0,0],
-  [0,1,5,5,6,7,11,10,10,9,7,6,3,3,1,0],
-  [0,1,5,6,7,11,10,10,9,7,11,10,6,3,1,0],
-  [0,1,5,6,7,10,10,9,8,11,10,9,6,3,1,0],
-  [0,1,5,4,6,10,9,9,8,10,9,6,3,3,1,0],
-  [0,1,4,4,6,10,9,8,8,9,9,6,3,2,1,0],
-  [0,1,4,4,4,6,7,8,8,7,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,7,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,7,7,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,9,9,7,8,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,10,9,9,7,7,8,7,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,10,9,8,8,8,7,10,9,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,9,8,8,8,7,7,7,9,8,8,8,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,8,8,7,7,7,8,8,8,7,7,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,7,7,7,8,8,9,8,7,7,7,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,7,9,8,8,8,7,8,8,7,7,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,8,8,8,8,7,8,8,8,8,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,7,7,7,8,8,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,8,8,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/copper_geode.json (21 lines, 863 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/copper_geode.json (37 lines, 2450 bytes)
 
 ```
-[{"name":"copper_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#2b1710","8":"#a4482a","9":"#cf6a3e","10":"#ee8a5e","11":"#58c4a6"},
+[{"name":"copper_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#232327","2":"#56565b","3":"#797980","4":"#9d9da4","5":"#b2a891","6":"#e8e1cd","7":"#8a3721","8":"#cc693a","9":"#ee9657","10":"#58cba6"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,7,11,10,7,6,6,4,1,0,0],
-  [0,1,5,5,6,7,11,10,10,9,7,6,3,3,1,0],
-  [0,1,5,6,7,11,10,10,9,7,11,10,6,3,1,0],
-  [0,1,5,6,7,10,10,9,8,11,10,9,6,3,1,0],
-  [0,1,5,4,6,10,9,9,8,10,9,6,3,3,1,0],
-  [0,1,4,4,6,10,9,8,8,9,9,6,3,2,1,0],
-  [0,1,4,4,4,6,7,8,8,7,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,7,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,7,7,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,9,9,7,8,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,10,9,9,7,7,8,7,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,10,9,8,8,8,7,10,9,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,9,8,8,8,7,7,7,9,8,8,8,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,8,8,7,7,7,8,8,8,7,7,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,7,7,7,8,8,9,8,7,7,7,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,7,9,8,8,8,7,8,8,7,7,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,8,8,8,8,7,8,8,8,8,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,7,7,7,8,8,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,8,8,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/diamond_geode.json (21 lines, 860 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/diamond_geode.json (37 lines, 2455 bytes)
 
 ```
-[{"name":"diamond_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#082a30","8":"#168680","9":"#2ccabd","10":"#6ff1e1","11":"#e8fffb"},
+[{"name":"diamond_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#15151a","2":"#34343c","3":"#4c4c57","4":"#686875","5":"#b2a891","6":"#e8e1cd","7":"#1b878f","8":"#2cc4c4","9":"#6ae7dc","10":"#dcfffb"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,10,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,9,11,8,7,6,6,4,1,0,0],
-  [0,1,5,5,6,7,9,11,8,7,10,6,3,3,1,0],
-  [0,1,5,6,7,10,9,10,8,9,11,8,6,3,1,0],
-  [0,1,5,6,9,11,9,10,8,9,10,8,6,3,1,0],
-  [0,1,5,4,6,10,9,10,8,9,10,6,3,3,1,0],
-  [0,1,4,4,6,9,9,9,8,9,9,6,3,2,1,0],
-  [0,1,4,4,4,6,7,8,8,8,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,9,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,9,9,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,7,9,9,9,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,8,9,9,9,9,9,9,9,10,8,7,7,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,9,9,9,9,9,9,10,10,8,8,7,7,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,7,8,8,10,10,9,8,8,8,9,9,9,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,9,8,8,8,8,10,8,8,8,9,9,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,9,8,8,8,8,8,8,8,9,8,10,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,9,8,8,8,9,8,8,8,8,8,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,7,8,8,9,8,8,7,7,9,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,9,7,7,9,7,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,7,9,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/emerald_geode.json (21 lines, 860 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/emerald_geode.json (37 lines, 2455 bytes)
 
 ```
-[{"name":"emerald_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#07260f","8":"#0b8c3a","9":"#13c44f","10":"#52ea86","11":"#d4ffe2"},
+[{"name":"emerald_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#15151a","2":"#34343c","3":"#4c4c57","4":"#686875","5":"#b2a891","6":"#e8e1cd","7":"#0a6f32","8":"#16b04a","9":"#52de78","10":"#cbffd8"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,10,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,9,11,8,7,6,6,4,1,0,0],
-  [0,1,5,5,6,7,9,11,8,7,10,6,3,3,1,0],
-  [0,1,5,6,7,10,9,10,8,9,11,8,6,3,1,0],
-  [0,1,5,6,9,11,9,10,8,9,10,8,6,3,1,0],
-  [0,1,5,4,6,10,9,10,8,9,10,6,3,3,1,0],
-  [0,1,4,4,6,9,9,9,8,9,9,6,3,2,1,0],
-  [0,1,4,4,4,6,7,8,8,8,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,9,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,9,9,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,7,9,9,9,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,8,9,9,9,9,9,9,9,10,8,7,7,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,9,9,9,9,9,9,10,10,8,8,7,7,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,7,8,8,10,10,9,8,8,8,9,9,9,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,9,8,8,8,8,10,8,8,8,9,9,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,9,8,8,8,8,8,8,8,9,8,10,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,9,8,8,8,9,8,8,8,8,8,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,7,8,8,9,8,8,7,7,9,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,9,7,7,9,7,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,7,9,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/gold_geode.json (21 lines, 861 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/gold_geode.json (37 lines, 2448 bytes)
 
 ```
-[{"name":"gold_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#2c2307","8":"#b6790f","9":"#e3a91b","10":"#f8d73a","11":"#fff7a6"},
+[{"name":"gold_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#232327","2":"#56565b","3":"#797980","4":"#9d9da4","5":"#b2a891","6":"#e8e1cd","7":"#a66f0e","8":"#dea61a","9":"#f7d33c","10":"#fff6ad"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,7,11,10,7,6,6,4,1,0,0],
-  [0,1,5,5,6,7,11,10,10,9,7,6,3,3,1,0],
-  [0,1,5,6,7,11,10,10,9,7,11,10,6,3,1,0],
-  [0,1,5,6,7,10,10,9,8,11,10,9,6,3,1,0],
-  [0,1,5,4,6,10,9,9,8,10,9,6,3,3,1,0],
-  [0,1,4,4,6,10,9,8,8,9,9,6,3,2,1,0],
-  [0,1,4,4,4,6,7,8,8,7,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,7,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,7,7,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,9,9,7,8,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,10,9,9,7,7,8,7,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,10,9,8,8,8,7,10,9,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,9,8,8,8,7,7,7,9,8,8,8,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,8,8,7,7,7,8,8,8,7,7,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,7,7,7,8,8,9,8,7,7,7,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,7,9,8,8,8,7,8,8,7,7,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,8,8,8,8,7,8,8,8,8,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,7,7,7,8,8,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,8,8,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/iron_geode.json (21 lines, 861 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/iron_geode.json (37 lines, 2448 bytes)
 
 ```
-[{"name":"iron_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#2a201b","8":"#8c6c58","9":"#b78f77","10":"#d8af93","11":"#f3d8c4"},
+[{"name":"iron_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#232327","2":"#56565b","3":"#797980","4":"#9d9da4","5":"#b2a891","6":"#e8e1cd","7":"#85624f","8":"#bd8f74","9":"#dfb398","10":"#f6dcc9"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,7,11,10,7,6,6,4,1,0,0],
-  [0,1,5,5,6,7,11,10,10,9,7,6,3,3,1,0],
-  [0,1,5,6,7,11,10,10,9,7,11,10,6,3,1,0],
-  [0,1,5,6,7,10,10,9,8,11,10,9,6,3,1,0],
-  [0,1,5,4,6,10,9,9,8,10,9,6,3,3,1,0],
-  [0,1,4,4,6,10,9,8,8,9,9,6,3,2,1,0],
-  [0,1,4,4,4,6,7,8,8,7,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,7,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,7,7,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,9,9,7,8,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,10,9,9,7,7,8,7,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,10,9,8,8,8,7,10,9,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,9,8,8,8,7,7,7,9,8,8,8,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,8,8,7,7,7,8,8,8,7,7,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,7,7,7,8,8,9,8,7,7,7,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,7,9,8,8,8,7,8,8,7,7,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,8,8,8,8,7,8,8,8,8,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,7,7,7,8,8,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,8,8,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/lapis_geode.json (21 lines, 834 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/lapis_geode.json (37 lines, 2449 bytes)
 
 ```
-[{"name":"lapis_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#0e1436","8":"#3159cc","9":"#5d85ea","10":"#e3ebff"},
+[{"name":"lapis_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#232327","2":"#56565b","3":"#797980","4":"#9d9da4","5":"#b2a891","6":"#e8e1cd","7":"#1b3680","8":"#325bc2","9":"#5a8aee","10":"#b2cbff"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,9,7,7,9,6,6,4,1,0,0],
-  [0,1,5,5,6,7,9,9,7,8,7,6,3,3,1,0],
-  [0,1,5,6,9,8,7,10,7,8,9,7,6,3,1,0],
-  [0,1,5,6,7,10,7,8,9,7,9,9,6,3,1,0],
-  [0,1,5,4,6,9,9,7,8,7,10,6,3,3,1,0],
-  [0,1,4,4,6,9,7,9,9,8,7,6,3,2,1,0],
-  [0,1,4,4,4,6,10,7,7,8,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,7,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,7,7,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,9,9,7,8,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,10,9,9,7,7,8,7,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,10,9,8,8,8,7,10,9,9,9,8,8,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,9,8,8,8,7,7,7,9,8,8,8,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,8,8,7,7,7,8,8,8,7,7,7,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,7,7,7,8,8,9,8,7,7,7,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,7,9,8,8,8,7,8,8,7,7,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,8,8,8,8,7,8,8,8,8,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,7,7,7,8,8,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,8,8,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/quartz_geode.json (21 lines, 859 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/quartz_geode.json (37 lines, 2454 bytes)
 
 ```
-[{"name":"quartz_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#210c0e","2":"#52211f","3":"#6e2e2b","4":"#8a3b37","5":"#a64c46","6":"#d58f66","7":"#1f0a0b","8":"#948a82","9":"#cbc2b9","10":"#ece6df","11":"#ffffff"},
+[{"name":"quartz_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#290e0f","2":"#552526","3":"#7b3434","4":"#9d4b43","5":"#b2a891","6":"#e8e1cd","7":"#9c8b88","8":"#dcd0c9","9":"#f4eeea","10":"#ffffff"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,10,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,9,11,8,7,6,6,4,1,0,0],
-  [0,1,5,5,6,7,9,11,8,7,10,6,3,3,1,0],
-  [0,1,5,6,7,10,9,10,8,9,11,8,6,3,1,0],
-  [0,1,5,6,9,11,9,10,8,9,10,8,6,3,1,0],
-  [0,1,5,4,6,10,9,10,8,9,10,6,3,3,1,0],
-  [0,1,4,4,6,9,9,9,8,9,9,6,3,2,1,0],
-  [0,1,4,4,4,6,7,8,8,8,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,9,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,9,9,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,7,9,9,9,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,8,9,9,9,9,9,9,9,10,8,7,7,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,9,9,9,9,9,9,10,10,8,8,7,7,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,7,8,8,10,10,9,8,8,8,9,9,9,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,9,8,8,8,8,10,8,8,8,9,9,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,9,8,8,8,8,8,8,8,9,8,10,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,9,8,8,8,9,8,8,8,8,8,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,7,8,8,9,8,8,7,7,9,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,9,7,7,9,7,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,7,9,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```
 
-## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/redstone_geode.json (21 lines, 837 bytes)
+## FILE: MCPEDL/Addons/ALNOreGeode/texture_sources/redstone_geode.json (37 lines, 2456 bytes)
 
 ```
-[{"name":"redstone_geode","size":16,"folder":"items",
- "palette":{"0":"#00000000","1":"#1d1b22","2":"#55555c","3":"#707078","4":"#8e8e97","5":"#adadb6","6":"#d9d4c4","7":"#2a0808","8":"#c41313","9":"#f0302a","10":"#ff9585"},
+[{"name":"redstone_geode","size":32,"folder":"items",
+ "palette":{"0":"#00000000","1":"#15151a","2":"#34343c","3":"#4c4c57","4":"#686875","5":"#b2a891","6":"#e8e1cd","7":"#5e0707","8":"#ad120e","9":"#e72a20","10":"#ff9279"},
  "pixels":[
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,1,4,5,5,5,5,4,3,1,0,0,0,0],
-  [0,0,1,5,5,5,6,6,6,6,5,4,1,0,0,0],
-  [0,0,1,5,6,6,9,7,7,9,6,6,4,1,0,0],
-  [0,1,5,5,6,7,9,9,7,8,7,6,3,3,1,0],
-  [0,1,5,6,9,8,7,10,7,8,9,7,6,3,1,0],
-  [0,1,5,6,7,10,7,8,9,7,9,9,6,3,1,0],
-  [0,1,5,4,6,9,9,7,8,7,10,6,3,3,1,0],
-  [0,1,4,4,6,9,7,9,9,8,7,6,3,2,1,0],
-  [0,1,4,4,4,6,10,7,7,8,6,4,2,1,0,0],
-  [0,0,1,4,5,4,6,6,6,6,3,2,2,1,0,0],
-  [0,0,1,1,3,3,2,3,3,3,2,1,1,0,0,0],
-  [0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0],
-  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,4,4,1,1,0,0,0,0,1,1,4,4,1,1,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,1,4,4,4,4,4,4,4,1,0,0,1,4,4,3,4,4,4,4,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,1,1,4,4,4,4,4,4,4,3,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,4,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,3,3,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,4,6,5,5,5,5,4,4,3,2,3,3,2,3,3,3,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,5,5,6,6,6,4,4,3,3,2,3,3,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,5,6,7,7,7,9,5,5,4,4,4,4,4,4,2,1,0,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,5,5,7,7,7,9,9,5,5,6,5,6,6,6,2,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,7,7,7,9,9,9,6,5,6,6,6,6,6,2,1,0,0,0,0,0,0],
+  [0,0,0,0,0,1,4,4,4,6,5,8,9,9,9,9,9,9,9,10,8,7,7,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,6,9,9,9,9,9,9,10,10,8,8,7,7,5,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,7,8,8,10,10,9,8,8,8,9,9,9,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,4,4,4,5,5,8,9,8,8,8,8,10,8,8,8,9,9,6,6,2,1,0,0,0,0,0],
+  [0,0,0,0,1,4,3,3,4,5,5,8,8,9,8,8,8,8,8,8,8,9,8,10,6,6,2,1,0,0,0,0],
+  [0,0,0,0,0,1,4,3,4,4,5,6,9,8,8,8,9,8,8,8,8,8,8,8,6,6,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,5,6,6,7,8,8,9,8,8,7,7,9,6,6,5,5,2,1,0,0,0,0],
+  [0,0,0,0,1,4,4,3,3,4,4,6,6,6,8,9,7,7,9,7,6,6,6,6,6,6,2,2,1,0,0,0],
+  [0,0,0,0,1,4,4,3,3,3,4,4,2,6,6,6,7,7,9,6,6,6,2,2,2,2,2,2,1,0,0,0],
+  [0,0,0,1,4,3,3,3,3,3,2,2,2,2,6,6,6,6,6,5,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,1,3,3,2,2,2,2,2,2,3,2,2,2,6,6,6,2,2,2,2,2,2,2,2,1,0,0,0,0],
+  [0,0,0,0,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0],
+  [0,0,0,0,0,1,1,2,2,2,1,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,1,1,1,0,1,2,2,2,2,2,2,2,2,2,1,1,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,1,1,1,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+  [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
  ]}]
 ```

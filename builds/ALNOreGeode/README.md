@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNOreGeode** by ALNStudios
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNOreGeode V2.mcaddon`** | `.mcaddon` | ~29 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V2.mcaddon) |
+| **`ALNOreGeode V3.mcaddon`** | `.mcaddon` | ~31 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V3.mcaddon) |
 
 ---
 

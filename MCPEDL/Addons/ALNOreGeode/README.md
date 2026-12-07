@@ -9,7 +9,7 @@ Download the current release of **ALNOreGeode** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNOreGeode (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V2.mcaddon)
+- **Direct download:** [Download ALNOreGeode (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNOreGeode/ALNOreGeode%20V3.mcaddon)
 
 ## Installation
 
