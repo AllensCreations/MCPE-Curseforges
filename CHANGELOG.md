@@ -4,6 +4,14 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v388] - 2026-12-07 - Custom Component Fix
+
+**Spec**: spec_v388.txt | **Target**: MCPEDL/Addons/ALNPlantableOres | **Files edited**: 14
+
+### Fixed
+- **Loads on current Minecraft**: Ore crops and seeds now attach the `aln:ore_crop` and `aln:ore_seed` custom components directly in `components` instead of the removed `minecraft:custom_components` list. Crops, seeds and their icons parse again.
+- **Nutrient Soil**: Added the missing geometry so the block loads, which also restores the Nutrient Soil crafting recipe.
+
 ## 2026-12-07 - New Addon ALNPlantableOres
 
 ### Added

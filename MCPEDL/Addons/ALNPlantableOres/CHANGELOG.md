@@ -2,6 +2,12 @@
 
 ---
 
+## [1.0.1] - 2026-12-07 - Custom Component Fix
+
+### Fixed
+- **Loads on current Minecraft**: Ore crops and seeds now attach the `aln:ore_crop` and `aln:ore_seed` custom components directly in `components` instead of the removed `minecraft:custom_components` list. Crops, seeds and their icons parse again.
+- **Nutrient Soil**: Added the missing geometry so the block loads, which also restores the Nutrient Soil crafting recipe.
+
 ## [1.0.0] - 2026-12-07 - Cultivatable Mineral Flora
 
 ### Added
