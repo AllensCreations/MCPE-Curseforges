@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:OreGeode (v2)",
+    "name": "ALN:OreGeode (v3)",
     "description": "Geode texture, shatter sound and crystal particles for ALN:OreGeode. by ALNStudios",
     "uuid": "64d4ddb4-5e0c-473d-9cbf-f78e9a857452",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "resources",
       "uuid": "9785acbd-1e7c-4156-a96c-a30ccf7f6c1d",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -31,6 +31,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }

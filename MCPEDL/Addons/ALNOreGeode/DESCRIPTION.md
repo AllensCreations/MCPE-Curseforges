@@ -27,48 +27,48 @@ Mine an ore in survival mode and you get that ore's Geode: a Coal Geode from Coa
 
 ### Ore-Specific Loot
 - **What Happens**: Each Geode has its own loot list. Its main item always drops and every other item has its own percentage chance.
-- **How It Works**: A Coal Geode always drops Coal and has a 10% chance of Raw Iron. The lists for all 10 Geodes are below.
+- **How It Works**: A Coal Geode always drops Coal and has a 3% chance of Raw Iron. The lists for all 10 Geodes are below.
 - **Good To Know**: Items rolled more than once merge into one larger stack.
 
 ### Coal Geode
 - **What Happens**: Always drops 1 to 3 Coal.
-- **How It Works**: Also drops 10% Raw Iron (1 to 2), 6% Raw Copper (1 to 2), 2% Raw Gold (1).
+- **How It Works**: Also drops 3% Raw Iron (1 to 2), 2% Raw Copper (1 to 2), 0.5% Raw Gold (1).
 
 ### Iron Geode
 - **What Happens**: Always drops 1 to 2 Raw Iron.
-- **How It Works**: Also drops 25% Coal (1 to 3), 12% Raw Copper (1 to 2), 8% Iron Ingot (1 to 2), 3% Raw Gold (1).
+- **How It Works**: Also drops 4% Coal (1 to 3), 3% Raw Copper (1 to 2), 2% Iron Ingot (1 to 2), 1% Raw Gold (1).
 
 ### Copper Geode
 - **What Happens**: Always drops 2 to 4 Raw Copper.
-- **How It Works**: Also drops 20% Coal (1 to 2), 10% Raw Iron (1 to 2), 8% Copper Ingot (1 to 2), 4% Amethyst Shard (1 to 2).
+- **How It Works**: Also drops 4% Coal (1 to 2), 3% Raw Iron (1 to 2), 2% Copper Ingot (1 to 2), 1% Amethyst Shard (1 to 2).
 
 ### Gold Geode
 - **What Happens**: Always drops 1 to 2 Raw Gold.
-- **How It Works**: Also drops 30% Gold Nugget (2 to 5), 12% Raw Iron (1 to 2), 8% Redstone Dust (2 to 4), 6% Gold Ingot (1), 2% Emerald (1).
+- **How It Works**: Also drops 4% Gold Nugget (2 to 5), 3% Raw Iron (1 to 2), 2% Redstone Dust (2 to 4), 2% Gold Ingot (1), 0.5% Emerald (1).
 
 ### Redstone Geode
 - **What Happens**: Always drops 4 to 6 Redstone Dust.
-- **How It Works**: Also drops 10% Glowstone Dust (1 to 3), 10% Lapis Lazuli (2 to 4), 4% Raw Gold (1).
+- **How It Works**: Also drops 3% Glowstone Dust (1 to 3), 3% Lapis Lazuli (2 to 4), 1% Raw Gold (1).
 
 ### Lapis Lazuli Geode
 - **What Happens**: Always drops 4 to 8 Lapis Lazuli.
-- **How It Works**: Also drops 12% Redstone Dust (2 to 4), 6% Amethyst Shard (1 to 2), 4% Raw Gold (1).
+- **How It Works**: Also drops 3% Redstone Dust (2 to 4), 2% Amethyst Shard (1 to 2), 1% Raw Gold (1).
 
 ### Diamond Geode
 - **What Happens**: Always drops 1 Diamond.
-- **How It Works**: Also drops 12% Gold Ingot (1 to 2), 10% Lapis Lazuli (2 to 4), 4% Emerald (1), 4% Diamond (1).
+- **How It Works**: Also drops 3% Gold Ingot (1 to 2), 3% Lapis Lazuli (2 to 4), 1% Emerald (1), 1% Diamond (1).
 
 ### Emerald Geode
 - **What Happens**: Always drops 1 Emerald.
-- **How It Works**: Also drops 10% Gold Ingot (1 to 2), 8% Amethyst Shard (1 to 3), 3% Diamond (1).
+- **How It Works**: Also drops 3% Gold Ingot (1 to 2), 2% Amethyst Shard (1 to 3), 1% Diamond (1).
 
 ### Quartz Geode
 - **What Happens**: Always drops 1 to 3 Nether Quartz.
-- **How It Works**: Also drops 20% Gold Nugget (2 to 4), 10% Glowstone Dust (1 to 3), 3% Gold Ingot (1).
+- **How It Works**: Also drops 4% Gold Nugget (2 to 4), 3% Glowstone Dust (1 to 3), 1% Gold Ingot (1).
 
 ### Ancient Debris Geode
 - **What Happens**: Always drops 1 Ancient Debris.
-- **How It Works**: Also drops 15% Gold Ingot (1 to 2), 4% Diamond (1), 2% Netherite Scrap (1).
+- **How It Works**: Also drops 3% Gold Ingot (1 to 2), 1% Diamond (1), 0.5% Netherite Scrap (1).
 
 ## How to Use
 

@@ -4,6 +4,14 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v387] - 2026-12-07 - Geode Art and Loot Chances
+
+**Spec**: spec_v387.txt | **Target**: MCPEDL/Addons/ALNOreGeode | **Files edited**: 14
+
+### Improved & Balanced
+- **Lower bonus drops**: Every extra item in a Geode now has a chance below 5% (0.5% to 4%). Each Geode still always drops its own main resource.
+- **New Geode artwork**: All ten Geode icons and the thrown Geode are redrawn at 32x32 as a rough stone shell with a cream calcite ring and an ore-colored core, lit from the top left.
+
 ## [v386] - 2026-12-07 - Mount Jump and Step Height
 
 **Spec**: spec_v386.txt | **Target**: MCPEDL/Addons/Monster-Companions | **Files edited**: 10

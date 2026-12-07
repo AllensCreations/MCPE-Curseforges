@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-07 - Geode Art and Loot Chances
+
+### Improved & Balanced
+- **Lower bonus drops**: Every extra item in a Geode now has a chance below 5% (0.5% to 4%). Each Geode still always drops its own main resource.
+- **New Geode artwork**: All ten Geode icons and the thrown Geode are redrawn at 32x32 as a rough stone shell with a cream calcite ring and an ore-colored core, lit from the top left.
+
 ## [v2] - 2026-12-06 - Ore Geodes
 
 ### Added
