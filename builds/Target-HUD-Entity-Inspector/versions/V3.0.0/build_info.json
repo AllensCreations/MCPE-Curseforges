@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "TargetHUD V3.mcpack": "dc568b72f740cadf7b8c793a5cb01e08e80954112244f07cc3f310939a15e741"
+  },
+  "source_sha256": "ba8b3599452495526d043c276abfb348713427f1fcdad02b09415c81430978ac"
+}

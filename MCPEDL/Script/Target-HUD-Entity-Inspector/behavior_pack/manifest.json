@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Target HUD Entity Inspector (v2)",
+    "name": "Target HUD Entity Inspector (v3)",
     "description": "Shows the name, health bar and classification of the entity you are looking at on the Action Bar. by ALNStudios",
     "uuid": "2965654f-c2a4-4f4e-9b00-397ae4dc0c9a",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -22,7 +22,7 @@
       "description": "Entity inspector raycast and Action Bar renderer",
       "uuid": "aa3de7ef-87cf-4bc7-bc00-b726cde9fbd1",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -40,7 +40,7 @@
       "ALNStudios"
     ],
     "license": "All rights reserved",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "product_type": "addon"
   }
 }

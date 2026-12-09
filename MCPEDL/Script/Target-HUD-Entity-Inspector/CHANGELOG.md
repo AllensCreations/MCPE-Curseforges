@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-09
+
+### Improved & Balanced
+
+- **More Accurate Armor Reading**: The armor display now correctly calculates protection values for all armor types including newer additions.
+
 ## [v2] - 2026-11-15
 
 **What's new in v1.1.2:** Packed with the v1.1.2 update. Includes: Status Effects and Defeated Flash.

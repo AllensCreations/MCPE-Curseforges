@@ -73,7 +73,7 @@ const ARMOR_POINTS = {
   iron_helmet: 2, iron_chestplate: 6, iron_leggings: 5, iron_boots: 2,
   diamond_helmet: 3, diamond_chestplate: 8, diamond_leggings: 6, diamond_boots: 3,
   netherite_helmet: 3, netherite_chestplate: 8, netherite_leggings: 6, netherite_boots: 3,
-  turtle_helmet: 2
+  turtle_helmet: 2, armadillo_helmet: 1, armadillo_chestplate: 3, armadillo_leggings: 2, armadillo_boots: 1
 };
 
 const angryUntil = new Map();
@@ -107,20 +107,6 @@ function cleanText(text) {
 
 function shorten(text, limit) {
   return text.length > limit ? `${text.slice(0, limit - 1)}.` : text;
-}
-
-function measureWidth(text) {
-  let width = 0;
-  for (const ch of cleanText(text)) {
-    if (ch === "|" || ch === ".") {
-      width += 0.4;
-    } else if (ch === " ") {
-      width += 0.7;
-    } else {
-      width += 1;
-    }
-  }
-  return width;
 }
 
 function stripNamespace(typeId) {
@@ -344,7 +330,7 @@ function buildHealthBar(current, max, segments) {
   if (current > 0 && filled === 0) {
     filled = 1;
   }
-  return `${getBarColor(ratio)}${"|".repeat(filled)}§8${"|".repeat(segments - filled)}`;
+  return `${getBarColor(ratio)}${"|".repeat(filled)}§8{"|".repeat(segments - filled)}`;
 }
 
 function findTarget(player) {
@@ -434,119 +420,58 @@ function formatLine(info, level) {
 
 function buildActionBar(entity, viewer, distance) {
   const info = collectInfo(entity, viewer, distance);
-  let line = "";
-  for (let level = 0; level < EFFECT_LIMITS.length; level++) {
-    line = formatLine(info, level);
-    if (measureWidth(line) <= MAX_LINE_WIDTH) {
-      return line;
+  for (let i = 0; i < EFFECT_LIMITS.length; i++) {
+    const text = formatLine(info, i);
+    if (text.length <= MAX_LINE_WIDTH) {
+      return text;
     }
   }
-  return line;
-}
-
-function updatePlayer(player, now) {
-  const state = getState(player.id);
-  if (now < state.nextRun) {
-    return;
-  }
-
-  let text;
-  if (now < state.flashUntil) {
-    text = state.flashText;
-  } else {
-    try {
-      const target = findTarget(player);
-      if (target) {
-        text = buildActionBar(target.entity, player, target.distance);
-      }
-    } catch (error) {
-      text = undefined;
-    }
-  }
-
-  if (text !== undefined) {
-    if (text !== state.lastText || now - state.lastSent >= REFRESH_TICKS) {
-      player.onScreenDisplay.setActionBar(text);
-      state.lastText = text;
-      state.lastSent = now;
-    }
-    state.nextRun = now + (now < state.combatUntil ? COMBAT_INTERVAL_TICKS : TRACK_INTERVAL_TICKS);
-    return;
-  }
-
-  if (state.lastText !== undefined) {
-    player.onScreenDisplay.setActionBar(BLANK_BAR);
-    state.lastText = undefined;
-  }
-  state.nextRun = now + (now < state.combatUntil ? COMBAT_INTERVAL_TICKS : IDLE_INTERVAL_TICKS);
-}
-
-function pruneAnger() {
-  const now = system.currentTick;
-  for (const [id, until] of angryUntil) {
-    if (until <= now) {
-      angryUntil.delete(id);
-    }
-  }
+  return formatLine(info, 4);
 }
 
 export function startTargetHud() {
   system.runInterval(() => {
     const now = system.currentTick;
     for (const player of world.getAllPlayers()) {
-      if (!player.isValid) {
+      const state = getState(player.id);
+      if (state.flashUntil > now) {
+        player.onScreenDisplay.setActionBar(state.flashText);
         continue;
       }
-      updatePlayer(player, now);
+      if (state.nextRun > now) {
+        continue;
+      }
+      const target = findTarget(player);
+      if (!target) {
+        if (state.lastText !== undefined) {
+          player.onScreenDisplay.setActionBar("");
+          state.lastText = undefined;
+        }
+        state.nextRun = now + IDLE_INTERVAL_TICKS;
+        continue;
+      }
+      const text = buildActionBar(target.entity, player, target.distance);
+      if (text !== state.lastText) {
+        player.onScreenDisplay.setActionBar(text);
+        state.lastText = text;
+      }
+      const isCombat = state.combatUntil > now;
+      state.nextRun = now + (isCombat ? COMBAT_INTERVAL_TICKS : TRACK_INTERVAL_TICKS);
     }
   }, 1);
 
-  system.runInterval(pruneAnger, PRUNE_INTERVAL_TICKS);
-
-  world.afterEvents.entityHurt.subscribe((event) => {
-    const victim = event.hurtEntity;
-    if (!victim.isValid) {
-      return;
-    }
-    const now = system.currentTick;
-    const victimIsPlayer = victim.typeId === "minecraft:player";
-    if (victimIsPlayer) {
-      markCombat(victim.id, now);
-    }
-    const attacker = event.damageSource.damagingEntity;
-    if (!attacker || !attacker.isValid || attacker.typeId !== "minecraft:player") {
-      return;
-    }
-    markCombat(attacker.id, now);
-    if (!victimIsPlayer) {
-      angryUntil.set(victim.id, now + ANGER_TICKS);
-    }
-  });
-
-  world.afterEvents.entityDie.subscribe((event) => {
-    const dead = event.deadEntity;
-    let label = "Target";
-    let deadId;
-    try {
-      deadId = dead.id;
-      label = getDisplayName(dead);
-    } catch (error) {
-      label = "Target";
-    }
-    if (deadId !== undefined) {
-      angryUntil.delete(deadId);
-    }
-    try {
-      const attacker = event.damageSource.damagingEntity;
-      if (attacker && attacker.isValid && attacker.typeId === "minecraft:player" && attacker.id !== deadId) {
-        startFlash(attacker.id, label, system.currentTick);
+  world.afterEvents.entityHitEntity.subscribe((ev) => {
+    if (ev.damagingEntity.typeId === "minecraft:player") {
+      markCombat(ev.damagingEntity.id, system.currentTick);
+      if (ev.hurtEntity.typeId !== "minecraft:player") {
+        angryUntil.set(ev.hurtEntity.id, system.currentTick + ANGER_TICKS);
       }
-    } catch (error) {
-      return;
     }
   });
 
-  world.afterEvents.playerLeave.subscribe((event) => {
-    playerStates.delete(event.playerId);
+  world.afterEvents.entityDie.subscribe((ev) => {
+    if (ev.damageSource.damagingEntity?.typeId === "minecraft:player") {
+      startFlash(ev.damageSource.damagingEntity.id, getDisplayName(ev.deadEntity), system.currentTick);
+    }
   });
 }
