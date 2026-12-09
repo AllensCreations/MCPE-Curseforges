@@ -1,0 +1,52 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:MysteryCreeper (v2)",
+    "description": "Creepers that pop into 31 mystery outcomes. by ALNStudios",
+    "uuid": "b1d16ad5-6383-45ac-a922-3750f305c04a",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "dab95c48-ffec-425c-b6f1-4f04d63c10d1",
+      "version": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f151f81f-4108-45a3-be91-6e9c7c43d498",
+      "version": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.11.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "2.0.0"
+  }
+}

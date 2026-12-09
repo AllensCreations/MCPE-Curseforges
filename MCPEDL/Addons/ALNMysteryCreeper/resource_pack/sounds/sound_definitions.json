@@ -1,0 +1,32 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "aln.mysterycreeper.reveal.jackpot": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/mysterycreeper/jackpot",
+          "volume": 1.0
+        }
+      ]
+    },
+    "aln.mysterycreeper.reveal.badluck": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/mysterycreeper/badluck",
+          "volume": 1.0
+        }
+      ]
+    },
+    "aln.mysterycreeper.reveal.confetti": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/mysterycreeper/confetti",
+          "volume": 1.0
+        }
+      ]
+    }
+  }
+}

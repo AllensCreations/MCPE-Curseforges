@@ -1,0 +1,146 @@
+import math
+import os
+import random
+import struct
+import subprocess
+import sys
+import tempfile
+import wave
+
+RATE = 44100
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT_DIR = os.path.join(HERE, "..", "resource_pack", "sounds", "mysterycreeper")
+
+
+def tone(freq, length, shape="sine", vibrato=0.0, vib_rate=5.5):
+    out = []
+    phase = 0.0
+    for i in range(int(length * RATE)):
+        t = i / RATE
+        f = freq(t) if callable(freq) else freq
+        if vibrato:
+            f *= 1.0 + vibrato * math.sin(2 * math.pi * vib_rate * t)
+        phase += 2 * math.pi * f / RATE
+        if shape == "sine":
+            out.append(math.sin(phase))
+        elif shape == "bell":
+            out.append(math.sin(phase) + 0.45 * math.sin(2.76 * phase) + 0.25 * math.sin(5.4 * phase))
+        elif shape == "saw":
+            cycle = (phase / (2 * math.pi)) % 1.0
+            out.append(2.0 * cycle - 1.0)
+        elif shape == "square":
+            out.append(1.0 if math.sin(phase) >= 0 else -1.0)
+    return out
+
+
+def envelope(samples, attack, decay_rate):
+    out = []
+    for i, s in enumerate(samples):
+        t = i / RATE
+        a = min(1.0, t / attack) if attack > 0 else 1.0
+        out.append(s * a * math.exp(-decay_rate * t))
+    return out
+
+
+def mix(layers, length):
+    total = int(length * RATE)
+    out = [0.0] * total
+    for start, samples, gain in layers:
+        offset = int(start * RATE)
+        for i, s in enumerate(samples):
+            j = offset + i
+            if 0 <= j < total:
+                out[j] += s * gain
+    return out
+
+
+def noise(length, seed):
+    rng = random.Random(seed)
+    return [rng.uniform(-1.0, 1.0) for _ in range(int(length * RATE))]
+
+
+def lowpass(samples, alpha):
+    out = []
+    prev = 0.0
+    for s in samples:
+        prev += alpha * (s - prev)
+        out.append(prev)
+    return out
+
+
+def normalize(samples, peak=0.85):
+    top = max(1e-9, max(abs(s) for s in samples))
+    return [s / top * peak for s in samples]
+
+
+def fade_out(samples, tail=0.04):
+    n = int(tail * RATE)
+    out = list(samples)
+    for i in range(min(n, len(out))):
+        out[len(out) - 1 - i] *= i / n
+    return out
+
+
+def jackpot():
+    notes = [523.25, 659.25, 783.99, 1046.5, 1318.5]
+    layers = []
+    for i, f in enumerate(notes):
+        layers.append((i * 0.09, envelope(tone(f, 1.0, "bell"), 0.003, 3.2), 0.5))
+    layers.append((0.45, envelope(tone(2093.0, 0.9, "bell"), 0.002, 4.0), 0.3))
+    return fade_out(normalize(mix(layers, 1.5)))
+
+
+def badluck():
+    length = 1.6
+    drop = lambda t: 233.0 * (1.0 - 0.22 * min(1.0, t / 1.3))
+    horn = envelope(tone(drop, length, "saw", vibrato=0.012), 0.08, 1.4)
+    horn = lowpass(horn, 0.18)
+    low = envelope(tone(lambda t: 116.0 * (1.0 - 0.22 * min(1.0, t / 1.3)), length, "square"), 0.1, 1.6)
+    low = lowpass(low, 0.1)
+    hiss = lowpass(noise(length, 7), 0.55)
+    hiss = [h - p for h, p in zip(hiss, lowpass(hiss, 0.05))]
+    hiss = envelope(hiss, 0.15, 1.8)
+    return fade_out(normalize(mix([(0, horn, 0.8), (0, low, 0.5), (0.1, hiss, 0.35)], length)))
+
+
+def confetti():
+    length = 0.6
+    pop = envelope(noise(0.12, 3), 0.001, 38.0)
+    thump = envelope(tone(lambda t: 220.0 * math.exp(-14.0 * t) + 70.0, 0.25, "sine"), 0.001, 16.0)
+    layers = [(0, pop, 0.9), (0, thump, 0.8)]
+    rng = random.Random(11)
+    for i in range(9):
+        f = rng.choice([1568.0, 1760.0, 2093.0, 2349.0, 2637.0])
+        layers.append((0.05 + i * 0.035, envelope(tone(f, 0.18, "bell"), 0.001, 22.0), 0.18))
+    return fade_out(normalize(mix(layers, length)), 0.03)
+
+
+def write_ogg(name, samples):
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        wav_path = os.path.join(tmp, name + ".wav")
+        with wave.open(wav_path, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(RATE)
+            w.writeframes(b"".join(struct.pack("<h", int(max(-1.0, min(1.0, s)) * 32767)) for s in samples))
+        target = os.path.join(OUT_DIR, name + ".ogg")
+        result = subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-i", wav_path, "-c:a", "libvorbis", "-q:a", "4", target],
+            capture_output=True,
+            text=True,
+        )
+        if result.returncode != 0:
+            print("ffmpeg failed for " + name + ": " + result.stderr.strip())
+            sys.exit(1)
+    print("wrote " + os.path.normpath(target))
+
+
+def main():
+    write_ogg("jackpot", jackpot())
+    write_ogg("badluck", badluck())
+    write_ogg("confetti", confetti())
+
+
+if __name__ == "__main__":
+    main()

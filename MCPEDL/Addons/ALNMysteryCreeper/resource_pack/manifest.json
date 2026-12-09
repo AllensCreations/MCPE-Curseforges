@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ALN:MysteryCreeper (v2)",
+    "description": "Mystery Creeper particles and reveal sounds. by ALNStudios",
+    "uuid": "f151f81f-4108-45a3-be91-6e9c7c43d498",
+    "version": [
+      2,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "addbdd2c-8cd5-4d6c-b341-cf4324a20ed6",
+      "version": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "ALNStudios"
+    ],
+    "product_type": "addon",
+    "version": "2.0.0"
+  }
+}
