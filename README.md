@@ -55,7 +55,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 
 ## CurseForge Live Status
 <!-- CURSEFORGE-STATUS:START -->
-### Published Packs on CurseForge (50)
+### Published Packs on CurseForge (51)
 
 | Pack | Category | CurseForge Project | Version | Status |
 | :--- | :--- | :---: | :---: | :---: |
@@ -70,6 +70,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**ALN:DoubleJump**](MCPEDL/Addons/ALNDoubleJump/README.md) | Add-ons | [1841674](https://www.curseforge.com/projects/1841674) | `v5` | 🟢 Published |
 | [**ALN:HarderEnderEye**](MCPEDL/Addons/ALNHarderEnderEye/README.md) | Add-ons | [1850417](https://www.curseforge.com/projects/1850417) | `v2` | 🟢 Published |
 | [**ALN:MobCapturePods**](MCPEDL/Addons/ALNMobCapturePods/README.md) | Add-ons | [1849975](https://www.curseforge.com/projects/1849975) | `v9` | 🟢 Published |
+| [**ALN:MysteryCreeper**](MCPEDL/Addons/ALNMysteryCreeper/README.md) | Add-ons | [1862730](https://www.curseforge.com/projects/1862730) | `v4` | 🟢 Published |
 | [**ALN:OneClickSort**](MCPEDL/Addons/ALNOneClickSort/README.md) | Add-ons | [1818338](https://www.curseforge.com/projects/1818338) | `v12` | 🟢 Published |
 | [**ALN:OpCodex**](MCPEDL/Addons/ALNOpCodex/README.md) | Add-ons | [1834372](https://www.curseforge.com/projects/1834372) | `v8` | 🟢 Published |
 | [**ALN:PirateTokens**](MCPEDL/Addons/ALNPirateTokens/README.md) | Add-ons | [1824277](https://www.curseforge.com/projects/1824277) | `v1.0.4` | 🟢 Published |
