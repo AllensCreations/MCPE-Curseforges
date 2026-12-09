@@ -2,7 +2,7 @@
 
 Generated file. Do not edit by hand: it is rebuilt with every build.
 
-58 Add-ons · 6 Maps · 13 Scripts · 6 Minigames
+58 Add-ons · 6 Maps · 12 Scripts · 6 Minigames
 
 ## AI Review Kits
 
