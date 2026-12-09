@@ -4,6 +4,13 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v393] - 2026-12-09 - Safety Update
+
+**Spec**: spec_v393.txt | **Target**: MCPEDL/Addons/ALNMysteryCreeper | **Files edited**: 8
+
+### Fixed
+- **Safety Fixes Included**: Falling-block cleanup spares existing terrain, temporary traps clear after rejoining, and summoned mobs are limited.
+
 ## [v392] - 2026-12-09 - Mystery Overload
 
 **Spec**: spec_v392.txt | **Target**: MCPEDL/Addons/ALNMysteryCreeper | **Files edited**: 7

@@ -10,4 +10,4 @@ Pure TypeScript, compiled to JavaScript at build time. Entry: `scripts/main.js`.
 
 Ids used: `minecraft:creeper` (source), sound events `aln.mysterycreeper.reveal.jackpot`, `.badluck`, `.confetti`. Particles `aln:mc_star`, `aln:mc_confetti`, `aln:mc_gloom`. No custom items or entities.
 
-Known limits: the module `@minecraft/server` is pinned to 2.11.0. Item, block, effect, particle and entity ids and the spawn event for baby Zombies were not verified against vanilla data. Not tested in game.
+`lib/temp_blocks.ts` saves temporary blocks in world dynamic properties, restores them, and removes expired summoned mobs.\n\nKnown limits: the module `@minecraft/server` is pinned to 2.11.0. Item, block, effect, particle and entity ids and the spawn event for baby Zombies were not verified against vanilla data. Not tested in game.

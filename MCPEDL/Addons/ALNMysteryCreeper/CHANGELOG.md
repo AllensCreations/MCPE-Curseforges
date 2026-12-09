@@ -2,6 +2,11 @@
 
 ---
 
+## [v4] - 2026-12-09 - Safety Update
+
+### Fixed
+- **Safety Fixes Included**: Falling-block cleanup spares existing terrain, temporary traps clear after rejoining, and summoned mobs are limited.
+
 ## [v3] - 2026-12-09 - Mystery Overload
 
 ### Added

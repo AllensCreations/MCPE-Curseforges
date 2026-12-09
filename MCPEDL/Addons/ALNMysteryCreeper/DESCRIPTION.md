@@ -44,7 +44,7 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 
 ### New Surprises
 - **What Happens**: Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head, a three-wave Raid Party, pets, weather and time changes, floor swaps, blast patterns and more.
-- **Good To Know**: TNT, anvils, arrows, lightning and explosions can hurt you and damage builds. Temporary blocks can stay if you leave the world before they clear. Hostile mobs do not stay on Peaceful.
+- **Good To Know**: TNT, anvils, arrows, lightning and explosions can hurt you and damage builds. Temporary blocks left behind when you leave are cleared when you return to that area. At most 30 summoned mobs gather in one area, and most disappear after 5 minutes unless name-tagged. Pets and golems stay. Hostile mobs do not stay on Peaceful.
 
 ## How to Use
 
@@ -88,4 +88,3 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:MysteryCreeper Bedrock mod, mystery Creeper, mystery explosion, Creeper loot, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
-

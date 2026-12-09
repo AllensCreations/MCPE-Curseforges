@@ -1,6 +1,7 @@
 import { EquipmentSlot, ItemStack, system, world, WeatherType } from "@minecraft/server";
 import type { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
 import type { BlastContext, MysteryMood, MysteryTier } from "./mystery_pools.js";
+import { EXPIRY_KEY, MOB_TAG, mobExpiry, placeTracked, track } from "./temp_blocks.js";
 
 type Run = (ctx: BlastContext) => void;
 
@@ -15,6 +16,11 @@ export interface ExtraOutcome {
 
 const RADIUS = 10;
 const CREEPER_CAP = 8;
+const MOB_CAP = 30;
+const NOT_MOBS = ["minecraft:tnt", "minecraft:arrow", "minecraft:lightning_bolt", "minecraft:fireworks_rocket"];
+const KEPT = ["minecraft:allay", "minecraft:iron_golem", "minecraft:wolf", "minecraft:cat", "minecraft:snow_golem", "minecraft:horse"];
+const LARGE = ["minecraft:ravager", "minecraft:iron_golem", "minecraft:sniffer"];
+const PLANTS = ["minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern"];
 
 function safe(action: () => void): void {
   try {
@@ -55,7 +61,7 @@ function ring(center: Vector3, radius: number, count: number): Vector3[] {
   });
 }
 
-function spawn(dimension: Dimension, id: string, position: Vector3, spawnEvent?: string): Entity | undefined {
+function create(dimension: Dimension, id: string, position: Vector3, spawnEvent?: string): Entity | undefined {
   try {
     return spawnEvent ? dimension.spawnEntity(id, position, { spawnEvent }) : dimension.spawnEntity(id, position);
   } catch {
@@ -70,10 +76,54 @@ function spawn(dimension: Dimension, id: string, position: Vector3, spawnEvent?:
   }
 }
 
+export function spawn(dimension: Dimension, id: string, position: Vector3, spawnEvent?: string): Entity | undefined {
+  if (NOT_MOBS.includes(id)) return create(dimension, id, position, spawnEvent);
+  try {
+    if (dimension.getEntities({ tags: [MOB_TAG], location: position, maxDistance: 64 }).length >= MOB_CAP) return undefined;
+  } catch {
+    return undefined;
+  }
+  const mob = create(dimension, id, position, spawnEvent);
+  if (mob) safe(() => {
+    mob.addTag(MOB_TAG);
+    if (!KEPT.includes(id)) mob.setDynamicProperty(EXPIRY_KEY, mobExpiry());
+  });
+  return mob;
+}
+
+function fits(dimension: Dimension, spot: Vector3, wide: number): boolean {
+  try {
+    for (let x = -wide; x <= wide; x++) {
+      for (let z = -wide; z <= wide; z++) {
+        for (let y = 0; y <= 1 + wide; y++) {
+          if (!dimension.getBlock(add(spot, x, y, z))?.isAir) return false;
+        }
+      }
+    }
+    const ground = dimension.getBlock(add(spot, 0, -1, 0));
+    return !!ground && !ground.isAir && !ground.isLiquid;
+  } catch {
+    return false;
+  }
+}
+
+export function openSpot(dimension: Dimension, center: Vector3, area: number, id: string): Vector3 {
+  const wide = LARGE.includes(id) ? 1 : 0;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const base = floor(add(center, spread(area), 0, spread(area)));
+    for (const dy of [0, 1, -1, 2, -2, 3, -3]) {
+      const spot = add(base, 0.5, dy, 0.5);
+      if (fits(dimension, spot, wide)) return spot;
+    }
+  }
+  return center;
+}
+
 function mobs(id: string, count: number, height = 0, event?: string, setup?: (mob: Entity) => void): Run {
   return (ctx) => {
     for (let i = 0; i < count; i++) {
-      const mob = spawn(ctx.dimension, id, add(ctx.location, spread(2.5), height, spread(2.5)), event);
+      const spot = height === 0 ? openSpot(ctx.dimension, ctx.location, 2.5, id) : add(ctx.location, spread(2.5), height, spread(2.5));
+      const mob = spawn(ctx.dimension, id, spot, event);
       if (mob && setup) safe(() => setup(mob));
     }
   };
@@ -125,13 +175,7 @@ function aura(...effects: [string, number, number][]): Run {
 
 function temporary(dimension: Dimension, position: Vector3, block: string, ticks = 400): void {
   safe(() => {
-    const target = dimension.getBlock(position);
-    if (!target || !target.isAir) return;
-    target.setType(block);
-    later(ticks, () => {
-      const current = dimension.getBlock(position);
-      if (current && current.typeId === block) current.setType("minecraft:air");
-    });
+    if (dimension.getBlock(position)?.isAir) placeTracked(dimension, position, block, "minecraft:air", ticks);
   });
 }
 
@@ -167,11 +211,7 @@ function floorSwap(block: string, ticks = 200): Run {
             const target = ctx.dimension.getBlock(position);
             const old = target?.typeId;
             if (!target || !old || !/:(grass_block|dirt|stone|sand|deepslate|netherrack)$/.test(old)) return;
-            target.setType(block);
-            later(ticks, () => {
-              const current = ctx.dimension.getBlock(position);
-              if (current && current.typeId === block) current.setType(old);
-            });
+            placeTracked(ctx.dimension, position, block, old, ticks);
           });
         }
       }
@@ -179,24 +219,35 @@ function floorSwap(block: string, ticks = 200): Run {
   };
 }
 
-function falling(blocks: string[], count: number, area = 2.5, height = 9): Run {
+function openColumn(dimension: Dimension, top: Vector3): number[] {
+  const open: number[] = [];
+  try {
+    for (let y = top.y; y >= top.y - 32; y--) {
+      const block = dimension.getBlock({ x: top.x, y, z: top.z });
+      if (!block || !(block.isAir || PLANTS.includes(block.typeId))) return open;
+      open.push(y);
+    }
+  } catch {
+    return open;
+  }
+  return [];
+}
+
+export function falling(blocks: string[], count: number, area = 2.5, height = 9): Run {
   return (ctx) => {
     const targets = anchors(ctx);
-    for (let i = 0; i < count; i++) {
-      const block = blocks[i % blocks.length];
+    const drops = Array.from({ length: count }, (_, i) => {
       const spot = floor(add(targets[i % targets.length], spread(area), height, spread(area)));
+      return { spot, block: blocks[i % blocks.length], open: openColumn(ctx.dimension, spot) };
+    });
+    drops.forEach(({ spot, block, open }, i) => {
+      if (open.length === 0) return;
       later(i * 3 + 1, () => {
-        ctx.dimension.runCommand(`setblock ${spot.x} ${spot.y} ${spot.z} ${block} keep`);
-      });
-      later(200 + i * 3, () => {
-        for (let y = spot.y; y >= spot.y - 24; y--) {
-          safe(() => {
-            const current = ctx.dimension.getBlock({ x: spot.x, y, z: spot.z });
-            if (current && current.typeId === `minecraft:${block}`) current.setType("minecraft:air");
-          });
+        if (track(ctx.dimension, spot.x, spot.z, open, `minecraft:${block}`, "minecraft:air", 10000)) {
+          ctx.dimension.runCommand(`setblock ${spot.x} ${spot.y} ${spot.z} ${block} keep`);
         }
       });
-    }
+    });
   };
 }
 
@@ -247,7 +298,7 @@ function rainbowSheep(count: number, event?: string): Run {
   return (ctx) => {
     const flock: Entity[] = [];
     for (let i = 0; i < count; i++) {
-      const sheep = spawn(ctx.dimension, "minecraft:sheep", add(ctx.location, spread(3), 0, spread(3)), event);
+      const sheep = spawn(ctx.dimension, "minecraft:sheep", openSpot(ctx.dimension, ctx.location, 3, "minecraft:sheep"), event);
       if (sheep) flock.push(sheep);
     }
     let step = 0;
@@ -268,7 +319,7 @@ function creepers(count: number, event?: string): Run {
       nearby = ctx.dimension.getEntities({ type: "minecraft:creeper", location: ctx.location, maxDistance: 24 }).length;
     });
     const allowed = Math.max(0, Math.min(count, CREEPER_CAP - nearby));
-    ring(ctx.location, 5, allowed).forEach((spot) => spawn(ctx.dimension, "minecraft:creeper", spot, event));
+    ring(ctx.location, 5, allowed).forEach((spot) => spawn(ctx.dimension, "minecraft:creeper", openSpot(ctx.dimension, spot, 1, "minecraft:creeper"), event));
   };
 }
 
@@ -282,7 +333,7 @@ function raid(ctx: BlastContext): void {
     for (const player of players(ctx)) player.onScreenDisplay.setTitle(`§cRaid Wave ${i + 1}`);
     ctx.dimension.playSound("raid.horn", ctx.location, { volume: 4 });
     for (const [id, count] of wave) {
-      for (let n = 0; n < count; n++) spawn(ctx.dimension, id, add(ctx.location, spread(6), 1, spread(6)));
+      for (let n = 0; n < count; n++) spawn(ctx.dimension, id, openSpot(ctx.dimension, ctx.location, 8, id));
     }
   }));
 }

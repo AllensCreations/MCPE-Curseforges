@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import { startCleanup } from "./lib/temp_blocks.js";
 import { claimGoodLuck } from "./lib/luck_cooldown.js";
 import { announce } from "./lib/mystery_announcer.js";
 import { executeOutcome } from "./lib/outcome_executors.js";
@@ -10,6 +11,7 @@ let registered = false;
 function registerMysteryEngine(): void {
   if (registered) return;
   registered = true;
+  startCleanup();
   world.beforeEvents.explosion.subscribe((event) => {
     const source = event.source;
     if (!source || source.typeId !== CREEPER_ID) return;

@@ -1,11 +1,11 @@
 import { ItemStack, system } from "@minecraft/server";
-import { armoredBabyZombies, EXTRA_OUTCOMES } from "./extra_outcomes.js";
+import { armoredBabyZombies, EXTRA_OUTCOMES, falling, openSpot, spawn } from "./extra_outcomes.js";
+import { placeTracked } from "./temp_blocks.js";
 const AOE_RADIUS = 12;
 const TRAP_RADIUS = 8;
 const MAX_SPAWNS = 8;
 const MAX_TRAPPED_PLAYERS = 4;
 const TRAP_LIFETIME_TICKS = 600;
-const ANVIL_CLEANUP_TICKS = 200;
 function safe(action) {
     try {
         action();
@@ -62,17 +62,8 @@ function combine(...executors) {
 }
 function placeTemporary(dimension, position, blockId, ticks) {
     safe(() => {
-        const block = dimension.getBlock(position);
-        if (!block || !block.isAir)
-            return;
-        block.setType(blockId);
-        system.runTimeout(() => {
-            safe(() => {
-                const current = dimension.getBlock(position);
-                if (current && current.typeId === blockId)
-                    current.setType("minecraft:air");
-            });
-        }, ticks);
+        if (dimension.getBlock(position)?.isAir)
+            placeTracked(dimension, position, blockId, "minecraft:air", ticks);
     });
 }
 function trappedPlayers(ctx) {
@@ -107,49 +98,10 @@ function obsidianBox(ctx) {
         placeTemporary(ctx.dimension, { x: base.x, y: base.y + 2, z: base.z }, "minecraft:obsidian", TRAP_LIFETIME_TICKS);
     }
 }
-function anvilRain(ctx) {
-    const targets = playersNear(ctx, TRAP_RADIUS);
-    const columns = [];
-    for (let i = 0; i < 6; i++) {
-        const anchor = targets.length > 0 ? targets[i % targets.length].location : ctx.location;
-        columns.push({
-            x: Math.floor(anchor.x + randomSpread(2.5)),
-            y: Math.floor(anchor.y) + 8,
-            z: Math.floor(anchor.z + randomSpread(2.5)),
-        });
-    }
-    columns.forEach((column, index) => {
-        system.runTimeout(() => {
-            safe(() => {
-                const block = ctx.dimension.getBlock(column);
-                if (block && block.isAir)
-                    block.setType("minecraft:anvil");
-            });
-        }, index * 6);
-        system.runTimeout(() => {
-            for (let y = column.y + 1; y >= column.y - 14; y--) {
-                safe(() => {
-                    const block = ctx.dimension.getBlock({ x: column.x, y, z: column.z });
-                    if (block && block.typeId === "minecraft:anvil")
-                        block.setType("minecraft:air");
-                });
-            }
-        }, ANVIL_CLEANUP_TICKS + index * 6);
-    });
-}
-function spawnMobs(ctx, entityId, count, setup) {
+function spawnMobs(ctx, entityId, count) {
     const total = Math.min(count, MAX_SPAWNS);
-    for (let i = 0; i < total; i++) {
-        safe(() => {
-            const mob = ctx.dimension.spawnEntity(entityId, {
-                x: ctx.location.x + randomSpread(2),
-                y: ctx.location.y,
-                z: ctx.location.z + randomSpread(2),
-            });
-            if (setup)
-                setup(mob);
-        });
-    }
+    for (let i = 0; i < total; i++)
+        spawn(ctx.dimension, entityId, openSpot(ctx.dimension, ctx.location, 2, entityId));
 }
 function xpShower(ctx) {
     for (let i = 0; i < 6; i++) {
@@ -224,7 +176,7 @@ const EXECUTORS = {
     nausea_swirl: effectAura("nausea", 10, 0),
     cobweb_cage: cobwebCage,
     obsidian_box: obsidianBox,
-    anvil_rain: anvilRain,
+    anvil_rain: falling(["anvil"], 6),
     zombie_ambush: armoredBabyZombies,
     slime_burst: (ctx) => spawnMobs(ctx, "minecraft:slime", 4),
     witch_spawn: (ctx) => spawnMobs(ctx, "minecraft:witch", 1),
