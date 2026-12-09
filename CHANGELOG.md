@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-12-09 - New Addon ALNMysteryCreeper
+
+### Added
+- **ALNMysteryCreeper**: New addon project created from a pack script.
+
 ## 2026-12-09 - New Script ALN-AlphabetGone
 
 ### Added
