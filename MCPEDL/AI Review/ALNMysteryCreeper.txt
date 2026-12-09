@@ -4,15 +4,16 @@
 
 - **Export request:** `MCPEDL/Addons/ALNMysteryCreeper`
 - **Destination:** `MCPEDL/Addons/ALNMysteryCreeper`
-- **CURRENT VERSION: v2 / NEXT UPDATE: v3**  (`MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md`)
+- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 18
+- **Text files:** 19
 - **Skipped binary:** 7
 - **Paths not found:** 0
 
 ### Files in this export
 
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/manifest.json`
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/extra_outcomes.ts`
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/luck_cooldown.ts`
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_announcer.ts`
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_pools.ts`
@@ -33,10 +34,11 @@
 
 ### Script / Function TOC
 
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/extra_outcomes.ts`: `safe` (L19), `later` (L27), `spread` (L28), `players` (L32), `anchors` (L40), `eachPlayer` (L45), `ring` (L51), `spawn` (L58), `mobs` (L73), `wear` (L82), `armor` (L88), `armoredBabyZombies` (L97), `drop` (L101), `buff` (L112), `aura` (L118), `temporary` (L126), `circle` (L138), `shell` (L146), `floorSwap` (L159), `falling` (L182), `rain` (L203), `boom` (L214), `blasts` (L220), `scatter` (L226), `line` (L227), `pumpkin` (L232), `rainbowSheep` (L246), `creepers` (L264), `raid` (L275), `launch` (L290), `move` (L295), `say` (L313), `clock` (L314), `weather` (L315), `both` (L316), `entry` (L475)
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/luck_cooldown.ts`: `claimGoodLuck` (L8)
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_announcer.ts`: `revealText` (L24), `burst` (L28), `announce` (L36)
-- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_pools.ts`: `pick` (L61), `rollOutcome` (L70), `consolationOutcome` (L75)
-- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts`: `safe` (L14), `at` (L22), `playersNear` (L26), `randomSpread` (L34), `dropItems` (L38), `dropper` (L53), `effectAura` (L57), `combine` (L67), `placeTemporary` (L73), `trappedPlayers` (L87), `cobwebCage` (L91), `obsidianBox` (L104), `anvilRain` (L122), `spawnMobs` (L151), `armorUp` (L165), `xpShower` (L174), `lightningStrike` (L188), `harmlessPop` (L203), `winnerBuff` (L207), `blast` (L215), `lightningSuperBlast` (L223), `chainSuperBlast` (L230), `hasExecutor` (L274), `executeOutcome` (L278)
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_pools.ts`: `pick` (L63), `rollOutcome` (L72), `consolationOutcome` (L77)
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts`: `safe` (L15), `at` (L23), `playersNear` (L27), `randomSpread` (L35), `dropItems` (L39), `dropper` (L54), `effectAura` (L58), `combine` (L68), `placeTemporary` (L74), `trappedPlayers` (L88), `cobwebCage` (L92), `obsidianBox` (L105), `anvilRain` (L123), `spawnMobs` (L152), `xpShower` (L167), `lightningStrike` (L181), `harmlessPop` (L196), `winnerBuff` (L200), `blast` (L208), `lightningSuperBlast` (L216), `chainSuperBlast` (L223), `hasExecutor` (L267), `executeOutcome` (L271)
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/main.ts`: `registerMysteryEngine` (L10)
 
 ### Skipped (binary): 7 file(s)
@@ -196,7 +198,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v2 / NEXT UPDATE: v3).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -792,17 +794,17 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 
 ## File Contents
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/manifest.json (53 lines, 910 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/manifest.json (53 lines, 911 bytes)
 
 ```
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MysteryCreeper (v2)",
-    "description": "Creepers that pop into 31 mystery outcomes. by ALNStudios",
+    "name": "ALN:MysteryCreeper (v3)",
+    "description": "Creepers that pop into 173 mystery outcomes. by ALNStudios",
     "uuid": "b1d16ad5-6383-45ac-a922-3750f305c04a",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -819,7 +821,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "entry": "scripts/main.js",
       "uuid": "dab95c48-ffec-425c-b6f1-4f04d63c10d1",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -829,7 +831,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "f151f81f-4108-45a3-be91-6e9c7c43d498",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -844,9 +846,497 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
+```
+
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/extra_outcomes.ts (484 lines, 22878 bytes)
+
+```
+import { EquipmentSlot, ItemStack, system, world, WeatherType } from "@minecraft/server";
+import type { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
+import type { BlastContext, MysteryMood, MysteryTier } from "./mystery_pools.js";
+
+type Run = (ctx: BlastContext) => void;
+
+export interface ExtraOutcome {
+  readonly key: string;
+  readonly title: string;
+  readonly weight: number;
+  readonly category: MysteryTier;
+  readonly mood: MysteryMood;
+  readonly run: Run;
+}
+
+const RADIUS = 10;
+const CREEPER_CAP = 8;
+
+function safe(action: () => void): void {
+  try {
+    action();
+  } catch {
+    return;
+  }
+}
+
+const later = (ticks: number, action: () => void) => system.runTimeout(() => safe(action), ticks);
+const spread = (n: number) => (Math.random() * 2 - 1) * n;
+const add = (p: Vector3, x: number, y: number, z: number): Vector3 => ({ x: p.x + x, y: p.y + y, z: p.z + z });
+const floor = (p: Vector3): Vector3 => ({ x: Math.floor(p.x), y: Math.floor(p.y), z: Math.floor(p.z) });
+
+function players(ctx: BlastContext): Player[] {
+  try {
+    return ctx.dimension.getPlayers({ location: ctx.location, maxDistance: RADIUS }).slice(0, 4);
+  } catch {
+    return [];
+  }
+}
+
+function anchors(ctx: BlastContext): Vector3[] {
+  const found = players(ctx).map((p) => p.location);
+  return found.length > 0 ? found : [ctx.location];
+}
+
+function eachPlayer(action: (player: Player, ctx: BlastContext) => void): Run {
+  return (ctx) => {
+    for (const player of players(ctx)) safe(() => action(player, ctx));
+  };
+}
+
+function ring(center: Vector3, radius: number, count: number): Vector3[] {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = (i / count) * Math.PI * 2;
+    return add(center, Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+  });
+}
+
+function spawn(dimension: Dimension, id: string, position: Vector3, spawnEvent?: string): Entity | undefined {
+  try {
+    return spawnEvent ? dimension.spawnEntity(id, position, { spawnEvent }) : dimension.spawnEntity(id, position);
+  } catch {
+    if (!spawnEvent) return undefined;
+    try {
+      const entity = dimension.spawnEntity(id, position);
+      entity.triggerEvent(spawnEvent);
+      return entity;
+    } catch {
+      return undefined;
+    }
+  }
+}
+
+function mobs(id: string, count: number, height = 0, event?: string, setup?: (mob: Entity) => void): Run {
+  return (ctx) => {
+    for (let i = 0; i < count; i++) {
+      const mob = spawn(ctx.dimension, id, add(ctx.location, spread(2.5), height, spread(2.5)), event);
+      if (mob && setup) safe(() => setup(mob));
+    }
+  };
+}
+
+function wear(slot: string, item: string): (mob: Entity) => void {
+  return (mob) => {
+    mob.runCommand(`replaceitem entity @s slot.armor.${slot} 0 ${item}`);
+  };
+}
+
+function armor(material: string): (mob: Entity) => void {
+  return (mob) => {
+    wear("head", `${material}_helmet`)(mob);
+    wear("chest", `${material}_chestplate`)(mob);
+    wear("legs", `${material}_leggings`)(mob);
+    wear("feet", `${material}_boots`)(mob);
+  };
+}
+
+export function armoredBabyZombies(ctx: BlastContext): void {
+  mobs("minecraft:zombie", 3, 0, "minecraft:as_baby", armor("iron"))(ctx);
+}
+
+function drop(item: string, per: number, pieces: number): Run {
+  return (ctx) => {
+    for (let i = 0; i < pieces; i++) {
+      later(i * 2 + 1, () => {
+        const stack = ctx.dimension.spawnItem(new ItemStack(item, per), add(ctx.location, 0, 0.8, 0));
+        stack.applyImpulse({ x: spread(0.2), y: 0.35, z: spread(0.2) });
+      });
+    }
+  };
+}
+
+function buff(effect: string, seconds: number, amplifier = 0): Run {
+  return (ctx) => safe(() => {
+    ctx.winner?.addEffect(effect, seconds * 20, { amplifier });
+  });
+}
+
+function aura(...effects: [string, number, number][]): Run {
+  return eachPlayer((player) => {
+    for (const [effect, seconds, amplifier] of effects) {
+      safe(() => player.addEffect(effect, seconds * 20, { amplifier }));
+    }
+  });
+}
+
+function temporary(dimension: Dimension, position: Vector3, block: string, ticks = 400): void {
+  safe(() => {
+    const target = dimension.getBlock(position);
+    if (!target || !target.isAir) return;
+    target.setType(block);
+    later(ticks, () => {
+      const current = dimension.getBlock(position);
+      if (current && current.typeId === block) current.setType("minecraft:air");
+    });
+  });
+}
+
+function circle(blocks: string[], radius: number, count = 16): Run {
+  return (ctx) => {
+    for (const anchor of anchors(ctx)) {
+      ring(floor(anchor), radius, count).forEach((spot, i) => temporary(ctx.dimension, floor(spot), blocks[i % blocks.length]));
+    }
+  };
+}
+
+function shell(block: string): Run {
+  return (ctx) => {
+    for (const anchor of anchors(ctx)) {
+      const base = floor(anchor);
+      for (const [x, z] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        temporary(ctx.dimension, add(base, x, 0, z), block);
+        temporary(ctx.dimension, add(base, x, 1, z), block);
+      }
+      temporary(ctx.dimension, add(base, 0, 2, 0), block);
+    }
+  };
+}
+
+function floorSwap(block: string, ticks = 200): Run {
+  return (ctx) => {
+    for (const anchor of anchors(ctx)) {
+      const base = add(floor(anchor), 0, -1, 0);
+      for (let x = -2; x <= 2; x++) {
+        for (let z = -2; z <= 2; z++) {
+          safe(() => {
+            const position = add(base, x, 0, z);
+            const target = ctx.dimension.getBlock(position);
+            const old = target?.typeId;
+            if (!target || !old || !/:(grass_block|dirt|stone|sand|deepslate|netherrack)$/.test(old)) return;
+            target.setType(block);
+            later(ticks, () => {
+              const current = ctx.dimension.getBlock(position);
+              if (current && current.typeId === block) current.setType(old);
+            });
+          });
+        }
+      }
+    }
+  };
+}
+
+function falling(blocks: string[], count: number, area = 2.5, height = 9): Run {
+  return (ctx) => {
+    const targets = anchors(ctx);
+    for (let i = 0; i < count; i++) {
+      const block = blocks[i % blocks.length];
+      const spot = floor(add(targets[i % targets.length], spread(area), height, spread(area)));
+      later(i * 3 + 1, () => {
+        ctx.dimension.runCommand(`setblock ${spot.x} ${spot.y} ${spot.z} ${block} keep`);
+      });
+      later(200 + i * 3, () => {
+        for (let y = spot.y; y >= spot.y - 24; y--) {
+          safe(() => {
+            const current = ctx.dimension.getBlock({ x: spot.x, y, z: spot.z });
+            if (current && current.typeId === `minecraft:${block}`) current.setType("minecraft:air");
+          });
+        }
+      });
+    }
+  };
+}
+
+function rain(id: string, count: number, height = 10, area = 4, gap = 3): Run {
+  return (ctx) => {
+    const targets = anchors(ctx);
+    for (let i = 0; i < count; i++) {
+      later(i * gap + 1, () => {
+        spawn(ctx.dimension, id, add(targets[i % targets.length], spread(area), height, spread(area)));
+      });
+    }
+  };
+}
+
+function boom(dimension: Dimension, position: Vector3, radius: number, fire = false, breaks = true): void {
+  safe(() => {
+    dimension.createExplosion(position, radius, { breaksBlocks: breaks, causesFire: fire });
+  });
+}
+
+function blasts(points: (center: Vector3) => Vector3[], radius: number, gap: number, fire = false, breaks = true): Run {
+  return (ctx) => {
+    points(ctx.location).forEach((point, i) => later(10 + i * gap, () => boom(ctx.dimension, point, radius, fire, breaks)));
+  };
+}
+
+const scatter = (count: number, area: number) => (c: Vector3) => Array.from({ length: count }, () => add(c, spread(area), 0, spread(area)));
+const line = (c: Vector3) => {
+  const angle = Math.random() * Math.PI * 2;
+  return Array.from({ length: 6 }, (_, i) => add(c, Math.cos(angle) * i * 2.5, 0, Math.sin(angle) * i * 2.5));
+};
+
+function pumpkin(block: string): Run {
+  return eachPlayer((player) => {
+    const gear = player.getComponent("minecraft:equippable");
+    const bag = player.getComponent("minecraft:inventory")?.container;
+    if (!gear || !bag) return;
+    const old = gear.getEquipment(EquipmentSlot.Head);
+    if (old) {
+      if (bag.emptySlotsCount === 0) return;
+      bag.addItem(old);
+    }
+    gear.setEquipment(EquipmentSlot.Head, new ItemStack(block, 1));
+  });
+}
+
+function rainbowSheep(count: number, event?: string): Run {
+  return (ctx) => {
+    const flock: Entity[] = [];
+    for (let i = 0; i < count; i++) {
+      const sheep = spawn(ctx.dimension, "minecraft:sheep", add(ctx.location, spread(3), 0, spread(3)), event);
+      if (sheep) flock.push(sheep);
+    }
+    let step = 0;
+    const timer = system.runInterval(() => {
+      flock.forEach((sheep, i) => safe(() => {
+        const color = sheep.getComponent("minecraft:color");
+        if (color) color.value = (step + i * 2) % 16;
+      }));
+      if (++step > 60) system.clearRun(timer);
+    }, 10);
+  };
+}
+
+function creepers(count: number, event?: string): Run {
+  return (ctx) => {
+    let nearby = 0;
+    safe(() => {
+      nearby = ctx.dimension.getEntities({ type: "minecraft:creeper", location: ctx.location, maxDistance: 24 }).length;
+    });
+    const allowed = Math.max(0, Math.min(count, CREEPER_CAP - nearby));
+    ring(ctx.location, 5, allowed).forEach((spot) => spawn(ctx.dimension, "minecraft:creeper", spot, event));
+  };
+}
+
+function raid(ctx: BlastContext): void {
+  const waves: [string, number][][] = [
+    [["minecraft:pillager", 4]],
+    [["minecraft:vindicator", 3], ["minecraft:witch", 1]],
+    [["minecraft:ravager", 1], ["minecraft:evocation_illager", 1], ["minecraft:pillager", 2]],
+  ];
+  waves.forEach((wave, i) => later(i * 300 + 20, () => {
+    for (const player of players(ctx)) player.onScreenDisplay.setTitle(`§cRaid Wave ${i + 1}`);
+    ctx.dimension.playSound("raid.horn", ctx.location, { volume: 4 });
+    for (const [id, count] of wave) {
+      for (let n = 0; n < count; n++) spawn(ctx.dimension, id, add(ctx.location, spread(6), 1, spread(6)));
+    }
+  }));
+}
+
+const launch = (power: number, safeFall: boolean): Run => eachPlayer((player) => {
+  if (safeFall) player.addEffect("slow_falling", 300);
+  player.applyKnockback({ x: 0, z: 0 }, power);
+});
+
+const move = (dx: () => number, dy: number, dz: () => number): Run => eachPlayer((player) => {
+  if (dy > 0) player.addEffect("slow_falling", 400);
+  player.tryTeleport(add(player.location, dx(), dy, dz()), { checkForBlocks: true });
+});
+
+const shuffleHotbar: Run = eachPlayer((player) => {
+  const bag = player.getComponent("minecraft:inventory")?.container;
+  if (!bag) return;
+  for (let i = 8; i > 0; i--) bag.swapItems(i, Math.floor(Math.random() * (i + 1)), bag);
+});
+
+const swapPlaces: Run = (ctx) => {
+  const group = players(ctx);
+  if (group.length === 1) return move(() => spread(8), 0, () => spread(8))(ctx);
+  const spots = group.map((p) => p.location);
+  group.forEach((p, i) => safe(() => p.teleport(spots[(i + 1) % spots.length])));
+};
+
+const say = (title: string, subtitle: string): Run => eachPlayer((player) => player.onScreenDisplay.setTitle(title, { subtitle, fadeInDuration: 5, stayDuration: 50, fadeOutDuration: 10 }));
+const clock = (time: number): Run => () => safe(() => world.setTimeOfDay(time));
+const weather = (type: WeatherType): Run => (ctx) => safe(() => ctx.dimension.setWeather(type, 1200));
+const both = (...runs: Run[]): Run => (ctx) => runs.forEach((run) => safe(() => run(ctx)));
+
+const GOOD: [string, string, number, Run][] = [
+  ["iron_pocket", "Iron Pocket", 5, drop("minecraft:iron_ingot", 1, 3)],
+  ["gold_pocket", "Gold Pocket", 4, drop("minecraft:gold_ingot", 1, 2)],
+  ["coal_sack", "Coal Sack", 5, drop("minecraft:coal", 2, 3)],
+  ["copper_coins", "Copper Coins", 5, drop("minecraft:copper_ingot", 2, 3)],
+  ["redstone_spill", "Redstone Spill", 4, drop("minecraft:redstone", 2, 3)],
+  ["lapis_splash", "Lapis Splash", 4, drop("minecraft:lapis_lazuli", 2, 3)],
+  ["amethyst_gems", "Amethyst Gems", 3, drop("minecraft:amethyst_shard", 1, 3)],
+  ["golden_snack", "Golden Apple Snack", 1, drop("minecraft:golden_apple", 1, 1)],
+  ["golden_carrots", "Golden Carrots", 3, drop("minecraft:golden_carrot", 1, 3)],
+  ["bakery_box", "Bakery Box", 4, drop("minecraft:bread", 1, 4)],
+  ["steak_dinner", "Steak Dinner", 4, drop("minecraft:cooked_beef", 1, 3)],
+  ["pie_party", "Pumpkin Pie Party", 3, drop("minecraft:pumpkin_pie", 1, 3)],
+  ["glow_snack", "Glow Berry Bunch", 3, drop("minecraft:glow_berries", 2, 3)],
+  ["honey_gift", "Honey Gift", 2, drop("minecraft:honey_bottle", 1, 2)],
+  ["quiver_refill", "Quiver Refill", 4, drop("minecraft:arrow", 4, 3)],
+  ["torch_bundle", "Torch Bundle", 4, drop("minecraft:torch", 4, 3)],
+  ["pearl_pair", "Pearl Pair", 2, drop("minecraft:ender_pearl", 1, 2)],
+  ["name_tag_gift", "Name Tag Gift", 2, drop("minecraft:name_tag", 1, 1)],
+  ["saddle_up", "Saddle Up", 2, drop("minecraft:saddle", 1, 1)],
+  ["slime_jar", "Slime Ball Jar", 3, drop("minecraft:slime_ball", 1, 4)],
+  ["bone_meal_bag", "Bone Meal Bag", 3, drop("minecraft:bone_meal", 3, 3)],
+  ["wind_gift", "Wind Charge Gift", 2, drop("minecraft:wind_charge", 2, 2)],
+  ["firework_kit", "Firework Kit", 3, drop("minecraft:firework_rocket", 3, 2)],
+  ["disc_drop", "Music Disc Drop", 1, drop("minecraft:music_disc_cat", 1, 1)],
+  ["haste_hands", "Haste Hands", 4, buff("haste", 45, 1)],
+  ["night_eyes", "Night Eyes", 3, buff("night_vision", 90)],
+  ["fire_proof", "Fire Proof", 3, buff("fire_resistance", 60)],
+  ["gills", "Temporary Gills", 2, buff("water_breathing", 90)],
+  ["strong_arm", "Strong Arm", 3, buff("strength", 30)],
+  ["bonus_hearts", "Bonus Hearts", 3, buff("absorption", 60, 1)],
+  ["tough_skin", "Tough Skin", 3, buff("resistance", 30)],
+  ["full_belly", "Full Belly", 3, buff("saturation", 3)],
+  ["ghost_mode", "Ghost Mode", 2, buff("invisibility", 30)],
+  ["village_hero", "Village Hero", 1, buff("village_hero", 120)],
+  ["allay_friend", "Allay Friend", 2, mobs("minecraft:allay", 1)],
+  ["golem_bodyguard", "Iron Golem Bodyguard", 1, mobs("minecraft:iron_golem", 1)],
+  ["wolf_pack", "Wolf Pack", 2, mobs("minecraft:wolf", 3)],
+  ["cat_cafe", "Cat Cafe", 2, mobs("minecraft:cat", 4)],
+  ["snow_squad", "Snow Golem Squad", 2, mobs("minecraft:snow_golem", 3)],
+  ["horse_ride", "Free Horse", 2, mobs("minecraft:horse", 1)],
+];
+
+const CURSES: [string, string, number, Run][] = [
+  ["dark_veil", "Dark Veil", 2, aura(["darkness", 12, 0])],
+  ["noodle_arms", "Noodle Arms", 2, aura(["weakness", 30, 1])],
+  ["wither_touch", "Wither Touch", 1, aura(["wither", 6, 0])],
+  ["rocket_levitation", "Rocket Levitation", 1, aura(["levitation", 4, 3], ["slow_falling", 20, 0])],
+  ["frozen_feet", "Frozen Feet", 2, aura(["slowness", 6, 5])],
+  ["dizzy_dark", "Dizzy Dark", 1, aura(["nausea", 10, 0], ["blindness", 5, 0])],
+  ["infested", "Infested", 1, aura(["infested", 45, 0])],
+  ["oozing", "Oozing", 1, aura(["oozing", 45, 0])],
+  ["weaving", "Weaving", 1, aura(["weaving", 45, 0])],
+  ["wind_charged", "Wind Charged", 1, aura(["wind_charged", 45, 0])],
+  ["moon_gravity", "Moon Gravity", 2, aura(["jump_boost", 25, 3], ["slow_falling", 25, 0])],
+  ["turbo_legs", "Uncontrollable Turbo Legs", 2, aura(["speed", 20, 6])],
+  ["sky_launch", "Sky Launch", 2, launch(2, true)],
+  ["bunny_hop", "Surprise Hop", 2, launch(0.8, false)],
+  ["sky_drop", "Skydiving Lesson", 1, move(() => 0, 30, () => 0)],
+  ["blink", "Random Blink", 2, move(() => spread(12), 0, () => spread(12))],
+  ["place_swap", "Place Swap", 1, swapPlaces],
+  ["hotbar_scramble", "Hotbar Scramble", 2, shuffleHotbar],
+  ["spin_out", "Spin Out", 2, eachPlayer((p) => p.setRotation({ x: 0, y: Math.random() * 360 - 180 }))],
+];
+
+const FUN: [string, string, number, Run][] = [
+  ["rainbow_sheep", "Rainbow Sheep Disco", 3, rainbowSheep(6)],
+  ["rainbow_lambs", "Rainbow Lambs", 2, rainbowSheep(8, "spawn_baby")],
+  ["pumpkin_head", "Pumpkin Head", 3, pumpkin("minecraft:carved_pumpkin")],
+  ["lantern_head", "Jack o'Lantern Head", 1, pumpkin("minecraft:lit_pumpkin")],
+  ["pig_parade", "Pig Parade", 2, mobs("minecraft:pig", 5)],
+  ["chicken_rain", "Chicken Rain", 2, rain("minecraft:chicken", 8)],
+  ["cow_drop", "Falling Cows", 1, rain("minecraft:cow", 4, 4)],
+  ["bunny_burst", "Bunny Burst", 2, mobs("minecraft:rabbit", 6)],
+  ["frog_chorus", "Frog Chorus", 1, mobs("minecraft:frog", 5)],
+  ["goat_gang", "Goat Gang", 1, mobs("minecraft:goat", 3)],
+  ["panda_picnic", "Panda Picnic", 1, mobs("minecraft:panda", 2)],
+  ["llama_drama", "Llama Drama", 1, mobs("minecraft:llama", 3)],
+  ["bat_cloud", "Bat Cloud", 2, mobs("minecraft:bat", 8, 2)],
+  ["bee_buzz", "Bee Buzz", 1, mobs("minecraft:bee", 4, 1)],
+  ["fox_den", "Fox Den", 1, mobs("minecraft:fox", 3)],
+  ["axolotl_oops", "Axolotl Oops", 1, mobs("minecraft:axolotl", 3)],
+  ["mooshroom_visit", "Mooshroom Visit", 1, mobs("minecraft:mooshroom", 2)],
+  ["camel_caravan", "Camel Caravan", 1, mobs("minecraft:camel", 2)],
+  ["armadillo_roll", "Armadillo Roll", 1, mobs("minecraft:armadillo", 3)],
+  ["turtle_trip", "Turtle Trip", 1, mobs("minecraft:turtle", 3)],
+  ["sniffer_surprise", "Sniffer Surprise", 1, mobs("minecraft:sniffer", 1)],
+  ["flower_ring", "Flower Ring", 2, circle(["minecraft:poppy", "minecraft:dandelion", "minecraft:cornflower"], 3)],
+  ["rainbow_ring", "Rainbow Wool Ring", 2, circle(["red", "orange", "yellow", "lime", "light_blue", "purple"].map((c) => `minecraft:${c}_wool`), 4, 24)],
+  ["fake_jackpot", "Totally Real Jackpot", 2, say("§bJACKPOT!", "§7...just kidding")],
+  ["boo", "Boo!", 2, both(say("§4BOO!", ""), (ctx) => ctx.dimension.playSound("mob.ghast.scream", ctx.location))],
+  ["instant_night", "Instant Night", 1, clock(18000)],
+  ["instant_noon", "Instant Noon", 1, clock(6000)],
+  ["thunder_call", "Thunder Call", 1, weather(WeatherType.Thunder)],
+  ["rain_dance", "Rain Dance", 1, weather(WeatherType.Rain)],
+  ["clear_sky", "Clear Sky", 1, weather(WeatherType.Clear)],
+];
+
+const TRAPS: [string, string, number, Run][] = [
+  ["falling_anvils", "Falling Anvils", 3, falling(["anvil"], 10)],
+  ["anvil_hailstorm", "Anvil Hailstorm", 1, falling(["anvil"], 24, 5, 14)],
+  ["sand_slide", "Sand Slide", 2, falling(["sand"], 20, 1.5)],
+  ["gravel_dump", "Gravel Dump", 2, falling(["gravel"], 20, 1.5)],
+  ["powder_paint", "Paint Powder Storm", 2, falling(["red_concrete_powder", "yellow_concrete_powder", "lime_concrete_powder", "blue_concrete_powder"], 20, 4)],
+  ["five_creepers", "Five Creeper Reunion", 3, creepers(5)],
+  ["charged_visitor", "Charged Visitor", 1, creepers(1, "minecraft:become_charged")],
+  ["raid_party", "Raid Party", 2, raid],
+  ["bad_omen", "Ominous Mark", 1, aura(["bad_omen", 600, 0])],
+  ["spider_nest", "Spider Nest", 2, mobs("minecraft:spider", 4)],
+  ["cave_crawlers", "Cave Crawlers", 1, mobs("minecraft:cave_spider", 3)],
+  ["skeleton_squad", "Skeleton Squad", 2, mobs("minecraft:skeleton", 3, 0, undefined, wear("head", "leather_helmet"))],
+  ["stray_patrol", "Frosty Stray Patrol", 1, mobs("minecraft:stray", 3)],
+  ["bogged_ambush", "Bogged Ambush", 1, mobs("minecraft:bogged", 3)],
+  ["husk_horde", "Husk Horde", 2, mobs("minecraft:husk", 4)],
+  ["drowned_visit", "Lost Drowned", 1, mobs("minecraft:drowned", 3)],
+  ["villager_zombies", "Zombie Villager Meeting", 1, mobs("minecraft:zombie_villager_v2", 3)],
+  ["pumpkin_zombies", "Pumpkin Zombies", 2, mobs("minecraft:zombie", 4, 0, "minecraft:as_adult", wear("head", "carved_pumpkin"))],
+  ["diamond_zombie", "Diamond Dressed Zombie", 1, mobs("minecraft:zombie", 1, 0, "minecraft:as_adult", armor("diamond"))],
+  ["tiny_golds", "Golden Baby Gang", 2, mobs("minecraft:zombie", 4, 0, "minecraft:as_baby", armor("golden"))],
+  ["phantom_flight", "Phantom Flight", 1, mobs("minecraft:phantom", 3, 12)],
+  ["blaze_trio", "Blaze Trio", 1, mobs("minecraft:blaze", 3, 2)],
+  ["magma_bounce", "Magma Bounce", 1, mobs("minecraft:magma_cube", 4)],
+  ["vex_swarm", "Vex Swarm", 1, mobs("minecraft:vex", 4, 2)],
+  ["endermite_itch", "Endermite Itch", 1, mobs("minecraft:endermite", 5)],
+  ["enderman_stare", "Staring Contest", 1, mobs("minecraft:enderman", 2)],
+  ["breeze_blow", "Breeze Brawl", 1, mobs("minecraft:breeze", 2)],
+  ["wither_guards", "Wither Skeleton Guards", 1, mobs("minecraft:wither_skeleton", 2)],
+  ["ravager_rampage", "Ravager Rampage", 1, mobs("minecraft:ravager", 1)],
+  ["slime_sky", "Slime From Above", 1, rain("minecraft:slime", 6)],
+  ["arrow_shower", "Arrow Shower", 2, rain("minecraft:arrow", 30, 14, 4, 1)],
+  ["lightning_storm", "Lightning Storm", 1, rain("minecraft:lightning_bolt", 8, 0, 7, 8)],
+  ["glass_jar", "Glass Jar", 2, shell("minecraft:glass")],
+  ["ice_prison", "Ice Prison", 1, shell("minecraft:packed_ice")],
+  ["jail_time", "Jail Time", 1, shell("minecraft:iron_bars")],
+  ["hay_stack", "Stuck In The Hay", 1, shell("minecraft:hay_block")],
+  ["pumpkin_patch", "Pumpkin Patch Wall", 1, circle(["minecraft:pumpkin"], 2, 12)],
+  ["web_circle", "Web Circle", 1, circle(["minecraft:web"], 2, 12)],
+  ["hot_floor", "The Floor Is Magma", 1, floorSwap("minecraft:magma")],
+  ["sticky_floor", "Sticky Honey Floor", 1, floorSwap("minecraft:honey_block")],
+  ["slippery_floor", "Slippery Ice Floor", 1, floorSwap("minecraft:blue_ice")],
+  ["bouncy_floor", "Bouncy Slime Floor", 2, floorSwap("minecraft:slime")],
+  ["soul_floor", "Soul Sand Swamp", 1, floorSwap("minecraft:soul_sand")],
+];
+
+const BOOMS: [string, string, number, string, Run][] = [
+  ["tnt_above", "TNT From Above", 3, "badluck", rain("minecraft:tnt", 4, 8, 2, 6)],
+  ["tnt_carpet", "TNT Carpet Bombing", 1, "badluck", rain("minecraft:tnt", 10, 14, 7, 4)],
+  ["cluster_bomb", "Cluster Explosion", 3, "badluck", both(blasts((c) => [c], 3, 0), (ctx) => later(20, () => blasts(scatter(8, 7), 2, 3)(ctx)))],
+  ["ring_of_fire", "Ring Of Fire", 1, "badluck", blasts((c) => ring(c, 6, 8), 2, 3, true)],
+  ["shock_ring", "Shockwave Ring", 2, "badluck", blasts((c) => ring(c, 4, 6), 2, 0, false, false)],
+  ["walking_blast", "Walking Explosion", 1, "badluck", blasts(line, 2.5, 6)],
+  ["popcorn", "Popcorn Blasts", 2, "badluck", blasts(scatter(12, 5), 1, 4, false, false)],
+  ["sky_burst", "Sky Burst", 2, "badluck", blasts((c) => scatter(5, 3)(add(c, 0, 10, 0)), 3, 5, false, false)],
+  ["tower_blast", "Tower Of Booms", 1, "badluck", blasts((c) => [0, 3, 6, 9].map((y) => add(c, 0, y, 0)), 3, 5)],
+  ["firework_show", "Firework Show", 3, "confetti", rain("minecraft:fireworks_rocket", 14, 1, 4, 5)],
+];
+
+const entry = (category: MysteryTier, mood: MysteryMood) => ([key, title, weight, run]: [string, string, number, Run]): ExtraOutcome => ({ key, title, weight, category, mood, run });
+
+export const EXTRA_OUTCOMES: readonly ExtraOutcome[] = [
+  ...GOOD.map(entry("good_luck", "goodluck")),
+  ...CURSES.map(entry("status_effects", "badluck")),
+  ...FUN.map(entry("bad_luck_traps", "confetti")),
+  ...TRAPS.map(entry("bad_luck_traps", "badluck")),
+  ...BOOMS.map(([key, title, weight, mood, run]): ExtraOutcome => ({ key, title, weight, category: "explosions", mood: mood as MysteryMood, run })),
+];
 ```
 
 ## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/luck_cooldown.ts (21 lines, 716 bytes)
@@ -930,10 +1420,11 @@ export function announce(ctx: BlastContext, outcome: MysteryOutcome): void {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_pools.ts (78 lines, 3768 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_pools.ts (80 lines, 3946 bytes)
 
 ```
 import type { Dimension, Player, Vector3 } from "@minecraft/server";
+import { EXTRA_OUTCOMES } from "./extra_outcomes.js";
 
 export type MysteryTier = "good_luck" | "status_effects" | "bad_luck_traps" | "explosions";
 export type MysteryMood = "goodluck" | "badluck" | "confetti";
@@ -989,6 +1480,7 @@ export const MYSTERY_OUTCOMES: readonly MysteryOutcome[] = [
   o(29, "mega_blast", "Mega Blast", 2, "explosions", "badluck"),
   o(30, "lightning_super_blast", "Lightning Super Explosion", 1, "explosions", "badluck"),
   o(31, "chain_super_blast", "Chain Super Blast", 1, "explosions", "badluck"),
+  ...EXTRA_OUTCOMES.map((extra, index) => o(32 + index, extra.key, extra.title, extra.weight, extra.category, extra.mood)),
 ];
 
 export const GOOD_LUCK_CHANCE = 0.1;
@@ -1012,12 +1504,13 @@ export function consolationOutcome(): MysteryOutcome {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts (282 lines, 9408 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts (275 lines, 8933 bytes)
 
 ```
-import { EquipmentSlot, ItemStack, system } from "@minecraft/server";
+import { ItemStack, system } from "@minecraft/server";
 import type { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
 import type { BlastContext, MysteryOutcome } from "./mystery_pools.js";
+import { armoredBabyZombies, EXTRA_OUTCOMES } from "./extra_outcomes.js";
 
 type Executor = (ctx: BlastContext) => void;
 
@@ -1179,14 +1672,6 @@ function spawnMobs(ctx: BlastContext, entityId: string, count: number, setup?: (
   }
 }
 
-function armorUp(mob: Entity): void {
-  const equippable = mob.getComponent("minecraft:equippable");
-  if (!equippable) return;
-  safe(() => equippable.setEquipment(EquipmentSlot.Head, new ItemStack("minecraft:iron_helmet", 1)));
-  safe(() => equippable.setEquipment(EquipmentSlot.Chest, new ItemStack("minecraft:iron_chestplate", 1)));
-  safe(() => equippable.setEquipment(EquipmentSlot.Legs, new ItemStack("minecraft:iron_leggings", 1)));
-  safe(() => equippable.setEquipment(EquipmentSlot.Feet, new ItemStack("minecraft:iron_boots", 1)));
-}
 
 function xpShower(ctx: BlastContext): void {
   for (let i = 0; i < 6; i++) {
@@ -1270,7 +1755,7 @@ const EXECUTORS: Record<string, Executor> = {
   cobweb_cage: cobwebCage,
   obsidian_box: obsidianBox,
   anvil_rain: anvilRain,
-  zombie_ambush: (ctx) => spawnMobs(ctx, "minecraft:zombie<minecraft:as_baby>", 3, armorUp),
+  zombie_ambush: armoredBabyZombies,
   slime_burst: (ctx) => spawnMobs(ctx, "minecraft:slime", 4),
   witch_spawn: (ctx) => spawnMobs(ctx, "minecraft:witch", 1),
   silverfish_swarm: (ctx) => spawnMobs(ctx, "minecraft:silverfish", 5),
@@ -1293,12 +1778,12 @@ export function hasExecutor(key: string): boolean {
 }
 
 export function executeOutcome(outcome: MysteryOutcome, ctx: BlastContext): void {
-  const executor = EXECUTORS[outcome.key] ?? harmlessPop;
+  const executor = EXECUTORS[outcome.key] ?? EXTRA_OUTCOMES.find((extra) => extra.key === outcome.key)?.run ?? harmlessPop;
   safe(() => executor(ctx));
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/README.md (14 lines, 1571 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/README.md (14 lines, 1617 bytes)
 
 ```
 # Script modules
@@ -1306,7 +1791,7 @@ export function executeOutcome(outcome: MysteryOutcome, ctx: BlastContext): void
 Pure TypeScript, compiled to JavaScript at build time. Entry: `scripts/main.js`.
 
 - `scripts/main.ts`: after the world loads, subscribes once to the explosion before-event. For a Creeper source it cancels the blast, then removes the Creeper and runs a random outcome in the next tick. Depends on all four `lib/` modules.
-- `lib/mystery_pools.ts`: the 31 weighted outcomes (id, key, title, weight, category, mood), `rollOutcome()` and the `BlastContext` type. Good Luck is a 10% roll. Tiers: good_luck 8, status_effects 5, bad_luck_traps 10, explosions 8.
+- `lib/mystery_pools.ts`: 173 weighted outcomes (32 onward come from `lib/extra_outcomes.ts`) (id, key, title, weight, category, mood), `rollOutcome()` and the `BlastContext` type. Good Luck is a 10% roll. Tiers: good_luck 48, status_effects 24, bad_luck_traps 83, explosions 18.
 - `lib/outcome_executors.ts`: one handler per outcome key and `executeOutcome()`. Drops items, applies effects within 12 blocks, places temporary cobweb and obsidian (cleared after 600 ticks), drops and cleans up anvils, spawns capped mobs, runs explosions. Every handler is wrapped so one failure never stops the engine.
 - `lib/luck_cooldown.ts`: 5 minute Good Luck cooldown per player, stored as a player dynamic property.
 - `lib/mystery_announcer.ts`: action-bar reveal text, one custom particle burst per mood and the three reveal sounds. Depends on `lib/mystery_pools.ts` types.
@@ -1355,12 +1840,20 @@ function registerMysteryEngine(): void {
 world.afterEvents.worldLoad.subscribe(registerMysteryEngine);
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md (25 lines, 1167 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md (33 lines, 1516 bytes)
 
 ```
 # Changelog — ALN:MysteryCreeper
 
 ---
+
+## [v3] - 2026-12-09 - Mystery Overload
+
+### Added
+- **142 New Outcomes**: 173 total, including Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head and Raid Party.
+
+### Fixed
+- **Baby Zombie Ambush**: Spawns with the baby spawn event option, with a fallback, and armor is equipped by command.
 
 ## [v2] - 2026-12-09 - Fair Luck
 
@@ -1384,17 +1877,17 @@ world.afterEvents.worldLoad.subscribe(registerMysteryEngine);
 - **Reveal Feedback**: The action bar shows the outcome number and name, with particles and three reveal sounds.
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/DESCRIPTION.md (88 lines, 4916 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/DESCRIPTION.md (92 lines, 5273 bytes)
 
 ```
-# ALN:MysteryCreeper — Creepers With 31 Mystery Pops
+# ALN:MysteryCreeper — Creepers With 173 Mystery Pops
 
 **By ALNStudios**
 
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Every Creeper blast turns into one of 31 mystery outcomes, from Emerald Pouch to Lightning Super Explosion.**
+**Every Creeper blast turns into one of 173 mystery outcomes, from Emerald Pouch to Lightning Super Explosion.**
 
 > Creepers keep their normal look, and every blast becomes a random reveal with a 10% chance of Good Luck. Suits players who want each Creeper encounter to be a gamble.
 
@@ -1409,8 +1902,8 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 - **How It Works**: The closest player within 16 blocks wins, then waits 5 minutes before winning again. A pop during that wait becomes a harmless Confetti Pop.
 - **Good To Know**: Killing a Creeper gives only its normal drops.
 
-### 31 Mystery Outcomes
-- **What Happens**: The pool holds 8 Good Luck rewards, 5 debuffs, 10 Bad-Luck Traps and 8 Explosions.
+### 173 Mystery Outcomes
+- **What Happens**: The pool holds 48 Good Luck rewards, 24 effects and player tricks, 83 traps, mobs and surprises, and 18 Explosions.
 - **Good To Know**: Confetti Pop, Fizzle Pop and Party Poppers are harmless fake-outs.
 
 ### Reveal Particles
@@ -1424,12 +1917,16 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 - **Good To Know**: Cobweb and Obsidian traps remove themselves after 30 seconds. Fallen anvils are removed after about 10 seconds.
 
 ### Explosions
-- **What Happens**: Normal Blast, Fiery Blast, Mega Blast, Lightning Super Explosion and Chain Super Blast damage the area and break blocks.
-- **Good To Know**: The normal Creeper blast is replaced, so a Creeper only damages blocks when one of these five outcomes is rolled.
+- **What Happens**: Blast outcomes such as Normal Blast, Mega Blast and Cluster Explosion damage the area and break blocks.
+- **Good To Know**: The normal Creeper blast is replaced by the rolled outcome.
 
 ### Reveal Sounds
 - **What Happens**: A festive chime marks Good Luck, a low ominous horn marks bad luck, and a party pop marks the confetti fake-outs.
 - **Good To Know**: Fully restart Minecraft after installing so the new sounds load.
+
+### New Surprises
+- **What Happens**: Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head, a three-wave Raid Party, pets, weather and time changes, floor swaps, blast patterns and more.
+- **Good To Know**: TNT, anvils, arrows, lightning and explosions can hurt you and damage builds. Temporary blocks can stay if you leave the world before they clear. Hostile mobs do not stay on Peaceful.
 
 ## How to Use
 
@@ -1439,7 +1936,7 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 
 ## Common Questions
 
-- **Does every Creeper blast break blocks?**: No. Only the five explosion outcomes break blocks; the other 26 outcomes replace the blast.
+- **Does every Creeper blast break blocks?**: No. It depends on the outcome rolled.
 - **Can I get stuck in a trap?**: Cobweb and Obsidian traps clear themselves after 30 seconds.
 
 ## Compatibility
@@ -1484,17 +1981,21 @@ Minecraft Bedrock add-on, ALN:MysteryCreeper Bedrock mod, mystery Creeper, myste
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/README.md (19 lines, 811 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/README.md (23 lines, 1052 bytes)
 
 ```
 # ALNMysteryCreeper
+
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **ALNMysteryCreeper** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNMysteryCreeper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMysteryCreeper/ALNMysteryCreeper%20V2.mcaddon)
+- **Direct download:** [Download ALNMysteryCreeper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMysteryCreeper/ALNMysteryCreeper%20V3.mcaddon)
 
 ## Installation
 
@@ -1513,11 +2014,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MysteryCreeper (v2)",
+    "name": "ALN:MysteryCreeper (v3)",
     "description": "Mystery Creeper particles and reveal sounds. by ALNStudios",
     "uuid": "f151f81f-4108-45a3-be91-6e9c7c43d498",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -1532,7 +2033,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "addbdd2c-8cd5-4d6c-b341-cf4324a20ed6",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -1543,7 +2044,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
 ```

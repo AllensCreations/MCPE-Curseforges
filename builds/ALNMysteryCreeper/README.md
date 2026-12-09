@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNMysteryCreeper** by ALNS
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNMysteryCreeper V2.mcaddon`** | `.mcaddon` | ~53 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMysteryCreeper/ALNMysteryCreeper%20V2.mcaddon) |
+| **`ALNMysteryCreeper V3.mcaddon`** | `.mcaddon` | ~67 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMysteryCreeper/ALNMysteryCreeper%20V3.mcaddon) |
 
 ---
 
