@@ -1,8 +1,8 @@
 {
-  "changelog_version": "3.0.0",
-  "manifest_version": "3.0.0",
+  "changelog_version": "4.0.0",
+  "manifest_version": "4.0.0",
   "packages": {
-    "ALNMysteryCreeper V3.mcaddon": "9a2307f2787891addee3df8cd4d6df49e4da1069edf8a305246f58fbd918547c"
+    "ALNMysteryCreeper V4.mcaddon": "80436542e8b14b7ecc99aca0320f7e2afaaed657c680edd8849ad6cb6ed7d392"
   },
-  "source_sha256": "3c64af8ab5956c81d976c38882c4a9440184b9306a256e9b7da944fd32ad095a"
+  "source_sha256": "d9f6594c6390dfee9396524b73d6f214ffbeaa8c50eae00c11a4896ade8eada2"
 }

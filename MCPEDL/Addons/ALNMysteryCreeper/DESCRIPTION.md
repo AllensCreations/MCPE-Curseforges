@@ -88,3 +88,4 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:MysteryCreeper Bedrock mod, mystery Creeper, mystery explosion, Creeper loot, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+

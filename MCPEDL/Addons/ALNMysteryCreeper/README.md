@@ -9,7 +9,7 @@ Download the current release of **ALNMysteryCreeper** for Minecraft Bedrock Edit
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNMysteryCreeper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMysteryCreeper/ALNMysteryCreeper%20V3.mcaddon)
+- **Direct download:** [Download ALNMysteryCreeper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMysteryCreeper/ALNMysteryCreeper%20V4.mcaddon)
 
 ## Installation
 

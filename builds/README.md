@@ -67,7 +67,7 @@ This directory stores compiled Add-ons (`.mcaddon`), Maps (`.mcworld`), Scripts 
 | **More Pets** | Add-on (.mcaddon) | [Download (.mcaddon)](More-Pets/MorePets%20V1.mcaddon) | [`More-Pets/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/More-Pets/) |
 | **ALNSideTrapdoors** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNSideTrapdoors/ALNSideTrapdoors%20V10.mcaddon) | [`ALNSideTrapdoors/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNSideTrapdoors/) |
 | **ALNPlantableOres** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNPlantableOres/ALNPlantableOres%20V2.0.2.mcaddon) | [`ALNPlantableOres/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNPlantableOres/) |
-| **ALNMysteryCreeper** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNMysteryCreeper/ALNMysteryCreeper%20V3.mcaddon) | [`ALNMysteryCreeper/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNMysteryCreeper/) |
+| **ALNMysteryCreeper** | Add-on (.mcaddon) | [Download (.mcaddon)](ALNMysteryCreeper/ALNMysteryCreeper%20V4.mcaddon) | [`ALNMysteryCreeper/`](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/builds/ALNMysteryCreeper/) |
 
 ### Worlds and Maps
 

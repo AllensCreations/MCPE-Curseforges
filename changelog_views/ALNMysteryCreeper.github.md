@@ -1,12 +1,22 @@
 # Changelog — ALN:MysteryCreeper
 
-## [v3] - 2026-12-09 - Mystery Overload
-
-### Added
-- **142 New Outcomes**: 173 total, including Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head and Raid Party.
+## [v4] - 2026-12-09 - Safety Update
 
 ### Fixed
+- **Safety Fixes Included**: Falling-block cleanup spares existing terrain, temporary traps clear after rejoining, and summoned mobs are limited.
+
+<details>
+<summary><b>3.0.x</b> (1 release)</summary>
+
+### [v3] - 2026-12-09 - Mystery Overload
+
+#### Added
+- **142 New Outcomes**: 173 total, including Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head and Raid Party.
+
+#### Fixed
 - **Baby Zombie Ambush**: Spawns with the baby spawn event option, with a fallback, and armor is equipped by command.
+
+</details>
 
 <details>
 <summary><b>2.0.x</b> (1 release)</summary>

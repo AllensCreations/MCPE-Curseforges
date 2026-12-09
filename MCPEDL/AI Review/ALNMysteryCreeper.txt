@@ -4,9 +4,9 @@
 
 - **Export request:** `MCPEDL/Addons/ALNMysteryCreeper`
 - **Destination:** `MCPEDL/Addons/ALNMysteryCreeper`
-- **CURRENT VERSION: v3 / NEXT UPDATE: v4**  (`MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md`)
+- **CURRENT VERSION: v4 / NEXT UPDATE: v5**  (`MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
-- **Text files:** 19
+- **Text files:** 20
 - **Skipped binary:** 7
 - **Paths not found:** 0
 
@@ -19,6 +19,7 @@
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_pools.ts`
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts`
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/README.md`
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/temp_blocks.ts`
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/main.ts`
 - `MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md`
 - `MCPEDL/Addons/ALNMysteryCreeper/DESCRIPTION.md`
@@ -34,12 +35,13 @@
 
 ### Script / Function TOC
 
-- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/extra_outcomes.ts`: `safe` (L19), `later` (L27), `spread` (L28), `players` (L32), `anchors` (L40), `eachPlayer` (L45), `ring` (L51), `spawn` (L58), `mobs` (L73), `wear` (L82), `armor` (L88), `armoredBabyZombies` (L97), `drop` (L101), `buff` (L112), `aura` (L118), `temporary` (L126), `circle` (L138), `shell` (L146), `floorSwap` (L159), `falling` (L182), `rain` (L203), `boom` (L214), `blasts` (L220), `scatter` (L226), `line` (L227), `pumpkin` (L232), `rainbowSheep` (L246), `creepers` (L264), `raid` (L275), `launch` (L290), `move` (L295), `say` (L313), `clock` (L314), `weather` (L315), `both` (L316), `entry` (L475)
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/extra_outcomes.ts`: `safe` (L25), `later` (L33), `spread` (L34), `players` (L38), `anchors` (L46), `eachPlayer` (L51), `ring` (L57), `create` (L64), `spawn` (L79), `fits` (L94), `openSpot` (L110), `mobs` (L122), `wear` (L132), `armor` (L138), `armoredBabyZombies` (L147), `drop` (L151), `buff` (L162), `aura` (L168), `temporary` (L176), `circle` (L182), `shell` (L190), `floorSwap` (L203), `openColumn` (L222), `falling` (L236), `rain` (L254), `boom` (L265), `blasts` (L271), `scatter` (L277), `line` (L278), `pumpkin` (L283), `rainbowSheep` (L297), `creepers` (L315), `raid` (L326), `launch` (L341), `move` (L346), `say` (L364), `clock` (L365), `weather` (L366), `both` (L367), `entry` (L526)
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/luck_cooldown.ts`: `claimGoodLuck` (L8)
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_announcer.ts`: `revealText` (L24), `burst` (L28), `announce` (L36)
 - `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/mystery_pools.ts`: `pick` (L63), `rollOutcome` (L72), `consolationOutcome` (L77)
-- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts`: `safe` (L15), `at` (L23), `playersNear` (L27), `randomSpread` (L35), `dropItems` (L39), `dropper` (L54), `effectAura` (L58), `combine` (L68), `placeTemporary` (L74), `trappedPlayers` (L88), `cobwebCage` (L92), `obsidianBox` (L105), `anvilRain` (L123), `spawnMobs` (L152), `xpShower` (L167), `lightningStrike` (L181), `harmlessPop` (L196), `winnerBuff` (L200), `blast` (L208), `lightningSuperBlast` (L216), `chainSuperBlast` (L223), `hasExecutor` (L267), `executeOutcome` (L271)
-- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/main.ts`: `registerMysteryEngine` (L10)
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts`: `safe` (L15), `at` (L23), `playersNear` (L27), `randomSpread` (L35), `dropItems` (L39), `dropper` (L54), `effectAura` (L58), `combine` (L68), `placeTemporary` (L74), `trappedPlayers` (L80), `cobwebCage` (L84), `obsidianBox` (L97), `spawnMobs` (L115), `xpShower` (L120), `lightningStrike` (L134), `harmlessPop` (L149), `winnerBuff` (L153), `blast` (L161), `lightningSuperBlast` (L169), `chainSuperBlast` (L176), `hasExecutor` (L220), `executeOutcome` (L224)
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/temp_blocks.ts`: `save` (L16), `load` (L28), `track` (L40), `placeTracked` (L47), `matches` (L57), `restoreDue` (L61), `expireMobs` (L84), `mobExpiry` (L97), `startCleanup` (L99)
+- `MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/main.ts`: `registerMysteryEngine` (L11)
 
 ### Skipped (binary): 7 file(s)
 
@@ -198,7 +200,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v3 / NEXT UPDATE: v4).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v4 / NEXT UPDATE: v5).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -800,11 +802,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MysteryCreeper (v3)",
+    "name": "ALN:MysteryCreeper (v4)",
     "description": "Creepers that pop into 173 mystery outcomes. by ALNStudios",
     "uuid": "b1d16ad5-6383-45ac-a922-3750f305c04a",
     "version": [
-      3,
+      4,
       0,
       0
     ],
@@ -821,7 +823,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "entry": "scripts/main.js",
       "uuid": "dab95c48-ffec-425c-b6f1-4f04d63c10d1",
       "version": [
-        3,
+        4,
         0,
         0
       ]
@@ -831,7 +833,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
     {
       "uuid": "f151f81f-4108-45a3-be91-6e9c7c43d498",
       "version": [
-        3,
+        4,
         0,
         0
       ]
@@ -846,17 +848,18 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "3.0.0"
+    "version": "4.0.0"
   }
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/extra_outcomes.ts (484 lines, 22878 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/extra_outcomes.ts (535 lines, 25059 bytes)
 
 ```
 import { EquipmentSlot, ItemStack, system, world, WeatherType } from "@minecraft/server";
 import type { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
 import type { BlastContext, MysteryMood, MysteryTier } from "./mystery_pools.js";
+import { EXPIRY_KEY, MOB_TAG, mobExpiry, placeTracked, track } from "./temp_blocks.js";
 
 type Run = (ctx: BlastContext) => void;
 
@@ -871,6 +874,11 @@ export interface ExtraOutcome {
 
 const RADIUS = 10;
 const CREEPER_CAP = 8;
+const MOB_CAP = 30;
+const NOT_MOBS = ["minecraft:tnt", "minecraft:arrow", "minecraft:lightning_bolt", "minecraft:fireworks_rocket"];
+const KEPT = ["minecraft:allay", "minecraft:iron_golem", "minecraft:wolf", "minecraft:cat", "minecraft:snow_golem", "minecraft:horse"];
+const LARGE = ["minecraft:ravager", "minecraft:iron_golem", "minecraft:sniffer"];
+const PLANTS = ["minecraft:short_grass", "minecraft:tall_grass", "minecraft:fern"];
 
 function safe(action: () => void): void {
   try {
@@ -911,7 +919,7 @@ function ring(center: Vector3, radius: number, count: number): Vector3[] {
   });
 }
 
-function spawn(dimension: Dimension, id: string, position: Vector3, spawnEvent?: string): Entity | undefined {
+function create(dimension: Dimension, id: string, position: Vector3, spawnEvent?: string): Entity | undefined {
   try {
     return spawnEvent ? dimension.spawnEntity(id, position, { spawnEvent }) : dimension.spawnEntity(id, position);
   } catch {
@@ -926,10 +934,54 @@ function spawn(dimension: Dimension, id: string, position: Vector3, spawnEvent?:
   }
 }
 
+export function spawn(dimension: Dimension, id: string, position: Vector3, spawnEvent?: string): Entity | undefined {
+  if (NOT_MOBS.includes(id)) return create(dimension, id, position, spawnEvent);
+  try {
+    if (dimension.getEntities({ tags: [MOB_TAG], location: position, maxDistance: 64 }).length >= MOB_CAP) return undefined;
+  } catch {
+    return undefined;
+  }
+  const mob = create(dimension, id, position, spawnEvent);
+  if (mob) safe(() => {
+    mob.addTag(MOB_TAG);
+    if (!KEPT.includes(id)) mob.setDynamicProperty(EXPIRY_KEY, mobExpiry());
+  });
+  return mob;
+}
+
+function fits(dimension: Dimension, spot: Vector3, wide: number): boolean {
+  try {
+    for (let x = -wide; x <= wide; x++) {
+      for (let z = -wide; z <= wide; z++) {
+        for (let y = 0; y <= 1 + wide; y++) {
+          if (!dimension.getBlock(add(spot, x, y, z))?.isAir) return false;
+        }
+      }
+    }
+    const ground = dimension.getBlock(add(spot, 0, -1, 0));
+    return !!ground && !ground.isAir && !ground.isLiquid;
+  } catch {
+    return false;
+  }
+}
+
+export function openSpot(dimension: Dimension, center: Vector3, area: number, id: string): Vector3 {
+  const wide = LARGE.includes(id) ? 1 : 0;
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const base = floor(add(center, spread(area), 0, spread(area)));
+    for (const dy of [0, 1, -1, 2, -2, 3, -3]) {
+      const spot = add(base, 0.5, dy, 0.5);
+      if (fits(dimension, spot, wide)) return spot;
+    }
+  }
+  return center;
+}
+
 function mobs(id: string, count: number, height = 0, event?: string, setup?: (mob: Entity) => void): Run {
   return (ctx) => {
     for (let i = 0; i < count; i++) {
-      const mob = spawn(ctx.dimension, id, add(ctx.location, spread(2.5), height, spread(2.5)), event);
+      const spot = height === 0 ? openSpot(ctx.dimension, ctx.location, 2.5, id) : add(ctx.location, spread(2.5), height, spread(2.5));
+      const mob = spawn(ctx.dimension, id, spot, event);
       if (mob && setup) safe(() => setup(mob));
     }
   };
@@ -981,13 +1033,7 @@ function aura(...effects: [string, number, number][]): Run {
 
 function temporary(dimension: Dimension, position: Vector3, block: string, ticks = 400): void {
   safe(() => {
-    const target = dimension.getBlock(position);
-    if (!target || !target.isAir) return;
-    target.setType(block);
-    later(ticks, () => {
-      const current = dimension.getBlock(position);
-      if (current && current.typeId === block) current.setType("minecraft:air");
-    });
+    if (dimension.getBlock(position)?.isAir) placeTracked(dimension, position, block, "minecraft:air", ticks);
   });
 }
 
@@ -1023,11 +1069,7 @@ function floorSwap(block: string, ticks = 200): Run {
             const target = ctx.dimension.getBlock(position);
             const old = target?.typeId;
             if (!target || !old || !/:(grass_block|dirt|stone|sand|deepslate|netherrack)$/.test(old)) return;
-            target.setType(block);
-            later(ticks, () => {
-              const current = ctx.dimension.getBlock(position);
-              if (current && current.typeId === block) current.setType(old);
-            });
+            placeTracked(ctx.dimension, position, block, old, ticks);
           });
         }
       }
@@ -1035,24 +1077,35 @@ function floorSwap(block: string, ticks = 200): Run {
   };
 }
 
-function falling(blocks: string[], count: number, area = 2.5, height = 9): Run {
+function openColumn(dimension: Dimension, top: Vector3): number[] {
+  const open: number[] = [];
+  try {
+    for (let y = top.y; y >= top.y - 32; y--) {
+      const block = dimension.getBlock({ x: top.x, y, z: top.z });
+      if (!block || !(block.isAir || PLANTS.includes(block.typeId))) return open;
+      open.push(y);
+    }
+  } catch {
+    return open;
+  }
+  return [];
+}
+
+export function falling(blocks: string[], count: number, area = 2.5, height = 9): Run {
   return (ctx) => {
     const targets = anchors(ctx);
-    for (let i = 0; i < count; i++) {
-      const block = blocks[i % blocks.length];
+    const drops = Array.from({ length: count }, (_, i) => {
       const spot = floor(add(targets[i % targets.length], spread(area), height, spread(area)));
+      return { spot, block: blocks[i % blocks.length], open: openColumn(ctx.dimension, spot) };
+    });
+    drops.forEach(({ spot, block, open }, i) => {
+      if (open.length === 0) return;
       later(i * 3 + 1, () => {
-        ctx.dimension.runCommand(`setblock ${spot.x} ${spot.y} ${spot.z} ${block} keep`);
-      });
-      later(200 + i * 3, () => {
-        for (let y = spot.y; y >= spot.y - 24; y--) {
-          safe(() => {
-            const current = ctx.dimension.getBlock({ x: spot.x, y, z: spot.z });
-            if (current && current.typeId === `minecraft:${block}`) current.setType("minecraft:air");
-          });
+        if (track(ctx.dimension, spot.x, spot.z, open, `minecraft:${block}`, "minecraft:air", 10000)) {
+          ctx.dimension.runCommand(`setblock ${spot.x} ${spot.y} ${spot.z} ${block} keep`);
         }
       });
-    }
+    });
   };
 }
 
@@ -1103,7 +1156,7 @@ function rainbowSheep(count: number, event?: string): Run {
   return (ctx) => {
     const flock: Entity[] = [];
     for (let i = 0; i < count; i++) {
-      const sheep = spawn(ctx.dimension, "minecraft:sheep", add(ctx.location, spread(3), 0, spread(3)), event);
+      const sheep = spawn(ctx.dimension, "minecraft:sheep", openSpot(ctx.dimension, ctx.location, 3, "minecraft:sheep"), event);
       if (sheep) flock.push(sheep);
     }
     let step = 0;
@@ -1124,7 +1177,7 @@ function creepers(count: number, event?: string): Run {
       nearby = ctx.dimension.getEntities({ type: "minecraft:creeper", location: ctx.location, maxDistance: 24 }).length;
     });
     const allowed = Math.max(0, Math.min(count, CREEPER_CAP - nearby));
-    ring(ctx.location, 5, allowed).forEach((spot) => spawn(ctx.dimension, "minecraft:creeper", spot, event));
+    ring(ctx.location, 5, allowed).forEach((spot) => spawn(ctx.dimension, "minecraft:creeper", openSpot(ctx.dimension, spot, 1, "minecraft:creeper"), event));
   };
 }
 
@@ -1138,7 +1191,7 @@ function raid(ctx: BlastContext): void {
     for (const player of players(ctx)) player.onScreenDisplay.setTitle(`§cRaid Wave ${i + 1}`);
     ctx.dimension.playSound("raid.horn", ctx.location, { volume: 4 });
     for (const [id, count] of wave) {
-      for (let n = 0; n < count; n++) spawn(ctx.dimension, id, add(ctx.location, spread(6), 1, spread(6)));
+      for (let n = 0; n < count; n++) spawn(ctx.dimension, id, openSpot(ctx.dimension, ctx.location, 8, id));
     }
   }));
 }
@@ -1504,13 +1557,14 @@ export function consolationOutcome(): MysteryOutcome {
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts (275 lines, 8933 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/outcome_executors.ts (228 lines, 7559 bytes)
 
 ```
 import { ItemStack, system } from "@minecraft/server";
-import type { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
+import type { Dimension, Player, Vector3 } from "@minecraft/server";
 import type { BlastContext, MysteryOutcome } from "./mystery_pools.js";
-import { armoredBabyZombies, EXTRA_OUTCOMES } from "./extra_outcomes.js";
+import { armoredBabyZombies, EXTRA_OUTCOMES, falling, openSpot, spawn } from "./extra_outcomes.js";
+import { placeTracked } from "./temp_blocks.js";
 
 type Executor = (ctx: BlastContext) => void;
 
@@ -1519,7 +1573,6 @@ const TRAP_RADIUS = 8;
 const MAX_SPAWNS = 8;
 const MAX_TRAPPED_PLAYERS = 4;
 const TRAP_LIFETIME_TICKS = 600;
-const ANVIL_CLEANUP_TICKS = 200;
 
 function safe(action: () => void): void {
   try {
@@ -1582,15 +1635,7 @@ function combine(...executors: Executor[]): Executor {
 
 function placeTemporary(dimension: Dimension, position: Vector3, blockId: string, ticks: number): void {
   safe(() => {
-    const block = dimension.getBlock(position);
-    if (!block || !block.isAir) return;
-    block.setType(blockId);
-    system.runTimeout(() => {
-      safe(() => {
-        const current = dimension.getBlock(position);
-        if (current && current.typeId === blockId) current.setType("minecraft:air");
-      });
-    }, ticks);
+    if (dimension.getBlock(position)?.isAir) placeTracked(dimension, position, blockId, "minecraft:air", ticks);
   });
 }
 
@@ -1629,49 +1674,10 @@ function obsidianBox(ctx: BlastContext): void {
   }
 }
 
-function anvilRain(ctx: BlastContext): void {
-  const targets = playersNear(ctx, TRAP_RADIUS);
-  const columns: Vector3[] = [];
-  for (let i = 0; i < 6; i++) {
-    const anchor = targets.length > 0 ? targets[i % targets.length].location : ctx.location;
-    columns.push({
-      x: Math.floor(anchor.x + randomSpread(2.5)),
-      y: Math.floor(anchor.y) + 8,
-      z: Math.floor(anchor.z + randomSpread(2.5)),
-    });
-  }
-  columns.forEach((column, index) => {
-    system.runTimeout(() => {
-      safe(() => {
-        const block = ctx.dimension.getBlock(column);
-        if (block && block.isAir) block.setType("minecraft:anvil");
-      });
-    }, index * 6);
-    system.runTimeout(() => {
-      for (let y = column.y + 1; y >= column.y - 14; y--) {
-        safe(() => {
-          const block = ctx.dimension.getBlock({ x: column.x, y, z: column.z });
-          if (block && block.typeId === "minecraft:anvil") block.setType("minecraft:air");
-        });
-      }
-    }, ANVIL_CLEANUP_TICKS + index * 6);
-  });
-}
-
-function spawnMobs(ctx: BlastContext, entityId: string, count: number, setup?: (mob: Entity) => void): void {
+function spawnMobs(ctx: BlastContext, entityId: string, count: number): void {
   const total = Math.min(count, MAX_SPAWNS);
-  for (let i = 0; i < total; i++) {
-    safe(() => {
-      const mob = ctx.dimension.spawnEntity(entityId, {
-        x: ctx.location.x + randomSpread(2),
-        y: ctx.location.y,
-        z: ctx.location.z + randomSpread(2),
-      });
-      if (setup) setup(mob);
-    });
-  }
+  for (let i = 0; i < total; i++) spawn(ctx.dimension, entityId, openSpot(ctx.dimension, ctx.location, 2, entityId));
 }
-
 
 function xpShower(ctx: BlastContext): void {
   for (let i = 0; i < 6; i++) {
@@ -1754,7 +1760,7 @@ const EXECUTORS: Record<string, Executor> = {
 
   cobweb_cage: cobwebCage,
   obsidian_box: obsidianBox,
-  anvil_rain: anvilRain,
+  anvil_rain: falling(["anvil"], 6),
   zombie_ambush: armoredBabyZombies,
   slime_burst: (ctx) => spawnMobs(ctx, "minecraft:slime", 4),
   witch_spawn: (ctx) => spawnMobs(ctx, "minecraft:witch", 1),
@@ -1783,7 +1789,7 @@ export function executeOutcome(outcome: MysteryOutcome, ctx: BlastContext): void
 }
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/README.md (14 lines, 1617 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/README.md (14 lines, 1743 bytes)
 
 ```
 # Script modules
@@ -1798,13 +1804,122 @@ Pure TypeScript, compiled to JavaScript at build time. Entry: `scripts/main.js`.
 
 Ids used: `minecraft:creeper` (source), sound events `aln.mysterycreeper.reveal.jackpot`, `.badluck`, `.confetti`. Particles `aln:mc_star`, `aln:mc_confetti`, `aln:mc_gloom`. No custom items or entities.
 
-Known limits: the module `@minecraft/server` is pinned to 2.11.0. Item, block, effect, particle and entity ids and the spawn event for baby Zombies were not verified against vanilla data. Not tested in game.
+`lib/temp_blocks.ts` saves temporary blocks in world dynamic properties, restores them, and removes expired summoned mobs.\n\nKnown limits: the module `@minecraft/server` is pinned to 2.11.0. Item, block, effect, particle and entity ids and the spawn event for baby Zombies were not verified against vanilla data. Not tested in game.
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/main.ts (35 lines, 1224 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/lib/temp_blocks.ts (104 lines, 3246 bytes)
 
 ```
 import { system, world } from "@minecraft/server";
+import type { Dimension, Vector3 } from "@minecraft/server";
+
+type Entry = [string, number, number, number[], string, string, number];
+
+const KEY = "aln:mc_temp";
+const CHUNK = 30000;
+const MAX_ENTRIES = 600;
+const MOB_LIFETIME_MS = 5 * 60 * 1000;
+export const MOB_TAG = "aln_mc";
+export const EXPIRY_KEY = "aln:mc_expires";
+
+let entries: Entry[] = [];
+let queued = false;
+
+function save(): void {
+  if (queued) return;
+  queued = true;
+  system.run(() => {
+    queued = false;
+    const text = JSON.stringify(entries);
+    const parts = Math.ceil(text.length / CHUNK);
+    for (let i = 0; i < parts; i++) world.setDynamicProperty(`${KEY}_${i}`, text.slice(i * CHUNK, (i + 1) * CHUNK));
+    world.setDynamicProperty(KEY, parts);
+  });
+}
+
+function load(): void {
+  try {
+    const parts = world.getDynamicProperty(KEY);
+    if (typeof parts !== "number") return;
+    let text = "";
+    for (let i = 0; i < parts; i++) text += world.getDynamicProperty(`${KEY}_${i}`) as string;
+    entries = entries.concat(JSON.parse(text) as Entry[]);
+  } catch {
+    return;
+  }
+}
+
+export function track(dimension: Dimension, x: number, z: number, ys: number[], placed: string, restore: string, ms: number): boolean {
+  if (entries.length >= MAX_ENTRIES) return false;
+  entries.push([dimension.id, x, z, ys, placed, restore, Date.now() + ms]);
+  save();
+  return true;
+}
+
+export function placeTracked(dimension: Dimension, position: Vector3, block: string, restore: string, ticks: number): void {
+  try {
+    const target = dimension.getBlock(position);
+    if (!target) return;
+    if (track(dimension, target.location.x, target.location.z, [target.location.y], block, restore, ticks * 50)) target.setType(block);
+  } catch {
+    return;
+  }
+}
+
+function matches(typeId: string, placed: string): boolean {
+  return typeId === placed || (placed === "minecraft:anvil" && /^minecraft:(chipped|damaged)_anvil$/.test(typeId));
+}
+
+function restoreDue(): void {
+  const now = Date.now();
+  let changed = false;
+  entries = entries.filter((entry) => {
+    const [dimensionId, x, z, ys, placed, restore, due] = entry;
+    if (due > now) return true;
+    const waiting = ys.filter((y) => {
+      try {
+        const block = world.getDimension(dimensionId).getBlock({ x, y, z });
+        if (!block) return true;
+        if (matches(block.typeId, placed) || (restore !== "minecraft:air" && block.isAir)) block.setType(restore);
+        return false;
+      } catch {
+        return true;
+      }
+    });
+    changed = changed || waiting.length !== ys.length;
+    entry[3] = waiting;
+    return waiting.length > 0;
+  });
+  if (changed) save();
+}
+
+function expireMobs(): void {
+  for (const id of ["overworld", "nether", "the_end"]) {
+    try {
+      for (const mob of world.getDimension(id).getEntities({ tags: [MOB_TAG] })) {
+        const expires = mob.getDynamicProperty(EXPIRY_KEY);
+        if (typeof expires === "number" && expires < Date.now() && !mob.nameTag) mob.remove();
+      }
+    } catch {
+      continue;
+    }
+  }
+}
+
+export const mobExpiry = () => Date.now() + MOB_LIFETIME_MS;
+
+export function startCleanup(): void {
+  load();
+  system.runInterval(restoreDue, 20);
+  system.runInterval(expireMobs, 200);
+}
+```
+
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/behavior_pack/scripts/main.ts (37 lines, 1295 bytes)
+
+```
+import { system, world } from "@minecraft/server";
+import { startCleanup } from "./lib/temp_blocks.js";
 import { claimGoodLuck } from "./lib/luck_cooldown.js";
 import { announce } from "./lib/mystery_announcer.js";
 import { executeOutcome } from "./lib/outcome_executors.js";
@@ -1816,6 +1931,7 @@ let registered = false;
 function registerMysteryEngine(): void {
   if (registered) return;
   registered = true;
+  startCleanup();
   world.beforeEvents.explosion.subscribe((event) => {
     const source = event.source;
     if (!source || source.typeId !== CREEPER_ID) return;
@@ -1840,12 +1956,17 @@ function registerMysteryEngine(): void {
 world.afterEvents.worldLoad.subscribe(registerMysteryEngine);
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md (33 lines, 1516 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/CHANGELOG.md (38 lines, 1711 bytes)
 
 ```
 # Changelog — ALN:MysteryCreeper
 
 ---
+
+## [v4] - 2026-12-09 - Safety Update
+
+### Fixed
+- **Safety Fixes Included**: Falling-block cleanup spares existing terrain, temporary traps clear after rejoining, and summoned mobs are limited.
 
 ## [v3] - 2026-12-09 - Mystery Overload
 
@@ -1877,7 +1998,7 @@ world.afterEvents.worldLoad.subscribe(registerMysteryEngine);
 - **Reveal Feedback**: The action bar shows the outcome number and name, with particles and three reveal sounds.
 ```
 
-## FILE: MCPEDL/Addons/ALNMysteryCreeper/DESCRIPTION.md (92 lines, 5273 bytes)
+## FILE: MCPEDL/Addons/ALNMysteryCreeper/DESCRIPTION.md (92 lines, 5413 bytes)
 
 ```
 # ALN:MysteryCreeper — Creepers With 173 Mystery Pops
@@ -1926,7 +2047,7 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 
 ### New Surprises
 - **What Happens**: Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head, a three-wave Raid Party, pets, weather and time changes, floor swaps, blast patterns and more.
-- **Good To Know**: TNT, anvils, arrows, lightning and explosions can hurt you and damage builds. Temporary blocks can stay if you leave the world before they clear. Hostile mobs do not stay on Peaceful.
+- **Good To Know**: TNT, anvils, arrows, lightning and explosions can hurt you and damage builds. Temporary blocks left behind when you leave are cleared when you return to that area. At most 30 summoned mobs gather in one area, and most disappear after 5 minutes unless name-tagged. Pets and golems stay. Hostile mobs do not stay on Peaceful.
 
 ## How to Use
 
@@ -1995,7 +2116,7 @@ Download the current release of **ALNMysteryCreeper** for Minecraft Bedrock Edit
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNMysteryCreeper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMysteryCreeper/ALNMysteryCreeper%20V3.mcaddon)
+- **Direct download:** [Download ALNMysteryCreeper (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNMysteryCreeper/ALNMysteryCreeper%20V4.mcaddon)
 
 ## Installation
 
@@ -2014,11 +2135,11 @@ For gameplay features, usage details, compatibility notes, and other project inf
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MysteryCreeper (v3)",
+    "name": "ALN:MysteryCreeper (v4)",
     "description": "Mystery Creeper particles and reveal sounds. by ALNStudios",
     "uuid": "f151f81f-4108-45a3-be91-6e9c7c43d498",
     "version": [
-      3,
+      4,
       0,
       0
     ],
@@ -2033,7 +2154,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "type": "resources",
       "uuid": "addbdd2c-8cd5-4d6c-b341-cf4324a20ed6",
       "version": [
-        3,
+        4,
         0,
         0
       ]
@@ -2044,7 +2165,7 @@ For gameplay features, usage details, compatibility notes, and other project inf
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "3.0.0"
+    "version": "4.0.0"
   }
 }
 ```
