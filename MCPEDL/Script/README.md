@@ -18,7 +18,6 @@ Standalone Minecraft Bedrock Script packs by ALNStudios. Script projects use the
 | Loot and XP Stick | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Script/Loot-and-XP-Stick/) | [MCPACK](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Loot-and-XP-Stick/LootXPStick%20V1.mcpack) |
 | ALN QualityOfLife Part 2 | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Script/ALN-QualityOfLife-Part-2/) | [MCPACK](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-QualityOfLife-Part-2/ALNQualityOfLifePart2%20V1.mcpack) |
 | Confetti Creeper | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Script/Confetti-Creeper/) | [MCPACK](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Confetti-Creeper/ConfettiCreeper%20V1.mcpack) |
-| ALNAlphabetGone | [Source](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Script/ALN-AlphabetGone/) | [MCPACK](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-AlphabetGone/ALNAlphabetGone%20V1.mcpack) |
 
 ## Attribution
 
