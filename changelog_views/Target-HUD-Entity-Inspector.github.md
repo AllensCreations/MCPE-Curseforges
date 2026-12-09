@@ -1,18 +1,28 @@
 # Changelog — Target HUD Entity Inspector
 
-## [v2] - 2026-11-15
+## [v3] - 2026-12-09
 
-### Added
+### Improved & Balanced
+- **More Accurate Armor Reading**: The armor display now correctly calculates protection values for all armor types including newer additions.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [v2] - 2026-11-15
+
+#### Added
 - **Status Effects**: Key effects on the target, such as Poison II 13s, now show with their level and time left, and Burning shows while the target is on fire.
 - **Defeated Flash**: When you finish off a mob or player, Defeated and its name flash on the Action Bar for a moment.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Compact Layout**: When the line is too long for the screen, it switches to a shorter version with a 10-segment bar, shorter names and fewer effects.
 - **Gear Reading**: Armor and the held item are now read piece by piece, so one unreadable piece no longer hides the rest.
 
-### Fixed
+#### Fixed
 - **Name Colors**: Mobs renamed with color or format codes no longer recolor or garble the display.
 - **Dead Targets**: A target with no health left is no longer shown at 0 health.
+
+</details>
 
 <details>
 <summary><b>1.1.x</b> (2 releases)</summary>
