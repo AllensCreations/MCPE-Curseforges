@@ -1,4 +1,5 @@
 import type { Dimension, Player, Vector3 } from "@minecraft/server";
+import { EXTRA_OUTCOMES } from "./extra_outcomes.js";
 
 export type MysteryTier = "good_luck" | "status_effects" | "bad_luck_traps" | "explosions";
 export type MysteryMood = "goodluck" | "badluck" | "confetti";
@@ -54,6 +55,7 @@ export const MYSTERY_OUTCOMES: readonly MysteryOutcome[] = [
   o(29, "mega_blast", "Mega Blast", 2, "explosions", "badluck"),
   o(30, "lightning_super_blast", "Lightning Super Explosion", 1, "explosions", "badluck"),
   o(31, "chain_super_blast", "Chain Super Blast", 1, "explosions", "badluck"),
+  ...EXTRA_OUTCOMES.map((extra, index) => o(32 + index, extra.key, extra.title, extra.weight, extra.category, extra.mood)),
 ];
 
 export const GOOD_LUCK_CHANCE = 0.1;

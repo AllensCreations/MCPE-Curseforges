@@ -1,6 +1,7 @@
-import { EquipmentSlot, ItemStack, system } from "@minecraft/server";
+import { ItemStack, system } from "@minecraft/server";
 import type { Dimension, Entity, Player, Vector3 } from "@minecraft/server";
 import type { BlastContext, MysteryOutcome } from "./mystery_pools.js";
+import { armoredBabyZombies, EXTRA_OUTCOMES } from "./extra_outcomes.js";
 
 type Executor = (ctx: BlastContext) => void;
 
@@ -162,14 +163,6 @@ function spawnMobs(ctx: BlastContext, entityId: string, count: number, setup?: (
   }
 }
 
-function armorUp(mob: Entity): void {
-  const equippable = mob.getComponent("minecraft:equippable");
-  if (!equippable) return;
-  safe(() => equippable.setEquipment(EquipmentSlot.Head, new ItemStack("minecraft:iron_helmet", 1)));
-  safe(() => equippable.setEquipment(EquipmentSlot.Chest, new ItemStack("minecraft:iron_chestplate", 1)));
-  safe(() => equippable.setEquipment(EquipmentSlot.Legs, new ItemStack("minecraft:iron_leggings", 1)));
-  safe(() => equippable.setEquipment(EquipmentSlot.Feet, new ItemStack("minecraft:iron_boots", 1)));
-}
 
 function xpShower(ctx: BlastContext): void {
   for (let i = 0; i < 6; i++) {
@@ -253,7 +246,7 @@ const EXECUTORS: Record<string, Executor> = {
   cobweb_cage: cobwebCage,
   obsidian_box: obsidianBox,
   anvil_rain: anvilRain,
-  zombie_ambush: (ctx) => spawnMobs(ctx, "minecraft:zombie<minecraft:as_baby>", 3, armorUp),
+  zombie_ambush: armoredBabyZombies,
   slime_burst: (ctx) => spawnMobs(ctx, "minecraft:slime", 4),
   witch_spawn: (ctx) => spawnMobs(ctx, "minecraft:witch", 1),
   silverfish_swarm: (ctx) => spawnMobs(ctx, "minecraft:silverfish", 5),
@@ -276,6 +269,6 @@ export function hasExecutor(key: string): boolean {
 }
 
 export function executeOutcome(outcome: MysteryOutcome, ctx: BlastContext): void {
-  const executor = EXECUTORS[outcome.key] ?? harmlessPop;
+  const executor = EXECUTORS[outcome.key] ?? EXTRA_OUTCOMES.find((extra) => extra.key === outcome.key)?.run ?? harmlessPop;
   safe(() => executor(ctx));
 }

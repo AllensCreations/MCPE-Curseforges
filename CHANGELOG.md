@@ -4,6 +4,16 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## [v392] - 2026-12-09 - Mystery Overload
+
+**Spec**: spec_v392.txt | **Target**: MCPEDL/Addons/ALNMysteryCreeper | **Files edited**: 7
+
+### Added
+- **142 New Outcomes**: 173 total, including Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head and Raid Party.
+
+### Fixed
+- **Baby Zombie Ambush**: Spawns with the baby spawn event option, with a fallback, and armor is equipped by command.
+
 ## 2026-12-09 - New Addon ALNMysteryCreeper
 
 ### Added

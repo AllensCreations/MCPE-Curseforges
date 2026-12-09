@@ -1,11 +1,11 @@
-# ALN:MysteryCreeper — Creepers With 31 Mystery Pops
+# ALN:MysteryCreeper — Creepers With 173 Mystery Pops
 
 **By ALNStudios**
 
 [![Minecraft Bedrock](https://img.shields.io/badge/Minecraft%20Bedrock-Stable%20Release-brightgreen?style=flat-square&logo=minecraft)](https://github.com/AllensCreations/MCPE-Curseforges)
 [![Format](https://img.shields.io/badge/Format-.MCPACK%20%7C%20.MCADDON%20%7C%20.MCWORLD-blue?style=flat-square)](https://github.com/AllensCreations/MCPE-Curseforges)
 
-**Every Creeper blast turns into one of 31 mystery outcomes, from Emerald Pouch to Lightning Super Explosion.**
+**Every Creeper blast turns into one of 173 mystery outcomes, from Emerald Pouch to Lightning Super Explosion.**
 
 > Creepers keep their normal look, and every blast becomes a random reveal with a 10% chance of Good Luck. Suits players who want each Creeper encounter to be a gamble.
 
@@ -20,8 +20,8 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 - **How It Works**: The closest player within 16 blocks wins, then waits 5 minutes before winning again. A pop during that wait becomes a harmless Confetti Pop.
 - **Good To Know**: Killing a Creeper gives only its normal drops.
 
-### 31 Mystery Outcomes
-- **What Happens**: The pool holds 8 Good Luck rewards, 5 debuffs, 10 Bad-Luck Traps and 8 Explosions.
+### 173 Mystery Outcomes
+- **What Happens**: The pool holds 48 Good Luck rewards, 24 effects and player tricks, 83 traps, mobs and surprises, and 18 Explosions.
 - **Good To Know**: Confetti Pop, Fizzle Pop and Party Poppers are harmless fake-outs.
 
 ### Reveal Particles
@@ -35,12 +35,16 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 - **Good To Know**: Cobweb and Obsidian traps remove themselves after 30 seconds. Fallen anvils are removed after about 10 seconds.
 
 ### Explosions
-- **What Happens**: Normal Blast, Fiery Blast, Mega Blast, Lightning Super Explosion and Chain Super Blast damage the area and break blocks.
-- **Good To Know**: The normal Creeper blast is replaced, so a Creeper only damages blocks when one of these five outcomes is rolled.
+- **What Happens**: Blast outcomes such as Normal Blast, Mega Blast and Cluster Explosion damage the area and break blocks.
+- **Good To Know**: The normal Creeper blast is replaced by the rolled outcome.
 
 ### Reveal Sounds
 - **What Happens**: A festive chime marks Good Luck, a low ominous horn marks bad luck, and a party pop marks the confetti fake-outs.
 - **Good To Know**: Fully restart Minecraft after installing so the new sounds load.
+
+### New Surprises
+- **What Happens**: Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head, a three-wave Raid Party, pets, weather and time changes, floor swaps, blast patterns and more.
+- **Good To Know**: TNT, anvils, arrows, lightning and explosions can hurt you and damage builds. Temporary blocks can stay if you leave the world before they clear. Hostile mobs do not stay on Peaceful.
 
 ## How to Use
 
@@ -50,7 +54,7 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 
 ## Common Questions
 
-- **Does every Creeper blast break blocks?**: No. Only the five explosion outcomes break blocks; the other 26 outcomes replace the blast.
+- **Does every Creeper blast break blocks?**: No. It depends on the outcome rolled.
 - **Can I get stuck in a trap?**: Cobweb and Obsidian traps clear themselves after 30 seconds.
 
 ## Compatibility
@@ -84,4 +88,3 @@ When a Creeper explodes, the normal blast is replaced by a random outcome: a sma
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:MysteryCreeper Bedrock mod, mystery Creeper, mystery explosion, Creeper loot, Minecraft PE survival, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
-

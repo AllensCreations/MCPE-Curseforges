@@ -1,4 +1,5 @@
-import { EquipmentSlot, ItemStack, system } from "@minecraft/server";
+import { ItemStack, system } from "@minecraft/server";
+import { armoredBabyZombies, EXTRA_OUTCOMES } from "./extra_outcomes.js";
 const AOE_RADIUS = 12;
 const TRAP_RADIUS = 8;
 const MAX_SPAWNS = 8;
@@ -150,15 +151,6 @@ function spawnMobs(ctx, entityId, count, setup) {
         });
     }
 }
-function armorUp(mob) {
-    const equippable = mob.getComponent("minecraft:equippable");
-    if (!equippable)
-        return;
-    safe(() => equippable.setEquipment(EquipmentSlot.Head, new ItemStack("minecraft:iron_helmet", 1)));
-    safe(() => equippable.setEquipment(EquipmentSlot.Chest, new ItemStack("minecraft:iron_chestplate", 1)));
-    safe(() => equippable.setEquipment(EquipmentSlot.Legs, new ItemStack("minecraft:iron_leggings", 1)));
-    safe(() => equippable.setEquipment(EquipmentSlot.Feet, new ItemStack("minecraft:iron_boots", 1)));
-}
 function xpShower(ctx) {
     for (let i = 0; i < 6; i++) {
         system.runTimeout(() => {
@@ -233,7 +225,7 @@ const EXECUTORS = {
     cobweb_cage: cobwebCage,
     obsidian_box: obsidianBox,
     anvil_rain: anvilRain,
-    zombie_ambush: (ctx) => spawnMobs(ctx, "minecraft:zombie<minecraft:as_baby>", 3, armorUp),
+    zombie_ambush: armoredBabyZombies,
     slime_burst: (ctx) => spawnMobs(ctx, "minecraft:slime", 4),
     witch_spawn: (ctx) => spawnMobs(ctx, "minecraft:witch", 1),
     silverfish_swarm: (ctx) => spawnMobs(ctx, "minecraft:silverfish", 5),
@@ -253,6 +245,6 @@ export function hasExecutor(key) {
     return Object.prototype.hasOwnProperty.call(EXECUTORS, key);
 }
 export function executeOutcome(outcome, ctx) {
-    const executor = EXECUTORS[outcome.key] ?? harmlessPop;
+    const executor = EXECUTORS[outcome.key] ?? EXTRA_OUTCOMES.find((extra) => extra.key === outcome.key)?.run ?? harmlessPop;
     safe(() => executor(ctx));
 }

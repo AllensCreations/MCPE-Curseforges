@@ -1,3 +1,4 @@
+import { EXTRA_OUTCOMES } from "./extra_outcomes.js";
 const o = (id, key, title, weight, category, mood) => ({
     id, key, title, weight, category, mood,
 });
@@ -33,6 +34,7 @@ export const MYSTERY_OUTCOMES = [
     o(29, "mega_blast", "Mega Blast", 2, "explosions", "badluck"),
     o(30, "lightning_super_blast", "Lightning Super Explosion", 1, "explosions", "badluck"),
     o(31, "chain_super_blast", "Chain Super Blast", 1, "explosions", "badluck"),
+    ...EXTRA_OUTCOMES.map((extra, index) => o(32 + index, extra.key, extra.title, extra.weight, extra.category, extra.mood)),
 ];
 export const GOOD_LUCK_CHANCE = 0.1;
 function pick(pool, random) {

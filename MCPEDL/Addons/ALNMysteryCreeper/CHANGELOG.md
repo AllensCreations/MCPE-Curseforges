@@ -2,6 +2,14 @@
 
 ---
 
+## [v3] - 2026-12-09 - Mystery Overload
+
+### Added
+- **142 New Outcomes**: 173 total, including Falling Anvils, TNT From Above, Cluster Explosion, Five Creeper Reunion, Rainbow Sheep Disco, Pumpkin Head and Raid Party.
+
+### Fixed
+- **Baby Zombie Ambush**: Spawns with the baby spawn event option, with a fallback, and armor is equipped by command.
+
 ## [v2] - 2026-12-09 - Fair Luck
 
 ### Added

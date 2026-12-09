@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:MysteryCreeper (v2)",
-    "description": "Creepers that pop into 31 mystery outcomes. by ALNStudios",
+    "name": "ALN:MysteryCreeper (v3)",
+    "description": "Creepers that pop into 173 mystery outcomes. by ALNStudios",
     "uuid": "b1d16ad5-6383-45ac-a922-3750f305c04a",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -22,7 +22,7 @@
       "entry": "scripts/main.js",
       "uuid": "dab95c48-ffec-425c-b6f1-4f04d63c10d1",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -32,7 +32,7 @@
     {
       "uuid": "f151f81f-4108-45a3-be91-6e9c7c43d498",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -47,6 +47,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
