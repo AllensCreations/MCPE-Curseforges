@@ -4,6 +4,11 @@ One entry per delivered spec, newest first. `## [vN]` is the spec number (`spec_
 
 ---
 
+## 2026-12-09 - New Script ALN-AlphabetGone
+
+### Added
+- **ALN-AlphabetGone**: New script project created from a pack script.
+
 ## [v391] - 2026-12-07 - Normal Plant Behavior And Texture Fix
 
 **Spec**: spec_v391.txt | **Target**: MCPEDL/Addons/ALNPlantableOres | **Files edited**: 9
