@@ -1,11 +1,15 @@
-# ALN:AlphabetGone
+# ALNAlphabetGone
 
-Download the current release of **ALN:AlphabetGone** for Minecraft Bedrock Edition.
+<!-- CURSEFORGE-BADGE:START -->
+[![CurseForge](https://img.shields.io/badge/CurseForge-Not%20Published-lightgrey?style=flat-square&logo=curseforge)](https://www.curseforge.com/members/allenscreations/projects)
+<!-- CURSEFORGE-BADGE:END -->
+
+Download the current release of **ALNAlphabetGone** for Minecraft Bedrock Edition.
 
 ## Download
 
 - **Package format:** `.mcpack`
-- **Direct download:** [Download ALN:AlphabetGone (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/tree/main/MCPEDL/Script#available-scripts)
+- **Direct download:** [Download ALNAlphabetGone (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-AlphabetGone/ALNAlphabetGone%20V1.mcpack)
 
 ## Installation
 
@@ -15,4 +19,4 @@ Download the current release of **ALN:AlphabetGone** for Minecraft Bedrock Editi
 
 ## Pack Information
 
-For gameplay features, usage details, compatibility notes, and other project information, read the [full description](DESCRIPTION.md).
+For gameplay features, usage details, compatibility notes, and other project information, read the [full description](https://github.com/AllensCreations/MCPE-Curseforges/blob/main/MCPEDL/Script/ALN-AlphabetGone/DESCRIPTION.md).

@@ -75,3 +75,4 @@ Join a world with the pack active and rounds start on their own. The action bar 
 ## Search & Discovery Keywords
 
 Minecraft Bedrock add-on, ALN:AlphabetGone Bedrock mod, random letter wipe, A to Z challenge, layer wipe, Minecraft PE mod, MCPEDL add-on, CurseForge Bedrock, ALNStudios.
+
