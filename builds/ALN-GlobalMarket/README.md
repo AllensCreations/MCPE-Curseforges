@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALN-GlobalMarket** by ALNSt
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNGlobalMarket V1.0.3.mcaddon`** | `.mcaddon` | ~156 KB | Complete Add-on package for Minecraft Bedrock. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-GlobalMarket/ALNGlobalMarket%20V1.0.3.mcaddon) |
+| **`ALNGlobalMarket V2.mcaddon`** | `.mcaddon` | ~156 KB | Complete Add-on package for Minecraft Bedrock. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALN-GlobalMarket/ALNGlobalMarket%20V2.mcaddon) |
 
 ---
 

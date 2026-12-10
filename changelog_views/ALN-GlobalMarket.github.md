@@ -1,18 +1,23 @@
 # Changelog — ALN-GlobalMarket
 
-## [1.0.2] - 2026-11-21 - Verified Icons
-
-### Added
-- **More Item Icons**: Many more items, including copper gear, now show their real icons in the market.
+## [v2] - 2026-12-10
 
 ### Improved & Balanced
-- **Icon Accuracy**: Item icons are now checked against the game's own item list, so nothing shows a placeholder.
-
-### Fixed
-- **Broken Icons**: Baked potatoes, slime balls and buckets now show the correct icon.
+- **Expanded Market Icons**: Added missing icons for various building blocks and materials to ensure a consistent visual experience in the marketplace.
 
 <details>
-<summary><b>1.0.x</b> (2 releases)</summary>
+<summary><b>1.0.x</b> (3 releases)</summary>
+
+### [1.0.2] - 2026-11-21 - Verified Icons
+
+#### Added
+- **More Item Icons**: Many more items, including copper gear, now show their real icons in the market.
+
+#### Improved & Balanced
+- **Icon Accuracy**: Item icons are now checked against the game's own item list, so nothing shows a placeholder.
+
+#### Fixed
+- **Broken Icons**: Baked potatoes, slime balls and buckets now show the correct icon.
 
 ### [1.0.1] - 2026-11-21 - Icon Fixes
 

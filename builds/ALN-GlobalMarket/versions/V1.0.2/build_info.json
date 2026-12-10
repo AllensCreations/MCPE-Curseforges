@@ -1,8 +1,0 @@
-{
-  "changelog_version": "1.0.2",
-  "manifest_version": "1.0.2",
-  "packages": {
-    "ALNGlobalMarket V1.0.2.mcaddon": "06f06662fecd154c4e38699f2ddfe3fc4626ffb64022f14c52f7974d547e9e80"
-  },
-  "source_sha256": "979ddebaa9a226760b954aa340e2845a5c8f024aee1b24810a1c3c200db701a6"
-}
