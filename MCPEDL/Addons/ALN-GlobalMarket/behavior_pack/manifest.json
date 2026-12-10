@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN-GlobalMarket (v1.0.2)",
+    "name": "ALN-GlobalMarket (v1.0.3)",
     "description": "Player-to-player barter market with escrow and offline payouts, by ALNStudios.",
     "uuid": "58c2ca6d-59a3-451a-9506-4995a7e0d23e",
     "version": [
       1,
       0,
-      2
+      3
     ],
     "min_engine_version": [
       1,
@@ -24,7 +24,7 @@
       "version": [
         1,
         0,
-        2
+        3
       ]
     }
   ],
@@ -42,7 +42,7 @@
     "authors": [
       "ALNStudios"
     ],
-    "version": "1.0.2",
+    "version": "1.0.3",
     "product_type": "addon"
   }
 }

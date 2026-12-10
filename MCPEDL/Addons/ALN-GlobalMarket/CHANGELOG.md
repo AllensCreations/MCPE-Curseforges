@@ -2,6 +2,12 @@
 
 ---
 
+## [v2] - 2026-12-10
+
+### Improved & Balanced
+
+- **Expanded Market Icons**: Added missing icons for various building blocks and materials to ensure a consistent visual experience in the marketplace.
+
 ## [1.0.2] - 2026-11-21 - Verified Icons
 
 ### Added
