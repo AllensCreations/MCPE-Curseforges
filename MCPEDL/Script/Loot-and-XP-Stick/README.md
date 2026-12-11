@@ -9,7 +9,7 @@ Download the current release of **Loot and XP Stick** for Minecraft Bedrock Edit
 ## Download
 
 - **Package format:** `.mcpack`
-- **Direct download:** [Download Loot and XP Stick (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Loot-and-XP-Stick/LootXPStick%20V1.mcpack)
+- **Direct download:** [Download Loot and XP Stick (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Loot-and-XP-Stick/LootXPStick%20V2.mcpack)
 
 ## Installation
 

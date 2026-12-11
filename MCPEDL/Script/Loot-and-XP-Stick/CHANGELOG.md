@@ -2,6 +2,12 @@
 
 ---
 
+## [v2] - 2026-12-11
+
+### Fixed
+
+- **Game Version Compatibility**: Corrected the minimum supported game version so the pack loads properly on current Minecraft releases.
+
 ## [v1] - 2026-11-18
 
 ### Added

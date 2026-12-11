@@ -8,7 +8,7 @@ This folder contains compiled release packages for **Loot and XP Stick** by ALNS
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`LootXPStick V1.mcpack`** | `.mcpack` | ~136 KB | Script Behavior Pack archive ready for import. | [Download (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Loot-and-XP-Stick/LootXPStick%20V1.mcpack) |
+| **`LootXPStick V2.mcpack`** | `.mcpack` | ~136 KB | Script Behavior Pack archive ready for import. | [Download (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Loot-and-XP-Stick/LootXPStick%20V2.mcpack) |
 
 ---
 
