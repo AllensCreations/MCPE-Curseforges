@@ -152,7 +152,7 @@ function attach(player, allay, golem) {
 
 function untagGolem(state) {
   try {
-    if (state.golem.isValid) {
+    if (state.golem && state.golem.isValid) {
       state.golem.removeTag(UNIT_TAG);
       unpinGolem(state.golem);
     }
@@ -220,7 +220,7 @@ function anchorAll() {
     const at = allay.location;
     state.lastLoc = at;
     state.dim = allay.dimension;
-    if (!state.golem.isValid) {
+    if (!state.golem || !state.golem.isValid) {
       const found = world.getEntity(state.golemId);
       if (found && found.isValid) {
         state.golem = found;

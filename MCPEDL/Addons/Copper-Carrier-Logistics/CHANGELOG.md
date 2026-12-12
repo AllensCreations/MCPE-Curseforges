@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-12
+
+### Fixed
+
+- **Sorting Unit Stability**: Resolved an issue where flying sorting units could occasionally lose track of their carried Copper Golem.
+
 ## [v2] - 2026-11-03
 
 ### Added

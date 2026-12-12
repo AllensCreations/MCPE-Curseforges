@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Copper-Carrier Logistics (v2)",
+    "name": "Copper-Carrier Logistics (v3)",
     "description": "Allays carry Copper Golems as flying sorting units with a 54-slot buffer and a 64-block range. by ALNStudios",
     "uuid": "c127be93-35d8-4236-9dcd-dd6a1895ead2",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -21,7 +21,7 @@
       "language": "javascript",
       "uuid": "b5e7bf0e-6be2-4af4-8ee3-a1335aaf2bd0",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -39,6 +39,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }

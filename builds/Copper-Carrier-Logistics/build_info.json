@@ -1,8 +1,8 @@
 {
-  "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "CopperCarrier V2.mcaddon": "e0cce2cd1555f5e46c444f279e51bedec9b7f0326f40d62d963b207f9577ab92"
+    "CopperCarrier V3.mcaddon": "5969de11fcc96d2ca3c64fc820a7f358ea1f8aab3d078ffbd245bb0f591d6f36"
   },
-  "source_sha256": "b235e50fdb07a0751fb5709468a1b3676519e59b1275fd05a4139c2a051e7d07"
+  "source_sha256": "a0f4114850354a04e0ad5ed31c765535f1307ecfd09dadf09dd7fc2cbc7bac46"
 }
