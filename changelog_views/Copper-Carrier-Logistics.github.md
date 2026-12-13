@@ -1,13 +1,23 @@
 # Changelog — Copper-Carrier Logistics
 
-## [v2] - 2026-11-03
+## [v3] - 2026-12-12
 
-### Added
+### Fixed
+- **Sorting Unit Stability**: Resolved an issue where flying sorting units could occasionally lose track of their carried Copper Golem.
+
+<details>
+<summary><b>2.0.x</b> (1 release)</summary>
+
+### [v2] - 2026-11-03
+
+#### Added
 - **Move Sorting Area**: Right-click a flying sorting unit with a Copper Ingot to set its sorting area to where it hovers.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Copper Golem Style Sorting**: Units now deliver items to nearby chests and barrels that already hold the same item, like a normal Copper Golem but flying. No setup is needed, and the item ledger was removed.
 - **Held Copper Golem**: The Copper Golem is held under the Allay and is kept from walking around while carried.
+
+</details>
 
 <details>
 <summary><b>1.0.x</b> (1 release)</summary>
