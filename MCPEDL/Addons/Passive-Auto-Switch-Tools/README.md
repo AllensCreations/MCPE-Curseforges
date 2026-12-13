@@ -9,7 +9,7 @@ Download the current release of **Passive Auto-Switch Tools** for Minecraft Bedr
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Passive Auto-Switch Tools (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Passive-Auto-Switch-Tools/AutoSwitchTools%20V2.mcaddon)
+- **Direct download:** [Download Passive Auto-Switch Tools (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Passive-Auto-Switch-Tools/AutoSwitchTools%20V3.mcaddon)
 
 ## Installation
 

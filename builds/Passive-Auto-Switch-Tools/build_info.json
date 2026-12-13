@@ -1,8 +1,8 @@
 {
-  "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "AutoSwitchTools V2.mcaddon": "e0d7567c0305e19f21e278e8db6498918e39fdea54aaaacc0d3bbbc44f6ee325"
+    "AutoSwitchTools V3.mcaddon": "7ae7edcae7357cb30f1bd372c954eb38817a991c16defaee6abab9eef259563c"
   },
-  "source_sha256": "78157b224f3abf00cf555a6752424e5539670e4eb486da09dee72869dce6f5f5"
+  "source_sha256": "d23d8cfab0abffdaa15927847124a0bec9c847b65e399d3b7b894d0e7c5d0ed2"
 }

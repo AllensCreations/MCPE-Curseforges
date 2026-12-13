@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "AutoSwitchTools V3.mcaddon": "7ae7edcae7357cb30f1bd372c954eb38817a991c16defaee6abab9eef259563c"
+  },
+  "source_sha256": "d23d8cfab0abffdaa15927847124a0bec9c847b65e399d3b7b894d0e7c5d0ed2"
+}
