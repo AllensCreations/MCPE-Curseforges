@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "AlwaysCritical V3.mcpack": "88306757678f6d2b5ac332d9e8c26e0aa5417a5e3871e4fb8071b3298369902b"
+  },
+  "source_sha256": "5da0c0f08544148671dd7668327aa174c40bb77d435456eda29e9af7bb3d3711"
+}

@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-14
+
+### Fixed
+
+- **Critical Hit Effects**: Critical hit sparks now reliably appear on all boosted melee attacks, including defeating blows.
+
 ## [v2] - 2026-11-14
 
 **What's new in v1.0.0:** Packed with the v1.0.0 update. Includes: Always Critical.

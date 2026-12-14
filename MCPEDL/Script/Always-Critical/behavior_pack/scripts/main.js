@@ -14,14 +14,24 @@ function isVanillaCrit(player) {
 
 world.beforeEvents.entityHurt.subscribe(
   (event) => {
+    if (event.damage <= 0) return;
     const attacker = event.damageSource.damagingEntity;
     if (!attacker || attacker.typeId !== "minecraft:player") return;
     if (isVanillaCrit(attacker)) return;
     const target = event.hurtEntity;
+    if (!target) return;
+    let dimension;
+    let location;
+    try {
+      dimension = target.dimension;
+      location = target.getHeadLocation();
+    } catch (error) {
+      return;
+    }
     event.damage = event.damage * CRIT_MULTIPLIER;
     system.run(() => {
       try {
-        target.dimension.spawnParticle(CRIT_PARTICLE, target.getHeadLocation());
+        dimension.spawnParticle(CRIT_PARTICLE, location);
       } catch (error) {
         return;
       }

@@ -9,7 +9,7 @@ Download the current release of **Always Critical** for Minecraft Bedrock Editio
 ## Download
 
 - **Package format:** `.mcpack`
-- **Direct download:** [Download Always Critical (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Always-Critical/AlwaysCritical%20V2.mcpack)
+- **Direct download:** [Download Always Critical (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Always-Critical/AlwaysCritical%20V3.mcpack)
 
 ## Installation
 
