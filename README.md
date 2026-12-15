@@ -80,7 +80,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**ALN:StructurePlacer**](MCPEDL/Addons/ALNStructurePlacer/README.md) | Add-ons | [1849650](https://www.curseforge.com/projects/1849650) | `v1` | 🟢 Published |
 | [**ALN:TriviaBot**](MCPEDL/Addons/ALNTriviaBot/README.md) | Add-ons | [1841611](https://www.curseforge.com/projects/1841611) | `v6` | 🟢 Published |
 | [**ALN:WarpScrolls**](MCPEDL/Addons/ALNWarpScrolls/README.md) | Add-ons | [1831750](https://www.curseforge.com/projects/1831750) | `v6` | 🟢 Published |
-| [**Cheat Stick**](MCPEDL/Addons/Cheat-Stick/README.md) | Add-ons | [1798250](https://www.curseforge.com/projects/1798250) | `v4` | 🟢 Published |
+| [**Cheat Stick**](MCPEDL/Addons/Cheat-Stick/README.md) | Add-ons | [1798250](https://www.curseforge.com/projects/1798250) | `v5` | 🟢 Published |
 | [**Combat Helper**](MCPEDL/Addons/ALN-Pointer/README.md) | Add-ons | [1816055](https://www.curseforge.com/projects/1816055) | `v21` | 🟢 Published |
 | [**Enchanter**](MCPEDL/Addons/Enchanter/README.md) | Add-ons | [1802037](https://www.curseforge.com/projects/1802037) | `v3` | 🟢 Published |
 | [**Ghast Mob Head Transformers**](MCPEDL/Addons/Ghast-Mob-Head-Transformers/README.md) | Add-ons | [1744615](https://www.curseforge.com/projects/1744615) | `v2` | 🟢 Published |
