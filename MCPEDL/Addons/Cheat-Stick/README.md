@@ -9,7 +9,7 @@ Download the current release of **Cheat Stick** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Cheat Stick (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Cheat-Stick/CheatStick%20V4.mcaddon)
+- **Direct download:** [Download Cheat Stick (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Cheat-Stick/CheatStick%20V5.mcaddon)
 
 ## Installation
 

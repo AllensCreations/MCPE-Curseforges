@@ -2,6 +2,12 @@
 
 ---
 
+## [v5] - 2026-12-15
+
+### Fixed
+
+- **Death Point Saving Fix**: Fixed an issue where your last death point might occasionally fail to save correctly.
+
 ## [v4] - 2026-11-11
 
 **What's new in v3.0.0:** Packed with the v2.1.0 update.

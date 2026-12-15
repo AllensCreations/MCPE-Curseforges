@@ -1,8 +1,8 @@
 {
-  "changelog_version": "4.0.0",
-  "manifest_version": "4.0.0",
+  "changelog_version": "5.0.0",
+  "manifest_version": "5.0.0",
   "packages": {
-    "CheatStick V4.mcaddon": "c8b193374c6ddaedf825c89839c072c992f94c45f736bf8c2e6f2a95113599bb"
+    "CheatStick V5.mcaddon": "12fcfc0c9e2bb5d75071ba6ae1cd9b3cbeb18b3eaa03d9a15ccf65405edebad1"
   },
-  "source_sha256": "993e1d4e6787dd1e38e8c16d369d16cd363ff404274fc68a3372e3aaf07af5bc"
+  "source_sha256": "39fd718e250aca5b3de1800d9369b02ae2ee212d4794781ac8d79a366eb0e92a"
 }

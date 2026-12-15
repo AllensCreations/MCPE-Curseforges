@@ -124,7 +124,7 @@ const TIMES = [
   label,
   run(player) {
     world.setTimeOfDay(value);
-    say(player, "Time set to " + label + ".");
+    say(player, "Time set to " + label + " மற்றொரு.");
   },
 }));
 
@@ -136,7 +136,7 @@ const WEATHERS = [
   label,
   run(player) {
     player.dimension.setWeather(value);
-    say(player, "Weather set to " + label + ".");
+    say(player, "Weather set to " + label + "");
   },
 }));
 
@@ -355,9 +355,8 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
 world.afterEvents.entityDie.subscribe(({ deadEntity }) => {
   if (deadEntity.typeId !== "minecraft:player") return;
   try {
-    saveSpot("cheatstick:death:", deadEntity);
+    if (deadEntity && deadEntity.isValid()) {
+      saveSpot("cheatstick:death:", deadEntity);
+    }
   } catch {}
 });
-
-
-
