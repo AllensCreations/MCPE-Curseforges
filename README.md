@@ -85,7 +85,7 @@ See the [repository changelog](CHANGELOG.md) for the latest updates.
 | [**Enchanter**](MCPEDL/Addons/Enchanter/README.md) | Add-ons | [1802037](https://www.curseforge.com/projects/1802037) | `v3` | 🟢 Published |
 | [**Ghast Mob Head Transformers**](MCPEDL/Addons/Ghast-Mob-Head-Transformers/README.md) | Add-ons | [1744615](https://www.curseforge.com/projects/1744615) | `v2` | 🟢 Published |
 | [**Grimoire Relics V2**](MCPEDL/Addons/Grimoire-Relics-V2/README.md) | Add-ons | [1747867](https://www.curseforge.com/projects/1747867) | `v3` | 🟢 Published |
-| [**Immortal Pets**](MCPEDL/Addons/Immortal-Pets/README.md) | Add-ons | [1745909](https://www.curseforge.com/projects/1745909) | `v2` | 🟢 Published |
+| [**Immortal Pets**](MCPEDL/Addons/Immortal-Pets/README.md) | Add-ons | [1745909](https://www.curseforge.com/projects/1745909) | `v3` | 🟢 Published |
 | [**Mining Helmet**](MCPEDL/Addons/Mining-Helmet/README.md) | Add-ons | [1744147](https://www.curseforge.com/projects/1744147) | `v2` | 🟢 Published |
 | [**Monster Companions**](MCPEDL/Addons/Monster-Companions/README.md) | Add-ons | [1742867](https://www.curseforge.com/projects/1742867) | `v18` | 🟢 Published |
 | [**Padlock & Key**](MCPEDL/Addons/Padlock-and-Key/README.md) | Add-ons | [1809473](https://www.curseforge.com/projects/1809473) | `v3` | 🟢 Published |
