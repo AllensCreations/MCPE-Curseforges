@@ -1,16 +1,26 @@
 # Changelog — Cheat Stick
 
-## [v4] - 2026-11-11
+## [v5] - 2026-12-15
 
-### Added
+### Fixed
+- **Death Point Saving Fix**: Fixed an issue where your last death point might occasionally fail to save correctly.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [v4] - 2026-11-11
+
+#### Added
 - **Difficulty**: Choose Peaceful, Easy, Normal, or Hard from the Gamemode menu.
 - **Rename Slot**: Type a name for a saved slot. The name shows in the Save and Load lists.
 - **Clear Effects**: Removes every active effect from you.
 - **Clear Dropped Items**: Removes items lying on the ground within 32 blocks of you.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Sneak to open**: The menu now opens only when you sneak and use a Stick, so a normal Stick no longer opens it by accident.
 - **Set Spawn Here moved**: Set Spawn Here is now in the Travel menu instead of the Survival menu.
+
+</details>
 
 <details>
 <summary><b>2.0.x</b> (1 release)</summary>
