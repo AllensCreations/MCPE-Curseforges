@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "ImmortalPets V3.mcaddon": "b05b930a8f3e4ba26a1c6b06dd3b94e49357637e7562b52e09f70813cfaf5695"
+  },
+  "source_sha256": "9c2b4435b4e299f1c98bccc76136f38f162cfbc48ecd1274078caecdd8f51198"
+}

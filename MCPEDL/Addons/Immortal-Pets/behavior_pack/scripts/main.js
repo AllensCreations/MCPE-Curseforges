@@ -176,7 +176,9 @@ function scanForExistingPets() {
 
       for (const entity of entities) {
         try {
-          if (registerPet(entity, false)) hasProtectedPet = true;
+          if (registerPet(entity, false)) {
+            hasProtectedPet = true;
+          }
         } catch {}
       }
     }

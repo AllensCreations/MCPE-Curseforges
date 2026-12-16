@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Immortal Pets (v2)",
+    "name": "Immortal Pets (v3)",
     "description": "Instant protection for selected tamed cats, wolves, parrots, horses, donkeys, mules, skeleton horses, zombie horses, and llamas. Includes persistent effect recovery and the exact-case EID exception. by ALNStudios",
     "uuid": "de3f20ae-29fe-43a6-942a-e092aad5ae02",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -21,7 +21,7 @@
       "language": "javascript",
       "uuid": "af67632c-4012-456a-8a9e-55c4d34063a4",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -91,6 +91,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
