@@ -1,12 +1,22 @@
 # Changelog — ALN:MobStacker
 
-## [v5] - 2026-11-24 - Calmer Towers
+## [v6] - 2026-12-17
 
-### Added
+### Fixed
+- **Smoother Tower Placement**: Fixed an issue where tower copies would occasionally fail to appear in valid spaces.
+
+<details>
+<summary><b>5.0.x</b> (1 release)</summary>
+
+### [v5] - 2026-11-24 - Calmer Towers
+
+#### Added
 - **Tower Copy Protection**: Feeding, shearing, milking, naming or leashing the copies above a stack tower is now blocked, so they cannot be used to breed animals or farm wool.
 
-### Improved & Balanced
+#### Improved & Balanced
 - **Steadier Towers**: Tower copies now fall slowly and are only moved when they drift away from their spot, so they bob less and need fewer moves.
+
+</details>
 
 <details>
 <summary><b>4.0.x</b> (1 release)</summary>
