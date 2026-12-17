@@ -2,6 +2,12 @@
 
 ---
 
+## [v6] - 2026-12-17
+
+### Fixed
+
+- **Smoother Tower Placement**: Fixed an issue where tower copies would occasionally fail to appear in valid spaces.
+
 ## [v5] - 2026-11-24 - Calmer Towers
 
 ### Added

@@ -24,8 +24,8 @@ function isFree(dimension, spot, height) {
   try {
     const feet = dimension.getBlock(spot);
     const head = dimension.getBlock({ x: spot.x, y: spot.y + height - 0.1, z: spot.z });
-    const clear = (block) => !block || block.isAir || block.isLiquid;
-    return clear(feet) && clear(head);
+    const isClear = (block) => block && (block.typeId === "minecraft:air" || block.typeId === "minecraft:water" || block.typeId === "minecraft:lava");
+    return isClear(feet) && isClear(head);
   } catch (error) {
     return false;
   }

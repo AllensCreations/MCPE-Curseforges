@@ -1,0 +1,8 @@
+{
+  "changelog_version": "6.0.0",
+  "manifest_version": "6.0.0",
+  "packages": {
+    "ALNMobStacker V6.mcpack": "cd3e832c213e23d20507a058beef19067b531e00ebf0a89dbd8660712205d449"
+  },
+  "source_sha256": "e47b035ab4786c05cc779e6b3ef1f9c2cb2cfdbdc4f2a39fb765a23509e011ae"
+}
