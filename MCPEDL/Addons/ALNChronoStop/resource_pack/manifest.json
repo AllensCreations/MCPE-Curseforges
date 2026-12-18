@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "ALN:ChronoStop RP (v1)",
+    "name": "ALN:ChronoStop RP (v2)",
     "description": "Submerged-water time-stop sounds and the Chrono Watch icon, by ALNStudios.",
     "uuid": "5aaf2767-5d30-45ea-ba83-6ca6d05be0c4",
     "version": [
-      1,
+      2,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "resources",
       "uuid": "42695db0-2e92-4602-821e-bea571c6c342",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -30,7 +30,7 @@
     {
       "uuid": "b8eca3b8-90da-4c69-9916-2107b53dd800",
       "version": [
-        1,
+        2,
         0,
         0
       ]
@@ -41,6 +41,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "1.0.0"
+    "version": "2.0.0"
   }
 }

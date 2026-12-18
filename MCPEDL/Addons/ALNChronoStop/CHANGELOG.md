@@ -2,6 +2,12 @@
 
 ---
 
+## [v2] - 2026-12-18
+
+### Improved & Balanced
+
+- **Enhanced System Stability**: Improved time-stop stability to ensure the Chrono Watch works perfectly with the latest game versions.
+
 ## [1.0.0] - 2026-11-24
 
 ### Added

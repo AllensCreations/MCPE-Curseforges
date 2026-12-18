@@ -8,7 +8,7 @@ This folder contains compiled release packages for **ALNChronoStop** by ALNStudi
 
 | File Name | Format | Size | Description | Download Link |
 | :--- | :--- | :--- | :--- | :--- |
-| **`ALNChronoStop V1.mcaddon`** | `.mcaddon` | ~45 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNChronoStop/ALNChronoStop%20V1.mcaddon) |
+| **`ALNChronoStop V2.mcaddon`** | `.mcaddon` | ~45 KB | Complete bundle containing both Behavior Pack and Resource Pack. | [Download (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNChronoStop/ALNChronoStop%20V2.mcaddon) |
 
 ---
 

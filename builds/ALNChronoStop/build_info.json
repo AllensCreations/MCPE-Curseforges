@@ -1,8 +1,8 @@
 {
-  "changelog_version": "1.0.0",
-  "manifest_version": "1.0.0",
+  "changelog_version": "2.0.0",
+  "manifest_version": "2.0.0",
   "packages": {
-    "ALNChronoStop V1.mcaddon": "507c774fd4e29a124851a8e5939be92327508da5714ef893a05a8e9ac9f4fc16"
+    "ALNChronoStop V2.mcaddon": "b179233eae79a697bec1382423f147c0fd89e72c030f3bc024f24c32667dd081"
   },
-  "source_sha256": "2092310234e30946f14ababf9e75a071091a14da447f6473de87eaf1a5388e5b"
+  "source_sha256": "f0322541671833c0ee7720f4014d435e38aea958a6c74ef1764fd1cc67933c13"
 }

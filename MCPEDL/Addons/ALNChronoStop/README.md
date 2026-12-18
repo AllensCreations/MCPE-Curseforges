@@ -9,7 +9,7 @@ Download the current release of **ALNChronoStop** for Minecraft Bedrock Edition.
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download ALNChronoStop (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNChronoStop/ALNChronoStop%20V1.mcaddon)
+- **Direct download:** [Download ALNChronoStop (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/ALNChronoStop/ALNChronoStop%20V2.mcaddon)
 
 ## Installation
 
