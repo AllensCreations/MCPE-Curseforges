@@ -5,7 +5,7 @@ const PREFIX = "mob.parrot.talk.";
 const CONFIG = {
   pollTicks: 40,
   searchRadius: 16,
-  listenRadius: 8,
+  listenRadius: 10,
   mobRadius: 8,
   lavaRadius: 5,
   cooldownMin: 100,
@@ -46,6 +46,10 @@ const BREAK_EVENTS = {
   "minecraft:deepslate_diamond_ore": "diamond",
   "minecraft:gold_ore": "gold",
   "minecraft:deepslate_gold_ore": "gold",
+  "minecraft:iron_ore": "gold",
+  "minecraft:deepslate_iron_ore": "gold",
+  "minecraft:coal_ore": "dirt",
+  "minecraft:deepslate_coal_ore": "dirt",
   "minecraft:dirt": "dirt",
 };
 

@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-19
+
+### Improved & Balanced
+
+- **Expanded Mining & Sound Polish**: Parrots now notice deepslate iron and coal mining, and their speech projection range has been finely balanced.
+
 ## [v2] - 2026-11-11
 
 ### Added

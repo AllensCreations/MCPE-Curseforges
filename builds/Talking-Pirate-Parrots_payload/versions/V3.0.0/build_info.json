@@ -1,0 +1,8 @@
+{
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
+  "packages": {
+    "PirateParrots V3.mcaddon": "306aefd1e67b1845de0530ee00dfafb7b449d24feae83b759fc3728f660093f1"
+  },
+  "source_sha256": "77f337a9526e2505f6eb13435e53c4d4ac6d28af1baab883a18ea9486f7d4a55"
+}

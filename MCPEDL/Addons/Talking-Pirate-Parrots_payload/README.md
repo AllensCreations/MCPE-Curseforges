@@ -9,7 +9,7 @@ Download the current release of **Talking Pirate Parrots** for Minecraft Bedrock
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Talking Pirate Parrots (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Talking-Pirate-Parrots_payload/PirateParrots%20V2.mcaddon)
+- **Direct download:** [Download Talking Pirate Parrots (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Talking-Pirate-Parrots_payload/PirateParrots%20V3.mcaddon)
 
 ## Installation
 

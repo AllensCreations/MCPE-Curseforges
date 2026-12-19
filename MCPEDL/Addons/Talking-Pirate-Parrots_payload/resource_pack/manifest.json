@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Talking Pirate Parrots (v2)",
+    "name": "Talking Pirate Parrots (v3)",
     "description": "Pirate parrot voices. by ALNStudios",
     "uuid": "6ff106a1-ecb6-48ab-a9a5-129accbd46cf",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -20,7 +20,7 @@
       "type": "resources",
       "uuid": "3bbdcf39-8fe5-4767-8108-bbdfda94216d",
       "version": [
-        2,
+        3,
         0,
         0
       ]
@@ -31,6 +31,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }
