@@ -1,7 +1,7 @@
 # Talking Pirate Parrots
 
 <!-- CURSEFORGE-BADGE:START -->
-[![CurseForge](https://img.shields.io/badge/CurseForge-v2-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1826163)
+[![CurseForge](https://img.shields.io/badge/CurseForge-v3-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1826163)
 <!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **Talking Pirate Parrots** for Minecraft Bedrock Edition.
