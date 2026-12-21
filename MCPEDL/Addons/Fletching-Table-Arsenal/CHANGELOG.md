@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-21
+
+### Improved & Balanced
+
+- **API Compatibility Update**: Updated addon engine dependencies to ensure full compatibility with the latest Minecraft version.
+
 ## [v2] - 2026-10-29
 
 ### Added

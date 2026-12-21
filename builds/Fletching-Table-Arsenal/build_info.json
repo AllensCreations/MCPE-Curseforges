@@ -1,8 +1,8 @@
 {
-  "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "FletchingArsenal V2.mcaddon": "f08f17941e5f7d06898e68c326d4ce25db20425be07703379e0ca520c8b0a98d"
+    "FletchingArsenal V3.mcaddon": "724e46c2a39210afc02ca84037cd1511fd1132c7072754864d867210ef1e3595"
   },
-  "source_sha256": "17884a2c5403500f2f386d2254a2f33b62be2a5b0eca6d09baf4bb1bffced3a6"
+  "source_sha256": "98f59bb17551702010fa01c171dd1ba1034dc24a1b89d1d9d081f5675c51a191"
 }
