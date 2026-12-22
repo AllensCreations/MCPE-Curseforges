@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Smart Tree Capitator and Domino Ore Miner (v2)",
+    "name": "Smart Tree Capitator and Domino Ore Miner (v3)",
     "description": "Sneak-activated tree capitator and domino ore miner with durability safety protection. by ALNStudios",
     "uuid": "4d9c7a18-036d-4e1f-a4b4-d702b16c3387",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -22,7 +22,7 @@
       "language": "javascript",
       "uuid": "1f132867-c993-4052-97bf-75501c8073dd",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -40,6 +40,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }

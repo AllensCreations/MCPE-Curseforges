@@ -9,7 +9,7 @@ Download the current release of **Smart Tree Capitator and Domino Ore Miner** fo
 ## Download
 
 - **Package format:** `.mcaddon`
-- **Direct download:** [Download Smart Tree Capitator and Domino Ore Miner (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Smart-Tree-Capitator-and-Domino-Ore-Miner/SmartCapitator%20V2.mcaddon)
+- **Direct download:** [Download Smart Tree Capitator and Domino Ore Miner (.mcaddon)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Smart-Tree-Capitator-and-Domino-Ore-Miner/SmartCapitator%20V3.mcaddon)
 
 ## Installation
 

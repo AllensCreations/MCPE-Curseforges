@@ -289,20 +289,16 @@ function isTreeCanopy(dimension, blocks) {
             const b = dimension.getBlock({ x: pos.x + dx, y: pos.y + dy, z: pos.z + dz });
             if (!b) continue;
 
-            // Nether tree canopies (wart blocks and shroomlights)
             if (b.typeId.includes("wart_block") || b.typeId.includes("shroomlight")) {
               return true;
             }
 
-            // Overworld leaves: ignore player-placed leaves (persistent_bit: true)
             if (b.typeId.includes("leaves")) {
               const permutation = b.permutation;
               const isPersistent = permutation?.getState("persistent_bit");
-              // If persistent_bit is true, the leaves were placed by a player (decorative)
               if (isPersistent === true) {
                 continue;
               }
-              // Natural tree leaf detected
               return true;
             }
           } catch (e) {}
@@ -332,41 +328,31 @@ function executeTreeCapitator(player, dimension, startLoc, startBlockId, onCompl
   const blocksToBreak = [];
   const queue = [{ x: startLoc.x, y: startLoc.y, z: startLoc.z }];
 
-  // 26-neighbor 3D flood fill (detecting all surrounding connected blocks dx, dy, dz in [-1, 0, 1])
-  // Upward-biased (dy >= 0) to fell entire trunk and branching canopy without digging below broken stump
   while (queue.length > 0 && blocksToBreak.length < CONFIG.MAX_TREE_BLOCKS) {
-    const cur = queue.shift();
+    const current = queue.shift();
+    try {
+      const block = dimension.getBlock(current);
+      if (!block) continue;
+      const typeId = block.typeId;
 
-    for (let dy = 0; dy <= 1; dy++) {
-      for (let dx = -1; dx <= 1; dx++) {
-        for (let dz = -1; dz <= 1; dz++) {
-          if (dx === 0 && dy === 0 && dz === 0) continue;
+      if (isMatchingLog(typeId, targetSpecies)) {
+        blocksToBreak.push({ x: current.x, y: current.y, z: current.z });
 
-          const nx = cur.x + dx;
-          const ny = cur.y + dy;
-          const nz = cur.z + dz;
+        for (const offset of NEIGHBOR_OFFSETS_26) {
+          const nx = current.x + offset.x;
+          const ny = current.y + offset.y;
+          const nz = current.z + offset.z;
 
-          if (ny < startLoc.y) continue;
-          if (ny > startLoc.y + CONFIG.MAX_TREE_HEIGHT) continue;
+          if (ny > CONFIG.MAX_TREE_HEIGHT || ny < startLoc.y) continue;
 
           const key = `${nx},${ny},${nz}`;
-          if (visited.has(key)) continue;
-          visited.add(key);
-
-          try {
-            const block = dimension.getBlock({ x: nx, y: ny, z: nz });
-            if (block && isMatchingLog(block.typeId, targetSpecies)) {
-              const logPos = { x: nx, y: ny, z: nz };
-              blocksToBreak.push(logPos);
-              queue.push(logPos);
-              if (blocksToBreak.length >= CONFIG.MAX_TREE_BLOCKS) break;
-            }
-          } catch (e) {}
+          if (!visited.has(key)) {
+            visited.add(key);
+            queue.push({ x: nx, y: ny, z: nz });
+          }
         }
-        if (blocksToBreak.length >= CONFIG.MAX_TREE_BLOCKS) break;
       }
-      if (blocksToBreak.length >= CONFIG.MAX_TREE_BLOCKS) break;
-    }
+    } catch (e) {}
   }
 
   if (blocksToBreak.length === 0) {
@@ -374,202 +360,178 @@ function executeTreeCapitator(player, dimension, startLoc, startBlockId, onCompl
     return;
   }
 
-  // House & build protection: require natural tree canopy (leaves with persistent_bit: false or nether canopy)
   if (!isTreeCanopy(dimension, blocksToBreak)) {
     if (onComplete) onComplete();
     return;
   }
 
-  // Break felled logs
-  for (const pos of blocksToBreak) {
-    if (!player || !player.isValid()) break;
+  let index = 0;
+  function processBatch() {
+    const batchLimit = Math.min(index + CONFIG.BLOCKS_PER_TICK, blocksToBreak.length);
+    while (index < batchLimit) {
+      const safety = checkToolSafety(player);
+      if (!safety.safe) {
+        notifyToolProtection(player, safety.remaining);
+        if (onComplete) onComplete();
+        return;
+      }
 
-    const safety = checkToolSafety(player);
-    if (!safety.safe) {
-      notifyToolProtection(player, safety.remaining);
-      break;
+      const pos = blocksToBreak[index++];
+      try {
+        const block = dimension.getBlock(pos);
+        if (block && isEligibleLog(block.typeId)) {
+          block.setType("minecraft:air");
+          dimension.spawnItem(new ItemStack(block.typeId, 1), pos);
+          applyToolDurabilityDamage(player);
+        }
+      } catch (e) {}
     }
 
-    try {
-      dimension.runCommand(`setblock ${pos.x} ${pos.y} ${pos.z} air destroy`);
-      applyToolDurabilityDamage(player);
-    } catch (err) {}
+    if (index < blocksToBreak.length) {
+      system.run(processBatch);
+    } else {
+      if (onComplete) onComplete();
+    }
   }
 
-  if (onComplete) onComplete();
+  processBatch();
 }
 
 // ─── Domino Ore Miner Execution ───────────────────────────────────────────────
 
-function executeDominoOreMiner(player, dimension, startLoc, startBlockId, onComplete) {
+function executeOreMiner(player, dimension, startLoc, startBlockId, onComplete) {
   if (!CONFIG.DOMINO_ORE_MINER_ENABLED) {
     if (onComplete) onComplete();
     return;
   }
 
-  const startOreInfo = getOreInfo(startBlockId);
-  if (!startOreInfo) {
+  const oreInfo = getOreInfo(startBlockId);
+  if (!oreInfo) {
     if (onComplete) onComplete();
     return;
   }
 
-  const initialTool = getMainhandTool(player);
-  const toolTier = getPickaxeTier(initialTool?.typeId);
-  if (toolTier < startOreInfo.minTier) {
+  const tool = getMainhandTool(player);
+  const toolTier = tool ? getPickaxeTier(tool.typeId) : 0;
+  if (toolTier < oreInfo.minTier) {
     if (onComplete) onComplete();
     return;
   }
 
-  const queue = [{ x: startLoc.x, y: startLoc.y, z: startLoc.z }];
+  let fortuneLevel = 0;
+  let silkTouch = false;
+  try {
+    const enchantable = tool?.component?.getComponent?.("minecraft:enchantable");
+    if (enchantable) {
+      const fortune = enchantable.getEnchantment("fortune");
+      if (fortune && typeof fortune.level === "number") fortuneLevel = fortune.level;
+      const silk = enchantable.getEnchantment("silk_touch");
+      if (silk) silkTouch = true;
+    }
+  } catch (e) {}
+
   const visited = new Set();
   visited.add(`${startLoc.x},${startLoc.y},${startLoc.z}`);
 
-  const cluster = [];
+  const blocksToBreak = [];
+  const queue = [{ x: startLoc.x, y: startLoc.y, z: startLoc.z }];
 
-  while (queue.length > 0 && cluster.length < CONFIG.MAX_ORE_CLUSTER_SIZE) {
+  while (queue.length > 0 && blocksToBreak.length < CONFIG.MAX_ORE_CLUSTER_SIZE) {
     const current = queue.shift();
+    try {
+      const block = dimension.getBlock(current);
+      if (!block) continue;
 
-    for (const offset of NEIGHBOR_OFFSETS_26) {
-      const nx = current.x + offset.x;
-      const ny = current.y + offset.y;
-      const nz = current.z + offset.z;
-      const key = `${nx},${ny},${nz}`;
+      const currentOre = getOreInfo(block.typeId);
+      if (currentOre && currentOre.category === oreInfo.category) {
+        blocksToBreak.push({ x: current.x, y: current.y, z: current.z, blockId: block.typeId, ore: currentOre });
 
-      if (visited.has(key)) continue;
-      visited.add(key);
+        for (const offset of NEIGHBOR_OFFSETS_26) {
+          const nx = current.x + offset.x;
+          const ny = current.y + offset.y;
+          const nz = current.z + offset.z;
 
-      if (ny < -64 || ny > 320) continue;
-
-      try {
-        const neighborBlock = dimension.getBlock({ x: nx, y: ny, z: nz });
-        if (!neighborBlock) continue;
-
-        const neighborOreInfo = getOreInfo(neighborBlock.typeId);
-        if (neighborOreInfo && neighborOreInfo.category === startOreInfo.category) {
-          cluster.push({
-            x: nx,
-            y: ny,
-            z: nz,
-            blockId: neighborBlock.typeId,
-            oreInfo: neighborOreInfo,
-          });
-          queue.push({ x: nx, y: ny, z: nz });
-
-          if (cluster.length >= CONFIG.MAX_ORE_CLUSTER_SIZE) break;
+          const key = `${nx},${ny},${nz}`;
+          if (!visited.has(key)) {
+            visited.add(key);
+            queue.push({ x: nx, y: ny, z: nz });
+          }
         }
-      } catch (err) {}
-    }
+      }
+    } catch (e) {}
   }
 
-  if (cluster.length === 0) {
+  if (blocksToBreak.length === 0) {
     if (onComplete) onComplete();
     return;
   }
 
-  for (const target of cluster) {
-    if (!player || !player.isValid()) break;
+  let index = 0;
+  function processBatch() {
+    const batchLimit = Math.min(index + CONFIG.BLOCKS_PER_TICK, blocksToBreak.length);
+    while (index < batchLimit) {
+      const safety = checkToolSafety(player);
+      if (!safety.safe) {
+        notifyToolProtection(player, safety.remaining);
+        if (onComplete) onComplete();
+        return;
+      }
 
-    const safety = checkToolSafety(player);
-    if (!safety.safe) {
-      notifyToolProtection(player, safety.remaining);
-      break;
+      const itemData = blocksToBreak[index++];
+      try {
+        const block = dimension.getBlock(itemData);
+        if (block && getOreInfo(block.typeId)) {
+          block.setType("minecraft:air");
+
+          const dropId = silkTouch ? itemData.blockId : itemData.ore.dropItem;
+          const dropCount = silkTouch
+            ? 1
+            : calculateFortuneDropCount(
+                fortuneLevel,
+                itemData.ore.minDrop || 1,
+                itemData.ore.maxDrop || 1
+              );
+
+          if (dropId && dropCount > 0) {
+            dimension.spawnItem(new ItemStack(dropId, dropCount), itemData);
+          }
+
+          applyToolDurabilityDamage(player);
+        }
+      } catch (e) {}
     }
 
-    const currentTool = safety.tool;
-    const currentTier = getPickaxeTier(currentTool?.typeId);
-    if (currentTier < target.oreInfo.minTier) break;
-
-    let silkTouch = false;
-    let fortuneLevel = 0;
-
-    try {
-      const enchantable = currentTool.getComponent("minecraft:enchantable");
-      if (enchantable) {
-        silkTouch = Boolean(enchantable.getEnchantment("silk_touch"));
-        const fortune = enchantable.getEnchantment("fortune");
-        if (fortune && typeof fortune.level === "number") {
-          fortuneLevel = fortune.level;
-        }
-      }
-    } catch (e) {}
-
-    try {
-      const centerPos = { x: target.x + 0.5, y: target.y + 0.5, z: target.z + 0.5 };
-
-      if (silkTouch) {
-        dimension.spawnItem(new ItemStack(target.blockId, 1), centerPos);
-        dimension.getBlock({ x: target.x, y: target.y, z: target.z })?.setType("minecraft:air");
-        try {
-          dimension.playSound("dig.stone", centerPos, { volume: 0.8, pitch: 1.0 });
-        } catch (pe) {}
-      } else if (fortuneLevel > 0 && target.oreInfo.dropItem && target.oreInfo.dropItem !== target.blockId) {
-        const minDrop = target.oreInfo.minDrop || 1;
-        const maxDrop = target.oreInfo.maxDrop || 1;
-        const count = calculateFortuneDropCount(fortuneLevel, minDrop, maxDrop);
-
-        dimension.spawnItem(new ItemStack(target.oreInfo.dropItem, count), centerPos);
-        dimension.getBlock({ x: target.x, y: target.y, z: target.z })?.setType("minecraft:air");
-        try {
-          dimension.playSound("dig.stone", centerPos, { volume: 0.8, pitch: 1.0 });
-        } catch (pe) {}
-      } else {
-        dimension.runCommand(`setblock ${target.x} ${target.y} ${target.z} air destroy`);
-      }
-
-      applyToolDurabilityDamage(player);
-    } catch (err) {}
+    if (index < blocksToBreak.length) {
+      system.run(processBatch);
+    } else {
+      if (onComplete) onComplete();
+    }
   }
 
-  if (onComplete) onComplete();
+  processBatch();
 }
 
-// ─── Event Dispatcher ─────────────────────────────────────────────────────────
-
-const activeOperations = new Set();
+// ─── World Event Listeners ────────────────────────────────────────────────────
 
 world.afterEvents.playerBreakBlock.subscribe((event) => {
-  const { block, brokenBlockPermutation, player, dimension, itemStackBeforeBreak } = event;
+  const { player, block, dimension } = event;
+  if (!player || !block) return;
 
-  if (!player || !player.isValid()) return;
   if (!player.isSneaking) return;
-  if (activeOperations.has(player.id)) return;
 
-  const startLoc = {
-    x: Math.floor(block.location.x),
-    y: Math.floor(block.location.y),
-    z: Math.floor(block.location.z),
-  };
-  const brokenTypeId = brokenBlockPermutation?.type?.id;
-  if (!brokenTypeId) return;
-
-  const tool = getMainhandTool(player) || itemStackBeforeBreak;
+  const tool = getMainhandTool(player);
   if (!tool) return;
 
-  const toolTypeId = tool.typeId;
+  const typeId = tool.typeId;
+  const blockId = block.typeId;
 
-  // Tree Capitator
-  if (isAxe(toolTypeId) && isEligibleLog(brokenTypeId)) {
-    activeOperations.add(player.id);
-    try {
-      executeTreeCapitator(player, dimension, startLoc, brokenTypeId, () => {
-        activeOperations.delete(player.id);
-      });
-    } catch (err) {
-      activeOperations.delete(player.id);
-    }
+  if (isAxe(typeId) && isEligibleLog(blockId)) {
+    executeTreeCapitator(player, dimension, block, blockId);
     return;
   }
 
-  // Domino Ore Miner
-  if (isPickaxe(toolTypeId) && getOreInfo(brokenTypeId)) {
-    activeOperations.add(player.id);
-    try {
-      executeDominoOreMiner(player, dimension, startLoc, brokenTypeId, () => {
-        activeOperations.delete(player.id);
-      });
-    } catch (err) {
-      activeOperations.delete(player.id);
-    }
+  if (isPickaxe(typeId) && getOreInfo(blockId)) {
+    executeOreMiner(player, dimension, block, blockId);
     return;
   }
 });

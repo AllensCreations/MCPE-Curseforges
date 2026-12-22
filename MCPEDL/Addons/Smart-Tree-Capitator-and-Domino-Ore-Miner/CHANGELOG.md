@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-22
+
+### Fixed
+
+- **Smoother Tree Cutting**: Resolved an issue where tree felling calculations were cut short, ensuring full trees fall reliably.
+
 ## [v2] - 2026-10-29
 
 ### Improved & Balanced
