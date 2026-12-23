@@ -1,11 +1,11 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Harvest Intelligence (v2)",
+    "name": "Harvest Intelligence (v3)",
     "description": "Smart vanilla crop replanting and crop trampling protection. by ALNStudios",
     "uuid": "db1bedad-4d0b-409e-b54f-b9ed17b6ba0c",
     "version": [
-      2,
+      3,
       0,
       0
     ],
@@ -22,7 +22,7 @@
       "language": "javascript",
       "uuid": "d491096a-5370-4547-bf9a-c65f804166fe",
       "version": [
-        2,
+        3,
         0,
         0
       ],
@@ -32,7 +32,7 @@
   "dependencies": [
     {
       "module_name": "@minecraft/server",
-      "version": "1.13.0"
+      "version": "2.11.0"
     }
   ],
   "metadata": {
@@ -40,6 +40,6 @@
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "2.0.0"
+    "version": "3.0.0"
   }
 }

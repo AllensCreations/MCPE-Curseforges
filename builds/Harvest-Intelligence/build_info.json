@@ -1,8 +1,8 @@
 {
-  "changelog_version": "2.0.0",
-  "manifest_version": "2.0.0",
+  "changelog_version": "3.0.0",
+  "manifest_version": "3.0.0",
   "packages": {
-    "HarvestIntel V2.mcaddon": "f588c7816870e0bec9b0b20cf25fccfd9abc7452ddf4e13b659082cfc14457b3"
+    "HarvestIntel V3.mcaddon": "dfb46af3fe25ab057c4998202049d8af6c145ba82478dacd897c4a29a4435426"
   },
-  "source_sha256": "ec35e6e25f6aad34528d3e41cc60c90f2b3ec6d33900988dd5d12b055b77739e"
+  "source_sha256": "3f83ff1e40ecbc479d70fbffab92d8bdf33daf13384d7f69279c22651f1da8d4"
 }

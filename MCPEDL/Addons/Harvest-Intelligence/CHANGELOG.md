@@ -2,6 +2,12 @@
 
 ---
 
+## [v3] - 2026-12-23
+
+### Fixed
+
+- **Script API Compatibility Fix**: Updated internal dependency versioning to ensure reliable script execution on current Minecraft versions.
+
 ## [v2] - 2026-10-29
 
 ### Improved & Balanced
