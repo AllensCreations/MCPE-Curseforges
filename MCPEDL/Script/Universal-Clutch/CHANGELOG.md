@@ -2,6 +2,12 @@
 
 ---
 
+## [v5] - 2026-12-24
+
+### Fixed
+
+- **Compatibility Update**: Updated internal requirements to ensure full compatibility with the latest Minecraft version.
+
 ## [v4] - 2026-11-23 - Existing Boat Clutch
 
 ### Added

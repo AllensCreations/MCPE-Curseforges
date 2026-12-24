@@ -1,8 +1,8 @@
 {
-  "changelog_version": "4.0.0",
+  "changelog_version": "5.0.0",
   "manifest_version": "4.0.0",
   "packages": {
-    "UniversalClutch V4.mcpack": "ebe3ad97af1c02cbcb9f51bebe7bb4f15c5df8b54ab41b1dadac39b375004b7f"
+    "UniversalClutch V4.mcpack": "a7de580fb971641047b1294128fd40e2f3048595e42504738e3097efea8fbde3"
   },
   "source_sha256": "17f5226a2ebd0a1990e5742ec075fe3d8dae7630d053eb41410d95e5ea08337b"
 }
