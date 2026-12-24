@@ -1,9 +1,19 @@
 # Changelog — Universal Clutch
 
-## [v4] - 2026-11-23 - Existing Boat Clutch
+## [v5] - 2026-12-24
 
-### Added
+### Fixed
+- **Compatibility Update**: Updated internal requirements to ensure full compatibility with the latest Minecraft version.
+
+<details>
+<summary><b>4.0.x</b> (1 release)</summary>
+
+### [v4] - 2026-11-23 - Existing Boat Clutch
+
+#### Added
 - **Existing Boats**: If a boat with a free seat is already right below you, you now ride it instead of placing a new one, even with no boat in your inventory.
+
+</details>
 
 <details>
 <summary><b>3.0.x</b> (1 release)</summary>

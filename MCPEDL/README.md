@@ -104,7 +104,7 @@ Generated file. Do not edit by hand: it is rebuilt with every build.
 | **Living SMP Chat** | v3 | 🟢 Published ([v3](https://www.curseforge.com/projects/1806402)) | [Source](Script/Living-SMP-Chat) | [Package](../Package/Living-SMP-Chat.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Living-SMP-Chat-v3.zip) |
 | **Loot and XP Stick** | v2 | ⚪ Not Published | [Source](Script/Loot-and-XP-Stick) | [Package](../Package/Loot-and-XP-Stick.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Loot-and-XP-Stick-v2.zip) |
 | **Target HUD Entity Inspector** | v3 | 🟢 Published ([v3](https://www.curseforge.com/projects/1798491)) | [Source](Script/Target-HUD-Entity-Inspector) | [Package](../Package/Target-HUD-Entity-Inspector.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Target-HUD-Entity-Inspector-v3.zip) |
-| **Universal Clutch** | v5 | 🟢 Published ([v5](https://www.curseforge.com/projects/1804905)) | [Source](Script/Universal-Clutch) | [Package](../Package/Universal-Clutch.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Universal-Clutch-v4.zip) |
+| **Universal Clutch** | v5 | 🟢 Published ([v5](https://www.curseforge.com/projects/1804905)) | [Source](Script/Universal-Clutch) | [Package](../Package/Universal-Clutch.listing.md) | [Download](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/MCPEDL/AI%20Review/Universal-Clutch-v5.zip) |
 
 ## Minigames
 

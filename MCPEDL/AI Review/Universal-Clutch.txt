@@ -4,7 +4,7 @@
 
 - **Export request:** `MCPEDL/Script/Universal-Clutch`
 - **Destination:** `MCPEDL/Script/Universal-Clutch`
-- **CURRENT VERSION: v4 / NEXT UPDATE: v5**  (`MCPEDL/Script/Universal-Clutch/CHANGELOG.md`)
+- **CURRENT VERSION: v5 / NEXT UPDATE: v6**  (`MCPEDL/Script/Universal-Clutch/CHANGELOG.md`)
 - **Current version:** Project version and release notes: see the pack's own `CHANGELOG.md`.
 - **Text files:** 11
 - **Skipped binary:** 5
@@ -186,7 +186,7 @@ Delivery steps: the `mcpe-pack-update` skill (new project: `mcpe-new-pack`).
 Use the Script / Function TOC to jump to relevant definitions instead of rereading whole scripts. For needed repo files not inlined, request exact paths and run `bash files/scripts/fetch_ai_review_files.sh <path> [...]`; attach the resulting `ai-review-needed-files.zip`.
 
 ## Action Notes: Package Update Notes
-- **Mode**: UPDATE existing package (CURRENT VERSION: v4 / NEXT UPDATE: v5).
+- **Mode**: UPDATE existing package (CURRENT VERSION: v5 / NEXT UPDATE: v6).
 - NEVER use a base64 payload or new-pack `.sh` for an existing pack. This is an UPDATE.
 - Retain all UUIDs in manifests. NEVER regenerate UUIDs.
 - Update CHANGELOG.md with a new release entry at top under `---`.
@@ -618,7 +618,7 @@ Single source for every doc rule and template (2.1 to 2.5), the `/checkrm` audit
 - ALWAYS follow exactly: same headings, text, order, labels, bullet format. NEVER add/remove/rename/merge/reorder sections. NEVER boilerplate or text outside the template.
 - Only optional sections, in this order directly after How to Use: `## Commands` (lines `- `/command options`: what it does`; only for packs with real player commands) then `## Common Questions` (engaging hook Q&A connected to the pack's best highlights, features, or player benefits; lines `- **Question**: answer`). Omit a whole section without verified content. The CurseForge view shows Commands in its own box with a cheats note, and renders Common Questions as minimal collapsible spoilers.
 - ALWAYS replace every `[placeholder]` and `verified-...` marker. NEVER leave one.
-- `.mcworld` installs may vary; multiple verified world variants may be listed. 
+- `.mcworld` installs may vary; multiple verified world variants may be listed.
 
 README.md (exactly 11 non-empty lines). Direct package URL if it exists, else official category catalog. Format = real (`.mcaddon`/`.mcpack`/`.mcworld`). `.mcworld` step 3 = `3. Find the imported world in your Worlds list and open it.` Preserve all verified world links.
 
@@ -788,11 +788,11 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
 {
   "format_version": 2,
   "header": {
-    "name": "Universal Clutch (v4)",
+    "name": "Universal Clutch (v5)",
     "description": "Vanilla-faithful automatic clutch placements when falling from dangerous heights. Choose between Full Mode, Simple Mode, and Extreme Mode in subpack settings. by ALNStudios",
     "uuid": "a452fcb1-dd72-41b0-aed0-273201968225",
     "version": [
-      4,
+      5,
       0,
       0
     ],
@@ -808,7 +808,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "type": "data",
       "uuid": "4b007efc-0319-422a-b56e-3abcfbb0d82e",
       "version": [
-        4,
+        5,
         0,
         0
       ]
@@ -819,7 +819,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "language": "javascript",
       "uuid": "95d7461f-8e92-498c-8748-6952e4266dcd",
       "version": [
-        4,
+        5,
         0,
         0
       ],
@@ -854,7 +854,7 @@ CHANGELOG.md. Newest first. Versions use `vX` (e.g. `v1`, `v2`; legacy `X.Y.Z` s
       "ALNStudios"
     ],
     "product_type": "addon",
-    "version": "4.0.0"
+    "version": "5.0.0"
   }
 }
 ```
@@ -3933,12 +3933,18 @@ system.afterEvents.scriptEventReceive.subscribe((event) => {
 });
 ```
 
-## FILE: MCPEDL/Script/Universal-Clutch/CHANGELOG.md (100 lines, 3466 bytes)
+## FILE: MCPEDL/Script/Universal-Clutch/CHANGELOG.md (106 lines, 3622 bytes)
 
 ```
 # Changelog — Universal Clutch
 
 ---
+
+## [v5] - 2026-12-24
+
+### Fixed
+
+- **Compatibility Update**: Updated internal requirements to ensure full compatibility with the latest Minecraft version.
 
 ## [v4] - 2026-11-23 - Existing Boat Clutch
 
@@ -4223,7 +4229,7 @@ Universal Clutch Minecraft Bedrock, Multi-Item Clutch Support Bedrock, Dimension
 # Universal Clutch
 
 <!-- CURSEFORGE-BADGE:START -->
-[![CurseForge](https://img.shields.io/badge/CurseForge-v4-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1804905)
+[![CurseForge](https://img.shields.io/badge/CurseForge-v5-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/projects/1804905)
 <!-- CURSEFORGE-BADGE:END -->
 
 Download the current release of **Universal Clutch** for Minecraft Bedrock Edition.
@@ -4231,7 +4237,7 @@ Download the current release of **Universal Clutch** for Minecraft Bedrock Editi
 ## Download
 
 - **Package format:** `.mcpack`
-- **Direct download:** [Download Universal Clutch (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Universal-Clutch/UniversalClutch%20V4.mcpack)
+- **Direct download:** [Download Universal Clutch (.mcpack)](https://github.com/AllensCreations/MCPE-Curseforges/raw/main/builds/Universal-Clutch/UniversalClutch%20V5.mcpack)
 
 ## Installation
 
